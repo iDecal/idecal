@@ -51,24 +51,22 @@ export const navLinks: MenuLink[] = [
       name: item.title,
       href: `/dich-vu/thiet-ke/#${item.id}`,
     })) },
-    { title: 'Thi công', href: '/dich-vu/thi-cong-decal/', items: [
+    { title: 'Thi công Decal', href: '/dich-vu/thi-cong-decal/', items: [
       { name: 'Ảnh thi công thực tế', href: '/dich-vu/thi-cong-decal/#anh-thi-cong-thuc-te' },
       { name: 'Kinh nghiệm thi công', href: '/dich-vu/thi-cong-decal/#kinh-nghiem-thi-cong' },
       { name: 'Kiểm tra & bàn giao', href: '/dich-vu/thi-cong-decal/#ban-giao-thi-cong' },
-    ] },
-    { title: 'Cắt Decal', href: '/dich-vu/cat-decal/', items: [
-      { name: 'Các kiểu cắt Decal', href: '/dich-vu/cat-decal/#san-pham-dich-vu' },
-      { name: 'Bảng giá cắt Decal', href: '/dich-vu/cat-decal/#bang-gia' },
-      { name: 'Chất liệu cắt Decal', href: '/dich-vu/cat-decal/#chat-lieu' },
-      { name: 'Quy trình cắt Decal', href: '/dich-vu/cat-decal/#quy-trinh' },
-    ] },
-    { title: 'Hạng mục thi công', items: [
       { name: 'Dán phim cách nhiệt nhà kính, văn phòng', href: thermalPath },
       { name: 'Dán decal kính mờ, cắt logo & kẻ chỉ', href: '/decal-dan-kinh-van-phong/' },
       { name: 'Dán film nội thất cải tạo tủ, bàn, vách', href: '/dich-vu-film-dan-noi-that/' },
       { name: 'In & Dán decal quảng cáo, cắt chữ lấy liền', href: '/decal-quang-cao/#giai-phap-quang-cao' },
       { name: 'Dán Decal bảng hiệu', href: '/dan-decal-bang-hieu/' },
       { name: 'Dán Decal thang máy', href: '/dan-decal-thang-may/' },
+    ] },
+    { title: 'Cắt Decal', href: '/dich-vu/cat-decal/', items: [
+      { name: 'Các kiểu cắt Decal', href: '/dich-vu/cat-decal/#san-pham-dich-vu' },
+      { name: 'Bảng giá cắt Decal', href: '/dich-vu/cat-decal/#bang-gia' },
+      { name: 'Chất liệu cắt Decal', href: '/dich-vu/cat-decal/#chat-lieu' },
+      { name: 'Quy trình cắt Decal', href: '/dich-vu/cat-decal/#quy-trinh' },
     ] },
     { title: 'Khu vực phục vụ', items: [
       { name: 'Thi công tại TP. Hồ Chí Minh', href: '/khu-vuc/tp-hcm/' },
