@@ -38,7 +38,7 @@
     .region-trigger, .mobile-region-shortcut, .mobile-call-contact, .footer-zalo, .mega-cta > a,
     .consult-phone, .consult-quote, .consultation-primary, .consultation-secondary,
     .office-final-zalo, .product-install-button, .advertising-secondary,
-    .thermal-secondary-button, .interior-film-button-secondary, .sign-phone, .elevator-phone,
+    .thermal-secondary-button, .interior-film-button-secondary,
     a[data-site-cta]:not([data-cta-text]), [type="submit"]
   ):not(a[data-cta-text]),
   body main :is(.btn-primary-solid + a, [data-hero-actions] > a:not(:first-child)):not([data-cta-text]) {

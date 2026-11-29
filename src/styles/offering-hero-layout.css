@@ -1,6 +1,13 @@
 /* Service and product intros share two in-flow, equal columns on desktop. */
 @layer offering-hero-layout {
   @media (min-width: 1024px) {
+    /* The inner grid owns the columns. A legacy second track on the section
+       otherwise confines the entire container to its first track. */
+    .page-content :is([data-service-hero], [data-product-hero], .services-intro):not([data-hero-layout]):has([data-hero-layout]) {
+      display: block !important;
+      min-height: 0;
+    }
+
     .page-content :is([data-service-hero], [data-product-hero], .services-intro) [data-hero-layout],
     .page-content [data-product-hero][data-hero-layout],
     .page-content [data-product-detail] .product-detail-layout[data-hero-layout] {

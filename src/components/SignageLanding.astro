@@ -29,12 +29,15 @@ const sectionLinks=[
       <p class="sign-eyebrow">{source.hero.eyebrow}</p>
       <h1>{source.hero.title}</h1>
       <div class="sign-original sign-lead" set:html={source.hero.intro.html} />
-      <div class="sign-actions" data-hero-actions><a href={signageCopy.quoteHref} class="btn-primary-solid">Nhận tư vấn & báo giá <span aria-hidden="true">→</span></a><a href={source.hero.actions[1].href} class="sign-phone"><small>{source.hero.actions[0].label}</small><span>{source.hero.actions[1].label}</span></a></div>
-      <p class="sign-hero-note">{source.hero.badge.text}</p><div class="sign-hero-links"><a href={'#'+source.pricing.heading.id} class="btn-idecal-bold sign-price-jump">Xem bảng giá dịch vụ ↓</a><a href={'#'+gallery.id+'-title'} class="btn-idecal-bold sign-gallery-jump">Xem ảnh thi công ↓</a></div>
+      <div class="sign-actions" data-hero-actions>
+        <a href={signageCopy.quoteHref} class="btn-primary-solid">Nhận tư vấn & báo giá <span aria-hidden="true">→</span></a>
+        <a href={'#'+source.pricing.heading.id} class="btn-idecal-bold sign-price-jump">Xem bảng giá dịch vụ <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="sign-hero-note">{source.hero.badge.text}</p>
     </div>
     <figure class="sign-hero-visual" data-hero-media><InteriorFilmImage image={source.hero.image} eager /><figcaption>{source.hero.badge.title}</figcaption></figure>
   </div></section>
-  <nav class="sign-jump" aria-label="Nội dung dịch vụ bảng hiệu"><div class="container">{sectionLinks.map(({heading,label})=><a href={'#'+heading.id}>{label}</a>)}</div></nav>
+  <nav class="sign-jump" aria-label="Nội dung dịch vụ bảng hiệu"><div class="container">{sectionLinks.map(({heading,label})=><a href={'#'+heading.id}>{label}</a>)}<a href={'#'+gallery.id+'-title'} class="sign-gallery-jump">Ảnh thi công</a></div></nav>
 
   <section class="container sign-section sign-introduction" aria-labelledby={source.introduction.heading.id}>
     <h2 id={source.introduction.heading.id}>{source.introduction.heading.title}</h2>
@@ -85,7 +88,7 @@ const sectionLinks=[
   </section>
   <section class="container sign-section sign-contact" aria-labelledby={source.contact.heading.id}>
     <div><h2 id={source.contact.heading.id}>{source.contact.heading.title}</h2><div class="sign-original" set:html={source.contact.blocks.map(block=>block.html).join('')} /></div>
-    <div class="sign-contact-actions"><p>Gửi ảnh bảng hiệu, kích thước dự kiến và nội dung cần in để được tư vấn.</p><a href={signageCopy.quoteHref} class="btn-primary-solid">Nhận tư vấn & báo giá →</a><a href={source.parent.href} class="btn-idecal-bold">Về {source.parent.name} →</a></div>
+    <div class="sign-contact-actions"><p>Gửi ảnh bảng hiệu, kích thước dự kiến và nội dung cần in để được tư vấn. <a href={source.hero.actions[1].href}>{source.hero.actions[0].label} {source.hero.actions[1].label}</a>.</p><a href={signageCopy.quoteHref} class="btn-primary-solid">Nhận tư vấn & báo giá →</a><a href={source.parent.href} class="btn-idecal-bold">Về {source.parent.name} →</a></div>
   </section>
 </div>
 

@@ -13,7 +13,6 @@
   body [data-hero-actions]>a {display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:52px!important;padding:13px 20px!important;border-radius:10px!important;font-size:15px!important;line-height:1.4!important;font-weight:500!important;text-align:center;}
   body [data-hero-actions]>a:not(:first-child) {border:1px solid #c4d6e9!important;background:#fff!important;background-image:none!important;color:#1b4f7a!important;box-shadow:none!important;}
   body [data-hero-actions]>a:not(:first-child):hover {background:#edf5ff!important;border-color:#8bb9df!important;filter:none!important;}
-  body [data-hero-actions]>:is(.sign-phone,.elevator-phone) {flex-direction:column!important;align-items:flex-start!important;gap:0!important;padding-block:8px!important;}
   body [data-hero-benefits],body [data-hero-copy]>.banner-benefit-list {display:block!important;margin:22px 0 0!important;padding:18px 0 0!important;border-top:1px solid #dce7f1!important;}
   body [data-hero-copy] .banner-benefit-list {display:flex!important;flex-wrap:wrap!important;gap:12px 20px!important;}
   body [data-hero-benefits] .banner-benefit-list {margin:0!important;padding:0!important;border:0!important;}

@@ -15,10 +15,6 @@
 .sign-lead { font-size:16px; }
 .sign-actions { display:flex; flex-wrap:wrap; gap:18px 26px; align-items:center; margin-top:26px; }
 .sign-actions .btn-primary-solid { padding-inline:22px; }
-.sign-phone { display:grid; gap:3px; color:#173b62; }
-.sign-phone small { font-size:11px; color:#52677c; }
-.sign-phone span { font-size:18px; font-weight:550; }
-.sign-hero-links { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin-top:22px; }
 .sign-hero-visual { margin:0; min-width:0; }
 .sign-hero-visual>.interior-film-image { aspect-ratio:4/3; height:auto; border-radius:16px; }
 .sign-hero-visual figcaption { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; padding-top:14px; font-size:12px; color:#52677c; }
@@ -119,9 +115,6 @@
   .sign-hero h1 { font-size:30px; }
   .sign-actions { display:grid; grid-template-columns:1fr; gap:18px; align-items:start; }
   .sign-actions .btn-primary-solid { justify-self:start; }
-  .sign-phone { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; }
-  .sign-phone small { font-size:12px; }
-  .sign-phone span { font-size:16px; }
   .sign-hero-visual figcaption { font-size:11px; gap:6px 10px; }
   .sign-jump>.container { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding-block:8px; padding-inline:14px; }
   .sign-jump a { text-align:center; padding:9px 3px; font-size:11px; }
