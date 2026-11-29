@@ -19,21 +19,38 @@ const bookingUrl = '/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
 const orderedGallery=entry.id==='film-van-song-vach-kinh-van-phong'&&gallery.length>2?[gallery[2],...gallery.filter((_,index)=>index!==2)]:gallery;
 const visibleDetails=orderedGallery.slice(1,3);
 const remainingDetails=orderedGallery.slice(3);
-const comparison=entry.data.beforeAfter??{before:'/images/Banner/Dich-vu-dan-Decal-kinh-mo-van-phong-TP-HCM.png',after:orderedGallery[0],placeholder:true,beforeAlt:'Ảnh minh họa bố cục trước thi công',afterAlt:'Ảnh minh họa bố cục sau thi công'};
+const comparison=entry.data.beforeAfter;
 const namedClient=entry.data.client!=='Khách hàng iDecal';
 ---
 <Layout title={`${entry.data.title} | iDecal`} description={entry.data.description} image={entry.data.image}>
  <article class="project-case" data-case-gallery>
-  <header class="container case-header" data-feature-hero data-hero-layout><div><a class="case-back" href="/du-an">← Công trình thực tế</a><div class="case-heading"><p class="case-category">{entry.data.category}</p><h1>{entry.data.title}</h1></div><dl class="case-facts">{namedClient&&<div><dt>Khách hàng</dt><dd>{entry.data.client}</dd></div>}{entry.data.location&&<div><dt>Khu vực</dt><dd>{entry.data.location}</dd></div>}<div><dt>Thực hiện</dt><dd>iDecal</dd></div></dl></div><figure class="case-cover" data-hero-media><a class="case-cover-link" href={orderedGallery[0]} target="_blank" rel="noopener" data-case-image="0" aria-label="Xem ảnh công trình kích thước đầy đủ"><img src={displayImage(orderedGallery[0])} alt={`${entry.data.title} – ảnh công trình`} width="1440" height="960" fetchpriority="high" /></a><figcaption>Ảnh tại công trình</figcaption></figure></header>
-  <div class="container">
-   <div class="case-overview">
+  <header class="case-intro" data-heading-theme="dark">
+    <div class="container case-intro-layout">
+      <div class="case-intro-copy">
+        <a class="case-back" href="/du-an/">← Tất cả công trình</a>
+        <p class="case-intro-category">{entry.data.category}</p>
+        <h1>{entry.data.title}</h1>
+        <p class="case-intro-description">{entry.data.description}</p>
+        <dl class="case-facts">
+          {namedClient && <div><dt>Khách hàng</dt><dd>{entry.data.client}</dd></div>}
+          {entry.data.location && <div><dt>Khu vực</dt><dd>{entry.data.location}</dd></div>}
+        </dl>
+      </div>
+      <figure class="case-cover">
+        <a class="case-cover-link" href={orderedGallery[0]} target="_blank" rel="noopener" data-case-image="0" aria-label="Xem ảnh công trình kích thước đầy đủ">
+          <img src={displayImage(orderedGallery[0])} alt={`${entry.data.title} – ảnh công trình`} width="1440" height="960" fetchpriority="high" />
+          <span class="case-cover-action" aria-hidden="true">Xem ảnh lớn <span>↗</span></span>
+        </a>
+      </figure>
+    </div>
+  </header>
+  <div class="container case-body">
    <section class="case-project-notes" aria-label="Hạng mục và vật liệu công trình"><div class="case-work"><h2>Hạng mục thực hiện</h2><p>{entry.data.service??(materials.length?materials.map(item=>item.name).join(' · '):entry.data.category)}</p></div><div class="case-materials"><h2>Vật liệu sử dụng</h2>{materials.length?materials.map(material=><div class="case-material-row"><a class="case-material-name" href={material.guide} aria-label={material.guideLabel}>{material.name} →</a><a class="case-material-service" href={material.service}>{material.serviceLabel} →</a></div>):<a href="/lien-he-idecal">Trao đổi về vật liệu công trình →</a>}</div></section>
-   </div>
-   <section class="case-comparison" aria-labelledby="case-comparison-title"><header><h2 id="case-comparison-title">Trước & sau thi công</h2>{comparison.placeholder&&<p class="case-comparison-note">Ảnh minh họa bố cục trước–sau, chưa phải cặp ảnh đối chiếu thực tế.</p>}</header><div class="case-comparison-grid">{[{src:comparison.before,label:'Trước thi công',alt:comparison.beforeAlt},{src:comparison.after,label:'Sau thi công',alt:comparison.afterAlt}].map(item=><figure><a href={item.src} target="_blank" rel="noopener" aria-label={`Xem lớn: ${item.label}`}><img src={displayImage(item.src)} alt={item.alt??`${entry.data.title} – ${item.label.toLowerCase()}`} width="1000" height="700" loading="lazy" /></a><figcaption>{item.label}{comparison.placeholder&&<span>Ảnh minh họa</span>}</figcaption></figure>)}</div></section>
-   {visibleDetails.length>0&&<section class="case-photo-details" aria-label="Các góc nhìn công trình">{visibleDetails.map((image,index)=><figure><a href={image} target="_blank" rel="noopener" data-case-image={index+1} aria-label={`Xem ảnh công trình ${index+2}`}><img src={displayImage(image)} alt={`${entry.data.title} – góc nhìn ${index+2}`} width="1000" height="750" loading="lazy"/></a><figcaption>Góc nhìn {String(index+2).padStart(2,'0')}</figcaption></figure>)}</section>}
-   {remainingDetails.length>0&&<details class="case-more-photos"><summary>Xem thêm {remainingDetails.length} ảnh công trình<span aria-hidden="true">+</span></summary><div class="case-photo-details">{remainingDetails.map((image,index)=><figure><a href={image} target="_blank" rel="noopener" data-case-image={index+3} aria-label={`Xem ảnh công trình ${index+4}`}><img src={displayImage(image)} alt={`${entry.data.title} – góc nhìn ${index+4}`} width="1000" height="750" loading="lazy"/></a><figcaption>Góc nhìn {String(index+4).padStart(2,'0')}</figcaption></figure>)}</div></details>}
+   {comparison&&<section class="case-comparison" aria-labelledby="case-comparison-title"><header><h2 id="case-comparison-title">Trước & sau thi công</h2>{comparison.placeholder&&<p class="case-comparison-note">Ảnh minh họa bố cục trước–sau, chưa phải cặp ảnh đối chiếu thực tế.</p>}</header><div class="case-comparison-grid">{[{src:comparison.before,label:'Trước thi công',alt:comparison.beforeAlt},{src:comparison.after,label:'Sau thi công',alt:comparison.afterAlt}].map(item=><figure><a href={item.src} target="_blank" rel="noopener" aria-label={`Xem lớn: ${item.label}`}><img src={displayImage(item.src)} alt={item.alt??`${entry.data.title} – ${item.label.toLowerCase()}`} width="1000" height="700" loading="lazy" /></a><figcaption>{item.label}{comparison.placeholder&&<span>Ảnh minh họa</span>}</figcaption></figure>)}</div></section>}
+   {visibleDetails.length>0&&<section class="case-gallery" aria-labelledby="case-gallery-title"><h2 id="case-gallery-title">Ảnh công trình</h2><div class="case-photo-details">{visibleDetails.map((image,index)=><figure><a href={image} target="_blank" rel="noopener" data-case-image={index+1} aria-label={`Xem ảnh công trình ${index+2}`}><img src={displayImage(image)} alt={`${entry.data.title} – góc nhìn ${index+2}`} width="1000" height="750" loading="lazy"/></a><figcaption>Ảnh {index+2}</figcaption></figure>)}</div></section>}
+   {remainingDetails.length>0&&<details class="case-more-photos"><summary>Xem thêm {remainingDetails.length} ảnh công trình<span aria-hidden="true">+</span></summary><div class="case-photo-details">{remainingDetails.map((image,index)=><figure><a href={image} target="_blank" rel="noopener" data-case-image={index+3} aria-label={`Xem ảnh công trình ${index+4}`}><img src={displayImage(image)} alt={`${entry.data.title} – góc nhìn ${index+4}`} width="1000" height="750" loading="lazy"/></a><figcaption>Ảnh {index+4}</figcaption></figure>)}</div></details>}
    <details class="case-story"><summary>Thông tin chi tiết công trình<span aria-hidden="true">+</span></summary><div class="case-story-content"><Content /></div></details>
-   <section class="case-contact"><div><p data-heading-label>Công trình tiếp theo của bạn</p><h2>Cùng iDecal hoàn thiện không gian</h2></div><div class="case-contact-actions"><a class="case-consult" href={bookingUrl}>Trao đổi phương án →</a><a href="https://zalo.me/0866077040">Nhắn Zalo iDecal</a></div></section>
+   <section class="case-contact"><div><h2>Tư vấn cho công trình của bạn</h2></div><div class="case-contact-actions"><a class="btn-primary-solid" href={bookingUrl}>Trao đổi phương án →</a><a href="https://zalo.me/0866077040">Nhắn Zalo iDecal</a></div></section>
    {related.length>0&&<section class="case-related"><div class="case-related-heading"><h2>Khám phá thêm công trình</h2><a href="/du-an">Xem tất cả →</a></div><div class="case-related-grid">{related.map(project=><a href={`/du-an/${project.id}`}><img src={displayImage(project.data.image)} alt={project.data.title} width="720" height="480" loading="lazy"/><p>{project.data.category}</p><h3>{project.data.title}</h3></a>)}</div></section>}
   </div>
   <dialog class="case-viewer" aria-label="Thư viện ảnh công trình"><div class="case-viewer-toolbar"><span data-case-counter aria-live="polite"></span><button type="button" data-case-close>Đóng ×</button></div><img alt="Ảnh công trình phóng lớn"/><div class="case-viewer-controls">{orderedGallery.length>1&&<><button type="button" data-case-prev>← Ảnh trước</button><button type="button" data-case-next>Ảnh sau →</button></>}</div></dialog>
