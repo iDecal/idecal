@@ -33,15 +33,18 @@ const breadcrumbs = [{
   image={hero.src}
   structuredData={breadcrumbs}
 >
-  <section class="pricing-intro" aria-labelledby="pricing-title" data-feature-hero>
-    <div class="container pricing-layout" data-hero-layout>
+  <section class="pricing-intro" aria-labelledby="pricing-title">
+    <div class="container pricing-layout">
       <div>
         <nav class="pricing-breadcrumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Bảng giá</span></nav>
         <h1 id="pricing-title">Bảng giá dịch vụ Decal 2026</h1>
         <p>{pricing.intro}</p>
-        <a class="btn-primary-solid" href={consultation.href}>Nhận tư vấn &amp; báo giá</a>
+        <div class="pricing-actions">
+          <a class="btn-primary-solid" href="#bang-gia-dich-vu">Xem bảng giá</a>
+          <a class="btn-idecal-bold" href={consultation.href}>Nhận tư vấn &amp; báo giá</a>
+        </div>
       </div>
-      <figure class="pricing-hero-photo" data-hero-media><img {...hero} fetchpriority="high" /><figcaption>Tham khảo chi phí theo hạng mục</figcaption></figure>
+      <figure class="pricing-hero-photo"><img {...hero} fetchpriority="high" /><figcaption>Tham khảo chi phí theo hạng mục</figcaption></figure>
     </div>
   </section>
   <nav class="container pricing-jump" aria-label="Nhóm bảng giá">
@@ -61,12 +64,14 @@ const breadcrumbs = [{
 
 <style>
   .pricing-intro { padding-block: clamp(30px, 5vw, 64px); background: var(--ui-page-wash); }
-  .pricing-layout { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 64px); }
+  .pricing-layout { display: grid; align-items: center; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 64px); }
+  .pricing-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .pricing-breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #52677c; font-size: 14px; }
   .pricing-layout h1 { margin: 0 0 12px; text-wrap: balance; }
   .pricing-layout p { max-width: 58ch; margin: 0 0 20px; line-height: 1.75; }
-  .pricing-hero-photo { height: clamp(220px, 28vw, 340px); margin: 0; overflow: hidden; border-radius: 18px; }
+  .pricing-hero-photo { position: relative; height: clamp(220px, 28vw, 340px); margin: 0; overflow: hidden; border-radius: 18px; }
   .pricing-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .pricing-hero-photo figcaption { position: absolute; inset: auto 12px 12px auto; padding: 8px 12px; border-radius: 8px; background: #fff; color: #244766; font-size: 13px; }
   .pricing-jump { display: flex; flex-wrap: wrap; gap: 8px 12px; padding-block: 20px; }
   .pricing-jump a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 12px; border: 1px solid #d7e4f3; border-radius: 9px; background: #f3f8fd; font-size: 14px; font-weight: 600; }
   .pricing-jump a:hover { background: var(--ui-accent-surface-hover); }
