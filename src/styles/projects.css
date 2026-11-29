@@ -64,7 +64,6 @@
 
 .projects-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
 .projects-page .project-card { min-width: 0; border-color: #dce6ed; border-radius: 14px; box-shadow: none; }
-.projects-page .project-card:hover { border-color: #7d9cba; }
 .projects-page .project-card > a > div:first-child { aspect-ratio: 16 / 10; }
 .projects-page .project-card > a > div:first-child > span { border-radius: 6px; padding: 6px 10px; }
 .projects-page .project-card > a > div:last-child { padding: clamp(16px, 2vw, 24px); }
