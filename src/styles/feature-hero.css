@@ -172,15 +172,6 @@
 
   body .recovery-hero[data-feature-hero] { min-height: 0; padding-inline: clamp(20px, 4vw, 48px); border-radius: 20px; }
 
-  body .blog-article-hero[data-feature-hero] {
-    padding: clamp(18px, 3vw, 32px) !important;
-    margin-bottom: 28px;
-    border-radius: 20px;
-    --hero-height: clamp(200px, 24vw, 330px);
-    --hero-gap: 24px;
-  }
-
-  body .blog-article-hero .blog-article-header { margin: 0; }
   body .blog-hero[data-feature-hero] { padding-block: clamp(32px, 4.5vw, 64px) !important; }
   body .blog-hero[data-feature-hero] .blog-hero-copy { padding: 0 !important; }
   body .contact-form-section { padding-block: clamp(24px, 4vw, 48px); }

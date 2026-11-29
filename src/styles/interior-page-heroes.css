@@ -21,7 +21,7 @@
     [data-feature-hero], [data-service-hero], .compact-page-banner, .catalogue-hero,
     .regional-hero, .district-hero, .hcm-hero, .q1-hero, .q2-intro, .q3-cover,
     .q4-hero, .q12-hero, .tb-hero, .contact-hero, .booking-hero,
-    .blog-article-header, .case-header, .product-summary, .search-page-heading, [data-page-hero]
+    .case-header, .product-summary, .search-page-heading, [data-page-hero]
   ) h1 {
     font-size: var(--heading-h1) !important;
     font-weight: 600 !important;
