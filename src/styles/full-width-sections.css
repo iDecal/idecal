@@ -28,4 +28,13 @@ html {
   ) {
     padding-inline: calc((100cqw - var(--home-content-width)) / 2) !important;
   }
+  .homepage-original .entry-content > .home-consult {
+    padding-inline-end: 0 !important;
+  }
+
+  @media (max-width: 767px) {
+    .homepage-original .entry-content > .home-consult {
+      padding-inline-start: 0 !important;
+    }
+  }
 }

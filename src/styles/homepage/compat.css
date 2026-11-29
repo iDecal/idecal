@@ -76,7 +76,6 @@
 .homepage-original .home-partner-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; align-items: center; }
 .homepage-original .home-partner-logo { display: flex; align-items: center; justify-content: center; height: 88px; padding: 12px 20px; }
 .homepage-original .home-partner-logo img { display: block; width: auto; height: auto; max-width: 180px; max-height: 64px; object-fit: contain; }
-.homepage-original #gspb_container-id-gsbp-36095c7 { margin-top: 24px; margin-bottom: 72px; }
 .homepage-original #gspb_button-id-gsbp-4f78641 { margin-top: 24px; }
 .homepage-original #gspb_row-id-gsbp-d9148c4.home-faq-intro {
   display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px;
@@ -123,7 +122,7 @@
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
   width: calc(100% - 48px);
   max-width: 1200px;
-  margin: 24px auto 80px;
+  margin: 0 auto 72px;
   overflow: hidden;
   border-radius: 24px;
 }
@@ -149,7 +148,7 @@
   .homepage-original #gspb_row-id-gsbp-c9028b0.home-process { padding: 48px 24px; }
   .homepage-original .process-grid { grid-template-columns: 1fr; gap: 16px; }
   .homepage-original .process-card-top { margin-bottom: 22px; }
-  .homepage-original #gspb_container-id-gsbp-36095c7.home-consult { grid-template-columns: 1fr; margin: 16px auto 48px; border-radius: 20px; }
+  .homepage-original #gspb_container-id-gsbp-36095c7.home-consult { grid-template-columns: 1fr; margin-bottom: 48px; border-radius: 20px; }
   .homepage-original .consult-copy { padding: 24px 20px; }
   .homepage-original .consult-actions { flex-direction: column; }
   .homepage-original .why-idecal-photo { aspect-ratio: 1; border-radius: 50%; max-width: 400px; justify-self: center; }
@@ -191,7 +190,6 @@
   .homepage-original .process-card-top { margin-bottom: 14px; }
   .homepage-original .process-card p { font-size: 14px; margin-bottom: 16px; }
   .homepage-original .process-grid { gap: 12px; }
-  .homepage-original #gspb_container-id-gsbp-36095c7.home-consult,
   .homepage-original #gspb_row-id-gsbp-d9148c4.home-faq-intro { width: calc(100% - 40px); margin-left: auto; margin-right: auto; }
   .homepage-original #gspb_row-id-gsbp-d95ffc5 { width: calc(100% - 40px); max-width: none; margin-left: auto; margin-right: auto; padding: 24px 0; }
   .homepage-original #gspb_row-id-gsbp-d95ffc5 > .gspb_row__content { width: 100%; max-width: none; margin: 0; padding: 0; }
