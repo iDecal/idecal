@@ -1,8 +1,32 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import ServiceSupport from '../../components/ServiceSupport.astro';
-import { installationMenu, serviceMenu } from '../../data/navigation-paths';
+import LocalAreaFaq from '../../components/LocalAreaFaq.astro';
+import { regions } from '../../data/regions';
+import { installationMenu, regionPath, serviceMenu } from '../../data/navigation-paths';
 import { serviceOfferings } from '../../data/site-offerings';
+
+const serviceFaqs = [
+  {
+    question: 'Cần chuẩn bị gì để iDecal tư vấn và báo giá?',
+    answer: 'Bạn có thể gửi ảnh hiện trạng, địa chỉ, kích thước sơ bộ, số lượng và mẫu mong muốn. Nếu có logo hoặc file thiết kế, gửi kèm để iDecal kiểm tra trước khi báo giá.',
+  },
+  {
+    question: 'Đã có file thiết kế thì có thể đặt in hoặc cắt riêng không?',
+    answer: 'Có. iDecal kiểm tra kích thước, độ nét hoặc đường cắt trong file và trao đổi về vật liệu, cách hoàn thiện trước khi sản xuất.',
+  },
+  {
+    question: 'Khi nào cần khảo sát trực tiếp?',
+    answer: 'Nên khảo sát nếu chưa đo chính xác, cần tháo lớp dán cũ, hoặc bề mặt khó tiếp cận. Bạn có thể gửi ảnh trước để iDecal xem hiện trạng và thống nhất lịch nếu cần.',
+  },
+  {
+    question: 'Chi phí thi công thực tế phụ thuộc vào những yếu tố nào?',
+    answer: 'Chi phí tùy mẫu vật liệu, diện tích, vị trí thi công và công việc chuẩn bị bề mặt. Báo giá cụ thể sẽ ghi rõ phần vật tư, gia công và nhân công theo hạng mục đã trao đổi.',
+  },
+  {
+    question: 'Có thể thi công ngoài giờ làm việc không?',
+    answer: 'Bạn có thể đề xuất khung giờ phù hợp với hoạt động của văn phòng hoặc cửa hàng. Lịch cụ thể được xác nhận theo khối lượng công việc và quy định của tòa nhà.',
+  },
+];
 
 const priceSummaries: Record<string, { amount: string; unit?: string; scope: string }> = {
   'thiet-ke': { amount: 'Báo giá theo yêu cầu', scope: 'Tùy phạm vi thiết kế và chỉnh sửa file.' },
@@ -59,7 +83,24 @@ const services = [
     </p>
   </section>
 
-  <ServiceSupport />
+  <section class="services-areas" aria-labelledby="services-areas-title">
+    <div class="container services-areas-grid">
+      <div>
+        <h2 id="services-areas-title">Các khu vực thi công</h2>
+        <p>Chọn khu vực để xem phạm vi phục vụ và thông tin khảo sát tại địa phương.</p>
+        <ul class="services-areas-list">
+          {regions.map(region => (
+            <li><a href={regionPath(region.slug)}>{region.name} <span aria-hidden="true">→</span></a></li>
+          ))}
+        </ul>
+      </div>
+      <figure class="services-area-map">
+        <img src="/images/ban-do-khu-vuc-thi-cong.svg" width="640" height="520" alt="Bản đồ Việt Nam đánh dấu các khu vực thi công của iDecal" loading="lazy" />
+        <figcaption>Vị trí minh họa trên bản đồ</figcaption>
+      </figure>
+    </div>
+  </section>
+  <LocalAreaFaq title="Câu hỏi thường gặp về dịch vụ Decal" items={serviceFaqs} />
 </Layout>
 
 <style>
@@ -119,6 +160,18 @@ const services = [
   .services-price-guide { margin: 24px 0 0; scroll-margin-top: 108px; }
   .services-read-more span, .services-price-guide a span { text-decoration: underline; text-underline-offset: 4px; }
   .services-offerings a:focus-visible { outline: 2px solid #006edc; outline-offset: 4px; }
+  .services-areas { padding-block: clamp(30px, 6vw, 72px); background: #f5f9fc; }
+  .services-areas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(24px, 5vw, 64px); }
+  .services-areas h2 { margin: 0 0 12px; }
+  .services-areas p { max-width: 48ch; }
+  .services-areas-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin-top: 18px; }
+  .services-areas-list a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; border-bottom: 1px solid #d7e6f2; }
+  .services-area-map { margin: 0; border: 1px solid #d7e6f2; border-radius: 12px; overflow: hidden; }
+  .services-area-map img { display: block; width: 100%; height: auto; }
+  .services-area-map figcaption { padding: 8px 12px; color: #52677c; background: #fff; font-size: 13px; }
+  @media (max-width: 767px) {
+    .services-areas-grid { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width: 1023px) {
     .services-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

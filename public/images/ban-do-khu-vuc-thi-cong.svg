@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520">
+  <!-- Vietnam outline: Natural Earth, via https://github.com/johan/world.geo.json -->
+  <rect width="640" height="520" fill="#eef6fc"/>
+  <path d="M303.4 94.5 L267.3 119.3 L244.8 146.7 L238.9 166.8 L259.5 197.4 L284.8 235.3 L309.3 253.2 L325.7 276.5 L338.1 330.1 L334.4 381.2 L311.9 400.3 L281.0 418.9 L258.9 443.1 L225.3 470.1 L215.5 451.5 L223.1 431.9 L203.0 415.4 L226.4 403.7 L254.7 401.6 L242.9 384.0 L288.3 361.7 L291.6 327.0 L285.3 307.6 L290.2 278.6 L283.4 258.2 L263.0 238.0 L246.0 212.4 L223.6 178.2 L191.2 160.8 L199.0 150.4 L216.2 142.8 L205.7 117.5 L172.5 117.3 L160.4 90.9 L144.6 68.0 L159.1 60.9 L180.6 61.1 L206.9 57.7 L229.9 42.3 L242.9 53.2 L267.6 58.5 L263.3 75.2 L276.2 87.0 L303.4 94.5Z" fill="#b8daef" stroke="#6ea9d1" stroke-width="1.5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#82aac9" stroke-width="1" font-family="Arial, sans-serif" font-size="16" font-weight="600">
+    <path d="M243.9 109.6H420L452 105H467"/>
+    <circle cx="243.9" cy="109.6" r="4.2" fill="#006edc" stroke="#fff" stroke-width="1.5"/>
+    <text x="480" y="105" dominant-baseline="middle" fill="#102e57" stroke="none">Hà Nội</text>
+    <path d="M307.7 253.5H420L452 224H467"/>
+    <circle cx="307.7" cy="253.5" r="4.2" fill="#006edc" stroke="#fff" stroke-width="1.5"/>
+    <text x="480" y="224" dominant-baseline="middle" fill="#102e57" stroke="none">Đà Nẵng</text>
+    <path d="M334.9 320.2H420L452 279H467"/>
+    <circle cx="334.9" cy="320.2" r="4.2" fill="#006edc" stroke="#fff" stroke-width="1.5"/>
+    <text x="480" y="279" dominant-baseline="middle" fill="#102e57" stroke="none">Quy Nhơn</text>
+    <path d="M334.1 364.5H420L452 330H467"/>
+    <circle cx="334.1" cy="364.5" r="4.2" fill="#006edc" stroke="#fff" stroke-width="1.5"/>
+    <text x="480" y="330" dominant-baseline="middle" fill="#102e57" stroke="none">Nha Trang</text>
+    <path d="M265.6 401.1H420L452 377H467"/>
+    <circle cx="265.6" cy="401.1" r="4.2" fill="#006edc" stroke="#fff" stroke-width="1.5"/>
+    <text x="480" y="377" dominant-baseline="middle" fill="#102e57" stroke="none">Bình Dương</text>
+    <path d="M270.1 402.0H420L452 414H467"/>
+    <circle cx="270.1" cy="402.0" r="4.2" fill="#006edc" stroke="#fff" stroke-width="1.5"/>
+    <text x="480" y="414" dominant-baseline="middle" fill="#102e57" stroke="none">Đồng Nai</text>
+    <path d="M266.9 406.9H420L452 451H467"/>
+    <circle cx="266.9" cy="406.9" r="4.2" fill="#006edc" stroke="#fff" stroke-width="1.5"/>
+    <text x="480" y="451" dominant-baseline="middle" fill="#102e57" stroke="none">TP.HCM</text>
+    <path d="M277.2 419.4H420L452 488H467"/>
+    <circle cx="277.2" cy="419.4" r="4.2" fill="#006edc" stroke="#fff" stroke-width="1.5"/>
+    <text x="480" y="488" dominant-baseline="middle" fill="#102e57" stroke="none">Vũng Tàu</text>
+  </g>
+</svg>
