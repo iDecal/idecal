@@ -17,8 +17,6 @@ export const navLinks: MenuLink[] = [
       { name: 'Phim cách nhiệt IceTouch (Korea)', href: '/thuong-hieu/icetouch/' },
       { name: 'Phim cách nhiệt Rainier (USA)', href: '/thuong-hieu/rainier/' },
       { name: 'Phim cách nhiệt Window film (Trung Quốc)', href: `${thermalPath}#san-pham` },
-      { name: 'Phim Nano Ceramic siêu cách nhiệt', href: '/blog/5-lua-chon-phim-cach-nhiet-tai-tphcm-gia-tham-khao/' },
-      { name: 'Phim phản quang chống nắng', href: '/san-pham/phim-cach-nhiet-mau-bac-phan-guong/' },
     ] },
     { title: 'Decal dán kính', href: '/decal-mo-dan-kinh/', items: [
       { name: 'Decal dán kính mờ cát', href: '/decal-mo-dan-kinh/#mau-san-pham' },
@@ -27,9 +25,12 @@ export const navLinks: MenuLink[] = [
       { name: 'Film bảo vệ kính an toàn', href: '/san-pham/phim-bao-ve-kinh-safety-4ml/' },
     ] },
     { title: 'Film dán nội thất', href: '/film-noi-that/', items: [
-      { name: 'Film nội thất vân gỗ', href: '/san-pham/film-dan-noi-that-van-go/' },
-      { name: 'Film nội thất vân đá, bê tông', href: '/dich-vu-film-dan-noi-that/#film-van-da' },
-      { name: 'Film nội thất đơn sắc & kim loại', href: '/dich-vu-film-dan-noi-that/#film-don-sac' },
+      { name: 'Film nội thất vân gỗ', href: '/dich-vu-film-dan-noi-that/#film-van-go' },
+      { name: 'Film nội thất vân đá', href: '/dich-vu-film-dan-noi-that/#film-van-da' },
+      { name: 'Film nội thất đơn sắc', href: '/dich-vu-film-dan-noi-that/#film-don-sac' },
+      { name: 'Film nội thất kim loại', href: '/dich-vu-film-dan-noi-that/#film-kim-loai' },
+      { name: 'Film nội thất vân bê tông', href: '/dich-vu-film-dan-noi-that/#film-be-tong' },
+      { name: 'Film nội thất vân vải', href: '/dich-vu-film-dan-noi-that/#film-van-vai' },
       { name: 'Film bảo vệ mặt bàn kính, đá', href: '/film-bao-ve-noi-that/' },
     ] },
     { title: 'Decal quảng cáo', href: '/decal-quang-cao/', items: [
