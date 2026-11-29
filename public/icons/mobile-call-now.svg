@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 76">
+  <path fill="#e63c40" d="M37 9h81c20 0 31 11 34 29H37Z"/>
+  <path fill="#12314f" d="M36 38h130c-4 17-16 29-35 29H36Z"/>
+  <circle cx="38" cy="38" r="31" fill="#e63c40"/>
+  <path fill="none" stroke="#e63c40" stroke-width="2" stroke-linecap="round" d="M21 4a36 36 0 0 1 30 0M13 11a36 36 0 0 0 22 63m44-3h45m6 0h9"/>
+  <path fill="white" d="M27 19c-4 1-5 5-4 10 2 12 10 23 21 29 5 3 9 2 11-2l3-7c1-2 0-4-2-5l-8-4c-2-1-4 0-6 2-5-3-8-7-10-12 3-1 5-3 4-6l-2-5c-1-2-4-1-7 0Z"/>
+  <g fill="white" font-family="Arial,sans-serif" font-size="23" font-weight="900" font-style="italic">
+    <text x="75" y="33">CALL</text>
+    <text x="75" y="60">NOW!</text>
+  </g>
+</svg>

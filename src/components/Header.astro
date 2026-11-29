@@ -66,6 +66,15 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
       </button>
     </div>
 
+    <div class="mobile-menu-contact">
+      <div class="mobile-menu-contact-actions">
+        <a class="mobile-zalo-logo" href="https://zalo.me/0866077040" aria-label="Nhắn Zalo iDecal"><img src="/icons/mobile-zalo.svg" width="37" height="34" alt="Zalo" /></a>
+        <a class="mobile-call-logo" href="tel:0866077040" aria-label="Gọi ngay 0866 077 040"><img src="/icons/mobile-call-now.svg" width="76" height="34" alt="Call now" /></a>
+        <a class="btn-primary-solid" href={contactHref} aria-current={current(contactHref)}>Liên hệ / Báo giá</a>
+      </div>
+      <p class="mobile-menu-hotline">Hotline <a href="tel:0866077040">0866 077 040</a> · <a href="mailto:hi@idecal.vn">hi@idecal.vn</a></p>
+    </div>
+
     <div class="mobile-menu-content">
       {navLinks.map(link => (
         <details name="mobile-menu-sections" class="mobile-menu-section">
@@ -85,13 +94,6 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
           </div>
         </details>
       ))}
-      <p class="mobile-menu-hotline">Hotline <a href="tel:0866077040">0866 077 040</a> · <a href="mailto:hi@idecal.vn">hi@idecal.vn</a></p>
-    </div>
-
-    <div class="mobile-menu-footer">
-      <a href="https://zalo.me/0866077040" aria-label="Nhắn Zalo iDecal">Zalo</a>
-      <a href="tel:0866077040">Gọi ngay</a>
-      <a class="btn-primary-solid" href={contactHref} aria-current={current(contactHref)}>Liên hệ / Báo giá</a>
     </div>
   </div>
   </nav>
@@ -295,12 +297,12 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
     display: grid; place-items: center; flex: none; width: 44px; height: 44px;
     border-radius: 12px; background: theme('colors.surface'); color: var(--mobile-menu-ink); cursor: pointer;
   }
-  .mobile-menu-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--mobile-menu-padding) 16px; }
+  .mobile-menu-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--mobile-menu-padding) max(16px, env(safe-area-inset-bottom)); }
   .mobile-menu-section { border-bottom: 1px solid var(--mobile-menu-border); }
   .mobile-menu-heading {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    min-height: 59px; padding: 12px 8px; list-style: none; color: var(--mobile-menu-ink);
-    font-size: 18px; font-weight: 700; cursor: pointer;
+    min-height: 72px; padding: 22px 8px; list-style: none; color: var(--mobile-menu-ink);
+    font-size: clamp(21px, 5.8vw, 24px); font-weight: 700; cursor: pointer;
   }
   .mobile-menu-heading::-webkit-details-marker { display: none; }
   .mobile-menu-heading::after {
@@ -310,25 +312,29 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .mobile-menu-section[open] > .mobile-menu-heading { color: var(--ui-primary); }
   .mobile-menu-section[open] > .mobile-menu-heading::after { color: inherit; transform: rotate(135deg); }
   .mobile-menu-groups { display: grid; gap: 20px; padding: 10px 8px 16px; }
-  .mobile-menu-group-name { margin: 0 0 10px; color: var(--mobile-menu-ink); font-weight: 700; }
+  .mobile-menu-group-name { margin: 0 0 10px; color: var(--mobile-menu-ink); font-size: 17px; font-weight: 700; }
   .mobile-menu-group-name a { color: inherit; }
   .mobile-menu-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .mobile-menu-chips li { max-width: 100%; }
-  .mobile-menu-chips a, .mobile-menu-footer a {
+  .mobile-menu-chips a, .mobile-menu-contact-actions a {
     display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 12px;
     border: 1px solid var(--mobile-menu-border); border-radius: 11px; color: var(--mobile-menu-ink); font-size: 14px;
   }
+  .mobile-menu-chips a { font-size: 16px; }
   .mobile-menu-chips a[aria-current="page"] { border-color: var(--ui-primary); color: var(--ui-primary); }
   .mobile-overview-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--ui-primary); font-size: 14px; }
-  .mobile-menu-hotline { margin: 14px 8px 0; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
+  .mobile-menu-hotline { margin: 9px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
   .mobile-menu-hotline a { color: var(--ui-primary); text-decoration: underline; }
   .mobile-menu-hotline a:first-child { font-weight: 650; }
-  .mobile-menu-footer {
-    display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: clamp(5px, 2vw, 10px); flex: none;
-    padding: 12px var(--mobile-menu-padding) max(12px, env(safe-area-inset-bottom));
-    border-top: 1px solid var(--mobile-menu-border); background: white;
+  .mobile-menu-contact {
+    flex: none;
+    padding: 12px var(--mobile-menu-padding);
+    border-bottom: 1px solid var(--mobile-menu-border);
+    background: white;
   }
-  .mobile-menu-footer a { padding-inline: clamp(6px, 2.5vw, 14px); font-size: clamp(12px, 3.7vw, 15px); font-weight: 700; color: var(--ui-primary); text-align: center; }
-  .mobile-menu-footer .btn-primary-solid { --filled-action-radius: 11px; }
+  .mobile-menu-contact-actions { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: clamp(5px, 2vw, 10px); }
+  .mobile-menu-contact-actions a { padding-inline: clamp(6px, 2vw, 12px); font-size: clamp(12px, 3.7vw, 15px); font-weight: 700; text-align: center; }
+  .mobile-menu-contact-actions .btn-primary-solid { --filled-action-radius: 11px; }
+  .mobile-menu-contact-actions img { display: block; object-fit: contain; }
   #mobile-menu :is(a, button, summary):focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
 </style>
