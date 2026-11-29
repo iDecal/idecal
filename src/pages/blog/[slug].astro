@@ -1,6 +1,7 @@
 ---
 import BlogPostCard from '../../components/BlogPostCard.astro';
-import { parseFragment } from 'parse5';
+import BlogTocList from '../../components/BlogTocList.astro';
+import { buildBlogToc, prepareBlogArticle } from '../../lib/blog-toc';
 import {presentBlogImages} from '../../data/blog-image-presentation';
 import { relatedGuides } from '../../data/content-topics';
 import { expandSeoTemplate } from '../../data/seo';
@@ -26,23 +27,12 @@ const additionalPhotos=getInstallationPhotos(additionalPhotoNumbers);
 
 // Render nội dung từ Content Layer
 const { Content, headings } = await render(entry);
-// Keep the original first paragraph in place, and insert the TOC after it.
-// Posts that begin directly with a heading use their existing summary as the intro.
-const articleHtml=presentBlogImages(entry.rendered?.html,entry.id);
-let introEnd=0;
-if(articleHtml){
-  const fragment=parseFragment(articleHtml,{sourceCodeLocationInfo:true});
-  for(const node of fragment.childNodes){
-    if(!('tagName' in node))continue;
-    if(/^h[1-6]$/.test(node.tagName))break;
-    const location=node.sourceCodeLocation;
-    if(node.tagName==='p'&&location&&articleHtml.slice(location.startOffset,location.endOffset).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim()){
-      introEnd=location.endOffset;break;
-    }
-  }
+const articleHtml = presentBlogImages(entry.rendered?.html, entry.id);
+const article = articleHtml === undefined ? undefined : prepareBlogArticle(articleHtml);
+const toc = buildBlogToc(article?.headings ?? headings);
+if (additionalPhotos.length > 0) {
+  toc.push({ depth: 2, slug: 'anh-thi-cong-bo-sung', text: 'Ảnh công trình cùng chủ đề', children: [] });
 }
-const introHtml=introEnd?articleHtml?.slice(0,introEnd):undefined;
-const remainingHtml=introEnd?articleHtml?.slice(introEnd):articleHtml;
 
 // Lấy bài viết liên quan
 const allPosts = await getCollection('blog');
@@ -66,9 +56,14 @@ const articleSchema={'@type':'BlogPosting','@id':canonical+'#article',headline:e
           <img class="blog-article-cover" src={entry.data.image} alt={entry.data.title} fetchpriority="high" />
         </header>
         <div class="blog-article-body">
-          {introHtml?<Fragment set:html={introHtml} />:<p class="blog-article-intro">{entry.data.description}</p>}
-          {headings.length>0&&<details class="blog-toc"><summary class="font-bold"><span class="blog-toc-label"><svg class="blog-toc-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg><span>Mục lục bài viết</span></span><svg class="blog-toc-toggle" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><nav aria-label="Mục lục bài viết">{headings.filter(h=>h.depth<=3).map(h=><a href={`#${h.slug}`} class={h.depth===3?'blog-toc-child':'blog-toc-section'} data-toc-depth={h.depth}>{h.depth===2&&<svg class="blog-toc-section-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h12v14H4zM7 7h6M7 10h6M7 13h3"/></svg>}<span>{h.text}</span></a>)}{additionalPhotos.length>0&&<a href="#anh-thi-cong-bo-sung" class="blog-toc-section" data-toc-depth="2"><svg class="blog-toc-section-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h12v14H4zM7 7h6M7 10h6M7 13h3"/></svg><span>Ảnh công trình cùng chủ đề</span></a>}</nav></details>}
-          {remainingHtml!==undefined?<Fragment set:html={remainingHtml} />:<Content />}
+          {article?.introHtml ? <Fragment set:html={article.introHtml} /> : <p class="blog-article-intro">{entry.data.description}</p>}
+          {toc.length > 0 && (
+            <details class="blog-toc">
+              <summary class="font-bold"><span class="blog-toc-label"><svg class="blog-toc-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg><span>Mục lục bài viết</span></span><svg class="blog-toc-toggle" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav aria-label="Mục lục bài viết"><BlogTocList items={toc} /></nav>
+            </details>
+          )}
+          {article ? <Fragment set:html={article.remainingHtml} /> : <Content />}
         </div>
         <InstallationPhotoGallery numbers={additionalPhotoNumbers} heading="Ảnh công trình iDecal cùng chủ đề" />
       </article>

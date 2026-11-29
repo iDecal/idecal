@@ -1,0 +1,14 @@
+---
+import type { BlogTocItem } from '../lib/blog-toc';
+
+interface Props { items: BlogTocItem[] }
+const { items } = Astro.props;
+---
+<ul class="blog-toc-list">
+  {items.map(item => (
+    <li>
+      <a href={`#${encodeURIComponent(item.slug)}`}><span>{item.text}</span></a>
+      {item.children.length > 0 && <Astro.self items={item.children} />}
+    </li>
+  ))}
+</ul>
