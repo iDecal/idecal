@@ -9,7 +9,7 @@ html {
     .container[data-feature-hero],
     .district-contact, .q12-contact, .hcm-contact, .case-contact,
     .sign-process-section, .sign-contact, .elevator-contact, .office-gallery,
-    .office-final-grid, .consultation-card, .contact-connect-panel,
+    .office-final-grid, .consultation-card,
     .thermal-film-landing .cta-box
   ),
   .homepage-original .entry-content > :is(
