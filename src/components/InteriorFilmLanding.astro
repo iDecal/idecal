@@ -9,7 +9,6 @@ import InteriorFilmImage from './InteriorFilmImage.astro';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import '../styles/interior-film.css';
 const materialIds=['van-go','van-da','don-sac','kim-loai','be-tong','van-vai'];
-const sections=[{id:'mau-film-noi-that',label:'Chọn mẫu film'},{id:'loi-ich-film-noi-that',label:'Lợi ích'},{id:'ung-dung-film-noi-that',label:'Ứng dụng'},{id:'anh-cong-trinh-film-noi-that',label:'Ảnh công trình'},{id:'cau-hoi-film-noi-that',label:'Câu hỏi thường gặp'}];
 const quote='/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
 ---
 <div class="interior-film-page" data-interior-film>
@@ -26,7 +25,6 @@ const quote='/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
       <figure class="interior-film-hero-photo" data-hero-media><InteriorFilmImage image={source.hero.images[0]} eager /><figcaption>Film dán nội thất</figcaption></figure>
     </div>
   </section>
-  <div class="interior-film-nav-wrap"><nav class="container interior-film-jump" aria-label="Nội dung dịch vụ film nội thất" data-film-navigation>{sections.map((section,index)=><a href={'#'+section.id} aria-current={index===0?'location':undefined}>{section.label}</a>)}<a data-cta-text href="/film-dan-noi-that/" class="interior-film-nav-quote">Xem vật liệu film <span aria-hidden="true">→</span></a></nav></div>
 
   <section id="mau-film-noi-that" class="container interior-film-section" aria-labelledby={source.patternsHeading.id}>
     <header class="interior-film-section-heading"><div><p class="interior-film-eyebrow" data-heading-label>Vật liệu & bề mặt</p><h2 id={source.patternsHeading.id}>{source.patternsHeading.title}</h2></div>{source.patternsHeading.subtitle&&<p>{source.patternsHeading.subtitle}</p>}</header>

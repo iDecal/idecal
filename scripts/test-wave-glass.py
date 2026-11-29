@@ -23,10 +23,8 @@ with sync_playwright() as p:
         page.locator('.wave-questions summary').first.press('Enter')
         assert page.locator('.wave-questions details[open]').count()==0
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
-        for link in page.locator('.wave-jump a').all():
-            target=link.get_attribute('href')
-            assert page.locator(target).count()==1
-        page.locator('.wave-jump a').first.click()
+        assert page.locator('.wave-jump').count()==0
+        page.locator('.wave-hero a[href="#mau-decal-van-song"]').click()
         assert page.url.endswith('#mau-decal-van-song')
         page.locator('.wave-gallery').scroll_into_view_if_needed()
         assert page.locator('.wave-glass-page [data-film-image-fallback]:visible').count()==6

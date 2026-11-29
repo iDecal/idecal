@@ -28,7 +28,6 @@ const faqs = [...content.faqs, ...extraFaqs];
     <p slot="description">{service.description}</p><Fragment slot="actions"><a href={booking} class="btn-primary-solid">{cta.action} <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14" /></svg></a><a href="#pham-vi" class="btn-idecal-bold">Khám phá dịch vụ ↓</a></Fragment>
   </ServiceHero>
   <section id="pham-vi" class="container lp-summary"><h2>Phạm vi dịch vụ</h2><ul>{service.deliverables.map(title=><li><span aria-hidden="true">✓</span>{title}</li>)}</ul></section>
-  {service.slug === 'thi-cong-decal' && <nav class="container installation-jump-links" aria-label="Thông tin thi công Decal"><a href="#anh-thi-cong-thuc-te">Ảnh thi công thực tế</a><a href="#kinh-nghiem-thi-cong">Kinh nghiệm thi công</a><a href="#khu-vuc-thi-cong">Khu vực phục vụ</a></nav>}
   {service.slug === 'in-decal' && <PrintingServiceContent />}
   {service.slug === 'thiet-ke' && <DesignServiceContent />}
   {service.slug === 'thi-cong-decal' && <><InstallationServiceContent /><InstallationEvidence /></>}

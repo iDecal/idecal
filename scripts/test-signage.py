@@ -38,15 +38,11 @@ with sync_playwright() as p:
         wording=page.locator('.signage-page').inner_text()
         for english in ['Hours Emergency','Emergency response','one way vision','One Way Vision','Holographic','Fabric']:
             assert english not in wording,english
-        for link in page.locator('.sign-jump a').all():
-            assert page.locator(link.get_attribute('href')).count()==1
+        assert page.locator('.sign-jump').count()==0
         page.locator('.sign-price-jump').click()
         pricing_hash='#bao-gia-dan-decal-bang-hieu-moi-nhat'
         assert page.url.endswith(pricing_hash)
-        page.wait_for_function('(hash)=>document.querySelector(".sign-jump a[aria-current=location]")?.hash===hash',arg=pricing_hash)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
-        assert page.locator('.sign-jump').bounding_box()['y']>=79
-        assert page.locator('.sign-jump').bounding_box()['y']<=97
         assert page.locator('.sign-pricing').evaluate('node=>node.compareDocumentPosition(document.querySelector(".sign-process")) & Node.DOCUMENT_POSITION_FOLLOWING')
         assert page.locator('.sign-table-scroll').first.evaluate('node=>node.scrollWidth<=node.clientWidth')
         if width<768:
@@ -61,7 +57,7 @@ with sync_playwright() as p:
         page.locator('.sign-price-options a').nth(1).click()
         assert page.url.endswith('#bao-gia-lam-bang-hieu-dan-decal')
         work_gallery=page.locator('#cong-trinh-bang-hieu')
-        page.locator('.sign-gallery-jump').click()
+        page.goto(page.url.split('#')[0]+'#cong-trinh-bang-hieu-title')
         assert page.url.endswith('#cong-trinh-bang-hieu-title')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
         for image in work_gallery.locator('.upload-gallery-grid img').all():

@@ -22,8 +22,7 @@ with sync_playwright() as p:
         assert page.locator('.elevator-faq details[open]').count()==1
         page.locator('.elevator-faq summary').first.press('Enter')
         assert page.locator('.elevator-faq details[open]').count()==0
-        for link in page.locator('.elevator-jump a').all():
-            assert page.locator(link.get_attribute('href')).count()==1
+        assert page.locator('.elevator-jump').count()==0
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
         gallery=page.locator('#anh-dan-thang-may')
         assert gallery.locator('[data-upload-photo]').count()==2

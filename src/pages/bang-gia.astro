@@ -60,9 +60,6 @@ const breadcrumbs = [{
       <a class="btn-idecal-bold" href={consultation.href}>Nhận tư vấn &amp; báo giá</a>
     </Fragment>
   </DirectoryHero>
-  <nav class="container pricing-jump" aria-label="Nhóm bảng giá">
-    {pricing.groups.map(group => <a href={`#gia-${group.id}`}>{group.title}</a>)}
-  </nav>
 
   <ServicePricing standalone images={images} />
 
@@ -79,9 +76,6 @@ const breadcrumbs = [{
 
 <style>
   .pricing-breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #52677c; font-size: 14px; }
-  .pricing-jump { display: flex; flex-wrap: wrap; gap: 8px 12px; padding-block: 20px; }
-  .pricing-jump a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 12px; border: 1px solid #d7e4f3; border-radius: 9px; background: #f3f8fd; font-size: 14px; font-weight: 600; }
-  .pricing-jump a:hover { background: var(--ui-accent-surface-hover); }
   .pricing-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: clamp(32px, 5vw, 64px); }
   .pricing-contact h2 { margin: 0 0 12px; }
   .pricing-contact p { max-width: 62ch; margin: 0; line-height: 1.7; }

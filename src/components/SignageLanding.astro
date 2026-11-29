@@ -12,13 +12,6 @@ const workPhotos=[
   ...getInstallationPhotos(gallery.installationNumbers).filter(photo=>photo.kind==='installation').map(photo=>({...photo,caption:galleryCaptions[String(photo.number)]??photo.caption})),
 ];
 import '../styles/signage.css';
-const sectionLinks=[
-  {heading:source.introduction.heading,label:'Tổng quan'},
-  {heading:source.materials.heading,label:'Vật liệu'},
-  {heading:source.pricing.heading,label:'Báo giá'},
-  {heading:source.process.heading,label:'Quy trình'},
-  {heading:source.contact.heading,label:'Liên hệ'},
-];
 ---
 <div class="signage-page">
   <nav class="container sign-breadcrumb" aria-label="Đường dẫn trang">
@@ -37,7 +30,6 @@ const sectionLinks=[
     </div>
     <figure class="sign-hero-visual" data-hero-media><InteriorFilmImage image={source.hero.image} eager /><figcaption>{source.hero.badge.title}</figcaption></figure>
   </div></section>
-  <nav class="sign-jump" aria-label="Nội dung dịch vụ bảng hiệu"><div class="container">{sectionLinks.map(({heading,label})=><a href={'#'+heading.id}>{label}</a>)}<a href={'#'+gallery.id+'-title'} class="sign-gallery-jump">Ảnh thi công</a></div></nav>
 
   <section class="container sign-section sign-introduction" aria-labelledby={source.introduction.heading.id}>
     <h2 id={source.introduction.heading.id}>{source.introduction.heading.title}</h2>
@@ -91,23 +83,3 @@ const sectionLinks=[
     <div class="sign-contact-actions"><p>Gửi ảnh bảng hiệu, kích thước dự kiến và nội dung cần in để được tư vấn. <a href={source.hero.actions[1].href}>{source.hero.actions[0].label} {source.hero.actions[1].label}</a>.</p><a href={signageCopy.quoteHref} class="btn-primary-solid">Nhận tư vấn & báo giá →</a><a href={source.parent.href} class="btn-idecal-bold">Về {source.parent.name} →</a></div>
   </section>
 </div>
-
-<script>
-  const navigation=document.querySelector<HTMLElement>('.sign-jump');
-  if(navigation){
-    const links=Array.from(navigation.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
-    const targets=links.map(link=>{const target=document.getElementById(link.hash.slice(1));return {link,target,section:target?.closest('section')??target};}).filter(item=>item.target);
-    let pending=false;
-    const update=()=>{
-      const limit=navigation.getBoundingClientRect().bottom+24;
-      let current=targets[0];
-      for(const item of targets)if(item.section!.getBoundingClientRect().top<=limit)current=item;
-      if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-16)current=targets[targets.length-1];
-      for(const item of targets){if(item===current)item.link.setAttribute('aria-current','location');else item.link.removeAttribute('aria-current');}
-      pending=false;
-    };
-    window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update);}},{passive:true});
-    window.addEventListener('resize',update);
-    update();
-  }
-</script>

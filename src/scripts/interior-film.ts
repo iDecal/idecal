@@ -33,25 +33,4 @@ if(root){
       });
     });
   }
-  const navigation=root.querySelector<HTMLElement>('[data-film-navigation]')!;
-  const links=[...navigation.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
-  const sections=links.map(link=>root.querySelector<HTMLElement>(link.hash)).filter((section):section is HTMLElement=>Boolean(section));
-  const update=()=>{
-    const offset=navigation.getBoundingClientRect().bottom+40;
-    const current=sections.filter(section=>section.getBoundingClientRect().top<=offset).at(-1)??sections[0];
-    for(const link of links){
-      if(link.hash==='#'+current.id)link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    }
-  };
-  let queued=false;
-  const schedule=()=>{
-    if(queued)return;
-    queued=true;
-    requestAnimationFrame(()=>{update();queued=false;});
-  };
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule);
-  window.addEventListener('load',schedule,{once:true});
-  update();
 }

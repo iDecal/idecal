@@ -10,15 +10,6 @@ import {getEntry} from 'astro:content';
 import signageGallery from '../data/signage-gallery.json';
 import {advertisingLanding as landing,advertisingProducts,advertisingServices,advertisingPhotos,advertisingSteps,advertisingFaqs,advertisingQuote as quote} from '../data/advertising-landing';
 import '../styles/advertising-landing.css';
-const navigation=[
-  {id:'giai-phap-quang-cao',label:'Giải pháp'},
-  {id:'ung-dung-quang-cao',label:'Ứng dụng'},
-  {id:'mau-san-pham',label:'Mẫu sản phẩm'},
-  {id:'cong-trinh-quang-cao',label:'Ảnh thực tế'},
-  {id:'quy-trinh-quang-cao',label:'Quy trình'},
-  {id:'bao-gia-quang-cao',label:'Báo giá'},
-  {id:'cau-hoi-quang-cao',label:'Câu hỏi'},
-] as const;
 const checklist=['Ảnh và kích thước từng vị trí','Nội dung, logo hoặc file thiết kế','Số lượng và thời gian cần sử dụng','Địa điểm, điều kiện và khung giờ thi công'];
 const signageProject=await getEntry('projects',signageGallery.featuredProject.slug);
 const signageImage=signageProject?{src:signageProject.data.image,alt:signageProject.data.title,title:signageProject.data.title,width:signageGallery.featuredProject.width,height:signageGallery.featuredProject.height}:undefined;
@@ -30,7 +21,6 @@ const signageImage=signageProject?{src:signageProject.data.image,alt:signageProj
       <figure class="advertising-hero-photo" data-hero-media><img src={landing.image} alt="Decal quảng cáo trên mặt tiền showroom Toyota" width="1080" height="543" loading="eager" fetchpriority="high" decoding="async"/><figcaption>Quảng cáo trên hệ kính mặt tiền</figcaption></figure>
     </div>
   </section>
-  <nav class="advertising-nav" aria-label="Nội dung Decal quảng cáo"><div class="container">{navigation.map(item=><a href={'#'+item.id}><span>{item.label}</span></a>)}</div></nav>
 
   <section id="giai-phap-quang-cao" class="container advertising-section">
     <header class="advertising-heading advertising-heading-row"><div><p data-heading-label>Từ ý tưởng đến vị trí trưng bày</p><h2>Chọn đúng phần việc bạn cần</h2></div><p>In theo thiết kế, cắt chữ hay làm mới bảng hiệu? Khám phá từng dịch vụ để chọn vật liệu và cách thực hiện phù hợp.</p></header>
