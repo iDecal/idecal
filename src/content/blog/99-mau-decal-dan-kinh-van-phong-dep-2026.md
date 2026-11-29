@@ -20,20 +20,6 @@ Với vô vàn mẫu mã đa dạng, Decal không chỉ giúp che chắn tầm n
 
 **Dưới đây là 99+ mẫu decal dán kính văn phòng đẹp mắt trong năm 2026 này:**
 
-1[20+ Mẫu Decal mờ dán kính văn phòng đơn giản](#mau-decal-mo-tron)
-
-2[39+ Mẫu Decal dán kính văn phòng in họa tiết trang trí kính](#2-mau-decal-mo-hoa-tiet-them-net-doc-dao-cho-van-phong)
-
-3[19+ Mẫu Decal mờ kết hợp hoa văn - Giúp văn phòng xanh](#3-mau-decal-mo-ket-hop-su-pha-tron-day-tinh-te)
-
-4[30+ mẫu Decal dán kính văn phòng sáng tạo - phong cách](#12a-30-m%E1%BA%ABu-decal-d%C3%A1n-k%C3%ADnh-v%C4%83n-ph%C3%B2ng-s%C3%A1ng-t%E1%BA%A1o---phong-c%C3%A1ch)
-
-5[Ưu Điểm Vượt Trội Của Decal Mờ Dán Kính Văn Phòng](#uu-diem-vuot-troi-cua-decal-mo-dan-kinh-van-phong)
-
-6[Lời khuyên khi lựa chọn Mẫu Decal dán kính văn phòng dành cho bạn](#loi-khuyen-khi-lua-chon-decal-mo-dan-kinh-cho-van-phong-cua-ban)
-
-7[Kết luận](#ket-luan)
-
 <span id="mau-decal-mo-tron"></span>
 <span id="gspb_heading-id-gsbp-e80fab3"></span>
 

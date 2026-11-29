@@ -25,7 +25,11 @@
     "wordpressId": 25139,
     "title": "99+ Mẫu Decal dán kính văn phòng đẹp 2026",
     "sha256": "fbc7e862a5cb0689c5034225c8cb2c0c1d6faafe4226dae8cb227c2936c356bd",
-    "bodySha256": "a39447968a0d470c2902098999a0e376d2d6858c88ec7cb0ab291436de3afeeb"
+    "bodySha256": "a39447968a0d470c2902098999a0e376d2d6858c88ec7cb0ab291436de3afeeb",
+    "cmsRevision": {
+      "bodySha256": "ce7129e04e4b70ffb61f94b01cce27c523913e1356a57633f1b626e5b925bc2e",
+      "reason": "Owner requested removing the duplicate manually entered table of contents."
+    }
   },
   "8-mau-decal-dan-kinh-tiem-nail-xinh-xan": {
     "wordpressId": 2122,
