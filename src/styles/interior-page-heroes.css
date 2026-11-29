@@ -63,37 +63,6 @@
     content: none !important;
   }
 
-  main[data-interior-page] .blog-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .75rem;
-    margin-block-start: 1.5rem;
-  }
-
-  main[data-interior-page] .blog-hero-actions a {
-    display: inline-flex;
-    align-items: center;
-    gap: .45em;
-    min-height: 48px;
-    padding: .75rem 1.1rem;
-    border: 1px solid #a7c4ce !important;
-    border-radius: 6px;
-    color: var(--page-hero-ink) !important;
-    font-weight: 700;
-  }
-
-  main[data-interior-page] .blog-hero-actions a:first-child {
-    border-color: var(--page-hero-ink) !important;
-    background: var(--page-hero-ink);
-    color: white !important;
-  }
-
-  main[data-interior-page] .blog-hero-actions a:hover {
-    border-color: #086d87 !important;
-    background: #086d87;
-    color: white !important;
-  }
-
   @media (min-width: 1024px) {
     main[data-interior-page] [data-feature-hero]:not([data-product-detail], .about-hero)
       [data-hero-layout]:has(> [data-hero-media]),

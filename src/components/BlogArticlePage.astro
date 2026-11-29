@@ -14,6 +14,13 @@ import { blogCategories, postCategory } from '../data/blog-categories';
 interface Props { entry: CollectionEntry<'blog'> }
 const { entry } = Astro.props;
 const category = postCategory(entry);
+const categoryIcons: Record<string, string> = {
+  'huong-dan': 'M12 5v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v14h-5a4 4 0 0 0-4 3 4 4 0 0 0-4-3H3z',
+  'so-sanh-vat-lieu': 'm12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5',
+  'mau-thiet-ke': 'M4 4h16v16H4zM4 15l4-4 4 4 2-2 6 6M15 8h.01',
+  'bao-gia': 'M4 4h8l8 8-8 8-8-8V4Zm4 4h.01',
+  'tin-khuyen-mai': 'M4 10v4h4l10 4V6L8 10H4Zm4 4 2 6h3l-2-5M21 10v4',
+};
 
 // Render nội dung từ Content Layer
 const { Content, headings } = await render(entry);
@@ -53,7 +60,17 @@ const articleSchema={'@type':'BlogPosting','@id':canonical+'#article',headline:e
         </div>
       </article>
       <aside class="blog-sidebar">
-        <nav class="blog-sidebar-categories" aria-label="Chuyên mục bài viết"><h2>Khám phá chuyên mục</h2>{blogCategories.map(item=><a href={blogCategoryPath(item.slug)} aria-current={category.slug===item.slug?'page':undefined}>{item.name}<span aria-hidden="true">→</span></a>)}</nav>
+        <nav class="blog-sidebar-categories" aria-labelledby="blog-sidebar-title">
+          <h2 id="blog-sidebar-title">Khám phá chuyên mục</h2>
+          {blogCategories.map(item => (
+            <a href={blogCategoryPath(item.slug)} aria-current={category.slug === item.slug ? 'page' : undefined}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d={categoryIcons[item.slug]} />
+              </svg>
+              <span>{item.name}</span>
+            </a>
+          ))}
+        </nav>
       </aside>
     </div>
     {relatedPosts.length>0&&<section class="blog-related"><div class="blog-section-title"><h2>Bài cùng chủ đề</h2><a href={blogCategoryPath(category.slug)}>Xem thêm →</a></div><div class="blog-post-grid">{relatedPosts.map(post=><BlogPostCard post={post} heading="h3" />)}</div></section>}

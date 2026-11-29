@@ -18,7 +18,6 @@ const photo = heroPhotos[Math.floor(Math.random() * heroPhotos.length)];
 ---
 <div class="blog-listing">
   <section class="blog-hero"><div class="blog-hero-copy"><p class="blog-kicker">{categorySlug?<a href="/blog">Blog iDecal / Chuyên mục</a>:'Góc chia sẻ iDecal'}</p><h1>{title}</h1><p>{description}</p>
-    <div class="blog-hero-actions"><a href="#blog-grid">Khám phá nội dung <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7" /></svg></a><a href="/lien-he-idecal/">Liên hệ iDecal</a></div>
     </div>
     <div class="blog-hero-photo">
       <img src={`/images/Banner/${encodeURIComponent(photo.file)}`} alt={photo.alt} width={photo.width} height={photo.height} fetchpriority="high" />
