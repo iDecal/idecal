@@ -18,7 +18,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 
       <div class="header-main-links hidden lg:flex flex-1 justify-center items-center">
         {navLinks.map(link => (
-          <div class:list={['mega-root', { 'mega-wide': link.groups.length > 1 }]}>
+          <div class:list={['mega-root', { 'mega-wide': link.groups.length > 1 || link.id === 'advice' }]}>
             <a class="header-nav-link" href={link.href} aria-current={current(link.href)}>{link.name}</a>
             <button id={`mega-trigger-${link.id}`} type="button" aria-label={`Mở mục ${link.name}`} aria-expanded="false" aria-controls={`desktop-mega-${link.id}`} class="mega-trigger">
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4" /></svg>
@@ -210,6 +210,9 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .mega-heading { margin:0 0 10px; padding:0 0 12px; border-bottom:1px solid #e1eaf4; color:#102e57; font-size:16px; font-weight:700; }
   .mega-items { margin:0; padding:0; list-style:none; }
   .mega-items a { display:flex; align-items:center; min-height:42px; padding:6px 0; font-size:15px; line-height:1.45; }
+  #desktop-mega-advice .mega-columns { padding-block:12px; }
+  #desktop-mega-advice .mega-items { display:flex; flex-wrap:wrap; justify-content:center; gap:0 clamp(24px, 4vw, 56px); }
+  #desktop-mega-advice .mega-items a { min-height:48px; font-size:16px; font-weight:600; }
   .mega-items a:hover,.mega-items a[aria-current="page"] { text-decoration:underline!important; text-underline-offset:4px; }
   .mega-root a:focus-visible,.mega-trigger:focus-visible,.mobile-offering-items a:focus-visible { outline:2px solid #006edc; outline-offset:3px; }
   .mega-trigger { display:grid; place-items:center; width:28px; min-height:48px; position:relative; }

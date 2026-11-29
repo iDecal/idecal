@@ -1,3 +1,4 @@
+import { blogCategories } from './blog-categories';
 import designService from './design-service.json';
 import { thermalPath } from './service-routes';
 import { projectMenuCategories } from './project-types';
@@ -87,10 +88,8 @@ export const navLinks: MenuLink[] = [
     name: item.name,
     href: `/du-an/?nhom=${item.slug}#cong-trinh`,
   })) }] },
-  { id: 'advice', name: 'Góc tư vấn', href: '/blog/', groups: [{ items: [
-    { name: 'So sánh vật liệu', href: '/blog/chuyen-muc/so-sanh-vat-lieu/' },
-    { name: 'Mẫu thiết kế đẹp', href: '/blog/chuyen-muc/mau-thiet-ke/' },
-    { name: 'Hướng dẫn tự dán decal', href: '/blog/video-5-buoc-huong-dan-dan-decal-kinh-don-gian/' },
-    { name: 'Về iDecal', href: aboutHref },
-  ] }] },
+  { id: 'advice', name: 'Góc tư vấn', href: '/blog/', groups: [{ items: blogCategories.map(category => ({
+    name: category.name,
+    href: `/blog/chuyen-muc/${category.slug}/`,
+  })) }] },
 ];
