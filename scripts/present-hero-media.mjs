@@ -1,7 +1,7 @@
 const get=(n,k)=>n.attrs?.find(a=>a.name===k)?.value??'';
 export function presentHeroMedia(nodes){
  let changed=false;
- for(const img of nodes.filter(n=>n.tagName==='img')){
+ for(const img of nodes.filter(n=>n.tagName==='img'&&get(n,'data-hero-background')===undefined)){
   const ancestors=[];for(let n=img.parentNode;n;n=n.parentNode)ancestors.push(n);
   const hero=ancestors.find(n=>/(?:^|[\s-])hero(?:[\s-]|$)|compact-page-banner|q2-intro|q3-cover/.test(get(n,'class')));
   const home=get(img,'class').split(' ').includes('gsbp-6d50174');

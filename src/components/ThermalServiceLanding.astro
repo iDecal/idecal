@@ -32,7 +32,8 @@ const catalogueFilms = films.flatMap(film => {
 });
 ---
 <div class="thermal-film-landing" data-thermal-service>
-  <section class="hero">
+  <section class="hero" data-heading-theme="light">
+    <img class="thermal-banner-image" data-hero-background src="/images/Banner/Dich-vu-decal-dan-kinh-cach-nhiet.webp" alt="Mặt tiền tòa nhà kính nhìn từ dưới tán cây" loading="eager" fetchpriority="high">
     <div class="container px-4 hero-grid">
       <div>
         <div class="eyebrow" data-heading-label="">Phim cách nhiệt nhà kính chính hãng</div>
@@ -60,14 +61,9 @@ const catalogueFilms = films.flatMap(film => {
         </div>
         <p class="film-caveat">Thông số, mức tiết kiệm và thời hạn bảo hành thay đổi theo mã phim, loại kính và điều kiện sử dụng.</p>
       </div>
-      <div class="hero-visual">
-        <div class="hero-image" data-hero-media="">
-          <img src="/images/Banner/Dich-vu-decal-dan-kinh-cach-nhiet.webp" alt="Mặt tiền tòa nhà kính nhìn từ dưới tán cây" loading="eager" fetchpriority="high">
-        </div>
-        <div class="hero-note">
-          <strong>~30%</strong>
-          <span>tiết kiệm điện lạnh cho không gian kính</span>
-        </div>
+      <div class="hero-note">
+        <strong>~30%</strong>
+        <span>tiết kiệm điện lạnh cho không gian kính</span>
       </div>
     </div>
   </section>
