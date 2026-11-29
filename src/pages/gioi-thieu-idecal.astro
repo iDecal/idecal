@@ -1,23 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProductImage from '../components/ProductImage.astro';
+import '../styles/split-intro.css';
 import about from '../data/about-page.json';
 ---
 <Layout title="Giới thiệu iDecal | Dịch vụ Decal uy tín và chuyên nghiệp" description={about.intro[0]} image="/images/Banner/banner-gioi-thieu-idecal.jpg">
-  <section class="about-intro border-b border-border" aria-labelledby="about-title">
-    <div class="container about-intro-grid">
-      <div class="about-intro-copy">
+  <section class="split-intro border-b border-border" aria-labelledby="about-title">
+    <div class="container split-intro-grid">
+      <div class="split-intro-copy">
         <p data-heading-label>{about.subtitle}</p>
         <h1 id="about-title">{about.title}</h1>
-        {about.intro.map(paragraph => <p class="about-intro-text">{paragraph}</p>)}
+        {about.intro.map(paragraph => <p class="split-intro-text">{paragraph}</p>)}
         <div class="mt-8 flex flex-wrap items-center gap-4">
           <a href="/lien-he-idecal" class="btn-primary-solid">Liên hệ</a>
           <a href="#doi-ngu" class="btn-idecal-bold">Gặp đội ngũ iDecal <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <figure class="about-intro-media">
+      <figure class="split-intro-media">
         <img src="/images/Banner/dich-vu-thiet-ke-decal.webp" alt="Thiết kế decal theo yêu cầu tại iDecal" width="800" height="600" fetchpriority="high" />
-        <figcaption class="about-intro-card">
+        <figcaption class="split-intro-card">
           <strong>Hơn 10 năm</strong>
           <span>Kinh nghiệm thiết kế và thi công Decal</span>
         </figcaption>
@@ -44,51 +45,3 @@ import about from '../data/about-page.json';
   </section>
 
 </Layout>
-
-
-<style>
-  .about-intro {
-    background: #f4f8fc;
-    padding-block: clamp(36px, 6vw, 88px);
-  }
-  .about-intro-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    gap: clamp(28px, 5vw, 64px);
-  }
-  .about-intro-copy h1 { margin-block: 16px 20px; }
-  .about-intro-text + .about-intro-text { margin-top: 12px; }
-  .about-intro-media { position: relative; margin: 0; padding-bottom: 30px; }
-  .about-intro-media img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 20px;
-  }
-  .about-intro-card {
-    position: absolute;
-    inset: auto 16px 0 auto;
-    display: grid;
-    gap: 2px;
-    width: min(265px, calc(100% - 32px));
-    padding: 14px 18px;
-    border: 1px solid #d7e5f3;
-    border-radius: 14px;
-    background: #fff;
-    color: #102e57;
-    box-shadow: 0 10px 24px #102e571a;
-    font-size: 14px;
-  }
-  .about-intro-card strong {
-    color: #0066c8;
-    font-family: var(--heading-font);
-    font-size: clamp(24px, 3vw, 36px);
-    line-height: 1.2;
-  }
-  @media (max-width: 767px) {
-    .about-intro-grid { grid-template-columns: minmax(0, 1fr); }
-  }
-</style>

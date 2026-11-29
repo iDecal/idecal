@@ -1,9 +1,6 @@
 .contact-page{--contact-line:#d8e6f4;background:#fff;color:#244766}
 .contact-page :is(div,section,header,aside,fieldset,figure){min-width:0}
-.contact-hero{padding:46px 0 54px;border-bottom:1px solid #e1ebf5}
 .contact-order-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:'intro media';gap:34px 64px;align-items:start}
-.contact-intro{grid-area:intro;padding-top:12px}
-.contact-intro h1{margin:0 0 22px;text-wrap:balance}
 .contact-lead{font-size:16px;line-height:1.9;max-width:490px;margin:0 0 24px;color:#52677c}
 .contact-intro-actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;font-size:13px;font-weight:500}
 .contact-intro-actions>a{display:inline-flex;align-items:center;gap:14px;min-height:44px;color:#006edc}
@@ -13,9 +10,6 @@
 .contact-form-section .contact-order-layout{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-areas:"support form";column-gap:clamp(24px,4vw,56px)}
 .contact-order-support{grid-area:support;display:grid;gap:16px}
 .contact-order-support .container{width:100%;margin-inline:0}
-.contact-visual{margin:0;border-radius:18px;overflow:hidden}
-.contact-visual img{display:block;width:100%;height:190px;object-fit:cover}
-.contact-visual figcaption{background:#fff;padding:10px 14px;color:#52677c;font-size:12px;line-height:1.6}
 .contact-page .booking-form-card{padding:clamp(20px,4vw,44px);border:1px solid #d4e1ed;border-radius:20px;background:#fff;box-shadow:0 12px 36px -24px #102e574d}
 .contact-page .booking-form-heading{padding-bottom:24px;margin-bottom:25px;border-bottom:1px solid #e0ebf5}
 .contact-page .booking-form-heading h2{--heading-h2-local:26px;margin:0 0 12px}
@@ -76,14 +70,10 @@
 @media(max-width:1023px){
   .contact-order-layout{gap:26px}
   .contact-form-section .contact-order-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"form" "support"}
-  .contact-intro{padding:0;max-width:720px}
   .contact-lead{max-width:680px}
-  .contact-visual img{height:210px}
 }
 @media(max-width:767px){
-  .contact-hero{padding:30px 0 38px}
   .contact-lead{font-size:14px;margin-bottom:18px}
-  .contact-intro h1{margin-bottom:18px}
   .contact-intro-actions{gap:8px 16px}
   .contact-order-main,.contact-page .booking-preview{scroll-margin-top:102px}
   .contact-page .booking-form-heading{padding-bottom:18px;margin-bottom:20px}
@@ -92,5 +82,4 @@
   .contact-page .booking-form-actions .btn-primary-solid{justify-content:center}
   .contact-page .booking-reset{justify-self:center}
   .contact-page .booking-preview{padding:16px;margin-inline:0}
-  .contact-visual img{height:180px}
 }

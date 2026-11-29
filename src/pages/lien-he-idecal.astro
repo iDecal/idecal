@@ -6,6 +6,7 @@ import ContactRequestForm from '../components/ContactRequestForm.astro';
 import { regions } from '../data/regions';
 import '../styles/booking.css';
 import '../styles/contact.css';
+import '../styles/split-intro.css';
 const channels=[
  {title:'Nhắn Zalo',value:'Gửi ảnh & trao đổi mẫu',href:'https://zalo.me/0866077040',path:'M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2V11.5a9.5 9.5 0 0 1 19 0ZM7 10h10M7 14h7'},
  {title:'Gọi tư vấn',value:'0866.077.040',href:'tel:0866077040',path:'m7 3 3 5-2 2a15 15 0 0 0 6 6l2-2 5 3-1 4C10 22 2 14 3 4l4-1Z'},
@@ -14,10 +15,26 @@ const channels=[
 ---
 <Layout title="Liên hệ & đặt hàng | iDecal" description="Đặt mua Decal, film hoặc yêu cầu thiết kế, in, cắt và thi công. Soạn yêu cầu để gửi iDecal qua Zalo. Hotline 0866.077.040, email hi@idecal.vn.">
   <div class="contact-page">
-    <section class="contact-hero" data-feature-hero><div class="container contact-order-layout" data-hero-layout>
-      <header class="contact-intro"><p data-heading-label>Liên hệ & đặt hàng</p><h1>Đặt hàng & nhận báo giá từ iDecal</h1><p class="contact-lead">Bạn muốn mua Decal, film hay đặt thi công? Chia sẻ mẫu, kích thước và nhu cầu để iDecal tư vấn phương án phù hợp.</p><div class="contact-intro-actions"><a href="#yeu-cau" class="contact-order-jump">Điền thông tin đặt hàng <span aria-hidden="true">↓</span></a><a href="/san-pham">Xem mẫu sản phẩm <span aria-hidden="true">→</span></a></div></header>
-      <figure class="contact-visual" data-hero-media><img src="/images/Banner/dich-vu-thiet-ke-decal.webp" alt="Trao đổi mẫu màu và bố cục thiết kế" width="960" height="640" fetchpriority="high" /><figcaption>Từ chọn mẫu đến phương án hoàn thiện</figcaption></figure>
-    </div></section>
+    <section class="split-intro border-b border-border" aria-labelledby="contact-title">
+      <div class="container split-intro-grid">
+        <header class="split-intro-copy contact-intro">
+          <p data-heading-label>Liên hệ & đặt hàng</p>
+          <h1 id="contact-title">Đặt hàng & nhận báo giá từ iDecal</h1>
+          <p class="contact-lead">Bạn muốn mua Decal, film hay đặt thi công? Chia sẻ mẫu, kích thước và nhu cầu để iDecal tư vấn phương án phù hợp.</p>
+          <div class="contact-intro-actions">
+            <a href="#yeu-cau" class="contact-order-jump">Điền thông tin đặt hàng <span aria-hidden="true">↓</span></a>
+            <a href="/san-pham">Xem mẫu sản phẩm <span aria-hidden="true">→</span></a>
+          </div>
+        </header>
+        <figure class="split-intro-media">
+          <img src="/images/Banner/dich-vu-thiet-ke-decal.webp" alt="Trao đổi mẫu màu và bố cục thiết kế" width="960" height="640" fetchpriority="high" />
+          <figcaption class="split-intro-card">
+            <strong>0866.077.040</strong>
+            <span>Hotline tư vấn và báo giá</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
     <section class="contact-form-section"><div class="container contact-order-layout">
       <div id="yeu-cau" class="contact-order-main"><ContactRequestForm /></div>
       <div class="contact-order-support">
