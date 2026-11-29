@@ -3,7 +3,6 @@ interface Props {
   headingId: string;
   title: string;
   description: string;
-  overlay?: boolean;
   image?: {
     src: string;
     alt: string;
@@ -13,12 +12,12 @@ interface Props {
     linkLabel?: string;
   };
 }
-const { headingId, title, description, image, overlay = false } = Astro.props;
+const { headingId, title, description, image } = Astro.props;
 const Media = image?.href ? 'a' : 'div';
 ---
-<section class:list={['directory-hero', { 'directory-hero-overlay': overlay && image }]} aria-labelledby={headingId}>
-  <div class={image && !overlay ? 'directory-hero-grid' : 'container'}>
-    <div class:list={['directory-hero-copy', { 'directory-hero-copy-split': image && !overlay }]}>
+<section class="directory-hero" aria-labelledby={headingId}>
+  <div class:list={[image ? 'directory-hero-grid' : 'container']}>
+    <div class:list={['directory-hero-copy', { 'directory-hero-copy-split': image }]}>
       <slot name="breadcrumb" />
       <h1 id={headingId} class="brand-heading">{title}</h1>
       <p>{description}</p>
@@ -63,33 +62,6 @@ const Media = image?.href ? 'a' : 'div';
     .directory-hero-grid { grid-template-columns: minmax(0, 1fr); }
     .directory-hero-copy-split { padding-inline: 20px; }
     .directory-hero-photo { aspect-ratio: 16 / 10; clip-path: none; }
-  }
-  .directory-hero-overlay { position: relative; isolation: isolate; }
-  .directory-hero-overlay > .container {
-    display: grid;
-    align-items: center;
-    min-height: 400px;
-    padding-block: 24px;
-  }
-  .directory-hero-overlay .directory-hero-photo {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    aspect-ratio: auto;
-    clip-path: none;
-  }
-  .directory-hero-overlay .directory-hero-copy {
-    justify-self: start;
-    width: min(100%, 620px);
-    padding: clamp(20px, 3vw, 36px);
-    padding-block: clamp(18px, 2.5vw, 28px);
-    border: 1px solid theme('colors.border');
-    border-radius: 18px;
-    background: theme('colors.white');
-    box-shadow: 0 14px 36px rgb(13 27 54 / 20%);
-  }
-  @media (max-width: 767px) {
-    .directory-hero-overlay > .container { align-items: end; padding-block: 112px 16px; }
   }
   h1 { margin: 0 0 16px; text-wrap: balance; }
   p { max-width: 55ch; margin: 0; color: var(--text-muted); }
