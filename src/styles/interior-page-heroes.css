@@ -42,7 +42,7 @@
     display: none !important;
   }
 
-  main[data-interior-page] [data-feature-hero]:not([data-product-detail])
+  main[data-interior-page] [data-feature-hero]:not([data-product-detail], .about-hero)
     [data-hero-media]:not(.brand-detail-logo) img {
     border-radius: 0 !important;
     clip-path: ellipse(68% 78% at 68% 18%);
@@ -95,13 +95,13 @@
   }
 
   @media (min-width: 1024px) {
-    main[data-interior-page] [data-feature-hero]:not([data-product-detail])
+    main[data-interior-page] [data-feature-hero]:not([data-product-detail], .about-hero)
       [data-hero-layout]:has(> [data-hero-media]),
     main[data-interior-page] [data-feature-hero][data-hero-layout]:has(> [data-hero-media]) {
       grid-template-columns: minmax(0, 65fr) minmax(0, 35fr) !important;
     }
 
-    main[data-interior-page] section[data-feature-hero]:not([data-product-detail]):has(
+    main[data-interior-page] section[data-feature-hero]:not([data-product-detail], .about-hero):has(
       > .container [data-hero-media]:not(.brand-detail-logo) img
     ) {
       position: relative;
@@ -111,18 +111,18 @@
       min-height: clamp(400px, 37vw, 650px);
     }
 
-    main[data-interior-page] section[data-feature-hero]:not([data-product-detail])
+    main[data-interior-page] section[data-feature-hero]:not([data-product-detail], .about-hero)
       [data-hero-layout]:has(> [data-hero-media]:not(.brand-detail-logo) img) {
       column-gap: 0 !important;
     }
 
-    main[data-interior-page] section[data-feature-hero]:not([data-product-detail])
+    main[data-interior-page] section[data-feature-hero]:not([data-product-detail], .about-hero)
       [data-hero-layout]:has(> [data-hero-media]:not(.brand-detail-logo) img) > :not([data-hero-media]) {
       position: relative;
       z-index: 1;
     }
 
-    main[data-interior-page] section[data-feature-hero]:not([data-product-detail]) > .container
+    main[data-interior-page] section[data-feature-hero]:not([data-product-detail], .about-hero) > .container
       [data-hero-layout] > [data-hero-media]:not(.brand-detail-logo):has(img),
     main[data-interior-page] section[data-feature-hero] > .container[data-hero-layout]
       > [data-hero-media]:not(.brand-detail-logo):has(img) {
