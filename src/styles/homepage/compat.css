@@ -126,7 +126,7 @@
   overflow: hidden;
   border-radius: 24px;
 }
-.homepage-original .consult-copy { padding: clamp(28px, 4vw, 56px); }
+.homepage-original .consult-copy { padding: clamp(28px, 4vw, 56px); padding-inline-start: 0; }
 .homepage-original .consult-label { display: inline-block; }
 .homepage-original #home-consult-title { margin: 0 0 12px; max-width: 24ch; text-wrap: balance; }
 .homepage-original .consult-copy p { max-width: 52ch; margin: 0; color: #d7e4f7; font-size: 16px; line-height: 1.7; }
