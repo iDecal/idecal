@@ -37,11 +37,17 @@ const priceSummaries: Record<string, { amount: string; unit?: string; scope: str
   'decal-dan-kinh-van-phong': { amount: '120.000–320.000đ', unit: '/m²', scope: 'Decal mờ dán kính, gồm vật liệu và công dán.' },
 };
 
+const installationHighlights: Record<string, string[]> = {
+  'decal-dan-kinh-van-phong': ['Đo và chia mẫu theo từng ô kính', 'Kết hợp Decal mờ, logo hoặc họa tiết'],
+  'phim-cach-nhiet': ['Chọn phim theo hướng nắng và độ xuyên sáng', 'Dán theo kích thước từng ô kính'],
+  'film-noi-that': ['Chọn vân và phối màu theo nội thất', 'Tư vấn xử lý nền và các mép dán'],
+};
+
 const services = [
-  ...installationMenu,
+  ...installationMenu.map(item => ({ ...item, highlights: installationHighlights[item.slug] ?? [] })),
   ...serviceMenu.filter(item => item.slug !== 'thi-cong-decal').map(item => {
     const offering = serviceOfferings.find(service => service.slug === item.slug)!;
-    return { ...item, image: offering.image, description: offering.description };
+    return { ...item, image: offering.image, description: offering.description, highlights: offering.deliverables.slice(0, 2) };
   }),
 ].map(service => ({ ...service, price: priceSummaries[service.slug] }));
 ---
@@ -64,6 +70,23 @@ const services = [
           <div class="services-card-copy">
             <h2><a href={service.href}>{service.name}</a></h2>
             <p>{service.description}</p>
+            {service.highlights.length > 0 && (
+              <div class="services-card-highlights">
+                <strong>Tính năng nổi bật</strong>
+                <ul>
+                  {service.highlights.map(highlight => (
+                    <li>
+                      <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="10" cy="10" r="8" /><path d="m6.5 10 2.2 2.2 4.8-4.8" />
+                      </svg>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+          <footer class="services-card-footer">
             {service.price && (
               <div class="services-card-price">
                 <span class="services-price-label">{service.price.unit ? 'Giá tham khảo' : 'Chi phí thiết kế'}</span>
@@ -74,8 +97,8 @@ const services = [
                 <span class="services-price-scope">{service.price.scope}</span>
               </div>
             )}
-            <a class="services-read-more" href={service.href} aria-label={`Xem thêm về dịch vụ ${service.name}`}><span>Xem thêm</span></a>
-          </div>
+            <a class="services-read-more btn-primary-solid" href={service.href} aria-label={`Xem thêm về dịch vụ ${service.name}`}>Xem thêm</a>
+          </footer>
         </article>
       ))}
     </div>
@@ -136,30 +159,36 @@ const services = [
   .services-offerings { padding-block: clamp(38px, 7vw, 94px); scroll-margin-top: 100px; }
   .services-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 52px) clamp(18px, 3vw, 32px); }
   .services-card, .services-card-copy { display: flex; flex-direction: column; min-width: 0; }
-  .services-card-photo { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #eef3f7; }
+  .services-card { overflow: hidden; border: 1px solid #e1eaf2; border-radius: 16px; background: #fff; box-shadow: 0 6px 18px #102e570b; }
+  .services-card-photo { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #eef3f7; }
   .services-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .services-card-copy { flex: 1; padding-top: 18px; }
+  .services-card-copy { flex: 1; padding: 20px; }
   .services-card-copy h2 { --heading-h2-local: 22px; margin: 0 0 12px; }
-  .services-card-copy h2::after { content: ""; display: block; width: 26px; height: 2px; margin-top: 9px; background: #006edc; }
   .services-card-copy p { margin: 0 0 16px; }
-  .services-read-more { align-self: flex-start; display: inline-flex; align-items: center; margin-top: 6px; font-weight: 600; }
-  .services-card-price {
-    display: grid;
-    gap: 5px;
-    margin-top: auto;
-    padding: 14px 16px;
-    border-inline-start: 3px solid #006edc;
-    border-radius: 0 8px 8px 0;
-    background: #edf5ff;
-    color: #102e57;
+  .services-card-highlights { margin-top: auto; padding-top: 4px; color: #102e57; }
+  .services-card-highlights > strong { display: block; margin-bottom: 8px; font-size: 15px; }
+  .services-card-highlights ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .services-card-highlights li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; }
+  .services-card-highlights svg { flex: 0 0 18px; margin-top: 3px; color: #006edc; }
+  .services-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-top: 1px solid #e1eaf2;
+    background: #f5f9fd;
   }
-  .services-price-label { font-size: 13px; font-weight: 600; color: #405875; }
-  .services-price-value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 5px; }
-  .services-price-value strong { font-size: clamp(19px, 1.8vw, 27px); font-variant-numeric: tabular-nums; line-height: 1.25; }
-  .services-price-value span { font-size: 14px; font-weight: 600; }
-  .services-price-scope { font-size: 14px; color: #52677c; }
+  .services-card-price { display: grid; flex: 1 1 145px; gap: 4px; min-width: 0; color: #102e57; }
+  .services-price-label { font-size: 12px; font-weight: 600; color: #405875; }
+  .services-price-value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 4px; }
+  .services-price-value strong { font-size: clamp(17px, 1.3vw, 21px); font-variant-numeric: tabular-nums; line-height: 1.3; }
+  .services-price-value span, .services-price-scope { font-size: 13px; }
+  .services-price-scope { color: #52677c; }
+  .services-read-more { flex-shrink: 0; white-space: nowrap; }
   .services-price-guide { margin: 24px 0 0; scroll-margin-top: 108px; }
-  .services-read-more span, .services-price-guide a span { text-decoration: underline; text-underline-offset: 4px; }
+  .services-price-guide a span { text-decoration: underline; text-underline-offset: 4px; }
   .services-offerings a:focus-visible { outline: 2px solid #006edc; outline-offset: 4px; }
   .services-areas { padding-block: clamp(30px, 6vw, 72px); background: #f5f9fc; }
   .services-areas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(24px, 5vw, 64px); }
