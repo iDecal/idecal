@@ -1,5 +1,4 @@
 ---
-import DirectoryHero from '../components/DirectoryHero.astro';
 import Layout from '../layouts/Layout.astro';
 import ServicePricing from '../components/ServicePricing.astro';
 import LocalAreaFaq from '../components/LocalAreaFaq.astro';
@@ -8,7 +7,12 @@ import pricing from '../data/service-pricing.json';
 
 const consultation = getServiceCta();
 const canonical = new URL('/bang-gia/', Astro.site ?? Astro.url);
-const heroImage = { src: '/images/van-phong/giai-phap-decal-mo.webp', alt: 'Decal mờ trên cửa và vách kính văn phòng', width: 1200, height: 900 };
+const heroImage = {
+  src: '/images/cong-trinh-thuc-te/21-decal-mo-bio-cio-vach-kinh.webp',
+  alt: 'Vách kính văn phòng BIO CIO dán decal mờ kết hợp logo',
+  width: 1280,
+  height: 960,
+};
 const images = {
   'decal-mo': { src: '/images/van-phong/office-glass-01.webp', alt: 'Phòng họp có vách kính dán Decal mờ và logo', width: 881, height: 768 },
   'film-noi-that': { src: '/images/film-noi-that/dan-film-noi-that-mat-ban.jpg', alt: 'Bề mặt bàn hoàn thiện bằng film nội thất vân gỗ', width: 1280, height: 820 },
@@ -53,30 +57,94 @@ const breadcrumbs = [{
   image={heroImage.src}
   structuredData={breadcrumbs}
 >
-  <DirectoryHero headingId="pricing-title" title="Bảng giá dịch vụ Decal 2026" description={pricing.intro} image={heroImage} fact={{ value: pricing.groups.length, label: "Nhóm báo giá tham khảo" }}>
-    <nav slot="breadcrumb" class="pricing-breadcrumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Bảng giá</span></nav>
-    <Fragment slot="actions">
-      <a class="btn-primary-solid" href="#bang-gia-dich-vu">Xem bảng giá</a>
-      <a class="btn-idecal-bold" href={consultation.href}>Nhận tư vấn &amp; báo giá</a>
-    </Fragment>
-  </DirectoryHero>
+  <section class="pricing-hero" aria-labelledby="pricing-title">
+    <div class="container pricing-hero-grid">
+      <div class="pricing-hero-copy">
+        <nav class="pricing-breadcrumb" aria-label="Đường dẫn trang">
+          <a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Bảng giá</span>
+        </nav>
+        <h1 id="pricing-title">Bảng giá dịch vụ Decal 2026</h1>
+        <p>{pricing.intro}</p>
+        <div class="pricing-actions">
+          <a class="btn-primary-solid" href="#bang-gia-dich-vu">Xem bảng giá</a>
+          <a class="btn-idecal-bold" href={consultation.href}>Nhận tư vấn &amp; báo giá</a>
+        </div>
+      </div>
+      <figure class="pricing-hero-photo">
+        <img {...heroImage} fetchpriority="high" />
+        <figcaption>Công trình BIO CIO <span>Decal mờ cắt logo</span></figcaption>
+      </figure>
+    </div>
+  </section>
 
   <ServicePricing standalone images={images} />
 
   <LocalAreaFaq title="Câu hỏi thường gặp về bảng giá" items={pricingFaqs} />
 
-  <section class="container pricing-contact" aria-labelledby="pricing-contact-title">
-    <div>
-      <h2 id="pricing-contact-title">Cần báo giá cho công trình của bạn?</h2>
-      <p>{consultation.description}</p>
-    </div>
-    <a class="btn-primary-solid" href={consultation.href}>Gửi yêu cầu tư vấn</a>
-  </section>
+  <div class="container pricing-contact-wrap">
+    <section class="pricing-contact" aria-labelledby="pricing-contact-title">
+      <div>
+        <h2 id="pricing-contact-title">Cần báo giá cho công trình của bạn?</h2>
+        <p>{consultation.description}</p>
+      </div>
+      <a class="btn-primary-solid" href={consultation.href}>Gửi yêu cầu tư vấn</a>
+    </section>
+  </div>
 </Layout>
 
 <style>
-  .pricing-breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #52677c; font-size: 14px; }
-  .pricing-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: clamp(32px, 5vw, 64px); }
-  .pricing-contact h2 { margin: 0 0 12px; }
-  .pricing-contact p { max-width: 62ch; margin: 0; line-height: 1.7; }
+  .pricing-hero { background: linear-gradient(115deg, #edf5fd, #f7faff 64%, #e4effa); }
+  .pricing-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 60px);
+    padding-block: clamp(24px, 4vw, 52px);
+  }
+  .pricing-breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; color: var(--text-muted); font-size: 14px; }
+  .pricing-hero h1 { margin: 0 0 16px; line-height: 1.12; text-wrap: balance; }
+  .pricing-hero-copy p { max-width: 48ch; margin: 0; }
+  .pricing-actions { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 24px; }
+  .pricing-hero-photo {
+    position: relative;
+    height: clamp(300px, 34vw, 400px);
+    margin: 0;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #dce8f4;
+    box-shadow: 0 16px 36px rgb(13 27 54 / 14%);
+  }
+  .pricing-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .pricing-hero-photo figcaption {
+    position: absolute;
+    inset: auto 16px 16px auto;
+    display: grid;
+    gap: 4px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .pricing-hero-photo figcaption span { color: var(--text-muted); font-size: 13px; font-weight: 400; }
+  .pricing-contact-wrap { padding-block: 20px clamp(32px, 5vw, 64px); }
+  .pricing-contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding: clamp(24px, 4vw, 52px);
+    border: 1px solid #d6e5f4;
+    border-radius: 24px;
+    background: #edf5fd;
+  }
+  .pricing-contact h2 { margin: 0 0 10px; }
+  .pricing-contact p { max-width: 62ch; margin: 0; }
+  @media (max-width: 767px) {
+    .pricing-hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .pricing-hero-photo { height: auto; aspect-ratio: 8 / 5; border-radius: 16px; }
+    .pricing-hero-photo figcaption { inset: auto 10px 10px auto; padding: 8px 12px; }
+  }
 </style>
