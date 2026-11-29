@@ -1,4 +1,5 @@
 ---
+import DirectoryHero from '../../components/DirectoryHero.astro';
 import Layout from '../../layouts/Layout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
@@ -11,19 +12,12 @@ const categories = ['Tất cả', ...projectTypes.filter(category => projects.so
 ---
 <Layout title="Công trình thực tế | Thi công decal iDecal" description="Xem hình ảnh thực tế các công trình Decal văn phòng, showroom và quảng cáo do iDecal thực hiện. Tham khảo hạng mục, vật liệu và chất lượng hoàn thiện.">
   <div class="projects-page">
-    <section class="projects-intro" aria-labelledby="projects-title">
-      <div class="projects-intro-grid">
-        <div class="projects-intro-copy">
-          <h1 id="projects-title" class="brand-heading">Công trình thực tế</h1>
-          <p>Khám phá các công trình decal iDecal đã thực hiện cho văn phòng, showroom và các không gian khác.</p>
-        </div>
-        {featured && (
-          <a class="projects-intro-photo" href={`/du-an/${featured.id}/`} aria-label={`Xem công trình ${featured.data.title}`}>
-            <img src={featured.data.image} alt={featured.data.title} fetchpriority="high" />
-          </a>
-        )}
-      </div>
-    </section>
+    <DirectoryHero
+      headingId="projects-title"
+      title="Công trình thực tế"
+      description="Khám phá các công trình decal iDecal đã thực hiện cho văn phòng, showroom và các không gian khác."
+      image={featured && { src: featured.data.image, alt: featured.data.title, href: `/du-an/${featured.id}/`, linkLabel: `Xem công trình ${featured.data.title}` }}
+    />
     <section id="cong-trinh" class="container projects-list" aria-labelledby="projects-list-title">
       <h2 id="projects-list-title" class="sr-only">Danh sách công trình</h2>
       {categories.length > 1 && (

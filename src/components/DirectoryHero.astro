@@ -3,27 +3,65 @@ interface Props {
   headingId: string;
   title: string;
   description: string;
+  image?: {
+    src: string;
+    alt: string;
+    width?: number;
+    height?: number;
+    href?: string;
+    linkLabel?: string;
+  };
 }
-const { headingId, title, description } = Astro.props;
+const { headingId, title, description, image } = Astro.props;
+const Media = image?.href ? 'a' : 'div';
 ---
 <section class="directory-hero" aria-labelledby={headingId}>
-  <div class="container">
-    <slot name="breadcrumb" />
-    <h1 id={headingId} class="brand-heading">{title}</h1>
-    <p>{description}</p>
-    {Astro.slots.has('actions') && <div class="directory-hero-actions"><slot name="actions" /></div>}
+  <div class:list={[image ? 'directory-hero-grid' : 'container']}>
+    <div class:list={['directory-hero-copy', { 'directory-hero-copy-split': image }]}>
+      <slot name="breadcrumb" />
+      <h1 id={headingId} class="brand-heading">{title}</h1>
+      <p>{description}</p>
+      {Astro.slots.has('actions') && <div class="directory-hero-actions"><slot name="actions" /></div>}
+    </div>
+    {image && <Media class="directory-hero-photo" href={image.href} aria-label={image.linkLabel}>
+      <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
+    </Media>}
   </div>
 </section>
 
 <style>
   .directory-hero {
-    padding-block: clamp(56px, 8vw, 148px);
     background-color: theme('colors.surface');
     background-image: repeating-linear-gradient(
       -45deg,
       transparent 0 6px,
       color-mix(in srgb, var(--ui-primary) 5%, transparent) 6px 7px
     );
+  }
+  .directory-hero-copy { padding-block: clamp(56px, 8vw, 148px); }
+  .directory-hero-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: clamp(290px, 24vw, 440px);
+  }
+  .directory-hero-copy-split {
+    align-self: center;
+    padding-block: clamp(32px, 5vw, 72px);
+    padding-inline: max(24px, calc((100cqw - 1280px) / 2 + 24px)) 28px;
+  }
+  .directory-hero-photo {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: theme('colors.surface');
+    clip-path: polygon(clamp(18px, 3vw, 48px) 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .directory-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .directory-hero-photo:focus-visible { outline: 3px solid var(--ui-primary); outline-offset: -5px; }
+  @media (max-width: 767px) {
+    .directory-hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .directory-hero-copy-split { padding-inline: 20px; }
+    .directory-hero-photo { aspect-ratio: 16 / 10; clip-path: none; }
   }
   h1 { margin: 0 0 16px; text-wrap: balance; }
   p { max-width: 55ch; margin: 0; color: var(--text-muted); }
