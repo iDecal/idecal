@@ -22,8 +22,11 @@ const services = [
 ---
 <Layout title="Dịch vụ thiết kế, in ấn & thi công Decal | iDecal" description="Khám phá dịch vụ thiết kế, in Decal, cắt Decal và thi công Decal tại iDecal.">
   <section class="services-banner" aria-labelledby="services-title">
-    <img src="/images/van-phong/thi-cong-vach-kinh.webp" alt="" fetchpriority="high" />
-    <h1 id="services-title">Dịch vụ Decal</h1>
+    <img src="/images/phim-cach-nhiet/Thi-cong-dan-phim-cach-nhiet-van-phong-cong-ty.webp" alt="Thi công phim cách nhiệt trên cửa kính văn phòng" width="1702" height="1135" fetchpriority="high" />
+    <div class="services-banner-copy">
+      <h1 id="services-title">Dịch vụ Decal</h1>
+      <p>Thiết kế, in, cắt và thi công Decal, film dán kính theo yêu cầu cho nhà ở, văn phòng và cửa hàng.</p>
+    </div>
   </section>
 
   <section id="cac-dich-vu" class="container services-offerings" aria-label="Danh sách dịch vụ">
@@ -67,7 +70,7 @@ const services = [
     min-height: clamp(220px, 25vw, 380px);
     place-items: center;
     padding: 30px 20px;
-    background: #10243b;
+    background: #eef5fc;
   }
   .services-banner img, .services-banner::before {
     position: absolute;
@@ -75,14 +78,11 @@ const services = [
     width: 100%;
     height: 100%;
   }
-  .services-banner img { z-index: -2; object-fit: cover; object-position: center 45%; }
-  .services-banner::before { content: ""; z-index: -1; background: #0b1b32a6; }
-  .services-banner h1 {
-    --heading-h1: clamp(38px, 6vw, 76px);
-    --idecal-action: linear-gradient(#fff, #fff);
-    margin: 0;
-    text-align: center;
-  }
+  .services-banner img { z-index: -2; object-fit: cover; object-position: center 35%; }
+  .services-banner::before { content: ""; z-index: -1; background: radial-gradient(ellipse at center, #ffffffdf 0%, #ffffffc7 25%, #ffffff77 49%, #fff0 78%); }
+  .services-banner-copy { text-align: center; }
+  .services-banner h1 { margin: 0 0 14px; }
+  .services-banner-copy p { max-width: 54ch; margin: 0 auto; }
   .services-banner h1::after {
     content: "";
     display: block;
