@@ -56,21 +56,25 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
       <button id="menu-close" aria-label="Đóng menu" class="w-12 h-12 bg-brand-pale rounded-full flex items-center justify-center text-brand-navy text-3xl">&times;</button>
     </div>
     
-    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
-      <div class="mobile-offerings">
+    <div class="mobile-menu-content">
+      <div class="mobile-menu-panel" data-mobile-menu-root>
         {navLinks.map(link => (
-          <details class="mobile-offering-group" open={isCurrent(link.href) || link.groups.some(group => (group.href && isCurrent(group.href)) || group.items.some(item => isCurrent(item.href)))}>
-            <summary class="mobile-offering-heading">{link.name}</summary>
-            <div class="mobile-offering-items"><a class="mobile-overview-link" href={link.href} aria-current={current(link.href)}>Xem tất cả {link.name.toLocaleLowerCase('vi')}</a></div>
-            {link.groups.map(group => (
-              <div class="mobile-offering-items">
-                {group.title && <p class="mega-heading">{group.href ? <a href={group.href} aria-current={current(group.href)}>{group.title}</a> : group.title}</p>}
-                <ul class="mega-items">{group.items.map(item => <li><a href={item.href} aria-current={current(item.href)}>{item.name}</a></li>)}</ul>
-              </div>
-            ))}
-          </details>
+          <button type="button" class="mobile-offering-heading" data-mobile-menu-next={link.id} aria-controls={`mobile-submenu-${link.id}`} aria-expanded="false">{link.name}</button>
         ))}
       </div>
+      {navLinks.map(link => (
+        <section class="mobile-menu-panel mobile-offering-group" id={`mobile-submenu-${link.id}`} aria-labelledby={`mobile-submenu-title-${link.id}`} inert>
+          <button type="button" class="mobile-menu-back" data-mobile-menu-back>Quay lại</button>
+          <p class="mobile-submenu-title" id={`mobile-submenu-title-${link.id}`}>{link.name}</p>
+          <div class="mobile-offering-items"><a class="mobile-overview-link" href={link.href} aria-current={current(link.href)}>Xem tất cả {link.name.toLocaleLowerCase('vi')}</a></div>
+          {link.groups.map(group => (
+            <div class="mobile-offering-items">
+              {group.title && <p class="mega-heading">{group.href ? <a href={group.href} aria-current={current(group.href)}>{group.title}</a> : group.title}</p>}
+              <ul class="mega-items">{group.items.map(item => <li><a href={item.href} aria-current={current(item.href)}>{item.name}</a></li>)}</ul>
+            </div>
+          ))}
+        </section>
+      ))}
     </div>
 
     <div class="shrink-0 p-5 border-t border-border bg-white mobile-menu-footer">
@@ -137,6 +141,42 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   const menuToggle = document.getElementById('menu-toggle');
   const menuClose = document.getElementById('menu-close');
   const mobileMenu = document.getElementById('mobile-menu');
+  const mobileRoot = mobileMenu?.querySelector<HTMLElement>('[data-mobile-menu-root]');
+  let submenu: HTMLElement | undefined;
+  let submenuTrigger: HTMLButtonElement | undefined;
+
+  function closeSubmenu(restoreFocus = true) {
+    if (!submenu || !mobileRoot) return;
+    submenu.inert = true;
+    submenu.removeAttribute('data-active');
+    mobileRoot.inert = false;
+    mobileRoot.removeAttribute('data-shifted');
+    submenuTrigger?.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) submenuTrigger?.focus({ preventScroll: true });
+    submenu = undefined;
+    submenuTrigger = undefined;
+  }
+
+  mobileRoot?.querySelectorAll<HTMLButtonElement>('[data-mobile-menu-next]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const panelId = trigger.getAttribute('aria-controls');
+      const panel = panelId && document.getElementById(panelId);
+      if (!panel || !mobileRoot) return;
+      submenu = panel;
+      submenuTrigger = trigger;
+      trigger.setAttribute('aria-expanded', 'true');
+      mobileRoot.inert = true;
+      mobileRoot.setAttribute('data-shifted', '');
+      panel.scrollTop = 0;
+      panel.inert = false;
+      panel.setAttribute('data-active', '');
+      panel.querySelector<HTMLButtonElement>('[data-mobile-menu-back]')?.focus({ preventScroll: true });
+    });
+  });
+  mobileMenu?.querySelectorAll('[data-mobile-menu-back]').forEach(button => {
+    button.addEventListener('click', () => closeSubmenu());
+  });
+
   let previousOverflow = '';
 
   function setMenu(open: boolean) {
@@ -148,6 +188,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
     mobileMenu.inert = !open;
     menuToggle.setAttribute('aria-expanded', String(open));
     if (open) {
+      closeSubmenu(false);
       setMega();
       previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
@@ -164,9 +205,13 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   });
   document.addEventListener('keydown', event => {
     if (menuToggle?.getAttribute('aria-expanded') !== 'true') return;
-    if (event.key === 'Escape') setMenu(false);
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      if (submenu) closeSubmenu();
+      else setMenu(false);
+    }
     if (event.key === 'Tab') {
-      const controls = Array.from(mobileMenu?.querySelectorAll<HTMLElement>('a, button, summary') ?? [])
+      const controls = Array.from(mobileMenu?.querySelectorAll<HTMLElement>('a, button') ?? [])
         .filter(element => element.getClientRects().length > 0 && element.offsetHeight > 0 && !element.closest('[inert]'));
       const first = controls[0];
       const last = controls.at(-1);
@@ -218,14 +263,20 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .mega-trigger { display:grid; place-items:center; width:28px; min-height:48px; position:relative; }
   .mega-trigger[aria-expanded="true"]::after { content:""; position:absolute; inset:auto 0 -7px; height:2px; background:#006edc; }
   .mega-trigger[aria-expanded="true"] svg { transform:rotate(180deg); }
-  .mobile-offerings { display:grid; gap:10px; }
-  .mobile-offering-group { border:1px solid #e1eaf4; border-radius:12px; background:#f7faff; }
-  .mobile-offering-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:48px; padding:10px 14px; border-radius:12px; cursor:pointer; list-style:none; color:#102e57; font-size:16px; font-weight:500; }
-  .mobile-offering-heading::-webkit-details-marker { display:none; }
-  .mobile-offering-heading::after { content:""; width:8px; height:8px; flex-shrink:0; margin-right:3px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
-  .mobile-offering-group[open] > .mobile-offering-heading::after { transform:rotate(225deg); }
-  .mobile-offering-heading:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
-  .mobile-offering-items { margin:0 14px; padding:10px 0 12px; }
+  .mobile-menu-content { position:relative; min-height:0; flex:1; overflow:hidden; }
+  .mobile-menu-panel { position:absolute; inset:0; overflow-y:auto; overscroll-behavior:contain; padding:12px 20px 20px; transition:transform 240ms ease, visibility 0s; }
+  .mobile-menu-panel[data-shifted] { transform:translateX(-100%); visibility:hidden; transition-delay:0s, 240ms; }
+  .mobile-offering-group { transform:translateX(100%); visibility:hidden; transition-delay:0s, 240ms; }
+  .mobile-offering-group[data-active] { transform:translateX(0); visibility:visible; transition-delay:0s; }
+  .mobile-offering-heading { display:flex; width:100%; justify-content:space-between; align-items:center; gap:12px; min-height:56px; padding:10px 4px; border:0; border-radius:0; background:transparent; color:#102e57; text-align:left; font-size:18px; font-weight:500; cursor:pointer; }
+  .mobile-menu-back { display:flex; align-items:center; gap:12px; min-height:48px; padding:8px 4px; background:transparent; color:#102e57; font-size:15px; cursor:pointer; }
+  .mobile-offering-heading::after, .mobile-menu-back::before { content:""; width:8px; height:8px; flex-shrink:0; border:solid currentColor; border-width:2px 2px 0 0; }
+  .mobile-offering-heading::after { margin-right:5px; transform:rotate(45deg); }
+  .mobile-menu-back::before { transform:rotate(-135deg); }
+  .mobile-offering-heading:focus-visible, .mobile-menu-back:focus-visible { outline:2px solid #2563eb; outline-offset:-2px; }
+  .mobile-submenu-title { margin:8px 0 0; padding-inline:4px; color:#102e57; font-size:22px; font-weight:700; }
+  .mobile-offering-items { padding:10px 4px 12px; }
+  @media (prefers-reduced-motion: reduce) { .mobile-menu-panel { transition:none; } }
   .mobile-overview-link { display:inline-flex; align-items:center; min-height:48px; font-weight:500; }
   .mobile-offering-items + .mobile-offering-items { border-top:1px solid #e1eaf4; }
 
