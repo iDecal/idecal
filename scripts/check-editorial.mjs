@@ -10,6 +10,7 @@ const originals=JSON.parse(await readFile('docs/wordpress-original-titles.json',
 const titleChanges=JSON.parse(await readFile('docs/material-blog-title-changes.json','utf8'));
 const audit=[];
 const movedProjects = new Set([
+ 'dan-decal-quang-cao-xe-tai-cho-ubc-tivi',
  'thi-cong-dan-decal-gian-hang-trien-lam-hong-son-llc',
  'thi-cong-dan-decal-bang-hieu-cong-ty-hoa-dat-thu-duc',
 ]);

@@ -1,16 +1,17 @@
 ---
 title: "Decal Avery dán xe tải: ứng dụng thực tế tại UBC Tivi"
 description: "Nâng tầm thương hiệu với quảng cáo di động: Decal dán xe tải là giải pháp quảng bá thông minh, giúp UBC Tivi tiếp cận khách hàng tiềm năng mọi lúc mọi nơi, đồng thời…"
-category: "Vật liệu Decal"
-categorySlug: "so-sanh-vat-lieu"
-categories: ["Công trình hoàn thành", "Review sản phẩm"]
+category: "Khác"
 pubDate: "2025-04-30T00:54:28+07:00"
-author: "iDecal"
 image: "/images/blog-wordpress/d0f42badc0edb8fcfd3e.jpg"
 wordpressId: 27362
 originalUrl: "https://idecal.vn/dan-decal-quang-cao-xe-tai-cho-ubc-tivi/"
 xmlPreserved: true
 seoTitle: "Decal Avery dán xe tải: ứng dụng thực tế tại UBC Tivi"
+client: "UBC Tivi"
+location: "Thủ Dầu Một, Bình Dương"
+service: "Dán decal quảng cáo hai bên hông và đuôi xe tải"
+gallery: ["/images/blog-wordpress/0a3d000ab69c9c000036.jpg", "/images/blog-wordpress/c194ed089deea23e5704.jpg", "/images/blog-wordpress/efae0ca4cf891733a89c.jpg"]
 ---
 
 Tuần vừa qua, iDecal hân hạnh hoàn thành dự án dán decal quảng cáo toàn diện cho đội xe tải của UBC Tivi, đưa hình ảnh thương hiệu lan tỏa mạnh mẽ trên khắp các tuyến phố.
