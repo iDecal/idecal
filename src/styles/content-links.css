@@ -1,6 +1,7 @@
 /* Shared link presentation, including imported prose. Keep button styles intact. */
 @layer content-link-policy {
   body a {text-decoration:none!important;}
+  body .homepage-original a.service-summary-action {text-decoration:underline!important;}
   body .btn-idecal-bold {border-bottom-width:0!important;}
   body :is(.page-content,.homepage-original) :is(p,li,td,dd) a:not([class*='btn-'],[class*='button']):not(:has(img,h1,h2,h3,h4,h5,h6,svg)) {
     color:var(--content-link-color,#006edc)!important;
