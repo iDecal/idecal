@@ -2,8 +2,6 @@
   --ink: #102e57;
   --white: #fff;
   --heading-surface-ink: var(--ink);
-  --heading-surface-gradient: linear-gradient(var(--ink), var(--ink));
-  --idecal-action: var(--heading-surface-gradient);
   color: var(--ink);
   background: var(--white);
   --muted: #486174;
@@ -91,14 +89,9 @@
 }
 
 .thermal-film-landing h1 {
-  font-size: clamp(43px,6vw,76px);
+  --heading-surface-ink: initial;
   max-width: 610px;
   margin: 22px 0 24px;
-}
-
-.thermal-film-landing h1 em {
-  font-style: normal;
-  color: var(--blue);
 }
 
 .thermal-film-landing .hero-copy {
@@ -125,10 +118,10 @@
 
 .thermal-film-landing .hero-proof b {
   display: block;
-  color: var(--ink);
+  color: #0876ba;
   font-weight: 800;
-  font-size: 24px;
-  letter-spacing: -.06em;
+  font-size: clamp(16px, 1.4vw, 19px);
+  letter-spacing: -.02em;
 }
 
 .thermal-film-landing .hero-proof .divider {
@@ -156,22 +149,6 @@
   object-fit: cover;
   object-position: center 42%;
   filter: none;
-}
-
-.thermal-film-landing .hero-label {
-  position: absolute;
-  z-index: 1;
-  left: 22px;
-  top: 22px;
-  color: white;
-  padding: 9px 12px;
-  border: 1px solid rgba(255,255,255,.28);
-  backdrop-filter: blur(12px);
-  border-radius: 9px;
-  font-size: 11px;
-  font-weight: 700;
-  background: #102e57e6;
-  border-color: transparent;
 }
 
 .thermal-film-landing .hero-note {
@@ -728,17 +705,11 @@
   .thermal-film-landing .hero-grid {
     gap: 32px;
   }
-  .thermal-film-landing h1 {
-    font-size: 45px;
-  }
   .thermal-film-landing .hero-copy {
     font-size: 15px;
   }
   .thermal-film-landing .hero-proof {
     gap: 14px;
-  }
-  .thermal-film-landing .hero-proof b {
-    font-size: 20px;
   }
   .thermal-film-landing .hero-image {
     height: 340px;

@@ -20,7 +20,7 @@ for(const route of [primary,...aliases]){
  const nodes=all(parse(await readFile('dist'+route+'index.html','utf8')));
  const main=nodes.find(node=>node.tagName==='main');const content=all(main);
  const headings=content.filter(node=>node.tagName==='h1');
- assert.equal(headings.length,1);assert.match(clean(headings[0]),/Phim Cách Nhiệt Nhà Kính.*Cản Tia UV Hiệu Quả/);
+ assert.equal(headings.length,1);assert.equal(clean(headings[0]),copy.title);
  assert.ok(nodes.some(node=>node.tagName==='link'&&attr(node,'rel')==='canonical'&&attr(node,'href')===canonical));
  const ids=content.map(node=>attr(node,'id')).filter(Boolean);assert.equal(ids.length,new Set(ids).size,'Duplicate HTML IDs on '+route);
  const cards=content.filter(node=>attr(node,'data-film-group')!==undefined);

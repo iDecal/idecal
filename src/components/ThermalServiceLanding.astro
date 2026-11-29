@@ -39,8 +39,8 @@ const catalogueFilms = films.flatMap(film => {
         <h1>{thermalTitle}</h1>
         <div class="hero-copy">{copy.intro.map(paragraph => <p>{paragraph}</p>)}</div>
         <div class="hero-actions">
-          <a class="button primary" href="#bao-gia">{copy.action} <span aria-hidden="true">↓</span></a>
-          <a class="button ghost" href="tel:0866077040">Hotline kỹ thuật: 0866 077 040</a>
+          <a class="button primary" href={quote}>{copy.action}</a>
+          <a class="button ghost" href="#san-pham">Xem mẫu phim</a>
         </div>
         <div class="hero-proof">
           <div>
@@ -63,7 +63,6 @@ const catalogueFilms = films.flatMap(film => {
       <div class="hero-visual">
         <div class="hero-image" data-hero-media="">
           <img src="/images/Banner/Dich-vu-decal-dan-kinh-cach-nhiet.webp" alt="Mặt tiền tòa nhà kính nhìn từ dưới tán cây" loading="eager" fetchpriority="high">
-          <span class="hero-label">Nano ceramic · phản quang · khói trung tính</span>
         </div>
         <div class="hero-note">
           <strong>~30%</strong>
