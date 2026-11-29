@@ -22,4 +22,8 @@ for(const number of [1,2,3,4,'tan-binh']){
 
 const rules=new Map(redirects.split('\n').filter(line=>line&&!line.startsWith('#')).map(line=>line.split(/\s+/)).map(([source,target])=>[source,target]));
 const imported=JSON.parse(await readFile('docs/wordpress-blog-import.json','utf8'));
-for(const post of imported.posts){const source=`/blog/${post.slug}/amp`;if(rules.has(source))assert.equal(rules.get(source),`/blog/${post.slug}/`,`Preserve original blog AMP destination: ${post.slug}`);}
+for (const post of imported.posts) {
+ const route = `/blog/${post.slug}/`;
+ const amp = route + 'amp';
+ if (rules.has(amp)) assert.equal(rules.get(amp), rules.get(route) ?? route, `Preserve canonical WordPress AMP destination: ${post.slug}`);
+}

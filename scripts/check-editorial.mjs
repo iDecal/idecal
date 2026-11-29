@@ -9,8 +9,23 @@ const normalize=text=>text.normalize('NFC').toLowerCase().replace(/\s+/g,' ').tr
 const originals=JSON.parse(await readFile('docs/wordpress-original-titles.json','utf8'));
 const titleChanges=JSON.parse(await readFile('docs/material-blog-title-changes.json','utf8'));
 const audit=[];
+const movedProjects = new Set([
+ 'thi-cong-dan-decal-gian-hang-trien-lam-hong-son-llc',
+ 'thi-cong-dan-decal-bang-hieu-cong-ty-hoa-dat-thu-duc',
+]);
+const projectIndex = await readFile('dist/du-an/index.html', 'utf8');
+const blogIndex = await readFile('dist/blog/index.html', 'utf8');
+const redirects = await readFile('public/_redirects', 'utf8');
 for(const [slug,item] of Object.entries(plan)){
- const html=await readFile(`dist/blog/${slug}/index.html`,'utf8');const source=await readFile(`src/content/blog/${slug}.md`,'utf8');
+ const isProject = movedProjects.has(slug);
+ const html = await readFile(`dist/${isProject ? 'du-an' : 'blog'}/${slug}/index.html`, 'utf8');
+ const source = await readFile(`src/content/${isProject ? 'projects' : 'blog'}/${slug}.md`, 'utf8');
+ if (isProject) {
+  assert.match(projectIndex, new RegExp(`href="/du-an/${slug}/?"`));
+  assert.ok(!blogIndex.includes(`href="/blog/${slug}`));
+  await assert.rejects(readFile(`dist/blog/${slug}/index.html`), { code: 'ENOENT' });
+  assert.ok(redirects.split('\n').includes(`/blog/${slug}/ /du-an/${slug}/ 301`));
+ }
  const title=text(html.match(/<title>(.*?)<\/title>/s)?.[1]??'');
  const description=decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1]??'');
  const body=html.split('<div class="blog-article-body">')[1]?.split('</article>')[0]??'';const visible=text(body);

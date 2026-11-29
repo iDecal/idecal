@@ -20,8 +20,8 @@ const navigation=[
   {id:'cau-hoi-quang-cao',label:'Câu hỏi'},
 ] as const;
 const checklist=['Ảnh và kích thước từng vị trí','Nội dung, logo hoặc file thiết kế','Số lượng và thời gian cần sử dụng','Địa điểm, điều kiện và khung giờ thi công'];
-const signagePost=await getEntry('blog',signageGallery.featuredPost.slug);
-const signageImage=signagePost?{src:signagePost.data.image,alt:signagePost.data.title,title:signagePost.data.title,width:signageGallery.featuredPost.width,height:signageGallery.featuredPost.height}:undefined;
+const signageProject=await getEntry('projects',signageGallery.featuredProject.slug);
+const signageImage=signageProject?{src:signageProject.data.image,alt:signageProject.data.title,title:signageProject.data.title,width:signageGallery.featuredProject.width,height:signageGallery.featuredProject.height}:undefined;
 ---
 <div class="advertising-page" data-advertising-page>
   <section class="advertising-hero" data-feature-hero data-service-hero>

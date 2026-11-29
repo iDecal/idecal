@@ -5,10 +5,10 @@ import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import {getEntry} from 'astro:content';
 import {getInstallationPhotos} from '../data/installation-photo-links';
 import gallery from '../data/signage-gallery.json';
-const featuredPost=await getEntry('blog',gallery.featuredPost.slug);
+const featuredProject=await getEntry('projects',gallery.featuredProject.slug);
 const galleryCaptions:Record<string,string>=gallery.captions;
 const workPhotos=[
-  ...(featuredPost?[{src:featuredPost.data.image,alt:featuredPost.data.title,title:featuredPost.data.title,caption:gallery.featuredPost.caption,width:gallery.featuredPost.width,height:gallery.featuredPost.height}]:[]),
+  ...(featuredProject?[{src:featuredProject.data.image,alt:featuredProject.data.title,title:featuredProject.data.title,caption:gallery.featuredProject.caption,width:gallery.featuredProject.width,height:gallery.featuredProject.height}]:[]),
   ...getInstallationPhotos(gallery.installationNumbers).filter(photo=>photo.kind==='installation').map(photo=>({...photo,caption:galleryCaptions[String(photo.number)]??photo.caption})),
 ];
 import '../styles/signage.css';

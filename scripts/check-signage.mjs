@@ -67,8 +67,8 @@ const workGallery=all(main).find(node=>attr(node,'id')===gallery.id);
 assert.ok(workGallery,'Display the installation gallery');
 const photos=all(workGallery).filter(node=>node.tagName==='img'&&attr(node,'src'));
 assert.equal(photos.length,6);
-const featuredBlog=await readFile('src/content/blog/'+gallery.featuredPost.slug+'.md','utf8');
-const featuredImage=featuredBlog.match(/^image: "([^"]+)"/m)?.[1];
+const featuredProject=await readFile('src/content/projects/'+gallery.featuredProject.slug+'.md','utf8');
+const featuredImage=featuredProject.match(/^image: "([^"]+)"/m)?.[1];
 assert.ok(featuredImage,'Use the existing project article image');
 assert.equal(attr(photos[0],'src'),featuredImage);
 for(const [index,number] of gallery.installationNumbers.entries()){
