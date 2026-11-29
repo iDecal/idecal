@@ -6,7 +6,7 @@ categorySlug: "so-sanh-vat-lieu"
 categories: ["Góc chia sẽ"]
 pubDate: "2023-12-16T23:36:06+07:00"
 author: "iDecal"
-image: "/images/idecal-logo.png"
+image: "/images/uploads/tem-nhan-logo-in-be.webp"
 wordpressId: 17965
 originalUrl: "https://idecal.vn/huong-dan-phan-biet-cat-va-in-decal/"
 focusKeyword: "phân biệt cắt decal và in decal"

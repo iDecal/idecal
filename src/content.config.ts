@@ -27,7 +27,7 @@ const blog = defineCollection({
     editorialReview: z.string().optional(),
     wordpressId: z.number().int().optional(),
     originalUrl: z.url().optional(),
-    image: z.string().default(fallbackImage),
+    image: z.string().default('/images/van-phong/giai-phap-decal-mo.webp'),
   }),
 });
 

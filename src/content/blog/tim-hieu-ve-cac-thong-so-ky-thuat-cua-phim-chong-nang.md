@@ -6,7 +6,7 @@ categorySlug: "so-sanh-vat-lieu"
 categories: ["Chưa phân loại"]
 pubDate: "2023-12-01T11:52:12+07:00"
 author: "iDecal"
-image: "/images/idecal-logo.png"
+image: "/images/cong-trinh-thuc-te/11-thi-cong-phim-kinh-nha-o.webp"
 wordpressId: 17471
 originalUrl: "https://idecal.vn/tim-hieu-ve-cac-thong-so-ky-thuat-cua-phim-chong-nang/"
 xmlPreserved: true

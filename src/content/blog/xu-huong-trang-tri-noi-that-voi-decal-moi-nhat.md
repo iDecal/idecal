@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Chưa phân loại"]
 pubDate: "2024-03-14T17:52:26+07:00"
 author: "iDecal"
-image: "/images/idecal-logo.png"
+image: "/images/film-noi-that/cong-trinh/vach-tivi-va-tu-noi-that.jpg"
 wordpressId: 18411
 originalUrl: "https://idecal.vn/xu-huong-trang-tri-noi-that-voi-decal-moi-nhat/"
 xmlPreserved: true

@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Góc chia sẽ"]
 pubDate: "2023-12-18T13:54:39+07:00"
 author: "iDecal"
-image: "/images/idecal-logo.png"
+image: "/images/decal-song-3d/Decal-dan-kinh-song-trong-suot-3D-song-to.webp"
 wordpressId: 18038
 originalUrl: "https://idecal.vn/tu-van-chon-decal-dan-kinh-phong-khach-sang-trong/"
 focusKeyword: "Decal dán kính phòng khách"

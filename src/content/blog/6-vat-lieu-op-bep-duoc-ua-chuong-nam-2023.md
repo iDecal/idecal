@@ -6,7 +6,7 @@ categorySlug: "mau-thiet-ke"
 categories: ["Ý tưởng trang trí Decal"]
 pubDate: "2023-12-08T10:17:37+07:00"
 author: "iDecal"
-image: "/images/idecal-logo.png"
+image: "/images/blog-wordpress/1f25d8f5d3b170c488bf.webp"
 wordpressId: 17558
 originalUrl: "https://idecal.vn/6-vat-lieu-op-bep-duoc-ua-chuong-nam-2023/"
 xmlPreserved: true
