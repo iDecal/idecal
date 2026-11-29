@@ -10,6 +10,7 @@ for(const file of await readdir('src/content/blog')){
  const slug=file.slice(0,-3);const doc=parse(await readFile(`dist/blog/${slug}/index.html`,'utf8'));const nodes=[];
  const walk=n=>{nodes.push(n);for(const c of n.childNodes??[])walk(c)};walk(doc);
  const body=nodes.find(n=>hasClass(n,'blog-article-body'));assert.ok(body,slug);
+ assert.ok(!nodes.some(node => attr(node, 'id') === 'anh-thi-cong-bo-sung' || attr(node, 'href') === '#anh-thi-cong-bo-sung'), `Blog must omit the supplementary project gallery: ${slug}`);
  const toc=nodes.filter(n=>hasClass(n,'blog-toc'));
  if(!toc.length)continue;
  assert.equal(toc.length,1,`Only one TOC: ${slug}`);

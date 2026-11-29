@@ -10,8 +10,14 @@ for(const number of [1,2,3,4,'tan-binh']){
  const html=await readFile(`dist${new URL(proof.originalUrl).pathname}index.html`,'utf8');
  const className=number==='tan-binh'?'tb':`q${number}`;
  const body=html.match(new RegExp(`<article class="${className}-page">([\\s\\S]*?)<\\/article>`))?.[1];assert.ok(body);
- const visible=normalize(body.replace(/<[^>]*>/g,' '));let cursor=0;
- for(const node of proof.textNodes){const expected=normalize(node);const index=visible.indexOf(expected,cursor);assert.ok(index>=cursor,`Q${number}: missing/reordered original text: ${expected}`);cursor=index+expected.length;}
+ const normalizeSource = value => number === 'tan-binh' ? normalize(value).replaceAll(' – ', ' - ') : normalize(value);
+ // The migrated Markdown uses HTML list markers instead of literal step numbers.
+ const numberedBody = number === 'tan-binh' ? body.replace(/<ol(?: start="(\d+)")?>([\s\S]*?)<\/ol>/g, (_, start, items) => {
+  let step = Number(start ?? 1);
+  return items.replace(/<li>/g, () => `<li>${step++}. `);
+ }) : body;
+ const visible=normalizeSource(numberedBody.replace(/<[^>]*>/g,' '));let cursor=0;
+ for(const node of proof.textNodes){const expected=normalizeSource(node);const index=visible.indexOf(expected,cursor);assert.ok(index>=cursor,`Q${number}: missing/reordered original text: ${expected}`);cursor=index+expected.length;}
  for(const id of proof.headingIds)assert.ok(body.includes(`id="${id}"`),`Q${number} heading ${id}`);
  for(const image of proof.images){assert.ok(body.includes(`src="${image.src}"`));assert.ok(body.includes((expectedImageAlt(image.src)??image.alt).replaceAll('&','&amp;').replaceAll('"','&quot;')));}
  assert.ok(normalize(html.match(/<title>(.*?)<\/title>/s)[1]).includes(proof.title));assert.ok(html.includes(`<link rel="canonical" href="${proof.originalUrl}"`));assert.ok(sitemap.includes(`<loc>${proof.originalUrl}</loc>`));
