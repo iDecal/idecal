@@ -267,41 +267,52 @@
   margin-bottom: 11px;
 }
 
+.thermal-film-landing .thermal-benefits-heading {
+  margin-bottom: clamp(24px, 3.5vw, 48px);
+  text-align: center;
+}
+
+.thermal-film-landing .thermal-benefits-heading p {
+  max-width: 62ch;
+  margin: 10px auto 0;
+}
+
 .thermal-film-landing .benefits {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 26px);
 }
 
 .thermal-film-landing .benefit {
-  padding: 28px 22px 26px 0;
-  border-right: 1px solid var(--line);
-  margin-right: 22px;
+  padding: clamp(18px, 2vw, 26px);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 34px #142e5712;
 }
 
-.thermal-film-landing .benefit:last-child {
-  border: 0;
-  margin: 0;
+.thermal-film-landing .benefit-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #e2efff;
+  color: #0066c8;
 }
 
-.thermal-film-landing .benefit .num {
-  font-weight: 800;
-  font-size: 13px;
-  color: var(--blue);
-  margin-bottom: 34px;
-}
+.thermal-film-landing .benefit-icon svg { width: 26px; height: 26px; }
 
 .thermal-film-landing .benefit h3 {
-  font-size: 19px;
-  margin-bottom: 10px;
-  letter-spacing: -.04em;
+  margin: 0 0 12px;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .thermal-film-landing .benefit p {
-  font-size: 13px;
-  color: var(--muted);
   margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 .thermal-film-landing .brand-strip {
@@ -700,14 +711,7 @@
     right: 15px;
   }
   .thermal-film-landing .benefits {
-    grid-template-columns: repeat(2,1fr);
-  }
-  .thermal-film-landing .benefit:nth-child(2) {
-    border-right: 0;
-    margin-right: 0;
-  }
-  .thermal-film-landing .benefit:nth-child(-n+2) {
-    border-bottom: 1px solid var(--line);
+    grid-template-columns: repeat(2,minmax(0, 1fr));
   }
   .thermal-film-landing .products {
     grid-template-columns: repeat(2,1fr);
@@ -756,15 +760,6 @@
   }
   .thermal-film-landing .benefits {
     grid-template-columns: 1fr;
-  }
-  .thermal-film-landing .benefit, .thermal-film-landing .benefit:nth-child(2) {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-    margin: 0;
-    padding: 22px 0;
-  }
-  .thermal-film-landing .benefit:last-child {
-    border: 0;
   }
   .thermal-film-landing .brand-strip-inner {
     display: block;

@@ -1,5 +1,12 @@
 /* Heading links retain dark heading ink; filled dark actions use white text. */
 @layer heading-button-contrast {
+ @media (forced-colors: none) {
+  body #thermal-benefits-title {
+   background-image:linear-gradient(100deg,#155cc5,#5c2ed4)!important;
+   background-clip:text!important;
+   -webkit-text-fill-color:transparent!important;
+  }
+ }
  body :is(h2,h3,h4,h5,h6) a,
  body :is(h2,h3,h4,h5,h6) a:hover {
   color:var(--heading-surface-ink,#082680)!important;-webkit-text-fill-color:currentColor!important;

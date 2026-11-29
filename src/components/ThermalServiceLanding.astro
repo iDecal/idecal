@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import ThermalIcon from './ThermalIcon.astro';
 import ProductImage from './ProductImage.astro';
 import { products } from '../data/catalogue';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
@@ -8,6 +9,7 @@ import { thermalCopy as copy, thermalFaqs, thermalPhotos, thermalTitle } from '.
 import films from '../data/thermal-landing-films.json';
 import '../styles/thermal-service.css';
 
+const benefitIcons = ['heat', 'sun', 'eye', 'shield'] as const;
 const relatedPosts = (await Promise.all([
   '5-lua-chon-phim-cach-nhiet-tai-tphcm-gia-tham-khao',
   'bao-gia-decal-chong-nang-phim-cach-nhiet-dan-kinh-2025',
@@ -82,27 +84,39 @@ const catalogueFilms = films.flatMap(film => {
       <a href="#faq">Hỏi đáp</a>
     </div>
   </nav>
-  {[
-    { id: 'loi-ich', content: copy.benefits, grid: 'benefits', card: 'benefit' },
-    { id: 'chon-phim', content: copy.types, grid: 'film-info-grid', card: 'step' },
-  ].map(({ id, content, grid, card }) => (
-    <section class="section" id={id}>
-      <div class="container px-4">
-        <div class="section-head">
-          <h2>{content.heading}</h2>
-          <p>{content.intro}</p>
-        </div>
-        <div class={grid}>
-          {content.items.map(item => (
-            <article class={card}>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
-          ))}
-        </div>
+  <section class="section thermal-benefits" id="loi-ich" aria-labelledby="thermal-benefits-title">
+    <div class="container px-4">
+      <header class="thermal-benefits-heading">
+        <h2 id="thermal-benefits-title">{copy.benefits.heading}</h2>
+        <p>{copy.benefits.intro}</p>
+      </header>
+      <div class="benefits">
+        {copy.benefits.items.map((item, index) => (
+          <article class="benefit">
+            <div class="benefit-icon"><ThermalIcon name={benefitIcons[index]} /></div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
       </div>
-    </section>
-  ))}
+    </div>
+  </section>
+  <section class="section" id="chon-phim">
+    <div class="container px-4">
+      <div class="section-head">
+        <h2>{copy.types.heading}</h2>
+        <p>{copy.types.intro}</p>
+      </div>
+      <div class="film-info-grid">
+        {copy.types.items.map(item => (
+          <article class="step">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
   <section class="film-brands" id="thuong-hieu-phim" aria-labelledby="film-brands-title">
     <div class="container px-4 film-brand-row">
       <h2 id="film-brands-title">{copy.brands.heading}</h2>
