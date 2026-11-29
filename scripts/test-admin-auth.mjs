@@ -11,6 +11,8 @@ test('OAuth session, permissions, CSRF, proxy restrictions and logout', async ()
   let allowed = true;
   let exchangeCount = 0;
   let writeCount = 0;
+  let pageRecords = [];
+  let pagesSha = 'pages-sha';
   let categoryRecords = [{slug:'original',name:'Original',service:'decal-dan-kinh-van-phong',image:'/images/test.jpg'}];
   globalThis.fetch = async (url, init = {}) => {
     assert.equal(init.redirect, 'manual', 'Cloudflare does not support redirect:error');
@@ -27,6 +29,17 @@ test('OAuth session, permissions, CSRF, proxy restrictions and logout', async ()
       return reply({ content: { sha: 'uploaded' } }, 201);
     }
     assert.equal(init.headers.Authorization, 'Bearer fake-oauth-token');
+    if (url.startsWith('https://api.github.com/repos/iDecal/idecal/contents/src/data/custom-pages.json')) {
+      if (init.method === 'PUT') {
+        const payload = JSON.parse(init.body);
+        assert.equal(payload.sha, pagesSha);
+        assert.equal(payload.branch, 'main');
+        pageRecords = JSON.parse(Buffer.from(payload.content, 'base64').toString('utf8'));
+        pagesSha += '-updated';
+        return reply({content:{sha:pagesSha},commit:{sha:'custom-page-commit'}});
+      }
+      return reply({sha:pagesSha,content:Buffer.from(JSON.stringify(pageRecords)).toString('base64')});
+    }
     if (url.startsWith('https://api.github.com/repos/iDecal/idecal/contents/src/data/product-categories.json')) {
       if (init.method === 'PUT') {
         const payload=JSON.parse(init.body);
@@ -91,6 +104,22 @@ test('OAuth session, permissions, CSRF, proxy restrictions and logout', async ()
     assert.equal(csrf.status, 403);
     assert.equal((await run('github?path=' + encodeURIComponent('/repos/another/repo'), { headers })).status, 403);
     assert.equal((await run('github?path=' + encodeURIComponent(file) , { method: 'DELETE', headers })).status, 403);
+    assert.equal((await run('pages')).status, 401);
+    assert.equal((await run('pages', {method:'PUT',headers:{...headers,Origin:'https://outside.example'},body:'{}'})).status, 403);
+    const page = {slug:'mau-moi',title:'Trang mẫu',description:'Mô tả trang',blocks:[{type:'faq',heading:'Hỏi đáp',items:[{title:'Câu hỏi?',body:'Câu trả lời.'}]}]};
+    const pageWrite = payload => run('pages', {method:'PUT',headers,body:JSON.stringify(payload)});
+    const readPages = await (await run('pages', {headers})).json();
+    assert.deepEqual(readPages,{pages:[],sha:pagesSha});
+    const savedPage = await pageWrite({page,originalSlug:null,sha:pagesSha});
+    assert.equal(savedPage.status, 200);
+    assert.equal((await savedPage.json()).path,'/trang/mau-moi/');
+    assert.deepEqual(pageRecords,[page]);
+    assert.equal((await pageWrite({page,originalSlug:page.slug,sha:readPages.sha})).status,409);
+    assert.equal((await pageWrite({page,originalSlug:null,sha:pagesSha})).status,409);
+    assert.equal((await pageWrite({page:{...page,slug:'../admin'},originalSlug:null,sha:pagesSha})).status,400);
+    const revisedPage = {...page,title:'Trang mẫu đã sửa'};
+    assert.equal((await pageWrite({page:revisedPage,originalSlug:page.slug,sha:pagesSha})).status,200);
+    assert.deepEqual(pageRecords,[revisedPage]);
     const categories = await (await run('categories', { headers })).json();
     assert.equal(categories.categories.length,1);
     const newCategory = {name:'Danh mục mới',slug:'danh-muc-moi',sourceCategory:'original'};

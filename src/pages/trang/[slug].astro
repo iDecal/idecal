@@ -1,0 +1,14 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import pages from '../../data/custom-pages.json';
+import { renderPage, validPage } from '../../lib/page-builder.mjs';
+import '../../styles/page-builder.css';
+
+export function getStaticPaths() {
+  return (pages as { slug: string; title: string; description: string; blocks: unknown[] }[]).filter(validPage).map(page => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<Layout title={page.title} description={page.description}>
+  <Fragment set:html={renderPage(page)} />
+</Layout>

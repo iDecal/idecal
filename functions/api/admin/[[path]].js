@@ -1,3 +1,5 @@
+import { validPage, validPageSlug } from '../../../src/lib/page-builder.mjs';
+
 const REPO = '/repos/iDecal/idecal';
 const FILE = REPO + '/contents/src/data/products.json';
 const SESSION = '__Host-idecal-admin';
@@ -100,6 +102,41 @@ export async function onRequest({ request, env }) {
       return user ? json({ authenticated: true, configured: true, user }) : new Response(JSON.stringify({ authenticated: false, configured: true }), { headers: { 'Content-Type': 'application/json', 'Set-Cookie': clearSession(), 'Cache-Control': 'no-store' } });
     }
     if (!session) return json({ error: 'authentication' }, 401);
+    if (route === 'pages' && (method === 'GET' || method === 'PUT')) {
+      stage = 'github_permissions';
+      if (!(await profile(session.token))) return json({ error: 'permission' }, 403);
+      stage = 'github_request';
+      const target = REPO + '/contents/src/data/custom-pages.json';
+      const read = await github(session.token, target + '?ref=main');
+      if (!read.ok) return json({ error: 'github' }, read.status);
+      const file = await read.json();
+      const pages = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content.replace(/\s/g, '')), char => char.charCodeAt(0))));
+      if (!Array.isArray(pages) || !pages.every(validPage)) return json({ error: 'data' }, 502);
+      if (method === 'GET') return json({ pages, sha: file.sha });
+
+      if (Number(request.headers.get('Content-Length') || 0) > 100000) return json({ error: 'size' }, 413);
+      const raw = await request.text();
+      if (raw.length > 100000) return json({ error: 'size' }, 413);
+      let payload;
+      try { payload = JSON.parse(raw); } catch { return json({ error: 'payload' }, 400); }
+      if (!payload || !validPage(payload.page) || (payload.originalSlug !== null && !validPageSlug(payload.originalSlug))) return json({ error: 'page' }, 400);
+      if (file.sha !== payload.sha) return json({ error: 'conflict' }, 409);
+      const { page, originalSlug } = payload;
+      const index = pages.findIndex(item => item.slug === page.slug);
+      if (originalSlug !== null && originalSlug !== page.slug) return json({ error: 'slug_locked' }, 400);
+      if (originalSlug === null && index !== -1) return json({ error: 'duplicate_slug' }, 409);
+      if (originalSlug !== null && index === -1) return json({ error: 'not_found' }, 404);
+      if (index === -1) pages.push(page);
+      else pages[index] = page;
+      const bytes = encoder.encode(JSON.stringify(pages, null, 2) + '\n');
+      if (bytes.length > 700000) return json({ error: 'size' }, 413);
+      let binary = '';
+      for (const byte of bytes) binary += String.fromCharCode(byte);
+      const save = await github(session.token, target, { method: 'PUT', body: JSON.stringify({ branch: 'main', sha: file.sha, message: 'Publish custom page ' + page.slug, content: btoa(binary) }) });
+      if (!save.ok) return json({ error: save.status === 409 ? 'conflict' : 'github' }, save.status);
+      const result = await save.json();
+      return json({ sha: result.content?.sha, path: '/trang/' + page.slug + '/', commit: result.commit?.sha });
+    }
     if (route === 'categories' && (method === 'GET' || method === 'POST')) {
       stage = 'github_permissions';
       if (!(await profile(session.token))) return json({ error: 'permission' }, 403);

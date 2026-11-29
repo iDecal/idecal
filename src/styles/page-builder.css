@@ -1,0 +1,33 @@
+.builder-page {
+  color: #102e57;
+  background: #fff;
+  font-family: 'Inter Variable', system-ui, sans-serif;
+}
+.builder-page h1, .builder-page h2, .builder-page h3 {
+  margin: 0 0 .6em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.builder-page h1 { font-size: clamp(30px, 4.1vw, 56px); }
+.builder-page h2 { font-size: clamp(25px, 3vw, 40px); }
+.builder-page h3 { font-size: 20px; }
+.builder-page p { margin: 0 0 16px; line-height: 1.7; color: #44566b; }
+.builder-inner { box-sizing: border-box; width: min(100% - 36px, 1200px); margin-inline: auto; }
+.builder-section, .builder-page-title { padding-block: clamp(30px, 5vw, 64px); }
+.builder-hero { padding-block: clamp(34px, 6vw, 88px); background: #eff6fb; }
+.builder-hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(22px, 5vw, 70px); }
+.builder-hero figure { margin: 0; }
+.builder-hero img, .builder-product img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.builder-hero img { border-radius: 20px; }
+.builder-cta { display: inline-flex; padding: 13px 20px; border-radius: 8px; background: #0066c8; color: white; }
+.builder-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.builder-product { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dbe3ec; border-radius: 16px; }
+.builder-product > div { display: flex; flex: 1; flex-direction: column; padding: 20px; }
+.builder-product a { margin-top: auto; color: #0066c8; }
+.builder-faq details { padding: 14px 18px; border: 1px solid #dbe3ec; border-radius: 10px; margin-bottom: 10px; }
+.builder-faq summary { cursor: pointer; font-weight: 650; }
+.builder-faq details p { margin: 12px 0 0; }
+.builder-copy p { max-width: 75ch; }
+.builder-page :is(a, summary):focus-visible { outline: 2px solid #0066c8; outline-offset: 4px; }
+@media (max-width: 1023px) { .builder-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .builder-hero-grid, .builder-card-grid { grid-template-columns: 1fr; } }

@@ -21,6 +21,18 @@ CSS nền công khai còn thiếu được bổ sung từ:
 
 Các stylesheet WordPress/Greenshift được phân phối theo GPL-2.0-or-later; phần CSS sao chép giữ ghi chú nguồn trong file. Greenshift: tác giả Wpsoul, `https://greenshiftwp.com/`. Không chạy PHP hoặc JavaScript từ theme hay file lưu gốc.
 
+## Mẫu trang chủ lưu để dùng lại
+
+Mốc tham chiếu là commit `7f8a1fe`. Route `/` nạp [HTML trang chủ](../src/content/homepage/public.html) qua [index.astro](../src/pages/index.astro), cùng [CSS nguồn](../src/styles/homepage/source.css) và [CSS tuỳ chỉnh](../src/styles/homepage/compat.css). Khi cần dùng lại, lấy đúng phần tương ứng ở mốc này và thay nội dung, ảnh, liên kết theo trang đích.
+
+| Mẫu | Vị trí trong HTML | Đặc điểm cần giữ khi dùng lại |
+| --- | --- | --- |
+| Card sản phẩm và giải pháp | `.home-services-overview` → `.home-services-grid` → `.home-service-card` | Sáu thẻ, lưới 3 cột trên máy tính, 2 trên máy tính bảng, 1 trên điện thoại. Ảnh cover 3:2 ở trên, tên và mô tả ở dưới. Liên kết chi tiết đặt cuối thẻ. |
+| Câu hỏi thường gặp | `.home-faq-intro` và hàng `#gspb_row-id-gsbp-d95ffc5` | Phần mở đầu có chữ và ảnh, theo sau là hai nhóm Thi công Decal và Thiết kế & in ấn. Mỗi nhóm mở tối đa một câu hỏi. Giữ thao tác chuột, Enter và Space cùng trạng thái `aria-expanded` theo [homepage.ts](../src/scripts/homepage.ts). |
+| Hero trang chủ | `#gspb_row-id-gsbp-2ad1bfb` và ảnh `.gsbp-6d50174` | Nội dung bên trái, ảnh bên phải, hai cột căn giữa theo chiều dọc từ 768 px. Điện thoại xếp nội dung trước ảnh. Thẻ thống kê nằm vắt qua mép dưới bên phải ảnh, chữ số lớn màu xanh. Kiểu số nằm trong [ux-policy.css](../src/styles/ux-policy.css), vị trí thẻ nằm trong CSS tuỳ chỉnh. |
+
+Số liệu và nội dung của trang chủ thuộc bản tham chiếu. Khi áp dụng mẫu sang trang khác, dùng số liệu và nội dung phù hợp với trang đích.
+
 ## Tài nguyên ảnh
 
 Hai HTML không kèm các thư mục `_files`. Ảnh có `srcset` hoặc URL trong CSS giữ nguồn gốc từ `idecal.vn`; khi nguồn đó không tải được, dùng ảnh tương ứng hiện có trong repository. Riêng ảnh `img.jpg` của phần giải pháp không còn URL gốc trong file, đang dùng ảnh iDecal sẵn có. Danh sách xử lý từng ảnh nằm ở `source-audit.json`.

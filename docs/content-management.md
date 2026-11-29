@@ -42,3 +42,11 @@ Tài liệu chính thức: https://sveltiacms.app/en/docs/frameworks/astro và h
 Mở /admin/ để đăng nhập GitHub bằng OAuth, sau đó chọn sản phẩm và bấm **Chỉnh sửa sản phẩm**. Trang riêng không tải Sveltia. Phiên dùng cookie HttpOnly; token không được đưa vào JavaScript/localStorage. Luồng này cần OAuth App và ba biến runtime trong Cloudflare Pages, xem [hướng dẫn GitHub OAuth](github-admin.md). Phiên Sveltia ở /admin/cms.html vẫn độc lập.
 
 Có thể sửa tên, mã mẫu, thương hiệu, giá, danh mục, mô tả và đường dẫn ảnh; URL và các trường khác được giữ nguyên. Popup đọc bản mới nhất, kiểm tra chỉnh sửa đồng thời và SHA trước khi lưu vào main. Kiểm thử bằng python3 scripts/test-product-editor.py với API giả lập; npm test cũng kiểm tra các endpoint OAuth server.
+
+## Trình dựng trang theo khối
+
+Sau khi đăng nhập tại `/admin/`, mở **Trình dựng trang**. Tạo trang mới với tiêu đề, đường dẫn và mô tả tìm kiếm, sau đó thêm các khối Hero, Card sản phẩm, FAQ hoặc Đoạn văn. Dùng nút Lên và Xuống để đổi thứ tự. Mỗi khối ảnh dùng đường dẫn ảnh trong thư viện và mô tả ảnh. Trình xem trước có chế độ máy tính và điện thoại.
+
+Có thể mở lại trang đã tạo để chỉnh sửa hoặc chọn **Dùng trang này làm mẫu** để sao chép các khối sang một địa chỉ mới. Bản đang chỉnh nằm trong phiên trình duyệt. Khi chọn **Xuất bản trang** và xác nhận, hệ thống tạo commit trên `main`. Sau khi Cloudflare Pages triển khai, trang có địa chỉ `/trang/<duong-dan>/`. Trang này dùng HTML tĩnh được dựng từ `src/data/custom-pages.json`.
+
+Mục **Mẫu bố cục** chèn một nhóm khối đã sắp sẵn vào cuối trang. Mỗi khối có tay nắm kéo thả trên máy tính. Nút Lên và Xuống vẫn hoạt động với bàn phím và màn hình cảm ứng.
