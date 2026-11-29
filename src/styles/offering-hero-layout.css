@@ -1,0 +1,26 @@
+/* Service and product intros share two in-flow, equal columns on desktop. */
+@layer offering-hero-layout {
+  @media (min-width: 1024px) {
+    .page-content :is([data-service-hero], [data-product-hero], .services-intro) [data-hero-layout],
+    .page-content [data-product-hero][data-hero-layout],
+    .page-content [data-product-detail] .product-detail-layout[data-hero-layout] {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .page-content :is([data-service-hero], [data-product-hero], .services-intro) [data-hero-layout] {
+      column-gap: clamp(28px, 4vw, 56px) !important;
+    }
+
+    .page-content :is([data-service-hero], [data-product-hero], .services-intro) [data-hero-media] {
+      position: relative !important;
+      inset: auto !important;
+      width: 100% !important;
+      height: clamp(280px, 30vw, 400px) !important;
+      mask-image: none !important;
+    }
+  }
+
+  .page-content :is([data-service-hero], [data-product-hero], .services-intro) [data-hero-media] img {
+    clip-path: none !important;
+  }
+}

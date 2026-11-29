@@ -16,14 +16,16 @@ const totalGroups = groups.length;
   description={`Khám phá ${totalGroups} nhóm sản phẩm iDecal: Decal mờ, Decal PVC, phim cách nhiệt, film nội thất và các vật liệu trang trí, bảo vệ.`}
 >
   <section class="shop-intro" aria-labelledby="materials-title">
-    <div class="container shop-intro-copy">
-      <nav aria-label="Đường dẫn trang"><a href="/">Trang chủ</a><span aria-hidden="true"> / </span><span aria-current="page">Sản phẩm</span></nav>
-      <h1 id="materials-title">Decal dán kính, phim cách nhiệt &amp; film nội thất</h1>
-      <p>Chọn vật liệu cho văn phòng, showroom, cửa hàng và nhà ở. Mỗi nhóm có mẫu, thông tin vật liệu và giá tham khảo.</p>
+    <div class="container shop-intro-grid">
+      <div class="shop-intro-copy">
+        <nav aria-label="Đường dẫn trang"><a href="/">Trang chủ</a><span aria-hidden="true"> / </span><span aria-current="page">Sản phẩm</span></nav>
+        <h1 id="materials-title">Decal dán kính, phim cách nhiệt &amp; film nội thất</h1>
+        <p>Chọn vật liệu cho văn phòng, showroom, cửa hàng và nhà ở. Mỗi nhóm có mẫu, thông tin vật liệu và giá tham khảo.</p>
+      </div>
+      <figure class="shop-intro-photo">
+        <ProductImage src="/images/van-phong/office-glass-01.webp" alt="Vách kính văn phòng dán Decal mờ" eager />
+      </figure>
     </div>
-    <figure class="shop-intro-photo">
-      <ProductImage src="/images/van-phong/office-glass-01.webp" alt="Vách kính văn phòng dán Decal mờ" eager />
-    </figure>
   </section>
 
   <section id="danh-muc" class="container materials-categories" aria-labelledby="materials-categories-title">
@@ -52,15 +54,14 @@ const totalGroups = groups.length;
 
 <style>
   .shop-intro { position: relative; isolation: isolate; overflow: hidden; background: #f1f6f7; border-bottom: 1px solid #dce7ef; }
-  .shop-intro-copy { padding-block: clamp(28px, 4.5vw, 64px); }
+  .shop-intro-grid { display: grid; align-items: center; gap: 24px clamp(28px, 4vw, 56px); padding-block: clamp(28px, 4.5vw, 64px); }
   .shop-intro-copy nav { margin-bottom: 16px; color: #405875; font-size: .875rem; }
   .shop-intro-copy h1 { max-width: 28ch; margin: 0 0 12px; }
   .shop-intro-copy p { max-width: 60ch; margin: 0; }
-  .shop-intro-photo { display: none; }
+  .shop-intro-photo { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 16px; }
+  .shop-intro-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
   @media (min-width: 1024px) {
-    .shop-intro-copy { min-height: 230px; }
-    .shop-intro-photo { display: block; position: absolute; z-index: -1; inset: 0 0 0 auto; width: 44%; margin: 0; clip-path: ellipse(68% 78% at 68% 18%); mask-image: linear-gradient(to right, transparent, #000 35%); }
-    .shop-intro-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+    .shop-intro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   .materials-categories { padding-block: clamp(36px, 5vw, 72px); scroll-margin-top: 108px; }
   .materials-categories h2 { margin-bottom: 24px; }

@@ -19,7 +19,7 @@ const fallbackPhoto = groups[0]?.image ?? '/images/van-phong/office-glass-01.web
 const photoCaption = featuredProduct?.name ?? `Ảnh minh họa ${groups[0]?.name.toLocaleLowerCase('vi-VN') ?? 'vật liệu'}`;
 ---
 <Layout title={`${brand.name} – Sản phẩm & tư vấn vật liệu | iDecal`} description={`Tìm hiểu thương hiệu ${brand.name} cho ${groups.map(group => group.name.toLocaleLowerCase('vi-VN')).join(', ')}. Xem mẫu có trong catalogue hoặc liên hệ iDecal để trao đổi mã vật liệu.`}>
-  <section class="container py-12 md:py-16" data-feature-hero data-hero-layout>
+  <section class="container py-12 md:py-16" data-feature-hero data-product-hero data-hero-layout>
     <div>
     <a href="/san-pham" class="mb-6 inline-block text-sm text-primary hover:underline">Sản phẩm iDecal →</a>
     <h1>{brand.name}</h1>
