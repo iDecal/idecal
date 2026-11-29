@@ -1,8 +1,8 @@
 ---
 import SocialLinks from './SocialLinks.astro';
 ---
-<section class="container contact-connect" aria-labelledby="contact-social-title">
-  <div class="contact-connect-panel">
+<section class="contact-connect" aria-labelledby="contact-social-title">
+  <div class="container">
     <header class="connect-heading">
       <div>
         <h2 id="contact-social-title">Kết nối cùng iDecal</h2>
@@ -21,11 +21,9 @@ import SocialLinks from './SocialLinks.astro';
 </section>
 
 <style>
-  .contact-connect { padding-bottom: clamp(28px, 4vw, 48px); }
-  .contact-connect-panel {
-    padding: clamp(16px, 2.5vw, 28px);
-    border: 1px solid #dce8f6;
-    border-radius: 16px;
+  .contact-connect {
+    padding-block: clamp(24px, 4vw, 48px);
+    border-top: 1px solid #dce8f6;
     background: var(--ui-page-wash);
   }
   .connect-heading {
@@ -39,9 +37,9 @@ import SocialLinks from './SocialLinks.astro';
   .connect-heading h2 { --heading-h2-local: 24px; margin: 0 0 6px; }
   .connect-heading p, .connect-order-link p { margin: 0; font-size: 14px; line-height: 1.65; }
   .connect-zalo { padding-inline: 18px; }
-  .contact-connect-panel :global(.social-links a) { min-height: 48px; padding: 6px 10px; font-weight: 600; }
-  .contact-connect-panel :global(.social-links a svg) { width: 18px; height: 18px; }
-  .contact-connect-panel :global(.social-links a:hover span) { text-decoration: underline; text-underline-offset: 3px; }
+  .contact-connect :global(.social-links a) { min-height: 48px; padding: 6px 10px; font-weight: 600; }
+  .contact-connect :global(.social-links a svg) { width: 18px; height: 18px; }
+  .contact-connect :global(.social-links a:hover span) { text-decoration: underline; text-underline-offset: 3px; }
   .connect-order-link {
     display: flex;
     align-items: center;

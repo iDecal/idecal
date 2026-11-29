@@ -32,7 +32,7 @@
 .contact-page .booking-preview-actions :is(button,a){flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;font-size:13px;border-radius:9px;text-align:center}
 .contact-page #booking-copy{background:#fff;border-color:#b7d3ee}
 .contact-page #booking-copy-status{margin:14px 0 0;font-size:12px;line-height:1.85}
-.contact-channels,.contact-locations-surface,.contact-help{padding:clamp(16px,2vw,24px);border:1px solid #dce7f1;border-radius:16px;background:#fff}
+.contact-channels,.contact-locations-surface{padding:clamp(16px,2vw,24px);border:1px solid #dce7f1;border-radius:16px;background:#fff}
 .contact-channels h2,.contact-locations-surface h2{--heading-h2-local:22px;margin:0 0 10px}
 .contact-channels>a{display:flex;align-items:center;gap:12px;min-width:0;min-height:64px;padding:10px 0;border-bottom:1px solid #e4edf4}
 .contact-channels>a:last-child{border-bottom:0;padding-bottom:0}
@@ -51,10 +51,13 @@
 .contact-locations-surface h3{margin:0 0 4px}
 .contact-locations-surface address{font-size:13px;line-height:1.7}
 .contact-locations-surface address+a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-size:13px}
-.contact-help{padding-block:4px}
+.contact-help {
+  padding-block: clamp(18px, 3vw, 36px);
+  background: #fff;
+  border-top: 1px solid #e4edf4;
+}
 .contact-info-detail{min-width:0;border-bottom:1px solid #e4edf4}
 .contact-info-detail:last-child{border-bottom:0}
-.contact-order-support .contact-connect{padding:0}
 .contact-info-detail summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:10px 0;list-style:none;cursor:pointer;font-size:14px;font-weight:500;line-height:1.7;color:#244766}
 .contact-info-detail summary::-webkit-details-marker{display:none}
 .contact-info-toggle{flex-shrink:0;font-size:20px;line-height:1;color:#0876bd}
