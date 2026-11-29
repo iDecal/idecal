@@ -73,7 +73,6 @@ const services = [
             <p>{service.description}</p>
             {service.highlights.length > 0 && (
               <div class="services-card-highlights">
-                <strong>Tính năng nổi bật</strong>
                 <ul>
                   {service.highlights.map(highlight => (
                     <li>
@@ -98,7 +97,7 @@ const services = [
                 <span class="services-price-scope">{service.price.scope}</span>
               </div>
             )}
-            <a class="services-read-more btn-primary-solid" href={service.href} aria-label={`Xem thêm về dịch vụ ${service.name}`}>Xem thêm</a>
+            <a class="services-read-more" data-cta-text href={service.href} aria-label={`Xem thêm về dịch vụ ${service.name}`}><span>Xem thêm</span><span aria-hidden="true">→</span></a>
           </footer>
         </article>
       ))}
@@ -132,23 +131,22 @@ const services = [
   .services-offerings { padding-block: clamp(38px, 7vw, 94px); scroll-margin-top: 100px; }
   .services-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 52px) clamp(18px, 3vw, 32px); }
   .services-card, .services-card-copy { display: flex; flex-direction: column; min-width: 0; }
-  .services-card { overflow: hidden; border: 1px solid #e1eaf2; border-radius: 16px; background: #fff; box-shadow: 0 6px 18px #102e570b; }
-  .services-card-photo { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #eef3f7; }
+  .services-card { overflow: hidden; border: 1px solid #e1eaf2; border-radius: 20px; background: #fff; }
+  .services-card-photo { display: block; aspect-ratio: 1.7; overflow: hidden; background: #eef3f7; }
   .services-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .services-card-copy { flex: 1; padding: 20px; }
+  .services-card-copy { flex: 1; padding: 20px clamp(16px, 2vw, 24px); }
   .services-card-copy h2 { --heading-h2-local: 22px; margin: 0 0 12px; }
-  .services-card-copy p { margin: 0 0 16px; }
-  .services-card-highlights { margin-top: auto; padding-top: 4px; color: #102e57; }
-  .services-card-highlights > strong { display: block; margin-bottom: 8px; }
-  .services-card-highlights :is(strong, li > span) { font-size: 14px; line-height: 1.6; }
+  .services-card-copy p { margin: 0; font-size: 16px; line-height: 1.6; }
+  .services-card-highlights { margin-top: 16px; padding-top: 12px; border-top: 1px solid #e1eaf2; color: var(--text-main); }
+  .services-card-highlights li > span { font-size: 14px; line-height: 1.6; }
   .services-card-highlights ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .services-card-highlights li { display: flex; align-items: flex-start; gap: 8px; }
   .services-card-highlights svg { flex: 0 0 18px; margin-top: 3px; color: #006edc; }
   .services-card-footer {
     display: grid;
     justify-items: start;
-    gap: 12px;
-    padding: 16px 20px;
+    gap: 6px;
+    padding: 16px clamp(16px, 2vw, 24px) 8px;
     border-top: 1px solid #e1eaf2;
     background: #f5f9fd;
   }
@@ -158,7 +156,16 @@ const services = [
   .services-price-value strong { font-size: clamp(17px, 1.3vw, 21px); font-variant-numeric: tabular-nums; line-height: 1.3; }
   .services-price-value span, .services-price-scope { font-size: 13px; }
   .services-price-scope { color: #52677c; }
-  .services-read-more { justify-self: start; }
+  .services-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    color: var(--ui-primary);
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .services-read-more:hover > span:first-child { text-decoration: underline; text-underline-offset: 4px; }
   .services-price-guide { margin: 24px 0 0; scroll-margin-top: 108px; }
   .services-price-guide a span { text-decoration: underline; text-underline-offset: 4px; }
   .services-offerings a:focus-visible { outline: 2px solid #006edc; outline-offset: 4px; }
