@@ -1,0 +1,31 @@
+/* Measure the page width without the vertical scrollbar. */
+html {
+  container-type: inline-size;
+}
+
+/* These section backgrounds extend past centered content containers. */
+@layer full-width-sections {
+  .page-content :is(
+    .container[data-feature-hero],
+    .district-contact, .q12-contact, .hcm-contact, .case-contact,
+    .sign-process-section, .sign-contact, .elevator-contact, .office-gallery,
+    .office-final-grid, .consultation-card, .contact-connect-panel,
+    .thermal-film-landing .cta-box
+  ),
+  .homepage-original .entry-content > :is(
+    .home-partner-strip, .home-process, .why-idecal, .home-consult
+  ) {
+    box-sizing: border-box;
+    width: 100cqw !important;
+    max-width: none !important;
+    margin-inline: calc((100% - 100cqw) / 2) !important;
+    padding-inline: max(20px, calc((100cqw - 1280px) / 2 + 16px)) !important;
+    border-radius: 0 !important;
+  }
+
+  .homepage-original .entry-content > :is(
+    .home-partner-strip, .home-process, .why-idecal, .home-consult
+  ) {
+    padding-inline: calc((100cqw - var(--home-content-width)) / 2) !important;
+  }
+}

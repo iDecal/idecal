@@ -90,7 +90,7 @@
 .office-price-table tr:last-child td { border-bottom:0; }
 .office-price-cta { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:22px; padding:24px; border-radius:12px; background:#0b2346; }
 .office-price-cta p { font-size:16px; color:#fff; margin:0; }
-.office-price-cta a { flex-shrink:0; display:inline-flex; padding:13px 22px; background:var(--office-accent); border-radius:999px; color:#123d69; font-size:14px; font-weight:500; }
+.office-price-cta a { flex-shrink:0; max-width:100%; display:inline-flex; padding:13px 22px; background:var(--office-accent); border-radius:999px; color:#123d69; font-size:14px; font-weight:500; }
 .office-price-factors { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
 .office-price-factors article { padding:24px; border:1px solid #dfe7ef; border-radius:12px; background:#fff; }
 .office-price-factors h3 { font-size:18px; margin-bottom:10px; }
