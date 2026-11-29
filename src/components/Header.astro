@@ -18,20 +18,18 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 
       <div class="header-main-links hidden lg:flex flex-1 justify-center items-center">
         {navLinks.map(link => (
-          <div class:list={['mega-root', { 'mega-wide': link.groups.length > 1 || link.id === 'advice' }]}>
+          <div class="mega-root">
             <a class="header-nav-link" href={link.href} aria-current={current(link.href)}>{link.name}</a>
             <button id={`mega-trigger-${link.id}`} type="button" aria-label={`Mở mục ${link.name}`} aria-expanded="false" aria-controls={`desktop-mega-${link.id}`} class="mega-trigger">
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4" /></svg>
             </button>
             <div id={`desktop-mega-${link.id}`} hidden inert class="desktop-mega">
-              <div class="mega-columns" style={`--menu-columns: ${link.id === 'services' ? 3 : link.groups.length}`}>
-                {link.groups.map(group => (
-                  <div class="mega-column">
-                    {group.title && <p class="mega-heading">{group.href ? <a href={group.href} aria-current={current(group.href)}>{group.title}</a> : group.title}</p>}
-                    <ul class="mega-items">{group.items.map(item => <li><a href={item.href} aria-current={current(item.href)}>{item.name}</a></li>)}</ul>
-                  </div>
-                ))}
-              </div>
+              {link.groups.map(group => (
+                <div class="desktop-dropdown-group">
+                  {group.title && <p class="mega-heading">{group.href ? <a href={group.href} aria-current={current(group.href)}>{group.title}</a> : group.title}</p>}
+                  <ul class="mega-items">{group.items.map(item => <li><a href={item.href} aria-current={current(item.href)}>{item.name}</a></li>)}</ul>
+                </div>
+              ))}
             </div>
           </div>
         ))}
@@ -233,8 +231,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .site-header { --header-row-height:72px; }
   .header-row { height:var(--header-row-height); }
   .header-main-links { gap:clamp(12px, 2vw, 30px); }
-  .mega-root { display:flex; align-items:center; height:var(--header-row-height); }
-  .mega-root:not(.mega-wide) { position:relative; }
+  .mega-root { position:relative; display:flex; align-items:center; height:var(--header-row-height); }
   .header-nav-link { display:flex; align-items:center; min-height:48px; font-weight:500; white-space:nowrap; }
   .header-main-links > div > :is(a,button) { font-size:clamp(15px, 1.25vw, 18px); }
   @media(max-width:1279px) and (min-width:1024px) { .header-brand-name { font-size:20px; } .header-brand { gap:8px; } }
@@ -247,17 +244,15 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .mobile-zalo-contact svg {flex:0 0 30px;width:30px;height:30px;}
   .mobile-call-contact {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:8px;background:#edf4fd;color:#125b91;font-size:13px;font-weight:500;}
   .mobile-zalo-contact:focus-visible,.mobile-call-contact:focus-visible {outline:2px solid #168ac0;outline-offset:3px;}
-  .desktop-mega { position:absolute; top:100%; inset-inline:0; max-height:calc(100dvh - var(--header-row-height) - 1px); overflow-y:auto; overscroll-behavior:contain; background:#fff; border:1px solid #e3ebf4; box-shadow:0 16px 30px #102e5714; }
+  .desktop-mega { position:absolute; top:100%; inset-inline-start:0; width:290px; border-radius:0 0 8px 8px; max-height:calc(100dvh - var(--header-row-height) - 1px); overflow-y:auto; overscroll-behavior:contain; background:#fff; border:1px solid #e3ebf4; box-shadow:0 16px 30px #102e5714; }
   .desktop-mega[hidden] { display:none!important; }
-  .mega-columns { display:grid; grid-template-columns:repeat(var(--menu-columns),minmax(0,1fr)); gap:clamp(16px,2.4vw,36px); padding:24px; }
-  .mega-root:not(.mega-wide) .desktop-mega { width:290px; inset-inline:auto 0; border-radius:0 0 12px 12px; }
-  .mega-root:not(.mega-wide) .mega-columns { padding:12px 18px; }
+  .desktop-dropdown-group { padding:8px 16px; }
+  .desktop-dropdown-group + .desktop-dropdown-group { border-top:1px solid #e1eaf4; }
+  .desktop-dropdown-group .mega-heading { margin-bottom:4px; padding-block:4px; border-bottom:0; font-size:14px; }
+  .desktop-dropdown-group .mega-items a { min-height:36px; font-size:14px; }
   .mega-heading { margin:0 0 10px; padding:0 0 12px; border-bottom:1px solid #e1eaf4; color:#102e57; font-size:16px; font-weight:700; }
   .mega-items { margin:0; padding:0; list-style:none; }
   .mega-items a { display:flex; align-items:center; min-height:42px; padding:6px 0; font-size:15px; line-height:1.45; }
-  #desktop-mega-advice .mega-columns { padding-block:12px; }
-  #desktop-mega-advice .mega-items { display:flex; flex-wrap:wrap; justify-content:center; gap:0 clamp(24px, 4vw, 56px); }
-  #desktop-mega-advice .mega-items a { min-height:48px; font-size:16px; font-weight:600; }
   .mega-items a:hover,.mega-items a[aria-current="page"] { text-decoration:underline!important; text-underline-offset:4px; }
   .mega-root a:focus-visible,.mega-trigger:focus-visible,.mobile-offering-items a:focus-visible { outline:2px solid #006edc; outline-offset:3px; }
   .mega-trigger { display:grid; place-items:center; width:28px; min-height:48px; position:relative; }
