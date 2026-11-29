@@ -132,9 +132,17 @@ for (const color of pvcPalette.colors) {
   assert.match(color.hex, /^#[0-9a-f]{6}$/i, `Invalid swatch color: ${color.name}`);
 }
 const serviceIndex = await readFile(path.join(root, 'dich-vu/index.html'), 'utf8');
-for (const slug of ['thiet-ke-decal','in-an-gia-cong-decal','cat-decal-theo-yeu-cau','thi-cong-dan-kinh-tron-goi']) {
+for (const slug of ['thiet-ke-decal','in-an-gia-cong-decal','cat-decal-theo-yeu-cau']) {
   assert.ok(await exists(path.join(root, 'dich-vu', slug, 'index.html')), `Missing service offering ${slug}`);
   assert.ok(serviceIndex.includes(`href="/dich-vu/${slug}/"`), `Service index must link to ${slug}`);
+}
+for (const [name, href] of [
+  ['Thi công decal dán kính', '/decal-dan-kinh-van-phong/'],
+  ['Thi công phim cách nhiệt', '/phim-cach-nhiet-nha-kinh/'],
+]) {
+  assert.ok(await exists(path.join(root, href, 'index.html')), `Missing service destination ${href}`);
+  assert.ok(new RegExp(`<a href="${href}"[^>]*>${name}</a>`).test(home), `Header must link to ${name}`);
+  assert.ok(new RegExp(`<a href="${href}"[^>]*>${name}</a>`).test(serviceIndex), `Service index must link to ${name}`);
 }
 for (const product of catalogueProducts) {
   assert.ok(catalogueCategories.some(category => category.slug === product.category), `Unknown category for ${product.slug}`);

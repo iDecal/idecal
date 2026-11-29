@@ -3,14 +3,16 @@ import Layout from '../../layouts/Layout.astro';
 import ServicePricing from '../../components/ServicePricing.astro';
 import ServiceSupport from '../../components/ServiceSupport.astro';
 import { getServiceCta } from '../../data/service-cta';
-import { getServicePath } from '../../data/service-routes';
+import { installationMenu, serviceMenu } from '../../data/navigation-paths';
 import { serviceOfferings } from '../../data/site-offerings';
 
-const services = serviceOfferings.map(service => ({
-  ...service,
-  href: getServicePath(service.slug),
-  consultation: getServiceCta(service.slug),
-}));
+const services = [
+  ...installationMenu,
+  ...serviceMenu.filter(item => item.slug !== 'thi-cong-decal').map(item => {
+    const offering = serviceOfferings.find(service => service.slug === item.slug)!;
+    return { ...item, image: offering.image, description: offering.deliverables[0] };
+  }),
+].map(service => ({ ...service, consultation: getServiceCta(service.slug) }));
 ---
 <Layout title="Dịch vụ thiết kế, in ấn & thi công Decal | iDecal" description="Khám phá dịch vụ thiết kế, in Decal, cắt Decal và thi công Decal tại iDecal.">
   <section class="services-intro" aria-labelledby="services-title" data-feature-hero>
@@ -43,7 +45,7 @@ const services = serviceOfferings.map(service => ({
           </a>
           <div class="services-card-copy">
             <h3><a href={service.href}>{service.name}</a></h3>
-            <p>{service.deliverables[0]}</p>
+            <p>{service.description}</p>
             <div class="services-card-links">
               <a href={service.href} aria-label={`Xem chi tiết dịch vụ ${service.name}`}>Xem chi tiết</a>
               <a href={service.consultation.href} aria-label={`${service.consultation.action} – ${service.name}`}>{service.consultation.action}</a>

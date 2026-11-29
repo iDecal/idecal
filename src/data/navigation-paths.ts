@@ -1,3 +1,12 @@
+export const thermalPath = '/phim-cach-nhiet-nha-kinh/';
+
+export const installationMenu = [
+  { slug: 'decal-dan-kinh-van-phong', name: 'Thi công decal dán kính', href: '/decal-dan-kinh-van-phong/',
+    image: '/images/van-phong/office-glass-01.webp', description: 'Khảo sát và dán decal mờ, họa tiết hoặc logo cho cửa kính và vách kính.' },
+  { slug: 'phim-cach-nhiet', name: 'Thi công phim cách nhiệt', href: thermalPath,
+    image: '/images/Banner/Dich-vu-decal-dan-kinh-cach-nhiet.webp', description: 'Khảo sát loại kính và hướng nắng, tư vấn mẫu phim và thi công theo hiện trạng.' },
+];
+
 export const serviceMenu = [
   { slug: 'thi-cong-decal', name: 'Thi công dán kính & Phim cách nhiệt trọn gói', href: '/dich-vu/thi-cong-dan-kinh-tron-goi/' },
   { slug: 'cat-decal', name: 'Cắt decal theo yêu cầu', href: '/dich-vu/cat-decal-theo-yeu-cau/' },

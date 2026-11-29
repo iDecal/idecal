@@ -1,5 +1,5 @@
 import { blogCategories } from './blog-categories';
-import { blogCategoryPath, regionPath, serviceMenu } from './navigation-paths';
+import { blogCategoryPath, installationMenu, regionPath, serviceMenu } from './navigation-paths';
 import { productGroupPath, productMenu, productTopicPath } from './product-navigation';
 import { projectMenuCategories } from './project-types';
 
@@ -16,7 +16,7 @@ export const navLinks: MenuLink[] = [
     href: productGroupPath(group.slug),
     items: group.items.map(item => ({ name: item.name, href: productTopicPath(group.slug, item.slug) })),
   })) },
-  { id: 'services', name: 'Dịch vụ', href: '/dich-vu/', groups: [{ items: serviceMenu }, {
+  { id: 'services', name: 'Dịch vụ', href: '/dich-vu/', groups: [{ items: [...installationMenu, ...serviceMenu.filter(service => service.slug !== 'thi-cong-decal')] }, {
     title: 'Khu vực phục vụ', href: '/khu-vuc/', items: [
       { name: 'TP. Hồ Chí Minh', href: regionPath('tp-hcm') },
       { name: 'Bình Dương', href: regionPath('binh-duong') },
