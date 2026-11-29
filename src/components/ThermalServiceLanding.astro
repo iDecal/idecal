@@ -34,34 +34,34 @@ const catalogueFilms = films.flatMap(film => {
 ---
 <div class="thermal-film-landing" data-thermal-service>
   <section class="hero" data-heading-theme="light">
-    <img class="thermal-banner-image" data-hero-background src="/images/Banner/Dich-vu-decal-dan-kinh-cach-nhiet.webp" alt="Mặt tiền tòa nhà kính nhìn từ dưới tán cây" loading="eager" fetchpriority="high">
-    <div class="container px-4 hero-grid">
-      <div>
-        <div class="eyebrow" data-heading-label="">Phim cách nhiệt nhà kính chính hãng</div>
-        <h1>{thermalTitle}</h1>
-        <div class="hero-copy">{copy.intro.map(paragraph => <p>{paragraph}</p>)}</div>
-        <div class="hero-actions">
-          <a class="button primary" href={quote}>{copy.action}</a>
-          <a class="button ghost" href="#san-pham">Xem mẫu phim</a>
-        </div>
-        <div class="hero-proof">
-          <div>
-            <b>99.9%</b>
-            cản tia UV
-          </div>
-          <span class="divider"></span>
-          <div>
-            <b>Đến 8°C</b>
-            giảm nhiệt độ phòng
-          </div>
-          <span class="divider"></span>
-          <div>
-            <b>5–10 năm</b>
-            bảo hành
-          </div>
-        </div>
-        <p class="film-caveat">Thông số, mức tiết kiệm và thời hạn bảo hành thay đổi theo mã phim, loại kính và điều kiện sử dụng.</p>
+    <div class="thermal-hero-content">
+      <div class="eyebrow" data-heading-label="">Phim cách nhiệt nhà kính chính hãng</div>
+      <h1>{thermalTitle}</h1>
+      <div class="hero-copy">{copy.intro.map(paragraph => <p>{paragraph}</p>)}</div>
+      <div class="hero-actions">
+        <a class="button primary" href={quote}>{copy.action}</a>
+        <a class="button ghost" href="#san-pham">Xem mẫu phim</a>
       </div>
+      <div class="hero-proof">
+        <div>
+          <b>99.9%</b>
+          cản tia UV
+        </div>
+        <span class="divider"></span>
+        <div>
+          <b>Đến 8°C</b>
+          giảm nhiệt độ phòng
+        </div>
+        <span class="divider"></span>
+        <div>
+          <b>5–10 năm</b>
+          bảo hành
+        </div>
+      </div>
+      <p class="film-caveat">Thông số, mức tiết kiệm và thời hạn bảo hành thay đổi theo mã phim, loại kính và điều kiện sử dụng.</p>
+    </div>
+    <div class="thermal-hero-media">
+      <img class="thermal-banner-image" src="/images/Banner/Dich-vu-decal-dan-kinh-cach-nhiet.webp" alt="Mặt tiền tòa nhà kính nhìn từ dưới tán cây" loading="eager" fetchpriority="high">
       <div class="hero-note">
         <strong>~30%</strong>
         <span>tiết kiệm điện lạnh cho không gian kính</span>

@@ -52,42 +52,31 @@
 }
 
 .thermal-film-landing .hero {
-  position: relative;
-  isolation: isolate;
   display: grid;
-  align-items: center;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   min-height: 580px;
-  padding: clamp(48px, 7vw, 96px) 0;
-  overflow: hidden;
   color: var(--ink);
   background: var(--white);
 }
 
+.thermal-film-landing .thermal-hero-content {
+  align-self: center;
+  padding: clamp(36px, 5vw, 88px) clamp(24px, 4vw, 72px);
+}
+
+.thermal-film-landing .thermal-hero-media {
+  position: relative;
+  min-width: 0;
+  background: var(--paper);
+}
+
 .thermal-film-landing .thermal-banner-image {
   position: absolute;
-  z-index: -2;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-}
-
-.thermal-film-landing .hero::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: calc(100% / 3);
-  background: linear-gradient(90deg, #fffffff0, #ffffffd9 45%, transparent);
-}
-
-.thermal-film-landing .hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 32px;
-  align-items: end;
-  width: 100%;
 }
 
 .thermal-film-landing .eyebrow {
@@ -135,7 +124,7 @@
 .thermal-film-landing .hero-proof {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: clamp(10px, 1.4vw, 22px);
   margin-top: 36px;
   font-size: 12px;
   color: var(--muted);
@@ -162,7 +151,10 @@
 .thermal-film-landing .hero .button.ghost:hover { background: var(--white); }
 
 .thermal-film-landing .hero-note {
-  width: min(100%, 210px);
+  position: absolute;
+  inset-inline-end: clamp(16px, 3vw, 48px);
+  inset-block-end: clamp(16px, 3vw, 48px);
+  width: min(calc(100% - 32px), 210px);
   padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -672,9 +664,6 @@
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .thermal-film-landing .hero {
-    padding-top: 50px;
-  }
   .thermal-film-landing .benefits {
     grid-template-columns: repeat(2,minmax(0, 1fr));
   }
@@ -805,8 +794,8 @@
 }
 
 @media (max-width: 767px) {
-  .thermal-film-landing .hero { min-height: 0; }
-  .thermal-film-landing .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .thermal-film-landing .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .thermal-film-landing .thermal-hero-media { min-height: clamp(240px, 58vw, 400px); }
   .thermal-film-landing .thermal-banner-image { object-position: 64% center; }
   .thermal-film-landing .hero-proof {
     flex-wrap: wrap;
