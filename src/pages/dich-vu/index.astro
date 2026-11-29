@@ -166,27 +166,26 @@ const services = [
   .services-card-copy h2 { --heading-h2-local: 22px; margin: 0 0 12px; }
   .services-card-copy p { margin: 0 0 16px; }
   .services-card-highlights { margin-top: auto; padding-top: 4px; color: #102e57; }
-  .services-card-highlights > strong { display: block; margin-bottom: 8px; font-size: 15px; }
+  .services-card-highlights > strong { display: block; margin-bottom: 8px; }
+  .services-card-highlights :is(strong, li > span) { font-size: 14px; line-height: 1.6; }
   .services-card-highlights ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .services-card-highlights li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; }
+  .services-card-highlights li { display: flex; align-items: flex-start; gap: 8px; }
   .services-card-highlights svg { flex: 0 0 18px; margin-top: 3px; color: #006edc; }
   .services-card-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+    display: grid;
+    justify-items: start;
     gap: 12px;
     padding: 16px 20px;
     border-top: 1px solid #e1eaf2;
     background: #f5f9fd;
   }
-  .services-card-price { display: grid; flex: 1 1 145px; gap: 4px; min-width: 0; color: #102e57; }
+  .services-card-price { display: grid; gap: 4px; min-width: 0; color: #102e57; }
   .services-price-label { font-size: 12px; font-weight: 600; color: #405875; }
   .services-price-value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 4px; }
   .services-price-value strong { font-size: clamp(17px, 1.3vw, 21px); font-variant-numeric: tabular-nums; line-height: 1.3; }
   .services-price-value span, .services-price-scope { font-size: 13px; }
   .services-price-scope { color: #52677c; }
-  .services-read-more { flex-shrink: 0; white-space: nowrap; }
+  .services-read-more { justify-self: start; }
   .services-price-guide { margin: 24px 0 0; scroll-margin-top: 108px; }
   .services-price-guide a span { text-decoration: underline; text-underline-offset: 4px; }
   .services-offerings a:focus-visible { outline: 2px solid #006edc; outline-offset: 4px; }
