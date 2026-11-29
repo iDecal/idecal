@@ -42,15 +42,15 @@
     a[data-site-cta]:not([data-cta-text]), [type="submit"]
   ):not(a[data-cta-text]),
   body main :is(.btn-primary-solid + a, [data-hero-actions] > a:not(:first-child)):not([data-cta-text]) {
-    background: var(--ui-primary) !important;
+    background: var(--filled-action-background, var(--ui-primary)) !important;
     border: 0 !important;
-    border-radius: 6px !important;
+    border-radius: var(--filled-action-radius, 6px) !important;
     box-shadow: none !important;
     color: var(--ui-action-ink) !important;
     -webkit-text-fill-color: currentColor !important;
 
     &:hover {
-      background-image: var(--ui-action-gradient) !important;
+      background-image: var(--filled-action-hover-image, var(--ui-action-gradient)) !important;
       filter: none !important;
     }
 

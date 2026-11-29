@@ -53,11 +53,13 @@ if (form) {
     byId<HTMLElement>('booking-product-name').textContent = product.name;
     byId<HTMLAnchorElement>('booking-product-link').href = `/san-pham/${encodeURIComponent(product.slug)}`;
   }
+  const quantity = params.get('so-luong') ?? '';
   const pvcFinish = product?.pvc ? lookup(data.finishes, 'be-mat') : '';
   const pvcPurchase = product?.pvc ? params.get('hinh-thuc') : null;
   const size = pvcPurchase === 'cat-le' ? (params.get('kich-thuoc') ?? '').trim().slice(0, 160) : '';
   const context = [
     ...(product ? [`Mẫu quan tâm: ${product.name}`] : []),
+    ...(product && /^[1-9]\d{0,3}$/.test(quantity) ? [`Số lượng: ${quantity}`] : []),
     ...(pvcFinish ? [`Bề mặt: ${pvcFinish}`] : []),
     ...(pvcPurchase === 'cat-le' ? ['Hình thức mua: Cắt lẻ theo yêu cầu'] : []),
     ...(pvcPurchase === 'cuon' ? ['Hình thức mua: Nguyên cuộn · 1,2 × 50 m'] : []),

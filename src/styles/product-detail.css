@@ -1,0 +1,96 @@
+.product-showcase {
+  background: #f2f5f5;
+  padding-block: clamp(20px, 5vw, 72px);
+}
+.product-showcase .product-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 78px);
+}
+.product-showcase .product-gallery { max-width: none; width: 100%; }
+.product-showcase .product-main-gallery {
+  aspect-ratio: 5 / 4;
+  border: 0;
+  border-radius: 24px;
+  background: #e8eeee;
+  box-shadow: none;
+  overflow: hidden;
+}
+.product-showcase .product-main-gallery [data-product-image] { background: transparent; }
+.product-showcase .product-main-gallery img { object-fit: contain; }
+.product-zoom {
+  position: absolute;
+  z-index: 1;
+  inset: 14px 14px auto auto;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #102e57;
+}
+.product-thumbnails {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 5px;
+  margin: 10px -5px 0;
+}
+.product-showcase .product-thumbnail { border: 2px solid transparent; border-radius: 10px; }
+.product-showcase .product-thumbnail[aria-pressed="true"] { border-color: #176b8b; }
+.product-showcase .product-summary {
+  padding: clamp(20px, 3.2vw, 50px);
+  border: 1px solid #e1e9ec;
+  border-radius: clamp(18px, 3vw, 40px);
+  background: white;
+}
+.product-category-link { display: inline-block; margin-bottom: 10px; text-decoration: underline; text-underline-offset: 4px; font-size: 14px; }
+.product-showcase .product-detail-title { margin: 0 0 12px; overflow-wrap: anywhere; }
+.product-showcase .product-price-block { margin-bottom: 16px; padding-inline-start: 0; border: 0; }
+.product-showcase .product-detail-price { color: #102e57; font-size: clamp(19px, 2vw, 26px); }
+.product-showcase .product-short-description { font-size: 16px; }
+.product-order { border-top: 1px solid #dce6ec; padding-top: 18px; }
+.product-order fieldset { margin: 0 0 16px; padding: 0; border: 0; }
+.product-order legend, .product-quantity-label { font-size: 14px; font-weight: 600; margin-bottom: 7px; }
+.product-quantity-label { display: block; }
+.product-order .pvc-finish-options { flex-wrap: wrap; }
+.product-order-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.product-quantity { display: inline-flex; align-items: stretch; border: 1px solid #c8d6df; border-radius: 10px; }
+.product-quantity input { width: 48px; text-align: center; appearance: textfield; }
+.product-quantity input::-webkit-inner-spin-button,
+.product-quantity input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.product-quantity button { min-width: 36px; min-height: 48px; color: #102e57; font-size: 21px; cursor: pointer; }
+.product-showcase .product-order .product-buy-button {
+  flex: 1 0 max-content;
+  width: auto;
+  min-height: 50px;
+  --filled-action-radius: 999px;
+  --filled-action-background: #102e57;
+  --filled-action-hover-image: linear-gradient(#1b4974, #1b4974);
+  padding-inline: 20px;
+  cursor: pointer;
+}
+.product-install-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.product-detail-more { padding-block: 0 clamp(24px, 5vw, 56px); }
+.product-lightbox { position: fixed; inset: 0; width: min(1000px, calc(100% - 24px)); max-height: 92dvh; margin: auto; padding: 12px; border-radius: 16px; background: white; color: #102e57; }
+.product-lightbox::backdrop { background: #102037d9; }
+.product-lightbox img { display: block; width: auto; max-width: 100%; height: auto; max-height: 75dvh; margin: auto; }
+.product-lightbox button { display: block; margin-inline-start: auto; width: 44px; height: 44px; font-size: 28px; cursor: pointer; }
+.product-showcase :is(.product-zoom, .product-buy-button, .product-install-link, .product-quantity button, .product-quantity input):focus-visible,
+.product-lightbox button:focus-visible { outline: 2px solid #176b8b; outline-offset: 2px; }
+@media (max-width: 899px) {
+  .product-showcase .product-detail-layout { grid-template-columns: minmax(0, 1fr); margin-inline: auto; max-width: 700px; }
+  .product-showcase .product-main-gallery { aspect-ratio: 4 / 3; }
+}

@@ -8,6 +8,7 @@ import Layout from '../../layouts/Layout.astro';
 import ProductImage from '../../components/ProductImage.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import '../../styles/product-extras.css';
+import '../../styles/product-detail.css';
 import { isPVCProduct, pvcRollSize, pvcFinishes, pvcFinishImages } from '../../data/pvc-options';
 import '../../styles/pvc-options.css';
 import { products, productCategories, formatPrice, productSpecs, type Product } from '../../data/catalogue';
@@ -45,12 +46,30 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
 ---
 <Layout title={`${product.name} | iDecal`} description={product.description.slice(0,170)} image={galleryImages[0].src}>
   <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', String.fromCharCode(92) + 'u003c')} />
-  <section class="catalogue-detail py-10 md:py-14" data-feature-hero data-product-detail data-pov={product.catalogue ? true : undefined}>
+  <section class="catalogue-detail product-showcase" data-product-detail data-pov={product.catalogue ? true : undefined}>
     <div class="container">
-
-    <div class="product-detail-layout grid min-w-0 items-start gap-8 lg:grid-cols-2 lg:gap-12" data-hero-layout>
-      <div class="product-gallery min-w-0"><div class="product-main-gallery aspect-square overflow-hidden" data-main-gallery data-hero-media><ProductImage src={galleryImages[0].src} alt={galleryImages[0].label} productSlug={product.slug} eager /><span data-hero-caption>{product.brand || category.name}</span></div>{isPVC && <p class="pvc-gallery-note" data-pvc-gallery-status aria-live="polite">Bề mặt bóng · Hình minh họa, đối chiếu mẫu thật khi chọn màu.</p>}{galleryImages.length > 1 && <div class="mt-4 flex gap-3 overflow-x-auto pb-2" role="group" aria-label="Chọn ảnh sản phẩm">{galleryImages.map((image,index) => <button type="button" data-image-product={product.slug} data-gallery-source={image.src} data-gallery-label={image.label} data-gallery-finish={image.finish || undefined} aria-pressed={index===0} aria-label={image.finish ? `Xem minh họa bề mặt ${image.finish === 'bong' ? 'bóng' : 'nhám (mờ)'}` : `Ảnh ${index+1}`} class="product-thumbnail h-20 w-20 shrink-0 overflow-hidden"><ProductImage src={image.src} alt={image.label} productSlug={product.slug} /></button>)}</div>}</div>
+    <div class="product-detail-layout">
+      <div class="product-gallery min-w-0">
+        <div class="product-main-gallery" data-main-gallery>
+          <ProductImage src={galleryImages[0].src} alt={galleryImages[0].label} productSlug={product.slug} eager />
+          <a class="product-zoom" data-product-zoom href={galleryImages[0].src} target="_blank" rel="noopener" aria-label="Phóng to ảnh sản phẩm">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg>
+          </a>
+        </div>
+        {isPVC && <p class="pvc-gallery-note" data-pvc-gallery-status aria-live="polite">Bề mặt bóng · Hình minh họa, đối chiếu mẫu thật khi chọn màu.</p>}
+        {galleryImages.length > 1 && <div class="product-thumbnails" role="group" aria-label="Chọn ảnh sản phẩm">
+          {galleryImages.map((image, index) => (
+            <button type="button" class="product-thumbnail h-20 w-20 shrink-0 overflow-hidden" data-image-product={product.slug}
+              data-gallery-source={image.src} data-gallery-label={image.label} data-gallery-finish={image.finish || undefined}
+              aria-pressed={index === 0}
+              aria-label={image.finish ? `Xem minh họa bề mặt ${image.finish === 'bong' ? 'bóng' : 'nhám (mờ)'}` : `Ảnh ${index + 1}`}>
+              <ProductImage src={image.src} alt={image.label} productSlug={product.slug} />
+            </button>
+          ))}
+        </div>}
+      </div>
       <div class="product-summary min-w-0">
+        <a class="product-category-link" href={relatedCategoryUrl}>{category.name}</a>
         <h1 class="product-detail-title brand-heading">{product.name}</h1>
         <div class="product-price-block">
           <p class="product-detail-price">{formatPrice(product.price)}</p>
@@ -58,32 +77,63 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
           <GlassMeasurementGuide productSlug={product.slug} />
         </div>
         <p class="product-short-description">{shortDescription}</p>
-        {isPVC ? <form class="pvc-product-options" action="/lien-he-idecal" method="get"><input type="hidden" name="san-pham" value={product.slug} /><input type="hidden" name="dich-vu" value="cat-decal" /><p class="pvc-options-size">Quy cách cuộn <strong>{pvcRollSize}</strong><span>Cắt lẻ theo yêu cầu</span></p><fieldset><legend>Chọn bề mặt</legend><div class="pvc-finish-options">{pvcFinishes.map((finish,index) => <label><input type="radio" name="be-mat" value={finish.value} checked={index===0} required /><span>{finish.label}</span></label>)}</div></fieldset><div class="product-actions"><button type="submit" class="btn-primary-solid product-buy-button">Mua sản phẩm <span aria-hidden="true">→</span></button><a href={`/lien-he-idecal?san-pham=${encodeURIComponent(product.slug)}&dich-vu=${encodeURIComponent(category.service)}#yeu-cau`} class="product-install-button">Đặt lịch thi công <span aria-hidden="true">→</span></a></div></form> : <div class="product-actions"><a href="https://zalo.me/0866077040" class="btn-primary-solid product-buy-button">Mua sản phẩm <span aria-hidden="true">→</span></a><a href={`/lien-he-idecal?san-pham=${encodeURIComponent(product.slug)}&dich-vu=${encodeURIComponent(category.service)}#yeu-cau`} class="product-install-button">Đặt lịch thi công <span aria-hidden="true">→</span></a></div>}
+        <form class="product-order" action="/lien-he-idecal/#yeu-cau" method="get">
+          <input type="hidden" name="san-pham" value={product.slug} />
+          <input type="hidden" name="dich-vu" value={isPVC ? 'cat-decal' : 'mua-san-pham'} />
+          {isPVC && <>
+            <p class="pvc-options-size">Quy cách cuộn <strong>{pvcRollSize}</strong><span>Cắt lẻ theo yêu cầu</span></p>
+            <fieldset>
+              <legend>Chọn bề mặt</legend>
+              <div class="pvc-finish-options">
+                {pvcFinishes.map((finish, index) => <label>
+                  <input type="radio" name="be-mat" value={finish.value} checked={index === 0} required />
+                  <span>{finish.label}</span>
+                </label>)}
+              </div>
+            </fieldset>
+          </>}
+          <label for="product-quantity" class="product-quantity-label">Số lượng</label>
+          <div class="product-order-row">
+            <div class="product-quantity">
+              <button type="button" data-product-step="-1" aria-label="Giảm số lượng" hidden>−</button>
+              <input id="product-quantity" type="number" name="so-luong" min="1" max="9999" step="1" value="1" required />
+              <button type="button" data-product-step="1" aria-label="Tăng số lượng" hidden>+</button>
+            </div>
+            <button type="submit" class="product-buy-button">Mua sản phẩm</button>
+          </div>
+          <a href={`/lien-he-idecal?san-pham=${encodeURIComponent(product.slug)}&dich-vu=${encodeURIComponent(category.service)}#yeu-cau`} class="product-install-link">Đặt lịch thi công <span aria-hidden="true">→</span></a>
+        </form>
         {product.catalogue && <div class="pov-source"><p>Ảnh mẫu từ catalogue POV 2025 · Đối chiếu mẫu thật trước khi đặt.</p><a href={`${product.catalogue.pdf}#page=${product.catalogue.page}`} target="_blank" rel="noopener">Xem catalogue gốc · trang {product.catalogue.page} →</a>{product.catalogue.collection && <a href={products.some(item => item.slug === product.catalogue?.collection) ? `/san-pham/${product.catalogue.collection}` : `/${product.category}`}>Xem danh mục mẫu POV →</a>}</div>}
-        <div class="product-information" aria-label="Thông tin sản phẩm">
-          <details class="product-information-item">
-            <summary><h2>Mô tả sản phẩm</h2><span aria-hidden="true">+</span></summary>
-            <div class="product-information-content">{descriptionParagraphs.map(paragraph => <p>{paragraph}</p>)}</div>
-          </details>
-          <details class="product-information-item">
-            <summary><h2>Ứng dụng</h2><span aria-hidden="true">+</span></summary>
-            <div class="product-information-content">{product.uses.length > 0 ? <ul class="list-disc space-y-2 pl-5">{product.uses.map(use => <li>{use}</li>)}</ul> : <p>Ứng dụng được tư vấn theo nhu cầu thực tế.</p>}</div>
-          </details>
-          <details class="product-information-item">
-            <summary><h2>Quy cách &amp; thông tin</h2><span aria-hidden="true">+</span></summary>
-            <div class="product-information-content"><dl class="product-specs">{specs.map(spec => <div><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl><p class="product-spec-note">Quy cách và vật liệu được xác nhận theo mẫu khi tư vấn.</p></div>
-          </details>
-          {filmSpecs && <details class="product-information-item" data-film-specifications>
-            <summary><h2>Thông số phim cách nhiệt</h2><span aria-hidden="true">+</span></summary>
-            <div class="product-information-content"><dl class="product-specs">{filmFields.map(field => <div><dt>{field.label}</dt><dd>{filmSpecs[field.key] != null && filmSpecs[field.key] !== '' ? `${filmSpecs[field.key]} ${field.unit}` : 'Chưa cập nhật'}</dd></div>)}</dl></div>
-          </details>}
-        </div>
-        <nav class="product-help-links" aria-label="Hỗ trợ chọn và đặt sản phẩm"><a href={getServicePath(category.service)} class="product-service-link">Xem dịch vụ thi công liên quan →</a></nav>
-        <ProductEditor product={product} />
       </div>
     </div>
     </div>
   </section>
+  <section class="container product-detail-more" aria-label="Thông tin và hỗ trợ sản phẩm">
+    <div class="product-information" aria-label="Thông tin sản phẩm">
+      <details class="product-information-item">
+        <summary><h2>Mô tả sản phẩm</h2><span aria-hidden="true">+</span></summary>
+        <div class="product-information-content">{descriptionParagraphs.map(paragraph => <p>{paragraph}</p>)}</div>
+      </details>
+      <details class="product-information-item">
+        <summary><h2>Ứng dụng</h2><span aria-hidden="true">+</span></summary>
+        <div class="product-information-content">{product.uses.length > 0 ? <ul class="list-disc space-y-2 pl-5">{product.uses.map(use => <li>{use}</li>)}</ul> : <p>Ứng dụng được tư vấn theo nhu cầu thực tế.</p>}</div>
+      </details>
+      <details class="product-information-item">
+        <summary><h2>Quy cách &amp; thông tin</h2><span aria-hidden="true">+</span></summary>
+        <div class="product-information-content"><dl class="product-specs">{specs.map(spec => <div><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl><p class="product-spec-note">Quy cách và vật liệu được xác nhận theo mẫu khi tư vấn.</p></div>
+      </details>
+      {filmSpecs && <details class="product-information-item" data-film-specifications>
+        <summary><h2>Thông số phim cách nhiệt</h2><span aria-hidden="true">+</span></summary>
+        <div class="product-information-content"><dl class="product-specs">{filmFields.map(field => <div><dt>{field.label}</dt><dd>{filmSpecs[field.key] != null && filmSpecs[field.key] !== '' ? `${filmSpecs[field.key]} ${field.unit}` : 'Chưa cập nhật'}</dd></div>)}</dl></div>
+      </details>}
+    </div>
+    <nav class="product-help-links" aria-label="Hỗ trợ chọn và đặt sản phẩm"><a href={getServicePath(category.service)} class="product-service-link">Xem dịch vụ thi công liên quan →</a></nav>
+    <ProductEditor product={product} />
+  </section>
+  <dialog class="product-lightbox" data-product-lightbox aria-label="Ảnh sản phẩm phóng lớn">
+    <button type="button" data-product-zoom-close autofocus aria-label="Đóng ảnh">×</button>
+    <img alt="Ảnh sản phẩm phóng lớn" />
+  </dialog>
   {collectionModels.length > 0 && <section class="product-related" aria-labelledby="pov-models-title"><div class="container"><div class="product-extras-heading"><div><p data-heading-label>Catalogue POV 2025</p><h2 id="pov-models-title" class="brand-heading">23 mẫu film trang trí kính</h2></div></div><div class="product-related-grid">{collectionModels.map(model => <ProductCard product={model} />)}</div></div></section>}
   {collectionModels.length === 0 && related.length > 0 && <section class="product-related" aria-labelledby="product-related-title"><div class="container"><div class="product-extras-heading"><div><p data-heading-label>Tham khảo thêm mẫu</p><h2 id="product-related-title" class="brand-heading">Sản phẩm cùng danh mục</h2></div><a href={relatedCategoryUrl}>Xem danh mục <span aria-hidden="true">→</span></a></div><div class="product-related-grid">{related.map(other => <ProductCard product={other} />)}</div></div></section>}
 </Layout>
@@ -93,6 +143,31 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
     const buttons = root.querySelectorAll<HTMLButtonElement>('[data-gallery-source]');
     const finishes = root.querySelectorAll<HTMLInputElement>('input[name="be-mat"]');
     const status = root.querySelector<HTMLElement>('[data-pvc-gallery-status]');
+    const zoom = root.querySelector<HTMLAnchorElement>('[data-product-zoom]');
+    const lightbox = document.querySelector<HTMLDialogElement>('[data-product-lightbox]');
+    const fullImage = lightbox?.querySelector('img');
+    zoom?.addEventListener('click', event => {
+      if (!lightbox?.showModal || !fullImage || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      fullImage.src = zoom.href;
+      fullImage.alt = image?.alt || 'Ảnh sản phẩm phóng lớn';
+      lightbox.showModal();
+    });
+    lightbox?.querySelector('[data-product-zoom-close]')?.addEventListener('click', () => lightbox.close());
+    lightbox?.addEventListener('click', event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox?.addEventListener('close', () => fullImage?.removeAttribute('src'));
+
+    const quantity = root.querySelector<HTMLInputElement>('#product-quantity');
+    root.querySelectorAll<HTMLButtonElement>('[data-product-step]').forEach(button => {
+      if (!quantity) return;
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const current = Number.isFinite(quantity.valueAsNumber) ? Math.trunc(quantity.valueAsNumber) : 1;
+        quantity.valueAsNumber = Math.max(Number(quantity.min), Math.min(Number(quantity.max), current + Number(button.dataset.productStep)));
+      });
+    });
     const selectImage = (button: HTMLButtonElement) => {
       const src = button.dataset.gallerySource;
       if (!image || !src) return;
@@ -100,6 +175,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
       image.alt = button.dataset.galleryLabel ?? image.alt;
       image.title = button.dataset.galleryTitle ?? image.alt;
       image.src = src;
+      if (zoom) zoom.href = src;
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       const finish = button.dataset.galleryFinish;
       if (finish) finishes.forEach(radio => { radio.checked = radio.value === finish; });
