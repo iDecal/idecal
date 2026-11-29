@@ -1,0 +1,31 @@
+---
+interface Props {
+  headingId: string;
+  title: string;
+  description: string;
+}
+const { headingId, title, description } = Astro.props;
+---
+<section class="directory-hero" aria-labelledby={headingId}>
+  <div class="container">
+    <slot name="breadcrumb" />
+    <h1 id={headingId} class="brand-heading">{title}</h1>
+    <p>{description}</p>
+    {Astro.slots.has('actions') && <div class="directory-hero-actions"><slot name="actions" /></div>}
+  </div>
+</section>
+
+<style>
+  .directory-hero {
+    padding-block: clamp(56px, 8vw, 148px);
+    background-color: theme('colors.surface');
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 6px,
+      color-mix(in srgb, var(--ui-primary) 5%, transparent) 6px 7px
+    );
+  }
+  h1 { margin: 0 0 16px; text-wrap: balance; }
+  p { max-width: 55ch; margin: 0; color: var(--text-muted); }
+  .directory-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 22px; }
+</style>

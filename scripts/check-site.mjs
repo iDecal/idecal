@@ -41,7 +41,7 @@ for (const [category,sample] of blogCategorySamples) {
 const home = await readFile(path.join(root, 'index.html'), 'utf8');
 const projectIndex = await readFile(path.join(root, 'du-an/index.html'), 'utf8');
 const projectFiles = (await walk(path.resolve('src/content/projects'))).filter(file => file.endsWith('.md'));
-const indexProjects = projectIndex.match(/class="project-card\b/g) ?? [];
+const indexProjects = projectIndex.match(/class="project-card(?=[\s"])/g) ?? [];
 assert.equal(indexProjects.length, projectFiles.length, 'Project index must display every project');
 assert.ok(/href="\/du-an\/?"/.test(home), 'Home must link to the full project index');
 // The latest requested homepage reproduces the supplied public WordPress content,
