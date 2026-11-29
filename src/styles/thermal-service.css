@@ -78,7 +78,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, #fff 8%, #fffffff2 39%, #ffffff73 68%, #ffffff14);
+  background: linear-gradient(90deg, #fffffff0, #ffffffd9 34%, #ffffff80 51%, #ffffff1a 72%, transparent);
 }
 
 .thermal-film-landing .hero-grid {
@@ -182,38 +182,28 @@
 }
 
 .thermal-film-landing .jump {
-  top: 78px;
-  z-index: 10;
   background: var(--white);
-  color: var(--ink);
-  border-block: 1px solid var(--line);
-  position: static;
+  border-bottom: 1px solid var(--line);
 }
 
 .thermal-film-landing .jump-inner {
   display: flex;
-  gap: 5px;
-  align-items: center;
-  overflow: auto;
   flex-wrap: wrap;
-  white-space: normal;
+  align-items: center;
+  column-gap: clamp(16px, 2vw, 28px);
 }
 
 .thermal-film-landing .jump a {
-  padding: 14px 13px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
   font-size: 12px;
   color: var(--ink);
-  border-radius: 8px;
 }
 
-.thermal-film-landing .jump a:first-child {
-  color: var(--ink);
-  background: var(--cyan);
-}
-
-.thermal-film-landing .jump a:hover {
-  color: var(--blue);
-  background: var(--paper);
+.thermal-film-landing .jump a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .thermal-film-landing .section {
@@ -757,31 +747,6 @@
   display: none !important;
 }
 
-.thermal-film-landing .jump {
-  background: var(--white);
-  color: var(--ink);
-  border-block: 1px solid var(--line);
-  position: static;
-}
-
-.thermal-film-landing .jump-inner {
-  flex-wrap: wrap;
-  white-space: normal;
-}
-
-.thermal-film-landing .jump a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  color: var(--ink);
-  border-radius: 8px;
-}
-
-.thermal-film-landing .jump a:first-child {
-  color: var(--ink);
-  background: var(--cyan);
-}
-
 .thermal-film-landing .film-caveat {
   margin: 12px 0 0;
   color: var(--muted);
@@ -841,7 +806,7 @@
 @media (max-width: 767px) {
   .thermal-film-landing .hero { min-height: 0; }
   .thermal-film-landing .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .thermal-film-landing .hero::after { background: linear-gradient(100deg, #fffffff5, #ffffffd9); }
+  .thermal-film-landing .hero::after { background: linear-gradient(100deg, #fffffff0, #ffffffcc); }
   .thermal-film-landing .thermal-banner-image { object-position: 64% center; }
   .thermal-film-landing .hero-proof {
     flex-wrap: wrap;
