@@ -66,15 +66,6 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
       </button>
     </div>
 
-    <div class="mobile-menu-contact">
-      <div class="mobile-menu-contact-actions">
-        <a class="mobile-zalo-logo" href="https://zalo.me/0866077040" aria-label="Nhắn Zalo iDecal"><img src="/icons/mobile-zalo.svg" width="37" height="34" alt="Zalo" /></a>
-        <a class="mobile-call-logo" href="tel:0866077040" aria-label="Gọi ngay 0866 077 040"><img src="/icons/mobile-call-now.svg" width="76" height="34" alt="Call now" /></a>
-        <a class="btn-primary-solid" href={contactHref} aria-current={current(contactHref)}>Liên hệ / Báo giá</a>
-      </div>
-      <p class="mobile-menu-hotline">Hotline <a href="tel:0866077040">0866 077 040</a> · <a href="mailto:hi@idecal.vn">hi@idecal.vn</a></p>
-    </div>
-
     <div class="mobile-menu-content">
       {navLinks.map(link => (
         <details name="mobile-menu-sections" class="mobile-menu-section">
@@ -94,6 +85,12 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
           </div>
         </details>
       ))}
+      <p class="mobile-menu-hotline">Hotline <a href="tel:0866077040">0866 077 040</a> · <a href="mailto:hi@idecal.vn">hi@idecal.vn</a></p>
+    </div>
+    <div class="mobile-menu-contact-actions">
+      <a class="mobile-zalo-logo" href="https://zalo.me/0866077040" aria-label="Nhắn Zalo iDecal"><img src="/icons/mobile-zalo.svg" width="37" height="34" alt="Zalo" /></a>
+      <a class="mobile-call-logo" href="tel:0866077040" aria-label="Gọi ngay 0866 077 040"><img src="/icons/mobile-call-now.svg" width="76" height="34" alt="Call now" /></a>
+      <a class="mobile-menu-quote" href={contactHref} aria-current={current(contactHref)}>Liên hệ / Báo giá</a>
     </div>
   </div>
   </nav>
@@ -323,18 +320,16 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .mobile-menu-chips a { font-size: 16px; }
   .mobile-menu-chips a[aria-current="page"] { border-color: var(--ui-primary); color: var(--ui-primary); }
   .mobile-overview-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--ui-primary); font-size: 14px; }
-  .mobile-menu-hotline { margin: 9px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
+  .mobile-menu-hotline { margin: 14px 8px 0; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
   .mobile-menu-hotline a { color: var(--ui-primary); text-decoration: underline; }
   .mobile-menu-hotline a:first-child { font-weight: 650; }
-  .mobile-menu-contact {
-    flex: none;
-    padding: 12px var(--mobile-menu-padding);
-    border-bottom: 1px solid var(--mobile-menu-border);
-    background: white;
+  .mobile-menu-contact-actions {
+    display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: clamp(5px, 2vw, 10px); flex: none;
+    padding: 12px var(--mobile-menu-padding) max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--mobile-menu-border); background: white;
   }
-  .mobile-menu-contact-actions { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: clamp(5px, 2vw, 10px); }
   .mobile-menu-contact-actions a { padding-inline: clamp(6px, 2vw, 12px); font-size: clamp(12px, 3.7vw, 15px); font-weight: 700; text-align: center; }
-  .mobile-menu-contact-actions .btn-primary-solid { --filled-action-radius: 11px; }
+  .mobile-menu-contact-actions .mobile-menu-quote { background: theme('colors.surface'); }
   .mobile-menu-contact-actions img { display: block; object-fit: contain; }
   #mobile-menu :is(a, button, summary):focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
 </style>
