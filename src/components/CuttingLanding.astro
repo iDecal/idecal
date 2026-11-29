@@ -1,4 +1,5 @@
 ---
+import ServiceFaqToggle from './ServiceFaqToggle.astro';
 import source from '../data/cutting-original.json';
 import {cuttingMaterials,cuttingRelatedSolutions,cuttingFaqs,cuttingServiceImages,cuttingMaterialImages} from '../data/cutting-presentation';
 import {uploadedServicePhotos} from '../data/installation-photo-links';
@@ -27,6 +28,6 @@ const serviceLinks=[source.services.items[0].actions[0].href,'/dich-vu/in-decal/
 
   <div class="container"><InstallationPhotoGallery numbers={uploadedServicePhotos['cat-decal']} heading="Decal chữ và logo tại công trình" /></div>
 
-  <section id="cau-hoi" class="container cut-section cut-faq"><header><p data-heading-label>{source.faq.heading.subtitle}</p><h2>{source.faq.heading.title}</h2><a data-cta-text class="cut-text-link" href="/blog/cat-decal-vi-tinh-va-ung-dung/">Tìm hiểu ứng dụng cắt Decal <span aria-hidden="true">→</span></a></header><div class="cut-faq-list">{cuttingFaqs.map(item=><details><summary>{item.question}<span aria-hidden="true">+</span></summary><div><Fragment set:html={item.blocks.map(b=>b.html).join('')} />{item.clarification&&<p>{item.clarification}</p>}</div></details>)}</div></section>
+  <section id="cau-hoi" class="container cut-section cut-faq" data-service-faq><header data-service-faq-heading><p data-heading-label>{source.faq.heading.subtitle}</p><h2>{source.faq.heading.title}</h2><ServiceFaqToggle /><a data-cta-text class="cut-text-link" href="/blog/cat-decal-vi-tinh-va-ung-dung/">Tìm hiểu ứng dụng cắt Decal <span aria-hidden="true">→</span></a></header><div class="cut-faq-list" data-service-faq-list>{cuttingFaqs.map(item=><details><summary>{item.question}<span aria-hidden="true">+</span></summary><div><Fragment set:html={item.blocks.map(b=>b.html).join('')} />{item.clarification&&<p>{item.clarification}</p>}</div></details>)}</div></section>
   <section class="cut-final-cta"><div class="container cut-final-grid"><div><h2>Cần cắt chữ hoặc logo theo mẫu?</h2><p>Gửi file AI, Corel hoặc PDF, kích thước và số lượng để iDecal kiểm tra, tư vấn và báo giá.</p></div><div class="cut-final-actions"><a class="btn-primary-solid" href={quote}>Nhận báo giá cắt <span aria-hidden="true">→</span></a><a class="cut-text-link" href="https://zalo.me/0866077040">Hotline/Zalo: 0866.077.040</a></div></div></section>
 </div>

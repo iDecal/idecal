@@ -1,0 +1,119 @@
+@layer service-faq {
+  main :is(.lp-faq, .interior-film-faq-wrap, .advertising-faq-surface, .faq-section:has([data-service-faq])) {
+    background: #fff !important;
+  }
+}
+
+main [data-service-faq][data-service-faq] {
+  display: block;
+  border: 0;
+  background: #fff;
+}
+
+main [data-service-faq] [data-service-faq-heading] {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 0 0 clamp(24px, 4vw, 48px);
+}
+
+main [data-service-faq-heading] > * {
+  grid-column: 1 / -1;
+  margin-block: 0;
+}
+
+main [data-service-faq-heading] > h2 {
+  grid-column: 1;
+  margin: 0;
+}
+
+main [data-service-faq-heading] > a {
+  justify-self: start;
+}
+
+main [data-service-faq-toggle] {
+  grid-column: 2;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid #8292a2;
+  border-radius: 6px;
+  background: #fff;
+  color: #102e57;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+main [data-service-faq-toggle]:hover {
+  background: #f1f6fa;
+}
+
+main [data-service-faq] [data-service-faq-list] {
+  border: 0;
+}
+
+main [data-service-faq] [data-service-faq-list] > details {
+  border: 0;
+  border-bottom: 1px solid #d5dee5;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+main [data-service-faq] [data-service-faq-list] > details:first-child {
+  border-top: 1px solid #d5dee5;
+}
+
+main [data-service-faq] [data-service-faq-list] > details > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: clamp(64px, 6vw, 84px);
+  padding: 16px 0;
+  list-style: none;
+  color: #102e57;
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 650;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+main [data-service-faq-list] > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+main [data-service-faq] [data-service-faq-list] > details > summary > [aria-hidden="true"] {
+  display: none;
+}
+
+main [data-service-faq-list] > details > summary::after {
+  content: "";
+  flex: 0 0 20px;
+  height: 20px;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+              linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+
+main [data-service-faq-list] > details[open] > summary::after {
+  background-size: 100% 1px, 0 0;
+}
+
+main [data-service-faq] :is(summary, [data-service-faq-toggle]):focus-visible {
+  outline: 2px solid #18766d;
+  outline-offset: 3px;
+}
+
+main [data-service-faq] > .guide {
+  margin-top: 32px;
+}
+
+@media (max-width: 575px) {
+  main [data-service-faq-heading] > h2,
+  main [data-service-faq-heading] > [data-service-faq-toggle] {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

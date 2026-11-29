@@ -24,7 +24,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4" /></svg>
             </button>
             <div id={`desktop-mega-${link.id}`} hidden inert class="desktop-mega">
-              <div class="mega-columns" style={`--menu-columns: ${link.groups.length}`}>
+              <div class="mega-columns" style={`--menu-columns: ${link.id === 'services' ? 3 : link.groups.length}`}>
                 {link.groups.map(group => (
                   <div class="mega-column">
                     {group.title && <p class="mega-heading">{group.href ? <a href={group.href} aria-current={current(group.href)}>{group.title}</a> : group.title}</p>}
