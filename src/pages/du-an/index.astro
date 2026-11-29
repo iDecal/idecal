@@ -14,6 +14,7 @@ const categories = ['Tất cả', ...projectTypes.filter(category => projects.so
   <div class="projects-page">
     <DirectoryHero
       headingId="projects-title"
+      fact={{ value: projects.length, label: "Công trình thực tế" }}
       title="Công trình thực tế"
       description="Khám phá các công trình decal iDecal đã thực hiện cho văn phòng, showroom và các không gian khác."
       image={featured && { src: featured.data.image, alt: featured.data.title, href: `/du-an/${featured.id}/`, linkLabel: `Xem công trình ${featured.data.title}` }}
