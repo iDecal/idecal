@@ -1,3 +1,25 @@
+# Canonical navigation URLs
+/dich-vu/thi-cong-decal /dich-vu/thi-cong-dan-kinh-tron-goi/ 301
+/dich-vu/thi-cong-decal/ /dich-vu/thi-cong-dan-kinh-tron-goi/ 301
+/dich-vu/cat-decal /dich-vu/cat-decal-theo-yeu-cau/ 301
+/dich-vu/cat-decal/ /dich-vu/cat-decal-theo-yeu-cau/ 301
+/dich-vu/thiet-ke /dich-vu/thiet-ke-decal/ 301
+/dich-vu/thiet-ke/ /dich-vu/thiet-ke-decal/ 301
+/dich-vu/in-decal /dich-vu/in-an-gia-cong-decal/ 301
+/dich-vu/in-decal/ /dich-vu/in-an-gia-cong-decal/ 301
+/khu-vuc/tp-hcm /khu-vuc/tp-ho-chi-minh/ 301
+/khu-vuc/tp-hcm/ /khu-vuc/tp-ho-chi-minh/ 301
+/blog/chuyen-muc/huong-dan /blog/huong-dan/ 301
+/blog/chuyen-muc/huong-dan/ /blog/huong-dan/ 301
+/blog/chuyen-muc/so-sanh-vat-lieu /blog/so-sanh-vat-lieu/ 301
+/blog/chuyen-muc/so-sanh-vat-lieu/ /blog/so-sanh-vat-lieu/ 301
+/blog/chuyen-muc/mau-thiet-ke /blog/mau-thiet-ke/ 301
+/blog/chuyen-muc/mau-thiet-ke/ /blog/mau-thiet-ke/ 301
+/blog/chuyen-muc/bao-gia /blog/bao-gia/ 301
+/blog/chuyen-muc/bao-gia/ /blog/bao-gia/ 301
+/blog/chuyen-muc/tin-khuyen-mai /blog/tin-khuyen-mai/ 301
+/blog/chuyen-muc/tin-khuyen-mai/ /blog/tin-khuyen-mai/ 301
+
 # Office glass content consolidated at the original canonical URL.
 /dich-vu/decal-dan-kinh-van-phong /decal-dan-kinh-van-phong/ 301
 /dich-vu/decal-dan-kinh-van-phong/ /decal-dan-kinh-van-phong/ 301
@@ -321,18 +343,18 @@
 /cach-thao-decal-dan-kinh-nhanh-sach-khong-de-lai-keo-dinh/ /blog/cach-thao-decal-dan-kinh-nhanh-sach/ 301
 /locations/dia-chi-thi-cong-decal-kinh-tp-thu-duc/amp /khu-vuc/tp-hcm/thanh-pho-thu-duc/ 301
 /locations/dia-chi-thi-cong-decal-kinh-tp-thu-duc/amp/ /khu-vuc/tp-hcm/thanh-pho-thu-duc/ 301
-/locations/ho-chi-minh/amp /khu-vuc/tp-hcm/ 301
-/locations/ho-chi-minh/amp/ /khu-vuc/tp-hcm/ 301
+/locations/ho-chi-minh/amp /khu-vuc/tp-ho-chi-minh/ 301
+/locations/ho-chi-minh/amp/ /khu-vuc/tp-ho-chi-minh/ 301
 /locations/dia-chi-thi-cong-decal-kinh-tp-thu-duc /khu-vuc/tp-hcm/thanh-pho-thu-duc/ 301
 /locations/dia-chi-thi-cong-decal-kinh-tp-thu-duc/ /khu-vuc/tp-hcm/thanh-pho-thu-duc/ 301
-/locations/ho-chi-minh /khu-vuc/tp-hcm/ 301
-/locations/ho-chi-minh/ /khu-vuc/tp-hcm/ 301
-/vi-tri/decal-dan-kinh-quan-12-2/amp /khu-vuc/tp-hcm/ 301
-/vi-tri/decal-dan-kinh-quan-12-2/amp/ /khu-vuc/tp-hcm/ 301
+/locations/ho-chi-minh /khu-vuc/tp-ho-chi-minh/ 301
+/locations/ho-chi-minh/ /khu-vuc/tp-ho-chi-minh/ 301
+/vi-tri/decal-dan-kinh-quan-12-2/amp /khu-vuc/tp-ho-chi-minh/ 301
+/vi-tri/decal-dan-kinh-quan-12-2/amp/ /khu-vuc/tp-ho-chi-minh/ 301
 /vi-tri/decal-dan-kinh-quan-12/amp /vi-tri/decal-dan-kinh-quan-12/ 301
 /vi-tri/decal-dan-kinh-quan-12/amp/ /vi-tri/decal-dan-kinh-quan-12/ 301
-/vi-tri/decal-dan-kinh-quan-12-2 /khu-vuc/tp-hcm/ 301
-/vi-tri/decal-dan-kinh-quan-12-2/ /khu-vuc/tp-hcm/ 301
+/vi-tri/decal-dan-kinh-quan-12-2 /khu-vuc/tp-ho-chi-minh/ 301
+/vi-tri/decal-dan-kinh-quan-12-2/ /khu-vuc/tp-ho-chi-minh/ 301
 /thi-cong-decal-mo-dan-kinh-binh-duong /khu-vuc/binh-duong/ 301
 /thi-cong-decal-mo-dan-kinh-binh-duong/ /khu-vuc/binh-duong/ 301
 /dich-vu-decal-dan-kinh-binh-duong /khu-vuc/binh-duong/ 301
@@ -846,28 +868,24 @@
 /dich-vu/decal-mo-3d-van-song /decal-dan-kinh-3d-van-song/ 301
 /dich-vu/decal-mo-3d-van-song/ /decal-dan-kinh-3d-van-song/ 301
 
-/phim-cach-nhiet /phim-cach-nhiet-nha-kinh/ 301
-/phim-cach-nhiet/ /phim-cach-nhiet-nha-kinh/ 301
 /dich-vu/phim-cach-nhiet /phim-cach-nhiet-nha-kinh/ 301
 /dich-vu/phim-cach-nhiet/ /phim-cach-nhiet-nha-kinh/ 301
 
 # Imported printing service: retain the established service route
-/in-decal-theo-yeu-cau /dich-vu/in-decal/ 301
-/in-decal-theo-yeu-cau/ /dich-vu/in-decal/ 301
+/in-decal-theo-yeu-cau /dich-vu/in-an-gia-cong-decal/ 301
+/in-decal-theo-yeu-cau/ /dich-vu/in-an-gia-cong-decal/ 301
 
 # Original cutting service URL
-/dich-vu-cat-decal-theo-yeu-cau /dich-vu/cat-decal/ 301
-/dich-vu-cat-decal-theo-yeu-cau/ /dich-vu/cat-decal/ 301
+/dich-vu-cat-decal-theo-yeu-cau /dich-vu/cat-decal-theo-yeu-cau/ 301
+/dich-vu-cat-decal-theo-yeu-cau/ /dich-vu/cat-decal-theo-yeu-cau/ 301
 
 # Short navigation URLs resolve to the existing canonical pages.
 /gioi-thieu /gioi-thieu-idecal/ 301
 /gioi-thieu/ /gioi-thieu-idecal/ 301
 /lien-he /lien-he-idecal/ 301
 /lien-he/ /lien-he-idecal/ 301
-/decal-dan-kinh /decal-mo-dan-kinh/ 301
-/decal-dan-kinh/ /decal-mo-dan-kinh/ 301
-/thi-cong-decal /dich-vu/thi-cong-decal/ 301
-/thi-cong-decal/ /dich-vu/thi-cong-decal/ 301
+/thi-cong-decal /dich-vu/thi-cong-dan-kinh-tron-goi/ 301
+/thi-cong-decal/ /dich-vu/thi-cong-dan-kinh-tron-goi/ 301
 /dich-vu/dan-phim-cach-nhiet /phim-cach-nhiet-nha-kinh/ 301
 /dich-vu/dan-phim-cach-nhiet/ /phim-cach-nhiet-nha-kinh/ 301
 /dich-vu/dan-decal-kinh /decal-dan-kinh-van-phong/ 301
@@ -876,8 +894,8 @@
 /dich-vu/dan-film-noi-that/ /dich-vu-film-dan-noi-that/ 301
 /dich-vu/in-dan-decal-quang-cao /decal-quang-cao/ 301
 /dich-vu/in-dan-decal-quang-cao/ /decal-quang-cao/ 301
-/thi-cong-decal/tphcm /khu-vuc/tp-hcm/ 301
-/thi-cong-decal/tphcm/ /khu-vuc/tp-hcm/ 301
+/thi-cong-decal/tphcm /khu-vuc/tp-ho-chi-minh/ 301
+/thi-cong-decal/tphcm/ /khu-vuc/tp-ho-chi-minh/ 301
 /thi-cong-decal/binh-duong /khu-vuc/binh-duong/ 301
 /thi-cong-decal/binh-duong/ /khu-vuc/binh-duong/ 301
 /thi-cong-decal/nha-trang /khu-vuc/nha-trang/ 301

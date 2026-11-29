@@ -13,7 +13,7 @@ export const projectTypes = [
 ] as const;
 
 export const projectMenuCategories = [
-  { slug: 'van-phong', name: 'Công trình Văn phòng', category: 'Văn phòng' },
-  { slug: 'nha-o-chung-cu', name: 'Công trình Nhà ở & Chung cư', category: 'Nhà ở dân dụng' },
-  { slug: 'showroom-cua-hang', name: 'Công trình Showroom & Cửa hàng', category: 'Showroom' },
+  { slug: 'van-phong', legacySlug: 'van-phong', name: 'Công trình Văn phòng', category: 'Văn phòng' },
+  { slug: 'nha-o', legacySlug: 'nha-o-chung-cu', name: 'Công trình Nhà ở & Chung cư', category: 'Nhà ở dân dụng' },
+  { slug: 'showroom', legacySlug: 'showroom-cua-hang', name: 'Công trình Showroom & Cửa hàng', category: 'Showroom' },
 ] as const;

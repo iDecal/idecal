@@ -11,23 +11,27 @@ import ProductLanding from '../components/ProductLanding.astro';
 import { productLandings } from '../data/site-offerings';
 import BannerBenefits from '../components/BannerBenefits.astro';
 import PageBanner from '../components/PageBanner.astro';
+import { productMenu } from '../data/product-navigation';
+import ProductTopicLinks from '../components/ProductTopicLinks.astro';
 import Layout from '../layouts/Layout.astro';
 import ProductCatalog from '../components/ProductCatalog.astro';
 import { productCategories, productsInCategory } from '../data/catalogue';
 export function getStaticPaths() {
-  const slugs = [...new Set([...productCategories.map(category => category.slug), ...productLandings.map(landing => landing.slug)])];
+  const slugs = [...new Set(['decal-dan-kinh', 'phim-cach-nhiet', ...productCategories.map(category => category.slug), ...productLandings.map(landing => landing.slug)])];
   return slugs.map(slug => ({ params: { slug } }));
 }
 const landing = productLandings.find(item => item.slug === (Astro.params.slug === 'phim-bao-ve' ? 'film-bao-ve-noi-that' : Astro.params.slug));
 const category = productCategories.find(item => item.slug === Astro.params.slug) ?? productCategories[0];
 const items = productsInCategory(category.slug);
 const isOffice = Astro.params.slug === 'decal-dan-kinh-van-phong';
-const isThermal = ['phim-cach-nhiet-nha-kinh','phim-cach-nhiet'].includes(Astro.params.slug??'');
+const isThermal = Astro.params.slug === 'phim-cach-nhiet-nha-kinh';
+const newGroup = productMenu.find(group => group.slug === Astro.params.slug && ['phim-cach-nhiet', 'decal-dan-kinh'].includes(group.slug));
 const isAdvertising = Astro.params.slug==='decal-quang-cao';
 const bannerImage = category.image.startsWith('/') ? category.image : '/images/Banner/decal-cat-chu-trang-tri-quang-cao.jpg';
 ---
-<Layout title={isThermal ? thermalSeoTitle : isOffice ? officeGlassCopy.seoTitle : `${landing?.name ?? category.name} | Mẫu sản phẩm iDecal`} description={isThermal ? thermalDescription : isOffice ? officeGlassCopy.description : landing?.description ?? category.description} canonicalURL={isThermal?thermalCanonical:undefined} image={isThermal?thermalCategory.image:isAdvertising?advertisingLanding.image:undefined} structuredData={isThermal?thermalStructuredData:isAdvertising?advertisingStructuredData:undefined}>
-{isAdvertising ? <AdvertisingLanding/> : isThermal ? <ThermalServiceLanding /> : isOffice ? <OfficeGlassLanding /> : landing ? <ProductLanding landing={landing} /> : <>
+<Layout title={newGroup?.title ?? (isThermal ? thermalSeoTitle : isOffice ? officeGlassCopy.seoTitle : `${landing?.name ?? category.name} | Mẫu sản phẩm iDecal`)} description={newGroup?.description ?? (isThermal ? thermalDescription : isOffice ? officeGlassCopy.description : landing?.description ?? category.description)} canonicalURL={isThermal?thermalCanonical:undefined} image={isThermal?thermalCategory.image:isAdvertising?advertisingLanding.image:undefined} structuredData={isThermal?thermalStructuredData:isAdvertising?advertisingStructuredData:undefined}>
+{newGroup ? <><header class="container pt-12 md:pt-20"><h1>{newGroup.title}</h1><p class="max-w-3xl">{newGroup.description}</p></header><ProductTopicLinks slug={newGroup.slug} heading={false} /></> : <>
+  {isAdvertising ? <AdvertisingLanding/> : isThermal ? <ThermalServiceLanding /> : isOffice ? <OfficeGlassLanding /> : landing ? <ProductLanding landing={landing} /> : <>
   <PageBanner title={category.headline} eyebrow={category.name} image={bannerImage} imageAlt={category.image.startsWith('/') ? category.name : 'Cắt chữ Decal theo thiết kế'}>
     <p slot="description">{category.description}</p>
     <Fragment slot="actions"><a href="#mau-san-pham" class="btn-primary-solid">Xem {items.length} mẫu trong catalogue</a><a href="https://zalo.me/0866077040" class="btn-idecal-bold">Nhận tư vấn qua Zalo</a></Fragment>
@@ -35,5 +39,7 @@ const bannerImage = category.image.startsWith('/') ? category.image : '/images/B
   </PageBanner>
   <ProductBrands group={category.slug === 'film-noi-that' ? 'film-dan-noi-that' : category.slug === 'phim-cach-nhiet' ? 'phim-cach-nhiet-nha-kinh' : category.slug} />
   <ProductCatalog items={items} category={category} />
+</>}
+  {Astro.params.slug && <ProductTopicLinks slug={Astro.params.slug} />}
 </>}
 </Layout>

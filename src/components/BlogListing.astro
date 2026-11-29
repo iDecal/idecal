@@ -1,4 +1,6 @@
 ---
+import { blogCategoryPath } from '../data/navigation-paths';
+import pricing from '../data/service-pricing.json';
 import type { CollectionEntry } from 'astro:content';
 import BlogPostCard from './BlogPostCard.astro';
 import { blogCategories, sortBlogPosts } from '../data/blog-categories';
@@ -24,8 +26,19 @@ const photo = heroPhotos[Math.floor(Math.random() * heroPhotos.length)];
   </section>
   <section class="container blog-list-section" aria-label="Danh sách bài viết">
     <nav class="blog-category-nav" aria-label="Chuyên mục Blog">
-      <div class="blog-category-grid"><a href="/blog" aria-current={!categorySlug?'page':undefined}>Tất cả bài viết</a>{blogCategories.map(category=><a href={`/blog/chuyen-muc/${category.slug}`} aria-current={categorySlug===category.slug?'page':undefined}>{category.name}</a>)}</div>
+      <div class="blog-category-grid"><a href="/blog" aria-current={!categorySlug?'page':undefined}>Tất cả bài viết</a>{blogCategories.map(category=><a href={blogCategoryPath(category.slug)} aria-current={categorySlug===category.slug?'page':undefined}>{category.name}</a>)}</div>
     </nav>
+    {categorySlug === 'bao-gia' && (
+      <section class="my-8" aria-labelledby="blog-pricing-heading">
+        <h2 id="blog-pricing-heading">Bảng giá tham khảo theo m²</h2>
+        <p>{pricing.intro}</p>
+        <ul class="space-y-2">
+          {pricing.groups.filter(group => group.columns[1] === 'Giá / m²').map(group => (
+            <li><a class="font-semibold underline" href={`/bang-gia/#gia-${group.id}`}>{group.title} →</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
     <div class="blog-section-title"><h2>{categorySlug==='so-sanh-vat-lieu'?'Tìm hiểu từng loại vật liệu Decal':categorySlug?'Bài viết trong chuyên mục':'Bài viết mới từ iDecal'}</h2><span>{entries.length} bài viết</span></div>
     <div id="blog-grid" class="blog-post-grid">{entries.map((post,index)=><BlogPostCard post={post} priority={index===0} />)}</div>
     {entries.length===0&&<p class="blog-empty">Chuyên mục đang được cập nhật. Bạn có thể xem các bài viết khác trong Blog iDecal.</p>}

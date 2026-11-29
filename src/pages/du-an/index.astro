@@ -59,7 +59,7 @@ const cover = projects[0];
     if (count) count.textContent = category === 'Tất cả' ? `${visible} công trình` : `${visible} / ${cards.length} công trình`;
   };
   const initialGroup = new URLSearchParams(location.search).get('nhom');
-  const initialCategory = projectMenuCategories.find(item => item.slug === initialGroup)?.category;
+  const initialCategory = projectMenuCategories.find(item => item.slug === initialGroup || item.legacySlug === initialGroup)?.category;
   if (initialCategory) selectCategory(initialCategory);
   const clearMenuCategory = () => {
     const url = new URL(location.href);

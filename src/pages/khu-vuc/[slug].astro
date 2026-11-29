@@ -14,7 +14,7 @@ import Layout from '../../layouts/Layout.astro';
 import { regions, regionalServices, type Region } from '../../data/regions';
 
 export function getStaticPaths() {
-  return regions.map(region => ({ params: { slug: region.slug }, props: { region } }));
+  return regions.flatMap(region => (region.slug === 'tp-hcm' ? ['tp-hcm', 'tp-ho-chi-minh'] : [region.slug]).map(slug => ({ params: { slug }, props: { region } })));
 }
 
 interface Props { region: Region }

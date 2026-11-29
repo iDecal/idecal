@@ -33,7 +33,7 @@
     {
       "source": "/dich-vu-thi-cong-decal-dan-kinh-quan-2-gia-re/",
       "oldDestination": "https://idecal.vn/vi-tri/decal-dan-kinh-quan-2/",
-      "destination": "/khu-vuc/tp-hcm/",
+      "destination": "/khu-vuc/tp-ho-chi-minh/",
       "code": 301
     },
     {
@@ -75,13 +75,13 @@
     {
       "source": "/vi-tri/decal-dan-kinh-quan-12-2/amp/",
       "oldDestination": "https://idecal.vn/vi-tri/decal-dan-kinh-quan-12/amp/",
-      "destination": "/khu-vuc/tp-hcm/",
+      "destination": "/khu-vuc/tp-ho-chi-minh/",
       "code": 301
     },
     {
       "source": "/vi-tri/decal-dan-kinh-quan-12-2/",
       "oldDestination": "https://idecal.vn/vi-tri/decal-dan-kinh-quan-12/",
-      "destination": "/khu-vuc/tp-hcm/",
+      "destination": "/khu-vuc/tp-ho-chi-minh/",
       "code": 301
     },
     {
@@ -234,18 +234,18 @@
     "/cach-thao-decal-dan-kinh-nhanh-sach-khong-de-lai-keo-dinh/": "/blog/cach-thao-decal-dan-kinh-nhanh-sach/",
     "/locations/dia-chi-thi-cong-decal-kinh-tp-thu-duc/amp": "/khu-vuc/tp-hcm/thanh-pho-thu-duc/",
     "/locations/dia-chi-thi-cong-decal-kinh-tp-thu-duc/amp/": "/khu-vuc/tp-hcm/thanh-pho-thu-duc/",
-    "/locations/ho-chi-minh/amp": "/khu-vuc/tp-hcm/",
-    "/locations/ho-chi-minh/amp/": "/khu-vuc/tp-hcm/",
+    "/locations/ho-chi-minh/amp": "/khu-vuc/tp-ho-chi-minh/",
+    "/locations/ho-chi-minh/amp/": "/khu-vuc/tp-ho-chi-minh/",
     "/locations/dia-chi-thi-cong-decal-kinh-tp-thu-duc": "/khu-vuc/tp-hcm/thanh-pho-thu-duc/",
     "/locations/dia-chi-thi-cong-decal-kinh-tp-thu-duc/": "/khu-vuc/tp-hcm/thanh-pho-thu-duc/",
-    "/locations/ho-chi-minh": "/khu-vuc/tp-hcm/",
-    "/locations/ho-chi-minh/": "/khu-vuc/tp-hcm/",
-    "/vi-tri/decal-dan-kinh-quan-12-2/amp": "/khu-vuc/tp-hcm/",
-    "/vi-tri/decal-dan-kinh-quan-12-2/amp/": "/khu-vuc/tp-hcm/",
+    "/locations/ho-chi-minh": "/khu-vuc/tp-ho-chi-minh/",
+    "/locations/ho-chi-minh/": "/khu-vuc/tp-ho-chi-minh/",
+    "/vi-tri/decal-dan-kinh-quan-12-2/amp": "/khu-vuc/tp-ho-chi-minh/",
+    "/vi-tri/decal-dan-kinh-quan-12-2/amp/": "/khu-vuc/tp-ho-chi-minh/",
     "/vi-tri/decal-dan-kinh-quan-12/amp": "/vi-tri/decal-dan-kinh-quan-12/",
     "/vi-tri/decal-dan-kinh-quan-12/amp/": "/vi-tri/decal-dan-kinh-quan-12/",
-    "/vi-tri/decal-dan-kinh-quan-12-2": "/khu-vuc/tp-hcm/",
-    "/vi-tri/decal-dan-kinh-quan-12-2/": "/khu-vuc/tp-hcm/",
+    "/vi-tri/decal-dan-kinh-quan-12-2": "/khu-vuc/tp-ho-chi-minh/",
+    "/vi-tri/decal-dan-kinh-quan-12-2/": "/khu-vuc/tp-ho-chi-minh/",
     "/thi-cong-decal-mo-dan-kinh-binh-duong": "/khu-vuc/binh-duong/",
     "/thi-cong-decal-mo-dan-kinh-binh-duong/": "/khu-vuc/binh-duong/",
     "/dich-vu-decal-dan-kinh-binh-duong": "/khu-vuc/binh-duong/",

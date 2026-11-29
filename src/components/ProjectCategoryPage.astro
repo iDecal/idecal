@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from './ProjectCard.astro';
+import { projectMenuCategories } from '../data/project-types';
+import { getCollection } from 'astro:content';
+import '../styles/projects.css';
+
+interface Props { group: (typeof projectMenuCategories)[number] }
+const { group } = Astro.props;
+const projects = (await getCollection('projects'))
+  .filter(project => project.data.category === group.category)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+const description = `Xem các công trình iDecal đã thực hiện cho nhóm ${group.category.toLocaleLowerCase('vi')}, gồm ảnh thực tế và thông tin vật liệu.`;
+---
+<Layout title={group.name} description={description}>
+  <section class="container projects-list">
+    <a href="/du-an/">← Tất cả công trình</a>
+    <h1 class="mt-5">{group.name}</h1>
+    <p>{description}</p>
+    {projects.length ? <div class="projects-grid">
+      {projects.map(project => <ProjectCard project={project} headingLevel="h2" />)}
+    </div> : <p>iDecal đang cập nhật hình ảnh cho nhóm công trình này.</p>}
+  </section>
+</Layout>

@@ -1,11 +1,10 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import BlogListing from '../../../components/BlogListing.astro';
-import { blogCategories, postCategory } from '../../../data/blog-categories';
-import { getCollection } from 'astro:content';
-export function getStaticPaths() { return blogCategories.map(category=>({params:{slug:category.slug},props:{category}})); }
-const {category}=Astro.props;
-const heading=category.slug==='so-sanh-vat-lieu'?'Vật liệu Decal: đặc điểm, ứng dụng & cách chọn':category.name;
-const posts=(await getCollection('blog')).filter(post=>postCategory(post).slug===category.slug);
+import BlogCategoryPage from '../../../components/BlogCategoryPage.astro';
+import { blogCategories } from '../../../data/blog-categories';
+
+export function getStaticPaths() {
+  return blogCategories.map(category => ({ params: { slug: category.slug }, props: { category } }));
+}
+const { category } = Astro.props;
 ---
-<Layout title={`${heading} | Blog iDecal`} description={category.description}><BlogListing posts={posts} title={heading} description={category.description} categorySlug={category.slug} /></Layout>
+<BlogCategoryPage category={category} />

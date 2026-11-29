@@ -6,7 +6,7 @@ import faqs from '../src/data/thermal-landing-faq.json' with {type:'json'};
 
 const primary='/phim-cach-nhiet-nha-kinh/';
 const canonical='https://idecal.vn'+primary;
-const aliases=['/phim-cach-nhiet/','/dich-vu/phim-cach-nhiet/'];
+const aliases=['/dich-vu/phim-cach-nhiet/'];
 const attr=(node,key)=>node.attrs?.find(item=>item.name===key)?.value;
 const all=node=>[node,...(node.childNodes??[]).flatMap(all)];
 const text=node=>['script','style','svg'].includes(node.tagName)?'':node.nodeName==='#text'?node.value:(node.childNodes??[]).map(text).join(' ');

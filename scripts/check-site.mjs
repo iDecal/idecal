@@ -34,8 +34,8 @@ const blogCategorySamples = [
   ['tin-khuyen-mai','cach-cap-nhat-thong-tin-khuyen-mai-idecal'],
 ];
 for (const [category,sample] of blogCategorySamples) {
-  const html = await readFile(path.join(root, 'blog/chuyen-muc', category, 'index.html'), 'utf8');
-  assert.ok(blogIndex.includes(`href="/blog/chuyen-muc/${category}"`), `Blog index must link to ${category}`);
+  const html = await readFile(path.join(root, 'blog', category, 'index.html'), 'utf8');
+  assert.ok(blogIndex.includes(`href="/blog/${category}/"`), `Blog index must link to ${category}`);
   assert.ok(html.includes(`href="/blog/${sample}"`), `Category ${category} must include its sample article`);
 }
 const home = await readFile(path.join(root, 'index.html'), 'utf8');
@@ -57,13 +57,13 @@ assert.ok(!home.includes('id="wpadminbar"'), 'WordPress administration must not 
 assert.ok(!home.includes('google_gtagjs-js'), 'Saved administration/tracking scripts must not be imported');
 
 
-const regionSlugs = ['tp-hcm', 'vung-tau', 'dong-nai', 'nha-trang', 'quy-nhon', 'binh-duong', 'da-nang', 'ha-noi'];
+const regionSlugs = ['tp-ho-chi-minh', 'vung-tau', 'dong-nai', 'nha-trang', 'quy-nhon', 'binh-duong', 'da-nang', 'ha-noi'];
 const regionIndex = await readFile(path.join(root, 'khu-vuc/index.html'), 'utf8');
 const regionDescriptions = new Set();
 for (const slug of regionSlugs) {
   const file = path.join(root, 'khu-vuc', slug, 'index.html');
   assert.ok(await exists(file), `Missing regional page: ${slug}`);
-  assert.ok(regionIndex.includes(`href="/khu-vuc/${slug}"`), `Region index must link to ${slug}`);
+  assert.ok(regionIndex.includes(`href="/khu-vuc/${slug}/"`), `Region index must link to ${slug}`);
   const html = await readFile(file, 'utf8');
   const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
   assert.ok(description, `${slug} must have a description`);
@@ -83,7 +83,7 @@ for (const category of catalogueCategories) {
   const html = await readFile(categoryPage, 'utf8');
   const expected = catalogueProducts.filter(product => product.category === category.slug).length;
   if (category.slug === 'phim-cach-nhiet') {
-    assert.ok(html.includes('data-thermal-service'), 'Thermal category must render the consolidated service');
+    assert.ok(html.includes('href="/phim-cach-nhiet/nha-kinh/"'), 'Thermal category must link to its new residential subcategory');
   } else if (!['decal-mo-dan-kinh', 'decal-pvc', 'phim-bao-ve'].includes(category.slug)) assert.equal((html.match(/class="catalogue-card\b/g) ?? []).length, expected, `Legacy category count mismatch: ${category.slug}`);
 }
 // New navigation groups may overlap by application while preserving original product URLs.
@@ -119,7 +119,7 @@ for (const slug of new Set([...catalogueCategories.map(category => category.slug
     assert.ok(legacyRedirects.split('\n').includes(`/danh-muc-san-pham/${slug}${suffix} /${destination}/ 301`), `Missing material URL redirect: ${slug}${suffix}`);
   }
   const html = await readFile(path.join(root, slug, 'index.html'), 'utf8');
-  const canonicalSlug=slug==='phim-cach-nhiet'?'phim-cach-nhiet-nha-kinh':slug;
+  const canonicalSlug=slug;
   assert.ok(html.includes(`rel="canonical" href="https://idecal.vn/${canonicalSlug}/"`), `Wrong material canonical: ${slug}`);
 }
 assert.ok(!(await readFile(path.join(root, 'sitemap.xml'), 'utf8')).includes('/danh-muc-san-pham/'), 'Sitemap must use flat material URLs');
@@ -132,9 +132,9 @@ for (const color of pvcPalette.colors) {
   assert.match(color.hex, /^#[0-9a-f]{6}$/i, `Invalid swatch color: ${color.name}`);
 }
 const serviceIndex = await readFile(path.join(root, 'dich-vu/index.html'), 'utf8');
-for (const slug of ['thiet-ke','in-decal','cat-decal','thi-cong-decal']) {
+for (const slug of ['thiet-ke-decal','in-an-gia-cong-decal','cat-decal-theo-yeu-cau','thi-cong-dan-kinh-tron-goi']) {
   assert.ok(await exists(path.join(root, 'dich-vu', slug, 'index.html')), `Missing service offering ${slug}`);
-  assert.ok(serviceIndex.includes(`href="/dich-vu/${slug}"`), `Service index must link to ${slug}`);
+  assert.ok(serviceIndex.includes(`href="/dich-vu/${slug}/"`), `Service index must link to ${slug}`);
 }
 for (const product of catalogueProducts) {
   assert.ok(catalogueCategories.some(category => category.slug === product.category), `Unknown category for ${product.slug}`);
@@ -161,10 +161,14 @@ for (const file of files) {
   check(/<title>[^<]+<\/title>/.test(html), 'missing title');
   check((html.match(/<h1\b/g) ?? []).length === 1, 'expected exactly one h1');
   check((html.match(/<main\b/g) ?? []).length === 1, 'expected exactly one main landmark');
-  check(/rel="canonical" href="https:\/\/idecal\.vn\//.test(html), 'invalid canonical URL');
+  const isPrivateEditor = route === '/admin/xay-dung-trang/' && html.includes('content="noindex, nofollow"');
+  if (!isPrivateEditor) check(/rel="canonical" href="https:\/\/idecal\.vn\//.test(html), 'invalid canonical URL');
   for (const match of html.matchAll(/<(?:a|img|script|link|button)\b[^>]*>/g)) {
     const tag = match[0];
-    if (tag.startsWith('<img')) check(/\balt="[^"]+"/.test(tag), 'image missing alt text');
+    if (tag.startsWith('<img')) {
+      const decorativeGuideThumbnail = tag.includes('guide-thumbnail') && tag.includes('alt=""');
+      check(decorativeGuideThumbnail || /\balt="[^"]+"/.test(tag), 'image missing alt text');
+    }
     for (const attribute of tag.matchAll(/\b(?:href|src|data-src)="([^"]*)"/g)) {
       const value = attribute[1].replaceAll('&amp;', '&');
       check(!value.includes('undefined'), `undefined reference: ${value}`);

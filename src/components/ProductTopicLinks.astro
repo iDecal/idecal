@@ -1,0 +1,12 @@
+---
+import { productMenu, productTopicPath } from '../data/product-navigation';
+interface Props { slug: string; heading?: boolean }
+const { slug, heading = true } = Astro.props;
+const group = productMenu.find(item => item.slug === slug);
+---
+{group && <section class="container py-10" aria-label={group.title}>
+  {heading && <h2>Danh mục {group.title.toLocaleLowerCase('vi')}</h2>}
+  <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {group.items.map(item => <li><a class="block border-b border-border py-3 font-semibold" href={productTopicPath(slug, item.slug)}>{item.name} →</a></li>)}
+  </ul>
+</section>}

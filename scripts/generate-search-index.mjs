@@ -24,7 +24,8 @@ for(const location of locations){
  const description=attr(nodes.find(node=>node.tagName==='meta'&&attr(node,'name')==='description'),'content')??'';
  const schemas=nodes.filter(node=>node.tagName==='script'&&attr(node,'type')==='application/ld+json').flatMap(node=>{const value=JSON.parse((node.childNodes??[]).map(child=>child.value??'').join(''));return value['@graph']??[value];});
  const isProduct=pathname.startsWith('/san-pham/')&&pathname!=='/san-pham/';
- const category=isProduct?'Sản phẩm':pathname.startsWith('/blog/')&& !pathname.startsWith('/blog/chuyen-muc/')?'Bài viết':pathname.startsWith('/du-an/')&&pathname!=='/du-an/'?'Công trình':pathname.startsWith('/dich-vu/')||schemas.some(schema=>schema['@type']==='Service')?'Dịch vụ':'Nội dung';
+ const isBlogArticle=schemas.some(schema=>schema['@type']==='BlogPosting');
+ const category=isProduct?'Sản phẩm':isBlogArticle?'Bài viết':pathname.startsWith('/du-an/')&&pathname!=='/du-an/'?'Công trình':pathname.startsWith('/dich-vu/')||schemas.some(schema=>schema['@type']==='Service')?'Dịch vụ':'Nội dung';
  const product=isProduct?products.find(item=>pathname==='/san-pham/'+item.slug+'/'):undefined;
  const keywords=[product?.code,product?.brand,...schemas.flatMap(schema=>Array.isArray(schema.serviceType)?schema.serviceType:[schema.serviceType])].filter(value=>typeof value==='string'&&value.trim());
  entries.push({url:url.pathname,title:clean(text(heading)),description:clean(description),category,keywords:[...new Set(keywords)],searchText:clean(text(main)).slice(0,1800)});
