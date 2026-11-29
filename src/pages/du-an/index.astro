@@ -13,32 +13,31 @@ const cover = projects[0];
 <Layout title="Công trình thực tế | Thi công decal iDecal" description="Xem hình ảnh thực tế các công trình Decal văn phòng, showroom và quảng cáo do iDecal thực hiện. Tham khảo hạng mục, vật liệu và chất lượng hoàn thiện.">
   <div class="projects-page">
     <section class="projects-intro" aria-labelledby="projects-title">
-      <div class="container projects-intro-layout">
-        <div class="projects-intro-copy">
-          <h1 id="projects-title">Công trình<br /> thực tế</h1>
-          <div>
-          <p>Xem cách iDecal sử dụng Decal và film tại văn phòng, showroom và cửa hàng.</p>
-          <a class="btn-primary-solid" href="#cong-trinh">Xem danh sách công trình <span aria-hidden="true">↓</span></a>
-          </div>
+      <div class="container projects-hero-grid">
+        <div class="projects-hero-copy">
+          <h1 id="projects-title" class="brand-heading">Công trình thực tế</h1>
+          <p>Khám phá các công trình decal iDecal đã thực hiện cho văn phòng, showroom và các không gian khác.</p>
+          <a class="btn-primary-solid" href="#cong-trinh">Xem công trình <span aria-hidden="true">↓</span></a>
         </div>
         {cover && (
-          <a class="projects-featured" href={`/du-an/${cover.id}/`}>
-            <img src={cover.data.image} alt="" fetchpriority="high" />
-            <span class="projects-featured-caption">
+          <a class="projects-hero-image" href={`/du-an/${cover.id}`} aria-labelledby="project-cover-title">
+            <img src={cover.data.image} alt={cover.data.title} width="1000" height="800" fetchpriority="high" />
+            <div class="projects-image-caption">
               <span>{cover.data.category}</span>
-              <strong>{cover.data.title} <span aria-hidden="true">→</span></strong>
-            </span>
+              <strong id="project-cover-title">{cover.data.title}</strong>
+              <span aria-hidden="true">→</span>
+            </div>
           </a>
         )}
       </div>
     </section>
-    <section id="cong-trinh" class="container projects-list" aria-label="Danh sách công trình">
-      <h2 class="projects-list-heading">Danh mục công trình</h2>
+    <section id="cong-trinh" class="container projects-list" aria-labelledby="projects-list-title">
+      <h2 id="projects-list-title">Danh sách công trình</h2>
       <div class="projects-toolbar">{categories.length > 1 && <div class="projects-filters" role="group" aria-label="Lọc theo loại công trình" hidden>{categories.map(category => <button type="button" class="project-filter" data-category={category} aria-pressed={category === 'Tất cả'}>{category}<span class="project-filter-count" aria-hidden="true">{category==='Tất cả'?projects.length:categoryCounts[category]}</span></button>)}</div>}<p id="project-count" role="status" aria-live="polite" aria-atomic="true">{projects.length} công trình</p></div>
       <div id="project-grid" class="projects-grid">{projects.map(project => <ProjectCard project={project} headingLevel="h3" />)}</div>
       <div id="project-empty" class="projects-empty" hidden><h3>Chưa có công trình được cập nhật cho nhóm này</h3><p>Bạn có thể xem các công trình khác hoặc liên hệ iDecal để trao đổi về không gian của mình.</p><button id="project-reset" type="button" class="btn-idecal-bold">Xem tất cả công trình <span aria-hidden="true">→</span></button></div>
     </section>
-    <section class="projects-contact"><div class="container projects-contact-grid"><div><h2>Tư vấn cho công trình của bạn</h2><p>Gửi hình ảnh không gian hoặc công trình tham khảo. iDecal sẽ trao đổi về mẫu, vật liệu và phương án thực hiện phù hợp.</p></div><div class="projects-contact-actions"><a href="/lien-he-idecal?dich-vu=thi-cong-decal" class="btn-primary-solid">Trao đổi về công trình <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14" /></svg></span></a><a href="https://zalo.me/0866077040" class="btn-idecal-bold">Tư vấn qua Zalo</a></div></div></section>
+    <section class="projects-contact"><div class="container projects-contact-grid"><div><p class="projects-kicker">Ý tưởng cho không gian của bạn</p><h2>Bắt đầu từ một mẫu bạn thích</h2><p>Gửi hình ảnh không gian hoặc công trình tham khảo. iDecal sẽ trao đổi về mẫu, vật liệu và phương án thực hiện phù hợp.</p></div><div class="projects-contact-actions"><a href="/lien-he-idecal?dich-vu=thi-cong-decal" class="btn-primary-solid">Trao đổi về công trình <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14" /></svg></span></a><a href="https://zalo.me/0866077040" class="btn-idecal-bold">Tư vấn qua Zalo</a></div></div></section>
   </div>
 </Layout>
 <script>
