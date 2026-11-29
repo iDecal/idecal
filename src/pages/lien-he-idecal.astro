@@ -15,16 +15,27 @@ const channels=[
 <Layout title="Liên hệ & đặt hàng | iDecal" description="Đặt mua Decal, film hoặc yêu cầu thiết kế, in, cắt và thi công. Soạn yêu cầu để gửi iDecal qua Zalo. Hotline 0866.077.040, email hi@idecal.vn.">
   <div class="contact-page">
     <section class="contact-hero" data-feature-hero><div class="container contact-order-layout" data-hero-layout>
-      <header class="contact-intro"><p data-heading-label>Liên hệ & đặt hàng</p><h1>Đặt hàng & nhận<br />báo giá từ iDecal</h1><p class="contact-lead">Bạn muốn mua Decal, film hay đặt thi công? Chia sẻ mẫu, kích thước và nhu cầu để iDecal tư vấn phương án phù hợp.</p><div class="contact-intro-actions"><a href="#yeu-cau" class="contact-order-jump">Điền thông tin đặt hàng <span aria-hidden="true">↓</span></a><a href="/san-pham">Xem mẫu sản phẩm <span aria-hidden="true">→</span></a></div></header>
+      <header class="contact-intro"><p data-heading-label>Liên hệ & đặt hàng</p><h1>Đặt hàng & nhận báo giá từ iDecal</h1><p class="contact-lead">Bạn muốn mua Decal, film hay đặt thi công? Chia sẻ mẫu, kích thước và nhu cầu để iDecal tư vấn phương án phù hợp.</p><div class="contact-intro-actions"><a href="#yeu-cau" class="contact-order-jump">Điền thông tin đặt hàng <span aria-hidden="true">↓</span></a><a href="/san-pham">Xem mẫu sản phẩm <span aria-hidden="true">→</span></a></div></header>
       <figure class="contact-visual" data-hero-media><img src="/images/Banner/dich-vu-thiet-ke-decal.webp" alt="Trao đổi mẫu màu và bố cục thiết kế" width="960" height="640" fetchpriority="high" /><figcaption>Từ chọn mẫu đến phương án hoàn thiện</figcaption></figure>
     </div></section>
     <section class="contact-form-section"><div class="container contact-order-layout">
       <div id="yeu-cau" class="contact-order-main"><ContactRequestForm /></div>
       <div class="contact-order-support">
-        <section class="contact-channels" aria-label="Liên hệ nhanh">{channels.map(channel=><a href={channel.href}><span class="contact-channel-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d={channel.path}/></svg></span><span><strong>{channel.title}</strong><span>{channel.value}</span></span><span class="contact-channel-arrow" aria-hidden="true">→</span></a>)}</section>
+        <section class="contact-channels" aria-labelledby="contact-channels-title">
+          <h2 id="contact-channels-title">Liên hệ nhanh</h2>
+          {channels.map(channel => (
+            <a href={channel.href}>
+              <span class="contact-channel-icon">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d={channel.path}/></svg>
+              </span>
+              <span class="contact-channel-copy"><strong>{channel.title}</strong><span>{channel.value}</span></span>
+              <span class="contact-channel-arrow" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </section>
         <div class="contact-locations-surface"><ContactLocations /></div>
         <section class="contact-help" aria-label="Thông tin trước khi đặt hàng">
-            <details class="contact-info-detail"><summary><span>Chuẩn bị gì để tư vấn nhanh?</span><span class="contact-info-toggle" aria-hidden="true">+</span></summary><div class="contact-info-body"><p>Ảnh vị trí dán, kích thước dự kiến và mẫu bạn thích. Có logo hoặc file thiết kế? Gửi thêm qua Zalo khi trao đổi.</p><a href="/dich-vu#bang-gia-dich-vu">Tham khảo bảng giá →</a></div></details>
+            <details class="contact-info-detail"><summary><span>Chuẩn bị gì để tư vấn nhanh?</span><span class="contact-info-toggle" aria-hidden="true">+</span></summary><div class="contact-info-body"><p>Ảnh vị trí dán, kích thước dự kiến và mẫu bạn thích. Có logo hoặc file thiết kế? Gửi thêm qua Zalo khi trao đổi.</p><a href="/bang-gia/">Tham khảo bảng giá →</a></div></details>
             <details class="contact-info-detail"><summary><span>Thời gian làm việc</span><span class="contact-info-toggle" aria-hidden="true">+</span></summary><div class="contact-info-body"><p><strong>Thứ Hai – Thứ Bảy</strong><br />08:00 – 18:00</p><p>Chủ Nhật & ngày lễ: khảo sát, thi công theo lịch hẹn trước.</p></div></details>
             <details class="contact-info-detail contact-area-list"><summary><span>Khu vực tư vấn & thi công</span><span class="contact-info-toggle" aria-hidden="true">+</span></summary><nav class="contact-info-body" aria-label="Khu vực phục vụ">{regions.map(region=><a href={`/khu-vuc/${region.slug}`}>{region.name}<span aria-hidden="true">→</span></a>)}</nav></details>
         </section>
