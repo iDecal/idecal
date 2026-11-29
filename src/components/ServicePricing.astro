@@ -119,16 +119,35 @@ const factorIcons: Record<string, string> = {
 .service-price-factors strong { font-size: 14px; color: #173a61; font-weight: 600; }
 .service-price-factors p { margin: 5px 0 0; font-size: 14px; color: #52657c; }
 .service-pricing-section summary:focus-visible, .service-price-scroll:focus-visible { outline: 2px solid #006edc; outline-offset: -3px; }
-.pricing-factors { margin-top: clamp(36px, 6vw, 72px); }
-.pricing-factors h2 { margin: 0 0 20px; }
-.pricing-factor-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.pricing-factor-list li { display: flex; align-items: flex-start; gap: 14px; padding: clamp(16px, 2.4vw, 26px); background: #fff; border: 1px solid #dce8f4; border-radius: 12px; }
-.pricing-factor-list h3 { margin: 0 0 6px; }
+.pricing-factors {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 64px);
+  margin-top: clamp(36px, 6vw, 72px);
+  padding: clamp(20px, 4vw, 48px);
+  border: 1px solid #dce7f2;
+  border-radius: 20px;
+  background: #fff;
+}
+.pricing-factors h2 { margin: 0; max-width: 17ch; text-wrap: balance; }
+.pricing-factor-list { margin: 0; padding: 0; list-style: none; }
+.pricing-factor-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid #dce7f2;
+}
+.pricing-factor-list li:first-child { padding-top: 0; }
+.pricing-factor-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+.pricing-factor-list h3 { margin: 0 0 4px; }
 .pricing-factor-list p { margin: 0; }
-.pricing-factor-icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 10px; background: #e6f2ff; color: #0066c8; }
-.pricing-factor-icon svg { width: 23px; height: 23px; }
+.pricing-factor-icon { display: grid; place-items: center; flex: 0 0 28px; height: 30px; color: var(--ui-primary); }
+.pricing-factor-icon svg { width: 24px; height: 24px; }
 @media (max-width: 767px) {
-  .pricing-factor-list { grid-template-columns: minmax(0, 1fr); }
+  .pricing-factors { grid-template-columns: minmax(0, 1fr); }
+  .pricing-factors h2 { max-width: none; }
 }
 .pricing-illustrated { background: #f7faff; }
 .pricing-illustrated .service-pricing-groups { gap: clamp(18px, 3vw, 34px); }
