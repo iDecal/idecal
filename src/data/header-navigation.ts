@@ -10,9 +10,12 @@ export const contactHref = '/lien-he-idecal/';
 
 export const navLinks: MenuLink[] = [
   { id: 'products', name: 'Sản phẩm', href: '/san-pham/', groups: [
-    { title: 'Phim cách nhiệt', href: thermalPath, items: [
+    { title: 'Film cách nhiệt nhà kính', href: thermalPath, items: [
       { name: 'Phim cách nhiệt 3M chính hãng', href: '/thuong-hieu/3m/' },
       { name: 'Phim cách nhiệt LLumar', href: '/thuong-hieu/llumar/' },
+      { name: 'Phim cách nhiệt IceTouch (Korea)', href: '/thuong-hieu/icetouch/' },
+      { name: 'Phim cách nhiệt Rainier (USA)', href: '/thuong-hieu/rainier/' },
+      { name: 'Phim cách nhiệt Window film (Trung Quốc)', href: `${thermalPath}#san-pham` },
       { name: 'Phim Nano Ceramic siêu cách nhiệt', href: '/blog/5-lua-chon-phim-cach-nhiet-tai-tphcm-gia-tham-khao/' },
       { name: 'Phim phản quang chống nắng', href: '/san-pham/phim-cach-nhiet-mau-bac-phan-guong/' },
     ] },
