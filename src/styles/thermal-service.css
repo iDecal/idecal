@@ -898,30 +898,14 @@ main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
 
 .thermal-film-landing .film-process .step {
   padding: 16px;
-  background: #f0f7ff;
-  border-color: #cfe3fa;
-}
-
-.thermal-film-landing .film-process .step:nth-child(even) {
-  background: #eef8f6;
-  border-color: #cce6df;
+  background: #f5f7fa;
 }
 
 .thermal-film-landing .film-process .step-num {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
   margin: 0 0 8px;
-  border-radius: 50%;
-  background: #17578e;
-  color: #fff;
-  font-size: 20px;
+  color: var(--ink);
+  font-size: clamp(32px, 3vw, 42px);
   line-height: 1;
-}
-
-.thermal-film-landing .film-process .step:nth-child(even) .step-num {
-  background: #1a6256;
 }
 
 .thermal-film-landing .film-process .step h3 {
