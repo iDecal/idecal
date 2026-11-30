@@ -56,9 +56,9 @@
   padding: clamp(12px, 1.6vw, 20px);
   position: absolute;
   inset: auto 0 0;
-  background: rgb(0 0 0 / 62%);
-  color: #fff;
-  --heading-surface-ink: #fff;
+  background: rgb(255 255 255 / 82%);
+  --heading-surface-ink: #082680;
+  color: var(--heading-surface-ink);
 }
 
 .project-caption-location {
@@ -66,7 +66,7 @@
   align-items: center;
   gap: 6px;
   margin-bottom: 6px;
-  color: #fff;
+  color: inherit;
   font-size: 13px;
 }
 .project-caption-location svg { flex: 0 0 16px; color: currentColor; }
@@ -84,7 +84,7 @@
   -webkit-line-clamp: 3;
   margin: 6px 0 0;
   font-size: 15px;
-  color: #fff;
+  color: inherit;
 }
 
 @media (min-width: 1024px) {
