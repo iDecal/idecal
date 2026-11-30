@@ -1,44 +1,257 @@
 ---
-import ServiceFaqToggle from './ServiceFaqToggle.astro';
+import { getEntry } from 'astro:content';
 import AdvertisingIcon from './AdvertisingIcon.astro';
 import BannerBenefits from './BannerBenefits.astro';
-import SignageServiceCard from './SignageServiceCard.astro';
 import ElevatorServiceCard from './ElevatorServiceCard.astro';
-import ProductCatalog from './ProductCatalog.astro';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
-import {getEntry} from 'astro:content';
+import ProductCatalog from './ProductCatalog.astro';
+import ServiceFaqToggle from './ServiceFaqToggle.astro';
+import SignageServiceCard from './SignageServiceCard.astro';
+import {
+  advertisingFaqs,
+  advertisingHero,
+  advertisingLanding as landing,
+  advertisingMaterials,
+  advertisingPhotos,
+  advertisingProducts,
+  advertisingQuote as quote,
+  advertisingQuoteItems,
+  advertisingServices,
+  advertisingSteps,
+} from '../data/advertising-landing';
+import { contactLocations } from '../data/contact-locations';
 import signageGallery from '../data/signage-gallery.json';
-import {advertisingLanding as landing,advertisingProducts,advertisingServices,advertisingPhotos,advertisingSteps,advertisingFaqs,advertisingQuote as quote} from '../data/advertising-landing';
 import '../styles/advertising-landing.css';
-const checklist=['Ảnh và kích thước từng vị trí','Nội dung, logo hoặc file thiết kế','Số lượng và thời gian cần sử dụng','Địa điểm, điều kiện và khung giờ thi công'];
-const signageProject=await getEntry('projects',signageGallery.featuredProject.slug);
-const signageImage=signageProject?{src:signageProject.data.image,alt:signageProject.data.title,title:signageProject.data.title,width:signageGallery.featuredProject.width,height:signageGallery.featuredProject.height}:undefined;
+
+const sections = [
+  { id: 'giai-phap-quang-cao', label: 'Dịch vụ' },
+  { id: 'du-an-quang-cao', label: 'Công trình thực tế' },
+  { id: 'ung-dung-quang-cao', label: 'Ứng dụng & vật liệu' },
+  { id: 'quy-trinh-quang-cao', label: 'Quy trình' },
+  { id: 'bao-gia-quang-cao', label: 'Báo giá' },
+  { id: 'cau-hoi-quang-cao', label: 'Câu hỏi thường gặp' },
+];
+const checklist = [
+  'Ảnh bề mặt và kích thước từng vị trí dán',
+  'Logo, nội dung quảng cáo hoặc file thiết kế đang có',
+  'Số lượng, thời gian trưng bày và mốc cần hoàn thành',
+  'Địa điểm, khung giờ thi công và tình trạng lớp decal cũ',
+];
+const projectCases = [
+  {
+    id: 'thi-cong-dan-decal-bang-hieu-cong-ty-hoa-dat-thu-duc',
+    title: 'Bảng hiệu mặt tiền Hoa Đạt',
+    treatment: 'Bố cục vàng – đen theo nhận diện, decal cán bóng dán ngoài trời.',
+    alt: 'Thi công mảng decal vàng nhận diện Công ty Hoa Đạt trên mặt kính',
+    width: 2000,
+    height: 1500,
+  },
+  {
+    id: 'thi-cong-dan-decal-gian-hang-trien-lam-hong-son-llc',
+    title: 'Gian hàng Hồng Sơn LLC tại SECC',
+    treatment: 'In kỹ thuật số trên decal sữa, cán mờ và dán theo bản vẽ gian hàng.',
+    image: '/images/blog-wordpress/bbbc152cc9b88b34577e.jpg',
+    alt: 'Decal giới thiệu sản phẩm đã dán tại gian hàng Hồng Sơn LLC ở SECC',
+    width: 768,
+    height: 1024,
+  },
+  {
+    id: 'dan-decal-quang-cao-xe-tai-cho-ubc-tivi',
+    title: 'Decal quảng cáo trên xe tải UBC Tivi',
+    treatment: 'Decal Avery in kỹ thuật số, cán mờ cho hai bên hông và đuôi xe.',
+    alt: 'Hình ảnh thương hiệu UBC Tivi trên hông và đuôi xe tải',
+    width: 2000,
+    height: 1125,
+  },
+];
+const featuredProjects = await Promise.all(projectCases.map(async item => ({
+  ...item,
+  project: await getEntry('projects', item.id),
+})));
+const signageProject = await getEntry('projects', signageGallery.featuredProject.slug);
+const signageImage = signageProject && {
+  src: signageProject.data.image,
+  alt: signageProject.data.title,
+  title: signageProject.data.title,
+  width: signageGallery.featuredProject.width,
+  height: signageGallery.featuredProject.height,
+};
+const [mainLocation] = contactLocations;
 ---
 <div class="advertising-page" data-advertising-page>
-  <section class="advertising-hero" data-feature-hero data-service-hero>
+  <section class="advertising-hero" data-service-hero aria-labelledby="advertising-title">
     <div class="container advertising-hero-grid" data-hero-layout>
-      <div class="advertising-hero-copy" data-hero-copy><p data-heading-label>{landing.name}</p><h1>{landing.headline}</h1><p class="advertising-lead">{landing.description}</p><div class="advertising-hero-actions" data-hero-actions><a href="#giai-phap-quang-cao" class="btn-primary-solid">Chọn giải pháp quảng cáo <AdvertisingIcon name="arrow" /></a><a href={quote} class="advertising-secondary">Nhận tư vấn & báo giá</a></div><BannerBenefits benefits={landing.benefits.map(title=>({title}))}/></div>
-      <figure class="advertising-hero-photo" data-hero-media><img src={landing.image} alt="Decal quảng cáo trên mặt tiền showroom Toyota" width="1080" height="543" loading="eager" fetchpriority="high" decoding="async"/><figcaption>Quảng cáo trên hệ kính mặt tiền</figcaption></figure>
+      <div class="advertising-hero-copy" data-hero-copy>
+        <p data-heading-label>Dịch vụ thiết kế, in & dán decal quảng cáo</p>
+        <h1 id="advertising-title">{landing.headline}</h1>
+        <p class="advertising-lead">iDecal thiết kế, in và thi công dán decal quảng cáo cho thương hiệu và sản phẩm. Từ logo trên cửa kính đến hình ảnh trên bảng hiệu hoặc gian hàng, bạn có thể đặt từng phần việc hoặc phối hợp thực hiện trọn gói.</p>
+        <div class="advertising-hero-actions" data-hero-actions>
+          <a href={quote} class="btn-primary-solid">Tư vấn & báo giá <AdvertisingIcon name="arrow" /></a>
+          <a href="#du-an-quang-cao" class="advertising-secondary">Xem công trình thực tế</a>
+        </div>
+        <BannerBenefits benefits={[
+          { title: 'Thiết kế theo nhận diện' },
+          { title: 'Duyệt mẫu trước khi in' },
+          { title: 'Thi công theo hiện trạng' },
+        ]} />
+      </div>
+      <figure class="advertising-hero-photo" data-hero-media>
+        <img src={advertisingHero.src} alt={advertisingHero.alt} width={advertisingHero.width} height={advertisingHero.height} loading="eager" fetchpriority="high" decoding="async" />
+        <figcaption>Mặt tiền showroom Toyota</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="giai-phap-quang-cao" class="container advertising-section">
-    <header class="advertising-heading advertising-heading-row"><div><p data-heading-label>Từ ý tưởng đến vị trí trưng bày</p><h2>Chọn đúng phần việc bạn cần</h2></div><p>In theo thiết kế, cắt chữ hay làm mới bảng hiệu? Khám phá từng dịch vụ để chọn vật liệu và cách thực hiện phù hợp.</p></header>
+  <nav class="advertising-nav" aria-label="Nội dung dịch vụ decal quảng cáo">
+    <div class="container">
+      {sections.map(section => <a href={'#' + section.id}>{section.label}</a>)}
+    </div>
+  </nav>
+
+  <section id="giai-phap-quang-cao" class="container advertising-section" aria-labelledby="advertising-services-title">
+    <header class="advertising-heading advertising-heading-row">
+      <h2 id="advertising-services-title">Thiết kế, in và dán decal theo từng hạng mục</h2>
+      <p>Chọn phần việc còn thiếu hoặc gửi cả yêu cầu để thống nhất từ bản thiết kế đến vị trí dán.</p>
+    </header>
     <div class="advertising-service-grid">
-      {advertisingServices.map(item=><article class="advertising-service-card"><figure><a href={item.href} aria-label={item.title}><img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async"/></a></figure><div><p class="advertising-service-label" data-heading-label>Dịch vụ Decal quảng cáo</p><h2><a href={item.href}>{item.title}</a></h2><p>{item.description}</p><a href={item.href} class="advertising-card-link">{item.action}<AdvertisingIcon name="arrow"/></a></div></article>)}
-      <SignageServiceCard image={signageImage}/>
-      <ElevatorServiceCard/>
+      {advertisingServices.map(item => (
+        <article class="advertising-service-card">
+          <figure>
+            <img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
+          </figure>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <a href={item.href} class="advertising-card-link" data-cta-text>{item.action} <AdvertisingIcon name="arrow" /></a>
+          </div>
+        </article>
+      ))}
+      <SignageServiceCard image={signageImage} compact />
+      <ElevatorServiceCard compact />
     </div>
   </section>
 
-  <section id="ung-dung-quang-cao" class="advertising-soft"><div class="container advertising-section"><header class="advertising-heading"><p data-heading-label>Ứng dụng theo không gian</p><h2>Decal quảng cáo phù hợp ở đâu?</h2></header><div class="advertising-uses">{landing.uses.map(item=><article><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
+  <section id="du-an-quang-cao" class="advertising-soft" aria-labelledby="advertising-projects-title">
+    <div class="container advertising-section">
+      <header class="advertising-heading advertising-heading-row">
+        <h2 id="advertising-projects-title">Công trình decal quảng cáo của iDecal</h2>
+        <p>Xem ảnh tại công trình, hạng mục thi công và cách triển khai cho từng thương hiệu.</p>
+      </header>
+      <div class="advertising-project-grid">
+        {featuredProjects.map(({ project, ...item }) => project && (
+          <article class="advertising-project-card">
+            <figure>
+              <img src={item.image ?? project.data.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
+            </figure>
+            <div>
+              {project.data.location && <p class="advertising-project-location">{project.data.location}</p>}
+              <h3>{item.title}</h3>
+              <p>{item.treatment}</p>
+              <a class="advertising-card-link" data-cta-text href={'/du-an/' + project.id + '/'}>Xem hồ sơ công trình <AdvertisingIcon name="arrow" /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="advertising-project-links">
+        <a class="advertising-text-link" data-cta-text href="/du-an/toyota-showroom/">Xem công trình showroom Toyota <AdvertisingIcon name="arrow" /></a>
+        <a class="advertising-text-link" data-cta-text href="/du-an/">Xem thêm công trình iDecal <AdvertisingIcon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
 
-  <div class="advertising-catalogue"><ProductCatalog items={advertisingProducts} heading="Mẫu Decal quảng cáo & sản phẩm trưng bày"/></div>
-  <div class="container advertising-gallery"><InstallationPhotoGallery photos={advertisingPhotos} id="cong-trinh-quang-cao" heading="Hình ảnh Decal quảng cáo tại công trình" introduction="Tham khảo cách thể hiện nội dung trên kính cửa hàng và tại không gian quảng cáo. Bấm vào ảnh để xem lớn."/></div>
+  <section id="ung-dung-quang-cao" class="container advertising-section advertising-guide" aria-labelledby="advertising-materials-title">
+    <div class="advertising-applications">
+      <header class="advertising-heading">
+        <h2 id="advertising-materials-title">Chọn decal theo bề mặt và mục đích quảng cáo</h2>
+        <p>{landing.description}</p>
+      </header>
+      <ul class="advertising-uses">
+        {landing.uses.map(item => <li><h3>{item.title}</h3><p>{item.text}</p></li>)}
+        <li><h3>Tem nhãn sản phẩm</h3><p>Chốt kích thước và hình dạng theo bao bì. Gửi ảnh bề mặt, nhất là với chai cong hoặc hộp có lớp phủ, để trao đổi phương án thử độ bám.</p></li>
+      </ul>
+    </div>
+    <section class="advertising-materials" aria-labelledby="advertising-material-types-title">
+      <h3 id="advertising-material-types-title">Vật liệu nên cân nhắc</h3>
+      <dl>
+        {advertisingMaterials.map(item => (
+          <div>
+            <dt>{item.name}</dt>
+            <dd>{item.use} <strong>Khi đặt:</strong> {item.check}</dd>
+          </div>
+        ))}
+      </dl>
+      <a class="advertising-text-link" data-cta-text href="/blog/so-sanh-decal-sua-trong-va-luoi/">So sánh decal sữa, trong và lưới <AdvertisingIcon name="arrow" /></a>
+    </section>
+  </section>
 
-  <section id="quy-trinh-quang-cao" class="advertising-soft"><div class="container advertising-section advertising-process"><header class="advertising-heading"><p data-heading-label>Thống nhất trước khi sản xuất</p><h2>Từ nhu cầu đến sản phẩm hoàn thiện</h2><p>Có thể mua vật liệu hoặc trao đổi thêm về thiết kế, in, cắt và thi công. Phạm vi công việc được xác nhận trước khi thực hiện.</p><a href="/dich-vu/thiet-ke/" class="advertising-text-link">Cần hỗ trợ thiết kế?<AdvertisingIcon name="arrow"/></a></header><ol>{advertisingSteps.map((item,index)=><li><span class="advertising-step-number" aria-hidden="true">{'0'+(index+1)}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></li>)}</ol></div></section>
+  <section id="quy-trinh-quang-cao" class="advertising-soft" aria-labelledby="advertising-process-title">
+    <div class="container advertising-section advertising-process">
+      <header class="advertising-heading">
+        <h2 id="advertising-process-title">Quy trình từ duyệt thiết kế đến bàn giao</h2>
+        <p>Chốt phạm vi, mẫu và chi phí trước khi sản xuất. Với hạng mục dán tại chỗ, hai bên thống nhất điều kiện tiếp cận và lịch thực hiện.</p>
+      </header>
+      <ol>
+        {advertisingSteps.map((item, index) => (
+          <li>
+            <span class="advertising-step-number" aria-hidden="true">{index + 1}</span>
+            <div><h3>{item.title}</h3><p>{item.description}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
-  <section id="bao-gia-quang-cao" class="container advertising-section advertising-quote"><div><header class="advertising-heading"><p data-heading-label>Chuẩn bị nhanh, tư vấn đúng nhu cầu</p><h2>Báo giá theo vị trí và khối lượng thực tế</h2><p>{landing.guidance}</p></header><ul class="advertising-checklist">{checklist.map(item=><li>{item}</li>)}</ul><a href="/huong-dan-do-kinh/" class="advertising-text-link">Xem hướng dẫn đo kính</a></div><aside class="advertising-quote-card"><h3>Gửi ý tưởng của bạn cho iDecal</h3><p>Chọn phần việc cần hỗ trợ và gửi thông tin công trình để trao đổi vật liệu, cách in và phương án thi công.</p><a href={quote} class="btn-primary-solid">Nhận tư vấn & báo giá<AdvertisingIcon name="arrow"/></a><div class="advertising-contact-links"><a href="https://zalo.me/0866077040">Nhắn Zalo</a><a href="tel:0866077040">0866.077.040</a></div></aside></section>
+  <section id="bao-gia-quang-cao" class="advertising-soft" aria-labelledby="advertising-quote-title">
+    <div class="container advertising-section advertising-quote">
+      <div>
+        <header class="advertising-heading">
+          <h2 id="advertising-quote-title">Báo giá theo vật liệu và phần việc</h2>
+          <p>{landing.guidance}</p>
+        </header>
+        <dl class="advertising-quote-items">
+          {advertisingQuoteItems.map(item => <div><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
+        </dl>
+      </div>
+      <aside class="advertising-quote-card" aria-labelledby="advertising-quote-card-title">
+        <h3 id="advertising-quote-card-title">Chuẩn bị thông tin trước khi gửi yêu cầu</h3>
+        <ul>{checklist.map(item => <li>{item}</li>)}</ul>
+        <p>Biểu mẫu giúp soạn nội dung để bạn gửi qua Zalo. iDecal xác nhận phạm vi, báo giá và lịch sau khi trao đổi.</p>
+        <a href={quote} class="btn-primary-solid">Soạn yêu cầu báo giá <AdvertisingIcon name="arrow" /></a>
+        <div class="advertising-provider">
+          <p><strong>iDecal · {mainLocation.name}</strong><br />{mainLocation.address}</p>
+          <a href="/gioi-thieu-idecal/">Thông tin về iDecal</a>
+        </div>
+      </aside>
+    </div>
+  </section>
 
-  <section id="cau-hoi-quang-cao" class="advertising-faq-surface"><div class="container advertising-section advertising-faq" data-service-faq><header class="advertising-heading" data-service-faq-heading><p data-heading-label>Giải đáp trước khi đặt dịch vụ</p><h2>Câu hỏi thường gặp về Decal quảng cáo</h2><ServiceFaqToggle /><p>Tìm hiểu cách chọn vật liệu, chuẩn bị thiết kế và lên phương án thi công.</p><a data-cta-text href="/blog/so-sanh-decal-sua-trong-va-luoi/" class="advertising-text-link">Tìm hiểu vật liệu Decal quảng cáo<AdvertisingIcon name="arrow"/></a></header><div class="advertising-faq-items" data-service-faq-list>{advertisingFaqs.map(item=><details><summary><span>{item.question}</span><span class="advertising-faq-toggle" aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}</div></div></section>
+  <div class="advertising-catalogue">
+    <ProductCatalog items={advertisingProducts} heading="Mẫu decal quảng cáo & sản phẩm trưng bày" />
+  </div>
+
+  <div class="container advertising-gallery">
+    <InstallationPhotoGallery
+      photos={advertisingPhotos}
+      id="cong-trinh-quang-cao"
+      heading="Ảnh decal tại các vị trí thi công"
+      introduction="Xem cách thể hiện thông điệp trên kính, mặt tiền và không gian quảng cáo. Chọn ảnh để xem lớn."
+    />
+  </div>
+
+  <section id="cau-hoi-quang-cao" class="advertising-faq-surface" aria-labelledby="advertising-faq-title">
+    <div class="container advertising-section advertising-faq" data-service-faq>
+      <header class="advertising-heading" data-service-faq-heading>
+        <h2 id="advertising-faq-title">Câu hỏi thường gặp về decal quảng cáo</h2>
+        <ServiceFaqToggle />
+      </header>
+      <div class="advertising-faq-items" data-service-faq-list>
+        {advertisingFaqs.map(item => (
+          <details>
+            <summary><span>{item.question}</span><span class="advertising-faq-toggle" aria-hidden="true">+</span></summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
 </div>

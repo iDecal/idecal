@@ -4,7 +4,7 @@ import ProductBrands from '../components/ProductBrands.astro';
 import OfficeGlassLanding from '../components/OfficeGlassLanding.astro';
 import ThermalServiceLanding from '../components/ThermalServiceLanding.astro';
 import AdvertisingLanding from '../components/AdvertisingLanding.astro';
-import {advertisingStructuredData,advertisingLanding} from '../data/advertising-landing';
+import { advertisingCanonical, advertisingDescription, advertisingHero, advertisingSeoTitle, advertisingStructuredData } from '../data/advertising-landing';
 import {thermalCanonical,thermalSeoTitle,thermalDescription,thermalCategory,thermalStructuredData} from '../data/thermal-service';
 import officeGlassCopy from '../data/office-glass-copy.json';
 import ProductLanding from '../components/ProductLanding.astro';
@@ -28,8 +28,10 @@ const isThermal = Astro.params.slug === 'phim-cach-nhiet-nha-kinh';
 const newGroup = productMenu.find(group => group.slug === Astro.params.slug && ['phim-cach-nhiet', 'decal-dan-kinh'].includes(group.slug));
 const isAdvertising = Astro.params.slug==='decal-quang-cao';
 const bannerImage = category.image.startsWith('/') ? category.image : '/images/Banner/decal-cat-chu-trang-tri-quang-cao.jpg';
+const title = newGroup?.title ?? (isAdvertising ? advertisingSeoTitle : isThermal ? thermalSeoTitle : isOffice ? officeGlassCopy.seoTitle : `${landing?.name ?? category.name} | Mẫu sản phẩm iDecal`);
+const description = newGroup?.description ?? (isAdvertising ? advertisingDescription : isThermal ? thermalDescription : isOffice ? officeGlassCopy.description : landing?.description ?? category.description);
 ---
-<Layout title={newGroup?.title ?? (isThermal ? thermalSeoTitle : isOffice ? officeGlassCopy.seoTitle : `${landing?.name ?? category.name} | Mẫu sản phẩm iDecal`)} description={newGroup?.description ?? (isThermal ? thermalDescription : isOffice ? officeGlassCopy.description : landing?.description ?? category.description)} canonicalURL={isThermal?thermalCanonical:undefined} image={isThermal?thermalCategory.image:isAdvertising?advertisingLanding.image:undefined} structuredData={isThermal?thermalStructuredData:isAdvertising?advertisingStructuredData:undefined}>
+<Layout title={title} description={description} canonicalURL={isAdvertising ? advertisingCanonical : isThermal ? thermalCanonical : undefined} image={isAdvertising ? advertisingHero.src : isThermal ? thermalCategory.image : undefined} structuredData={isAdvertising ? advertisingStructuredData : isThermal ? thermalStructuredData : undefined}>
 {newGroup ? <><header class="container pt-12 md:pt-20"><h1>{newGroup.title}</h1><p class="max-w-3xl">{newGroup.description}</p></header><ProductTopicLinks slug={newGroup.slug} heading={false} /></> : <>
   {isAdvertising ? <AdvertisingLanding/> : isThermal ? <ThermalServiceLanding /> : isOffice ? <OfficeGlassLanding /> : landing ? <ProductLanding landing={landing} /> : <>
   <PageBanner title={category.headline} eyebrow={category.name} image={bannerImage} imageAlt={category.image.startsWith('/') ? category.name : 'Cắt chữ Decal theo thiết kế'}>

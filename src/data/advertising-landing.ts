@@ -4,12 +4,67 @@ import {getServiceCta} from './service-cta';
 
 export const advertisingLanding=productLandings.find(item=>item.slug==='decal-quang-cao')!;
 export const advertisingProducts=landingProducts(advertisingLanding);
-export const advertisingPhotos=getInstallationPhotos(uploadedServicePhotos['decal-quang-cao']);
+export const advertisingHero = {
+  src: advertisingLanding.image,
+  alt: 'Hình ảnh quảng cáo ô tô trên hệ kính mặt tiền showroom Toyota',
+  width: 1080,
+  height: 543,
+};
+export const advertisingPhotos = getInstallationPhotos(uploadedServicePhotos['decal-quang-cao']);
 export const advertisingQuote=getServiceCta('decal-quang-cao').href;
 export const advertisingCanonical='https://idecal.vn/decal-quang-cao/';
+export const advertisingSeoTitle = 'Thiết kế, in ấn & thi công dán decal quảng cáo | iDecal';
+export const advertisingDescription = 'iDecal thiết kế, in, cắt và thi công dán decal quảng cáo thương hiệu, sản phẩm cho cửa hàng, showroom, bảng hiệu và gian hàng. Xem công trình thực tế và cách nhận báo giá.';
 export const advertisingServices=[
+  {
+    title: 'Thiết kế decal theo nhận diện',
+    description: 'Dàn logo, thông điệp hoặc hình ảnh sản phẩm theo kích thước dán. Kiểm tra chính tả, cách chia mảng và hướng nhìn trên bản duyệt.',
+    href: '/dich-vu/thiet-ke/',
+    action: 'Xem dịch vụ thiết kế',
+    image: '/images/Banner/dich-vu-thiet-ke-decal.webp',
+    alt: 'Minh họa thiết kế nhận diện cùng bảng màu và bản in thử',
+    width: 1536,
+    height: 1024,
+  },
   {title:'In Decal theo thiết kế',description:'In hình ảnh, thông điệp và nhận diện thương hiệu. Chọn vật liệu, công nghệ in và cách hoàn thiện theo vị trí sử dụng.',href:'/dich-vu/in-decal/',action:'Xem dịch vụ in Decal',image:'/images/in-decal/dich-vu-in-decal.webp',alt:'Minh họa in hình ảnh và tem nhãn trên cuộn vật liệu',width:1176,height:540},
   {title:'Cắt chữ, logo & họa tiết',description:'Gia công chữ và hình theo file thiết kế cho kính, bảng hiệu hoặc bề mặt phù hợp. Thống nhất kích thước và màu vật liệu trước khi cắt.',href:'/dich-vu/cat-decal/',action:'Xem dịch vụ cắt Decal',image:'/images/cat-decal/cat-decal-theo-yeu-cau.webp',alt:'Minh họa máy cắt và vật liệu Decal màu',width:600,height:450},
+  {
+    title: 'Thi công dán decal quảng cáo',
+    description: 'Kiểm tra nền dán, chia khổ theo vị trí và thống nhất cách xử lý lớp cũ. Khi bàn giao, kiểm tra bố cục, mép dán và mối nối.',
+    href: '/dich-vu/thi-cong-dan-kinh-tron-goi/',
+    action: 'Xem dịch vụ thi công',
+    image: '/images/cong-trinh-thuc-te/36-decal-quang-cao-nha-khoa-vin-ocp.webp',
+    alt: 'Decal quảng cáo đã dán lên kính mặt tiền nha khoa VIN OCP',
+    width: 1276,
+    height: 956,
+  },
+];
+export const advertisingMaterials = [
+  {
+    name: 'Decal sữa hoặc trắng',
+    use: 'Tạo nền liền cho ảnh sản phẩm, thông tin bán hàng hoặc mảng nhận diện.',
+    check: 'Xác nhận độ che phủ và có cần cán mờ hoặc bóng theo điều kiện sử dụng.',
+  },
+  {
+    name: 'Decal trong',
+    use: 'In hình, chữ hoặc logo lên kính khi muốn để lộ phần nền và giữ độ trong.',
+    check: 'Chốt mặt dán, hướng đọc và lớp mực trắng nếu hình cần nền rõ hơn.',
+  },
+  {
+    name: 'Decal lưới',
+    use: 'Phủ thông điệp trên diện kính lớn khi cần cân nhắc tầm nhìn từ bên trong.',
+    check: 'Xem mẫu dưới ánh sáng thực tế. Hiệu ứng nhìn xuyên thay đổi theo độ sáng hai phía.',
+  },
+  {
+    name: 'Decal cắt chữ',
+    use: 'Tách từng chữ hoặc hình logo cho cửa kính, bảng hiệu và khu trưng bày.',
+    check: 'Gửi file vector nếu có. Kiểm tra nét nhỏ, màu decal thực tế và cách chuyển hình lên nền.',
+  },
+];
+export const advertisingQuoteItems = [
+  { title: 'Thiết kế', text: 'Dàn hoặc chỉnh file, số phương án và phạm vi chỉnh sửa.' },
+  { title: 'In & gia công', text: 'Loại decal, kích thước, số lượng, chia khổ, cán màng hoặc cắt bế.' },
+  { title: 'Thi công', text: 'Hiện trạng bề mặt, tháo lớp cũ, vị trí dán, vận chuyển và khung giờ làm việc.' },
 ];
 export const advertisingSteps=[
   {title:'Gửi nhu cầu',description:'Gửi ảnh vị trí, kích thước, số lượng và nội dung quảng cáo. Có thể gửi mẫu tham khảo nếu chưa có file.'},
@@ -28,6 +83,14 @@ export const advertisingFaqs=[
   {question:'Mất bao lâu để sản xuất và thi công?',answer:'Thời gian phụ thuộc việc duyệt thiết kế, số lượng, cách gia công, diện tích và điều kiện tiếp cận vị trí dán. Hãy thông báo mốc khai trương, sự kiện hoặc khung giờ có thể thi công để thống nhất lịch trước khi đặt dịch vụ.'},
 ];
 export const advertisingStructuredData=[
-  {'@type':'Service',url:advertisingCanonical,name:'Decal quảng cáo',description:advertisingLanding.description,provider:{'@id':'https://idecal.vn/#organization'}},
+  {
+    '@type': 'Service',
+    '@id': `${advertisingCanonical}#service`,
+    url: advertisingCanonical,
+    name: 'Thiết kế, in ấn và thi công dán decal quảng cáo',
+    serviceType: 'Decal quảng cáo thương hiệu và sản phẩm',
+    description: advertisingDescription,
+    provider: { '@id': 'https://idecal.vn/#organization' },
+  },
   {'@type':'FAQPage',mainEntity:advertisingFaqs.map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))},
 ];
