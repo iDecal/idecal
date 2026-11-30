@@ -20,7 +20,23 @@ const serviceLinks=[source.services.items[0].actions[0].href,'/dich-vu/in-decal/
 
   <section id="chat-lieu" class="container cut-section"><header class="cut-section-heading"><div><p data-heading-label>Vật liệu theo bề mặt dán</p><h2>{source.materials.heading.title}</h2></div><div set:html={source.materials.intro.map(b=>b.html).join('')} /></header><div class="cut-material-layout"><div class="cut-material-list">{cuttingMaterials.map((item,index)=><article><figure class="cut-material-photo"><img src={cuttingMaterialImages[index].src} alt={cuttingMaterialImages[index].alt} width={cuttingMaterialImages[index].width} height={cuttingMaterialImages[index].height} loading="lazy" /><figcaption>{cuttingMaterialImages[index].caption}</figcaption></figure><div class="cut-material-copy"><h3>{item.title}</h3><div set:html={item.blocks.map(b=>b.html).join('')} /></div><a href={item.href} aria-label={`Tìm hiểu ${item.title}`}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></article>)}</div><aside class="cut-material-help"><h3>{source.materials.consultHeading.title}</h3><div set:html={consultationHtml} /></aside></div><details class="cut-related-solutions"><summary>Giải pháp theo mục đích sử dụng <span aria-hidden="true">+</span></summary><nav aria-label="Giải pháp liên quan">{cuttingRelatedSolutions.map(item=><a href={item.href}>{item.label}<span aria-hidden="true">→</span></a>)}</nav></details></section>
 
-  <section id="quy-trinh" class="cut-process cut-section"><div class="container"><header class="cut-section-heading"><div><p data-heading-label>Từ file đến thành phẩm</p><h2>{source.process.heading.title.replace('Dịch vụcắt','Dịch vụ cắt')}</h2></div><div set:html={source.process.notes.map(b=>b.html).join('')} /></header><ol class="cut-process-list">{source.process.steps.map(step=><li><h3>{step.title}</h3><div set:html={step.blocks.map(b=>b.html).join('')} /></li>)}</ol><a data-cta-text href="/dich-vu/thi-cong-decal/" class="cut-text-link">Xem dịch vụ dán Decal sau gia công<span aria-hidden="true">→</span></a></div></section>
+  <section id="quy-trinh" class="cut-order-process cut-section" aria-labelledby="cut-order-process-title">
+    <div class="container">
+      <header class="cut-order-heading">
+        <h2 id="cut-order-process-title">{source.process.heading.title.replace('Dịch vụcắt','Dịch vụ cắt')}</h2>
+        <div set:html={source.process.notes.map(block => block.html).join('')} />
+      </header>
+      <ol class="cut-process-list" role="list">
+        {source.process.steps.map(step => (
+          <li>
+            <h3>{step.title}</h3>
+            <div set:html={step.blocks.map(block => block.html).join('')} />
+          </li>
+        ))}
+      </ol>
+      <a data-cta-text href="/dich-vu/thi-cong-decal/" class="cut-text-link">Xem dịch vụ dán Decal sau gia công<span aria-hidden="true">→</span></a>
+    </div>
+  </section>
 
   <section id="vi-sao-chon-idecal" class="container cut-section cut-benefits"><div><p data-heading-label>Thiết kế · Gia công · Thi công</p><h2>{source.benefits.heading.title}</h2><div set:html={source.benefits.intro.map(b=>b.html).join('')} /><ul>{source.benefits.pointsHtml.map(point=><li><Fragment set:html={point} /></li>)}</ul></div><figure><img src={source.benefits.image.src} alt={source.benefits.image.alt} width={source.benefits.image.width} height={source.benefits.image.height} loading="lazy" /><figcaption>{source.benefits.caption}</figcaption></figure></section>
 
