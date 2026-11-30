@@ -244,39 +244,44 @@
 .thermal-film-landing .benefits {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 26px);
+  gap: 16px;
 }
 
 .thermal-film-landing .benefit {
-  padding: clamp(18px, 2vw, 26px);
-  border-radius: 14px;
+  padding: 18px;
   background: #fff;
-  box-shadow: 0 12px 34px #142e5712;
+  border: 1px solid #e7eff8;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(16 46 87 / 7%);
 }
 
 .thermal-film-landing .benefit-icon {
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
-  margin: 0 auto 16px;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 8px;
   border-radius: 50%;
-  background: #e2efff;
-  color: #0066c8;
+  background: #e1efff;
+  color: #0769be;
 }
 
-.thermal-film-landing .benefit-icon svg { width: 26px; height: 26px; }
+.thermal-film-landing .benefit-icon svg {
+  width: 22px;
+  height: 22px;
+}
 
 .thermal-film-landing .benefit h3 {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   text-align: center;
-  text-wrap: balance;
+  line-height: 1.25;
 }
 
 .thermal-film-landing .benefit p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
   margin: 0;
-  font-size: 14px;
-  line-height: 1.65;
 }
 
 .thermal-film-landing .brand-strip {
@@ -878,19 +883,58 @@
 }
 
 .thermal-film-landing .film-process {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.thermal-film-landing .film-process .step { padding: 18px; }
-.thermal-film-landing .film-process .step-num { margin-bottom: 12px; }
+.thermal-film-landing .film-process .step {
+  padding: 16px;
+  background: #f0f7ff;
+  border-color: #cfe3fa;
+}
 
-@media (max-width: 1023px) {
-  .thermal-film-landing .film-process { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.thermal-film-landing .film-process .step:nth-child(even) {
+  background: #eef8f6;
+  border-color: #cce6df;
+}
+
+.thermal-film-landing .film-process .step-num {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #dcecff;
+  color: #17578e;
+}
+
+.thermal-film-landing .film-process .step:nth-child(even) .step-num {
+  background: #d8eee8;
+  color: #1a6256;
+}
+
+.thermal-film-landing .film-process .step h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.thermal-film-landing .film-process .step p {
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .thermal-film-landing .film-process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 639px) {
-  .thermal-film-landing .film-process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .thermal-film-landing .film-process .step { padding: 14px; }
   .thermal-film-landing .film-brand-list { font-size: 16px; }
+}
+
+@media (max-width: 479px) {
+  .thermal-film-landing .film-process { grid-template-columns: 1fr; }
 }

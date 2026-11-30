@@ -10,20 +10,20 @@
     "intro": "Dán phim trực tiếp lên kính giúp kiểm soát nắng và ánh sáng trong khi vẫn giữ tầm nhìn.",
     "items": [
       {
-        "title": "Cách nhiệt, giảm nóng rõ rệt",
-        "description": "Hạn chế nhiệt truyền qua kính, giúp phòng mát hơn và giảm tải cho điều hòa."
+        "title": "Giảm nóng",
+        "description": "Hạn chế nhiệt qua kính, giúp phòng mát hơn và giảm tải cho điều hòa."
       },
       {
-        "title": "Ngăn chặn 99,9% tia UV gây hại",
-        "description": "Hạn chế tia UVA và UVB xuyên qua kính, giúp bảo vệ da và giảm phai màu nội thất."
+        "title": "Cản UV 99,9%",
+        "description": "Hạn chế tia UVA, UVB qua kính, giúp bảo vệ da và giảm phai màu nội thất."
       },
       {
-        "title": "Giảm chói lóa, giữ tầm nhìn thoáng đãng",
-        "description": "Làm dịu nắng gắt và giảm lóa màn hình, đồng thời giữ ánh sáng tự nhiên và tầm nhìn qua kính."
+        "title": "Giảm chói",
+        "description": "Làm dịu nắng gắt, giảm lóa màn hình và giữ tầm nhìn qua kính."
       },
       {
-        "title": "Tăng tính riêng tư và an toàn kính",
-        "description": "Phim phản quang giúp hạn chế nhìn từ ngoài vào ban ngày. Phim an toàn giúp giữ mảnh kính khi vỡ."
+        "title": "Riêng tư & an toàn",
+        "description": "Phim phản quang hạn chế nhìn vào ban ngày. Phim an toàn giúp giữ mảnh kính khi vỡ."
       }
     ],
     "heading": "Lợi ích khi dán phim cách nhiệt nhà kính"
@@ -83,26 +83,22 @@
     "heading": "Kinh nghiệm chọn mã phim phù hợp cho từng không gian"
   },
   "process": {
-    "intro": "5 bước từ khảo sát đến bàn giao.",
+    "intro": "4 bước từ khảo sát đến bàn giao.",
     "items": [
       {
-        "title": "Khảo sát và đo kính",
-        "description": "Đo từng ô kính, kiểm tra hướng nắng và hiện trạng."
+        "title": "Khảo sát kính",
+        "description": "Đo kính, kiểm tra hiện trạng và hướng nắng."
       },
       {
-        "title": "Chọn phim và dán thử",
+        "title": "Chọn phim & dán thử",
         "description": "Thử mẫu trên kính để xem màu và độ truyền sáng."
       },
       {
-        "title": "Vệ sinh kính",
-        "description": "Loại bỏ bụi bẩn, vết sơn và keo cũ."
+        "title": "Vệ sinh & dán phim",
+        "description": "Làm sạch kính, cắt phim theo kích thước, dán và gạt bọt khí."
       },
       {
-        "title": "Cắt và dán phim",
-        "description": "Cắt theo kích thước kính, dán và gạt hết nước, bọt khí."
-      },
-      {
-        "title": "Nghiệm thu và bảo hành",
+        "title": "Nghiệm thu & bảo hành",
         "description": "Kiểm tra mép phim, bàn giao bảo hành và hướng dẫn bảo quản."
       }
     ],
