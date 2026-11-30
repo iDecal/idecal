@@ -1,0 +1,35 @@
+.marble-film { --marble-line: #e4ded6; --marble-ink: #41546a; }
+.marble-hero { padding-block: clamp(28px, 5vw, 70px); background: #f7f4ef; border-bottom: 1px solid var(--marble-line); }
+.marble-hero-grid, .marble-sample-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(24px, 6vw, 88px); }
+.marble-back { display: inline-flex; align-items: center; margin-bottom: 12px; }
+.marble-copy h1 { margin: 0 0 14px; }
+.marble-film p { color: var(--marble-ink); }
+.marble-lead { max-width: 47ch; }
+.marble-facts { display: flex; flex-wrap: wrap; gap: 12px 26px; padding-block: 16px; margin: 0 0 18px; border-block: 1px solid var(--marble-line); }
+.marble-facts dt { color: var(--marble-ink); font-size: .875rem; }
+.marble-facts dd { margin: 3px 0 0; font-weight: 650; color: #102e57; }
+.marble-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.marble-actions > a, .marble-details > a { display: inline-flex; align-items: center; }
+.marble-figure { margin: 0; }
+.marble-figure a { display: block; overflow: hidden; border-radius: 16px; background: #eee8df; }
+.marble-figure img { display: block; width: 100%; height: auto; aspect-ratio: 1.22; object-fit: cover; object-position: center 49%; }
+.marble-figure figcaption { padding-top: 10px; color: var(--marble-ink); font-size: .875rem; }
+.marble-section { padding-block: clamp(32px, 4.6vw, 64px); }
+.marble-section h2 { margin: 0 0 18px; }
+.marble-uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 36px; }
+.marble-uses > div { border-top: 1px solid var(--marble-line); padding-top: 16px; }
+.marble-uses h3 { margin: 0 0 5px; }
+.marble-uses p { margin: 0; }
+.marble-sample { background: #f7f4ef; }
+.marble-sample-grid { align-items: start; }
+.marble-details details { border-bottom: 1px solid var(--marble-line); }
+.marble-details details:first-child { border-top: 1px solid var(--marble-line); }
+.marble-details summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 10px 0; font-weight: 650; }
+.marble-details summary::after { content: '+' / ''; }
+.marble-details details[open] summary::after { content: '−' / ''; }
+.marble-details ul { padding-left: 18px; margin: 0 0 12px; list-style: disc; }
+#ung-dung-film { scroll-margin-top: 90px; }
+@media (max-width: 767px) {
+  .marble-hero-grid, .marble-sample-grid, .marble-uses { grid-template-columns: minmax(0, 1fr); }
+  .marble-figure img { aspect-ratio: 1.3; }
+}

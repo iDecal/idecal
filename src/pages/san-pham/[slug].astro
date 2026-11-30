@@ -2,6 +2,7 @@
 import {getServicePath,getMaterialPath} from '../../data/service-routes';
 import '../../styles/catalogue.css';
 import GlassMeasurementGuide from '../../components/GlassMeasurementGuide.astro';
+import MarbleFilmIntro from '../../components/MarbleFilmIntro.astro';
 import ProductEditor from '../../components/ProductEditor.astro';
 import filmSpecifications from '../../data/film-specifications.json';
 import Layout from '../../layouts/Layout.astro';
@@ -15,6 +16,7 @@ import { products, productCategories, formatPrice, productSpecs, type Product } 
 export function getStaticPaths() { return products.map(product => ({ params: { slug: product.slug }, props: { product } })); }
 interface Props { product: Product; }
 const { product } = Astro.props;
+const isMarbleFilm = product.slug === 'film-dan-noi-that-van-da-cam-thach';
 const category = productCategories.find(group => group.slug === product.category)!;
 const isPVC = isPVCProduct(product.slug);
 const finishImages = pvcFinishImages(product.slug);
@@ -46,6 +48,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
 ---
 <Layout title={`${product.name} | iDecal`} description={product.description.slice(0,170)} image={galleryImages[0].src}>
   <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', String.fromCharCode(92) + 'u003c')} />
+  {isMarbleFilm ? <MarbleFilmIntro product={product} descriptionParagraphs={descriptionParagraphs} /> : <>
   <section class="catalogue-detail product-showcase" data-product-detail data-pov={product.catalogue ? true : undefined}>
     <div class="container">
     <div class="product-detail-layout">
@@ -134,6 +137,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
     <button type="button" data-product-zoom-close autofocus aria-label="Đóng ảnh">×</button>
     <img alt="Ảnh sản phẩm phóng lớn" />
   </dialog>
+  </>}
   {collectionModels.length > 0 && <section class="product-related" aria-labelledby="pov-models-title"><div class="container"><div class="product-extras-heading"><div><p data-heading-label>Catalogue POV 2025</p><h2 id="pov-models-title" class="brand-heading">23 mẫu film trang trí kính</h2></div></div><div class="product-related-grid">{collectionModels.map(model => <ProductCard product={model} />)}</div></div></section>}
   {collectionModels.length === 0 && related.length > 0 && <section class="product-related" aria-labelledby="product-related-title"><div class="container"><div class="product-extras-heading"><div><p data-heading-label>Tham khảo thêm mẫu</p><h2 id="product-related-title" class="brand-heading">Sản phẩm cùng danh mục</h2></div><a href={relatedCategoryUrl}>Xem danh mục <span aria-hidden="true">→</span></a></div><div class="product-related-grid">{related.map(other => <ProductCard product={other} />)}</div></div></section>}
 </Layout>
