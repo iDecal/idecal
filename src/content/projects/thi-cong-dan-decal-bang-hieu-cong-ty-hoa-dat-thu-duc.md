@@ -1,8 +1,10 @@
 ---
 title: "Thi công dán Decal bảng hiệu công ty Hoa Đạt -CN Thủ Đức"
 description: "Khách hàng: Công ty TNHH Hoa Đạt Địa điểm thi công: Chi nhánh Thủ Đức – TP. Thủ Đức, TP.HCM Hạng mục: Thi công dán decal bảng hiệu mặt tiền văn phòng Thời gian hoàn…"
+cardDescription: "iDecal thi công decal bảng hiệu mặt tiền văn phòng Hoa Đạt, giúp khách đến dễ nhận diện chi nhánh Thủ Đức."
 category: "Văn phòng"
 pubDate: "2025-05-04T10:14:41+07:00"
+completedDate: "2024-07-20"
 image: "/images/blog-wordpress/17f435b41346c68e0bfa.jpg"
 wordpressId: 27384
 originalUrl: "https://idecal.vn/thi-cong-dan-decal-bang-hieu-cong-ty-hoa-dat-thu-duc/"

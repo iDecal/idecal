@@ -4,6 +4,7 @@ client: "Khách hàng iDecal"
 category: "Văn phòng"
 image: "/images/cong-trinh-thuc-te/25-film-van-song-vach-kinh-01.webp"
 description: "Hình ảnh hoàn thiện film vân sóng trên hệ vách kính và cửa văn phòng."
+cardDescription: "Film vân sóng được thi công đồng bộ trên cửa và vách kính văn phòng, tạo hiệu ứng kính gân và làm dịu tầm nhìn qua vách."
 pubDate: "2026-11-10"
 service: "Film trang trí kính vân sóng"
 gallery: ["/images/cong-trinh-thuc-te/26-film-van-song-vach-kinh-02.webp", "/images/cong-trinh-thuc-te/27-film-van-song-vach-kinh-03.webp", "/images/cong-trinh-thuc-te/28-film-van-song-vach-kinh-04.webp", "/images/cong-trinh-thuc-te/29-film-van-song-vach-kinh-05.webp", "/images/cong-trinh-thuc-te/30-film-van-song-vach-kinh-06.webp"]

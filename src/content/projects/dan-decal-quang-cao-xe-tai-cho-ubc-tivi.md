@@ -1,6 +1,7 @@
 ---
 title: "Decal Avery dán xe tải: ứng dụng thực tế tại UBC Tivi"
 description: "Nâng tầm thương hiệu với quảng cáo di động: Decal dán xe tải là giải pháp quảng bá thông minh, giúp UBC Tivi tiếp cận khách hàng tiềm năng mọi lúc mọi nơi, đồng thời…"
+cardDescription: "iDecal dán decal Avery trên hai bên hông và đuôi xe tải, giúp hình ảnh thương hiệu UBC Tivi dễ nhận ra khi xe lưu thông."
 category: "Khác"
 pubDate: "2025-04-30T00:54:28+07:00"
 image: "/images/blog-wordpress/d0f42badc0edb8fcfd3e.jpg"

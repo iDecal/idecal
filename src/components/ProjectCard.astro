@@ -18,17 +18,17 @@ const Heading = headingLevel;
       <span class="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-secondary shadow-sm">{project.data.category}</span>
     </div>
     <div class="flex flex-1 flex-col p-6">
-      <p class="!mb-2 text-xs font-semibold uppercase tracking-wider text-primary">{project.data.client}</p>
+      {compact ? project.data.location && (
+        <p class="project-card-location !mb-2 text-xs text-text-muted">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>
+          <span class="sr-only">Địa điểm:</span><span>{project.data.location}</span>
+        </p>
+      ) : <p class="!mb-2 text-xs font-semibold uppercase tracking-wider text-primary">{project.data.client}</p>}
       <Heading class="!mb-3 text-xl font-bold leading-snug text-secondary transition-colors group-hover:text-primary">{project.data.title}</Heading>
       {compact ? (
-        <div class="project-card-excerpt leading-relaxed text-text-muted">{project.data.service || project.data.description}</div>
+        <p class="project-card-excerpt leading-relaxed text-text-muted">{project.data.cardDescription ?? project.data.description}</p>
       ) : <p class="text-sm leading-relaxed text-text-muted">{project.data.description}</p>}
-      {project.data.location && (compact ? (
-        <p class="project-card-location text-xs text-text-muted">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>
-          <span class="sr-only">Khu vực:</span><span>{project.data.location}</span>
-        </p>
-      ) : <p class="text-xs text-text-muted">Khu vực: {project.data.location}</p>)}
+      {!compact && project.data.location && <p class="text-xs text-text-muted">Khu vực: {project.data.location}</p>}
       <span class="mt-auto inline-flex items-center gap-2 pt-4 text-xs font-bold uppercase tracking-wider text-primary">
         Xem công trình <span aria-hidden="true">→</span>
       </span>
@@ -39,10 +39,6 @@ const Heading = headingLevel;
 
 <style>
   .project-card-excerpt {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
     font-size: 14px;
   }
   .project-card-location { display: flex; align-items: baseline; gap: 6px; }

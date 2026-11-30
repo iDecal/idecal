@@ -4,6 +4,7 @@ client: "PROTRACO Logistics"
 category: "Văn phòng"
 image: "/images/cong-trinh-thuc-te/22-decal-mo-logo-protraco-logistics.webp"
 description: "Decal mờ kết hợp nhận diện PROTRACO Logistics trên kính phòng họp."
+cardDescription: "Decal mờ trên kính phòng họp tăng sự riêng tư, đồng thời tạo điểm nhấn nhận diện với logo PROTRACO Logistics."
 pubDate: "2026-11-10"
 service: "Decal mờ và nhận diện văn phòng"
 gallery: []

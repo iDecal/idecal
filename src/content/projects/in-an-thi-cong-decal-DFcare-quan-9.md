@@ -4,6 +4,7 @@ client: "FDCARE Việt Nam"
 category: "Phòng khám"
 image: "/images/cong-trinh/Trang-tri-kinh-phong-kham-FDcare.png"
 description: "Dán decal mờ kết hợp cắt chữ logo cho hệ thống kính phòng khám FDCARE tại Quận 9."
+cardDescription: "iDecal dán decal mờ và cắt chữ logo trên hệ kính phòng khám FDCARE, kết hợp nhận diện thương hiệu với nhu cầu riêng tư."
 location: "Quận 9, TP. Hồ Chí Minh"
 pubDate: 2025-04-20
 ---

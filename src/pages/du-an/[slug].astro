@@ -11,15 +11,22 @@ const { Content } = await render(entry);
 const gallery = [...new Set([entry.data.image, ...entry.data.gallery])];
 type Material={name:string;description:string;guide:string;guideLabel:string;service:string;serviceLabel:string};
 const materials=(materialData as Record<string,Material[]>)[entry.id]??[];
-const related = (await getCollection('projects')).filter(project => project.id !== entry.id)
- .sort((a,b) => Number(b.data.category === entry.data.category) - Number(a.data.category === entry.data.category) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0,3);
+const projects = (await getCollection('projects'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+const projectIndex = projects.findIndex(project => project.id === entry.id);
+const previous = projects[projectIndex - 1];
+const next = projects[projectIndex + 1];
+const related = projects.filter(project => project.id !== entry.id)
+  .sort((a, b) => Number(b.data.category === entry.data.category) - Number(a.data.category === entry.data.category))
+  .slice(0, 3);
 const optimizedImages:Record<string,string>={'/images/cong-trinh/Trang-tri-kinh-phong-kham-FDcare.png':'/images/thi-cong-thuc-te/fdcare-quan-9.webp','/images/cong-trinh/thi-cong-dan-decal-luoi-mat-tien-toyota-tan-binh.jpg':'/images/thi-cong-thuc-te/toyota-ly-thuong-kiet.webp'};
 const displayImage=(source:string)=>optimizedImages[source]??source;
 const bookingUrl = '/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
 const orderedGallery=entry.id==='film-van-song-vach-kinh-van-phong'&&gallery.length>2?[gallery[2],...gallery.filter((_,index)=>index!==2)]:gallery;
-const detailImages = orderedGallery.slice(1);
 const comparison=entry.data.beforeAfter;
-const namedClient = entry.data.client !== 'Khách hàng iDecal';
+const investor = entry.data.investor ?? (entry.data.client !== 'Khách hàng iDecal' ? entry.data.client : undefined);
+const completion = entry.data.completedDate;
+const completionLabel = completion?.toLocaleDateString('vi-VN', { timeZone: 'UTC' });
 const comparisonImages = comparison ? [
   { src: comparison.before, label: 'Trước thi công', alt: comparison.beforeAlt },
   { src: comparison.after, label: 'Sau thi công', alt: comparison.afterAlt },
@@ -32,25 +39,37 @@ const comparisonImages = comparison ? [
         <nav class="case-crumbs" aria-label="Đường dẫn công trình">
           <a href="/du-an/">← Công trình thực tế</a>
         </nav>
-        <div class="case-intro-layout">
-          <div class="case-intro-copy">
-            <p class="case-intro-category">{entry.data.category}</p>
-            <h1>{entry.data.title}</h1>
-            <p class="case-intro-description">{entry.data.description}</p>
-            {(namedClient || entry.data.location) && <dl class="case-facts">
-              {namedClient && <div><dt>Khách hàng</dt><dd>{entry.data.client}</dd></div>}
-              {entry.data.location && <div><dt>Khu vực</dt><dd>{entry.data.location}</dd></div>}
-            </dl>}
-          </div>
-          <figure class="case-cover">
-            <a class="case-cover-link" href={orderedGallery[0]} target="_blank" rel="noopener" data-case-image="0" aria-label="Xem ảnh công trình kích thước đầy đủ">
-              <img src={displayImage(orderedGallery[0])} alt={`${entry.data.title} – ảnh công trình`} width="1440" height="960" fetchpriority="high" />
-              <span class="case-cover-action" aria-hidden="true">Xem ảnh lớn ↗</span>
-            </a>
-          </figure>
-        </div>
+        <p class="case-intro-category">{entry.data.category}</p>
+        <h1>{entry.data.title}</h1>
       </div>
     </header>
+    <section class="container case-intro-layout" aria-labelledby="case-overview-title">
+      <div class="case-intro-copy">
+        <h2 id="case-overview-title">Thông tin công trình</h2>
+        <p class="case-intro-description">{entry.data.cardDescription ?? entry.data.description}</p>
+        <dl class="case-facts">
+          <div><dt>Ngày hoàn thành</dt><dd>{completion ? <time datetime={completion.toISOString().slice(0, 10)}>{completionLabel}</time> : 'Chưa cập nhật'}</dd></div>
+          <div><dt>{entry.data.investor ? 'Chủ đầu tư' : 'Chủ đầu tư / Khách hàng'}</dt><dd>{investor ?? 'Chưa cập nhật'}</dd></div>
+          <div><dt>Địa điểm công trình</dt><dd>{entry.data.location ?? 'Chưa cập nhật'}</dd></div>
+          <div><dt>Vật liệu sử dụng</dt><dd>{materials.length ? materials.map(item => item.name).join(' · ') : 'Chưa cập nhật'}</dd></div>
+        </dl>
+      </div>
+      <div class="case-cover" role="region" aria-label="Ảnh công trình" data-case-slider>
+        <div class="case-slides" data-case-track>
+          {orderedGallery.map((source, index) => (
+            <a class="case-cover-link" href={source} target="_blank" rel="noopener" data-case-image={index} aria-label={`Xem lớn ảnh công trình ${index + 1}`}>
+              <img src={displayImage(source)} alt={`${entry.data.title} – góc nhìn ${index + 1}`} width="1440" height="960" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+              <span class="case-cover-action" aria-hidden="true">Xem ảnh lớn ↗</span>
+            </a>
+          ))}
+        </div>
+        {orderedGallery.length > 1 && <div class="case-slider-controls" data-case-slider-controls hidden>
+          <button type="button" data-case-step="-1" aria-label="Ảnh trước">←</button>
+          <span data-case-slide-status aria-live="polite">Ảnh 1 / {orderedGallery.length}</span>
+          <button type="button" data-case-step="1" aria-label="Ảnh sau">→</button>
+        </div>}
+      </div>
+    </section>
 
     <div class="container case-body">
       <div class="case-detail-layout">
@@ -88,17 +107,6 @@ const comparisonImages = comparison ? [
             </div>
           </section>}
 
-          {detailImages.length > 0 && <section class="case-gallery" aria-labelledby="case-gallery-title">
-            <h2 id="case-gallery-title">Ảnh công trình</h2>
-            <div class="case-photo-details">
-              {detailImages.map((image, index) => (
-                <a href={image} target="_blank" rel="noopener" data-case-image={index + 1} aria-label={`Xem ảnh công trình ${index + 2}`}>
-                  <img src={displayImage(image)} alt={`${entry.data.title} – góc nhìn ${index + 2}`} width="1000" height="750" loading="lazy" />
-                </a>
-              ))}
-            </div>
-          </section>}
-
           <section class="case-story-content" aria-label="Thông tin chi tiết công trình"><Content /></section>
         </div>
       </div>
@@ -111,15 +119,25 @@ const comparisonImages = comparison ? [
         </div>
       </section>
 
-      {related.length > 0 && <section class="case-related">
-        <div class="case-related-heading">
-          <h2>Khám phá thêm công trình</h2>
-          <a href="/du-an/">Xem tất cả →</a>
-        </div>
+      <nav class="case-project-nav" aria-label="Điều hướng dự án">
+        {previous && <a class="case-project-prev" href={`/du-an/${previous.id}/`} rel="prev" aria-label={`Dự án trước: ${previous.data.title}`}>
+          <span class="case-project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6" /></svg></span>
+          <span>Dự án trước</span>
+        </a>}
+        <a class="case-project-all" href="/du-an/" aria-label="Tất cả dự án">
+          <span class="case-project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1" /><rect x="13" y="3" width="8" height="8" rx="1" /><rect x="3" y="13" width="8" height="8" rx="1" /><rect x="13" y="13" width="8" height="8" rx="1" /></svg></span>
+        </a>
+        {next && <a class="case-project-next" href={`/du-an/${next.id}/`} rel="next" aria-label={`Dự án sau: ${next.data.title}`}>
+          <span>Dự án sau</span>
+          <span class="case-project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6" /></svg></span>
+        </a>}
+      </nav>
+
+      {related.length > 0 && <section class="case-related" aria-labelledby="case-related-title">
+        <h2 id="case-related-title">Dự án liên quan</h2>
         <div class="case-related-grid">
           {related.map(project => <a href={`/du-an/${project.id}/`}>
-            <img src={displayImage(project.data.image)} alt={project.data.title} width="720" height="480" loading="lazy" />
-            <div><p>{project.data.category}</p><h3>{project.data.title}</h3></div>
+            <img src={displayImage(project.data.image)} alt={project.data.title} width="720" height="720" loading="lazy" />
           </a>)}
         </div>
       </section>}
@@ -144,6 +162,25 @@ const comparisonImages = comparison ? [
     const viewer = root.querySelector<HTMLDialogElement>('.case-viewer')!;
     const image = viewer.querySelector('img')!;
     const counter = viewer.querySelector<HTMLElement>('[data-case-counter]')!;
+    const track = root.querySelector<HTMLElement>('[data-case-track]')!;
+    const controls = root.querySelector<HTMLElement>('[data-case-slider-controls]');
+    const status = root.querySelector<HTMLElement>('[data-case-slide-status]');
+    const activeSlide = () => Math.round(track.scrollLeft / track.clientWidth);
+
+    if (controls && status) {
+      controls.hidden = false;
+      track.addEventListener('scroll', () => {
+        const label = `Ảnh ${activeSlide() + 1} / ${links.length}`;
+        if (status.textContent !== label) status.textContent = label;
+      }, { passive: true });
+      controls.querySelectorAll<HTMLButtonElement>('[data-case-step]').forEach(button => {
+        button.addEventListener('click', () => {
+          const next = (activeSlide() + Number(button.dataset.caseStep) + links.length) % links.length;
+          track.scrollTo({ left: next * track.clientWidth });
+        });
+      });
+    }
+
     let current = 0;
 
     function show(index: number) {

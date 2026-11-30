@@ -4,6 +4,7 @@ client: "BIO CIO"
 category: "Văn phòng"
 image: "/images/cong-trinh-thuc-te/18-decal-mo-logo-bio-cio.webp"
 description: "Bộ ảnh Decal mờ kết hợp logo BIO CIO trên cửa và vách kính văn phòng."
+cardDescription: "Decal mờ được dán trên cửa và vách kính văn phòng, kết hợp logo BIO CIO để tạo điểm nhận diện và tăng sự riêng tư."
 pubDate: "2026-11-10"
 service: "Decal mờ và logo trên kính"
 gallery: ["/images/cong-trinh-thuc-te/19-decal-logo-bio-cio-cua-kinh.webp", "/images/cong-trinh-thuc-te/21-decal-mo-bio-cio-vach-kinh.webp"]

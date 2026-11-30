@@ -1,8 +1,10 @@
 ---
 title: "Thi công dán Decal gian hàng triễn lãm Hồng sơn LLC"
 description: "Khách hàng: Hồng Sơn LLC Địa điểm: Trung tâm Hội chợ và Triển lãm Sài Gòn (SECC), Quận 7, TP.HCM Hạng mục thi công: Dán decal trang trí gian hàng triển lãm Chất liệu:…"
+cardDescription: "iDecal thi công decal trang trí gian hàng Hồng Sơn LLC tại SECC, thể hiện hình ảnh thương hiệu và nội dung giới thiệu sản phẩm."
 category: "Sự kiện"
 pubDate: "2025-04-24T10:23:28+07:00"
+completedDate: "2025-04-27"
 image: "/images/blog-wordpress/d19c3a97acd27741145a.jpg"
 wordpressId: 26946
 originalUrl: "https://idecal.vn/thi-cong-dan-decal-gian-hang-trien-lam-hong-son-llc/"
