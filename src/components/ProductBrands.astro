@@ -1,9 +1,8 @@
 ---
 import brands from '../data/product-brands.json';
-import { isOfferedThermalBrand } from '../data/site-offerings';
 import ProductBrandLogo from './ProductBrandLogo.astro';
 interface Props { group: string; }
-const items = brands.filter(brand => brand.groups.includes(Astro.props.group) && (Astro.props.group !== 'phim-cach-nhiet-nha-kinh' || isOfferedThermalBrand(brand.name)));
+const items = brands.filter(brand => brand.groups.includes(Astro.props.group));
 ---
 {items.length > 0 && <section class="container product-brands" aria-label="Thương hiệu theo nhóm sản phẩm">
   <h2 class="mb-4 text-lg">Thương hiệu</h2>

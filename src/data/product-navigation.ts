@@ -1,6 +1,6 @@
 export const productMenu = [
-  { slug: 'phim-cach-nhiet', title: 'Phim cách nhiệt', description: 'Chọn phim theo không gian, hướng nắng và yêu cầu bảo vệ kính. Xem các dòng phim IceTouch, Rainier và các mẫu phù hợp với từng bề mặt.', items: [
-    { slug: 'van-phong', name: 'Phim cách nhiệt văn phòng', description: 'Phim dán kính cho phòng họp, khu làm việc và mặt dựng. Chọn độ truyền sáng theo hướng nắng và mức chói trên màn hình.', guide: '/phim-cach-nhiet-nha-kinh/#ung-dung', links: [{ name: 'Phim cách nhiệt IceTouch', href: '/thuong-hieu/icetouch/' }, { name: 'Phim cách nhiệt Rainier', href: '/thuong-hieu/rainier/' }] },
+  { slug: 'phim-cach-nhiet', title: 'Phim cách nhiệt', description: 'Chọn phim theo không gian, hướng nắng và yêu cầu bảo vệ kính. Xem các dòng phim 3M, LLumar và các mẫu phù hợp với từng bề mặt.', items: [
+    { slug: 'van-phong', name: 'Phim cách nhiệt văn phòng', description: 'Phim dán kính cho phòng họp, khu làm việc và mặt dựng. Chọn độ truyền sáng theo hướng nắng và mức chói trên màn hình.', guide: '/phim-cach-nhiet-nha-kinh/#ung-dung', links: [{ name: 'Phim cách nhiệt 3M', href: '/thuong-hieu/3m/' }, { name: 'Phim cách nhiệt LLumar', href: '/thuong-hieu/llumar/' }] },
     { slug: 'nha-kinh', name: 'Phim chống nóng nhà kính', description: 'Giải pháp giảm nhiệt và chói cho cửa sổ, vách kính và cửa ban công. Chọn mã phim theo loại kính, hướng nắng và nhu cầu giữ sáng.', guide: '/phim-cach-nhiet-nha-kinh/' },
     { slug: 'bao-ve-kinh', name: 'Phim bảo vệ an toàn kính', description: 'Phim an toàn hỗ trợ giữ mảnh kính khi kính vỡ. Chọn cấu hình phim phù hợp với loại kính và yêu cầu của công trình.', guide: '/san-pham/phim-bao-ve-kinh-safety-4ml/' },
   ] },
