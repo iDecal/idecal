@@ -56,4 +56,3 @@
 .marble-photo-grid figure { margin: 0; min-width: 0; }
 .marble-photo-grid figcaption { padding: 9px 0 0; }
 .marble-photo-grid figcaption h3 { --heading-h3-local: 16px; margin: 0 0 4px; }
-.marble-photo-grid figcaption p { margin: 0; font-size: .875rem; }
