@@ -18,7 +18,7 @@ const description = `Xem các công trình iDecal đã thực hiện cho nhóm $
     <h1 class="mt-5">Công trình {group.name}</h1>
     <p>{description}</p>
     {projects.length ? <div class="projects-grid">
-      {projects.map(project => <ProjectCard compact project={project} headingLevel="h2" />)}
+      {projects.map(project => <ProjectCard project={project} headingLevel="h2" />)}
     </div> : <p>iDecal đang cập nhật hình ảnh cho nhóm công trình này.</p>}
   </section>
 </Layout>

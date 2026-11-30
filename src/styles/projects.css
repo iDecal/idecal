@@ -31,64 +31,6 @@
   gap: clamp(12px, 1.5vw, 20px);
 }
 
-.projects-grid .project-card {
-  min-width: 0;
-  background: theme('colors.surface');
-}
-
-.projects-grid .project-card > a {
-  position: relative;
-  display: grid;
-  grid-template-areas: "photo";
-  height: 100%;
-  overflow: hidden;
-  color: var(--text-main);
-}
-
-.projects-grid .project-card img {
-  grid-area: photo;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.project-card-caption {
-  padding: clamp(12px, 1.6vw, 20px);
-  grid-area: photo;
-  align-self: end;
-  z-index: 1;
-  background: rgb(255 255 255 / 82%);
-  --heading-surface-ink: #082680;
-  color: var(--heading-surface-ink);
-}
-
-.project-caption-location {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 6px;
-  color: inherit;
-  font-size: 13px;
-}
-.project-caption-location svg { flex: 0 0 16px; color: currentColor; }
-
-.projects-grid .project-card-caption h3 {
-  margin: 0;
-  --heading-h3-local: 15px;
-  line-height: 1.35;
-}
-
-.project-card-caption p {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  margin: 6px 0 0;
-  font-size: 15px;
-  color: inherit;
-}
-
 @media (min-width: 1024px) {
   .projects-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -107,21 +49,8 @@
     grid-column: 1 / -1;
   }
 
-  .projects-grid .project-card img {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-  }
-}
-
-@media (max-width: 1023px), (hover: none) {
-  .project-card-caption :is(.project-caption-location, p) { display: none; }
-}
-
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .projects-grid .project-card > a:not(:hover, :focus-visible) :is(.project-caption-location, .project-card-caption p) {
-    display: none;
-  }
+  .projects-grid .project-card-photo { aspect-ratio: auto; }
+  .projects-grid .project-card-photo img { position: absolute; inset: 0; }
 }
 
 .projects-consult {

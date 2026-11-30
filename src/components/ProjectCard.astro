@@ -1,46 +1,31 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import '../styles/project-photo-bar.css';
 
 interface Props {
   project: CollectionEntry<'projects'>;
   headingLevel?: 'h2' | 'h3';
-  compact?: boolean;
+  filterCategory?: string;
 }
 
-const { project, headingLevel = 'h3', compact = false } = Astro.props;
-const Heading = headingLevel;
+const { project, headingLevel: Heading = 'h3', filterCategory } = Astro.props;
+const titleId = 'project-title-' + project.id;
 ---
-
-<article class:list={['project-card group h-full overflow-hidden rounded-3xl border border-border bg-white', !compact && 'shadow-sm transition-shadow hover:shadow-xl']} data-category={project.data.category} data-search={`${project.data.title} ${project.data.client} ${project.data.location ?? ''} ${project.data.description}`}>
-  <a href={`/du-an/${project.id}`} class="flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-    <div class="relative aspect-[4/3] overflow-hidden bg-brand-pale">
-      <img src={project.data.image} alt={project.data.title} loading="lazy" width="800" height="600" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-      <span class="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-secondary shadow-sm">{project.data.category}</span>
+<article class="project-card" data-category={filterCategory ?? project.data.category} data-search={`${project.data.title} ${project.data.client} ${project.data.location ?? ''} ${project.data.description}`}>
+  <a href={'/du-an/' + project.id + '/'} aria-labelledby={titleId}>
+    <div class="project-card-photo">
+      <img src={project.data.image} alt={project.data.title} loading="lazy" decoding="async" width="800" height="600" />
     </div>
-    <div class="flex flex-1 flex-col p-6">
-      {compact ? project.data.location && (
-        <p class="project-card-location !mb-2 text-xs text-text-muted">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>
-          <span class="sr-only">Địa điểm:</span><span>{project.data.location}</span>
-        </p>
-      ) : <p class="!mb-2 text-xs font-semibold uppercase tracking-wider text-primary">{project.data.client}</p>}
-      <Heading class="!mb-3 text-xl font-bold leading-snug text-secondary transition-colors group-hover:text-primary">{project.data.title}</Heading>
-      {compact ? (
-        <p class="project-card-excerpt leading-relaxed text-text-muted">{project.data.cardDescription ?? project.data.description}</p>
-      ) : <p class="text-sm leading-relaxed text-text-muted">{project.data.description}</p>}
-      {!compact && project.data.location && <p class="text-xs text-text-muted">Khu vực: {project.data.location}</p>}
-      <span class="mt-auto inline-flex items-center gap-2 pt-4 text-xs font-bold uppercase tracking-wider text-primary">
-        Xem công trình <span aria-hidden="true">→</span>
-      </span>
+    <div class="project-photo-bar">
+      <Heading id={titleId} class="project-photo-bar-title">{project.data.title}</Heading>
+      <span class="project-photo-bar-action" aria-hidden="true">Xem chi tiết <span>→</span></span>
     </div>
   </a>
 </article>
-
-
 <style>
-  .project-card-excerpt {
-    font-size: 14px;
-  }
-  .project-card-location { display: flex; align-items: baseline; gap: 6px; }
-  .project-card-location svg { flex: 0 0 16px; align-self: center; color: var(--ui-primary); }
+.project-card { min-width: 0; }
+.project-card > a { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+.project-card-photo { position: relative; min-height: 0; aspect-ratio: 3 / 2; overflow: hidden; background: #edf4f8; }
+.project-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.project-card .project-photo-bar-title { margin: 0; --heading-h2-local: 16px; --heading-h3-local: 16px; }
 </style>
