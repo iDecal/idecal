@@ -45,7 +45,7 @@
 .wave-benefits .wave-section-heading { margin-bottom:26px; }
 .wave-benefit-list { list-style:none; display:grid; gap:19px; padding:0; margin:0; }
 .wave-benefit-list li { display:flex; gap:14px; align-items:start; }
-.wave-check { display:grid; place-items:center; flex-shrink:0; width:23px; height:23px; margin-top:3px; border:1px solid #93bad8; border-radius:50%; color:#52677c; font-size:12px; }
+.wave-check { display:grid; place-items:center; flex-shrink:0; width:23px; height:23px; margin-top:3px; border-radius:50%; background:#dbeaf6; color:#006edc; font-size:14px; line-height:1; }
 .wave-faq { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:70px; }
 .wave-faq .btn-idecal-bold { margin-top:12px; }
 .wave-questions details { border-bottom:1px solid #e1e9ef; }
