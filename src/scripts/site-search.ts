@@ -1,4 +1,10 @@
 import {searchEntries,type SearchEntry} from '../lib/site-search';
+const categoryPhotos: Record<string, string> = {
+  'Sản phẩm': '/images/van-phong/giai-phap-decal-mo.webp',
+  'Dịch vụ': '/images/van-phong/thi-cong-vach-kinh.webp',
+  'Bài viết': '/images/Banner/dich-vu-thiet-ke-decal.webp',
+  'Công trình': '/images/van-phong/office-glass-01.webp',
+};
 const root=document.querySelector<HTMLElement>('[data-site-search]');
 if(root){
   const form=root.querySelector<HTMLFormElement>('[data-site-search-form]')!;
@@ -30,7 +36,17 @@ if(root){
       const title=document.createElement('h2');title.textContent=entry.title;
       const description=document.createElement('p');description.textContent=entry.description;
       const arrow=document.createElement('span');arrow.className='search-result-arrow';arrow.textContent='→';arrow.setAttribute('aria-hidden','true');
-      link.append(category,title,description,arrow);item.append(link);fragment.append(item);
+      const source=entry.image?.startsWith('/images/') ? entry.image : categoryPhotos[entry.category];
+      if(source){
+        const photo=document.createElement('img');
+        photo.className='search-result-photo';photo.src=source;photo.alt='';photo.loading='lazy';photo.decoding='async';
+        photo.width=128;photo.height=96;
+        photo.addEventListener('error',()=>photo.remove(),{once:true});
+        link.append(photo);
+      }
+      const copy=document.createElement('div');
+      copy.append(category,title,description);
+      link.append(copy,arrow);item.append(link);fragment.append(item);
     }
     list.replaceChildren(fragment);
     more.hidden=matches.length<=limit;
@@ -38,6 +54,7 @@ if(root){
   const run=async(raw:string,historyMode:'push'|'replace'|false=false)=>{
     const query=raw.trim().slice(0,120);
     const request=++version;
+    output.toggleAttribute('data-search-idle',!query);
     input.value=query;matches=[];limit=12;list.replaceChildren();more.hidden=true;empty.hidden=true;
     if(historyMode){
       const destination=new URL(location.href);

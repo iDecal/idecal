@@ -3,6 +3,7 @@ export interface SearchEntry {
   title:string;
   description:string;
   category:string;
+  image?:string;
   keywords:string[];
   searchText:string;
 }

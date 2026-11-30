@@ -1,22 +1,43 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteSearchForm from '../components/SiteSearchForm.astro';
-import RecoveryLinks from '../components/RecoveryLinks.astro';
 import '../styles/site-search.css';
+
+const shortcuts = [
+  { href: '/san-pham/', title: 'Sản phẩm', detail: 'Mẫu decal và film', image: '/images/van-phong/giai-phap-decal-mo.webp' },
+  { href: '/dich-vu/', title: 'Dịch vụ', detail: 'Thiết kế, in và thi công', image: '/images/van-phong/thi-cong-vach-kinh.webp' },
+  { href: '/blog/', title: 'Bài viết', detail: 'Hướng dẫn và ý tưởng', image: '/images/Banner/dich-vu-thiet-ke-decal.webp' },
+];
 ---
 <Layout title="Tìm kiếm sản phẩm, dịch vụ & bài viết | iDecal" description="Tìm sản phẩm, mã mẫu, dịch vụ và bài viết trên website iDecal." canonicalURL="https://idecal.vn/tim-kiem/" noindex>
   <section class="container search-page" data-site-search>
-    <header class="search-page-heading"><p class="search-eyebrow">Nội dung iDecal</p><h1>Bạn đang tìm gì?</h1><p>Tra cứu sản phẩm, dịch vụ và bài viết trong cùng một nơi.</p></header>
-    <SiteSearchForm />
-    <div class="search-suggestions"><span>Gợi ý:</span><a href="/tim-kiem/?q=decal+mo">Decal mờ</a><a href="/tim-kiem/?q=film+noi+that">Film nội thất</a><a href="/tim-kiem/?q=thang+may">Dán decal thang máy</a></div>
-    <div class="search-results-area" data-search-output>
+    <div class="search-panel">
+      <div class="search-panel-content">
+        <header class="search-page-heading">
+          <h1>Bạn đang tìm gì?</h1>
+          <p>Tra cứu sản phẩm, dịch vụ, công trình và bài viết của iDecal.</p>
+        </header>
+        <SiteSearchForm />
+        <div class="search-suggestions"><span>Gợi ý:</span><a href="/tim-kiem/?q=decal+mo">Decal mờ</a><a href="/tim-kiem/?q=film+noi+that">Film nội thất</a><a href="/tim-kiem/?q=thang+may">Dán decal thang máy</a></div>
+      </div>
+      <img class="search-panel-photo" src="/images/van-phong/office-glass-01.webp" alt="" width="640" height="480" />
+    </div>
+    <div class="search-results-area" data-search-output data-search-idle>
       <p class="search-status" role="status" aria-live="polite" aria-atomic="true" data-search-status>Nhập từ khóa để bắt đầu tìm kiếm.</p>
       <ol class="search-results" aria-label="Kết quả tìm kiếm" data-search-results></ol>
       <button type="button" class="search-more" data-search-more hidden>Xem thêm kết quả ↓</button>
       <div class="search-empty" data-search-empty hidden><h2>Chưa tìm thấy nội dung phù hợp</h2><p>Thử từ khóa ngắn hơn, tên vật liệu hoặc mã mẫu. Bạn cũng có thể mở các danh mục bên dưới.</p></div>
     </div>
     <noscript><p class="search-noscript">Bật JavaScript để dùng ô tìm kiếm, hoặc mở Sản phẩm, Dịch vụ và Bài viết bên dưới.</p></noscript>
-    <RecoveryLinks />
+    <nav class="search-shortcuts" aria-label="Khám phá nội dung iDecal">
+      {shortcuts.map(item => (
+        <a href={item.href}>
+          <img src={item.image} alt="" width="240" height="180" loading="lazy" />
+          <span><strong>{item.title}</strong><small>{item.detail}</small></span>
+          <span class="search-shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </nav>
   </section>
 </Layout>
 <script>
