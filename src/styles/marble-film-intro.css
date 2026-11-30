@@ -46,3 +46,14 @@
 @media (max-width: 639px) {
   .marble-related ul { grid-template-columns: minmax(0, 1fr); }
 }
+.marble-uses > div {
+  padding: clamp(16px, 2vw, 24px);
+  min-width: 0;
+  border-radius: 14px;
+  background: #f6f8fa;
+  box-shadow: 0 4px 16px rgb(16 46 87 / 8%);
+}
+.marble-photo-grid figure { margin: 0; min-width: 0; }
+.marble-photo-grid figcaption { padding: 9px 0 0; }
+.marble-photo-grid figcaption h3 { --heading-h3-local: 16px; margin: 0 0 4px; }
+.marble-photo-grid figcaption p { margin: 0; font-size: .875rem; }

@@ -44,9 +44,12 @@ const filmFields = [
   { key: 'warrantyYears', label: 'Bảo hành', unit: 'năm' },
 ];
 const shortDescription = product.description.match(/^.*?[.!?](?:\s|$)/)?.[0].trim() || product.description;
-const schema = { '@context': 'https://schema.org', '@type': 'Product', name: product.name, description: product.description, image: galleryImages.map(image => new URL(image.src, Astro.site).href), category: category.name, ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}) };
+const pageDescription = isMarbleFilm
+  ? 'Khám phá film dán nội thất vân đá cẩm thạch TODA tại iDecal. Xem 5 mẫu vân đen, xám, trắng và kem để phối tủ, cửa, mặt bàn hoặc quầy bar.'
+  : product.description.slice(0, 170);
+const schema = { '@context': 'https://schema.org', '@type': 'Product', name: product.name, description: isMarbleFilm ? pageDescription : product.description, image: galleryImages.map(image => new URL(image.src, Astro.site).href), category: category.name, ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}) };
 ---
-<Layout title={`${product.name} | iDecal`} description={product.description.slice(0,170)} image={galleryImages[0].src}>
+<Layout title={`${product.name} | iDecal`} description={pageDescription} image={galleryImages[0].src}>
   <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', String.fromCharCode(92) + 'u003c')} />
   {isMarbleFilm ? <MarbleFilmIntro product={product} related={related} /> : <>
   <section class="catalogue-detail product-showcase" data-product-detail data-pov={product.catalogue ? true : undefined}>

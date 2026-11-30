@@ -14,11 +14,18 @@ const quoteHref = '/lien-he-idecal/?' + params + '#yeu-cau';
 const installationIds = ['quay-sau-thi-cong', 'quay-vach-cong', 'cua-don-sac'];
 const installations = interiorPhotos.images.filter(photo => installationIds.includes(photo.id));
 const applicationCopy: Record<string, { icon: string; text: string }> = {
-  'thang-may': { icon: 'M4 3h16v18H4zM12 3v18M8 9l-2 2m2-2 2 2m6 2-2-2m2 2 2-2', text: 'Làm mới bề mặt cabin. Khảo sát vật liệu nền, mép và góc tiếp giáp để chọn film phù hợp.' },
-  '0': { icon: 'M3 4h18v16H3zM12 4v16M8 10v4m8-4v4', text: 'Làm mới cánh tủ bếp và kệ. Đối chiếu màu film với mặt bàn, tay nắm và ánh sáng trong bếp.' },
-  '1': { icon: 'M3 5h18M5 5l4 7h6l4-7M9 16h6m-4 3h2', text: 'Phối film cho trần hoặc mảng điểm nhấn. Kiểm tra nền và bố trí đường ghép trước khi thi công.' },
-  '2': { icon: 'M5 21V3h14v18M3 21h18m-6-9h1', text: 'Cải tạo cửa phòng, cửa ra vào hoặc cửa tủ. Chọn bề mặt phù hợp với nền cửa và các cạnh hay chạm tay.' },
-  '3': { icon: 'M3 7h18v4H3zM5 11v9m14-9v9', text: 'Đổi diện mạo bàn ăn, bàn làm việc hoặc quầy bar bằng hiệu ứng vân đá. Kiểm tra mép và mức tiếp xúc với nước, nhiệt trước khi chọn.' },
+  'thang-may': { icon: 'M4 3h16v18H4zM12 3v18M8 9l-2 2m2-2 2 2m6 2-2-2m2 2 2-2', text: 'Làm mới vách cabin bằng tông đá hài hòa với sàn và ánh đèn. Nên đối chiếu mẫu tại chỗ và khảo sát bề mặt, mép cửa trước khi chọn film.' },
+  '0': { icon: 'M3 4h18v16H3zM12 4v16M8 10v4m8-4v4', text: 'Dùng vân cẩm thạch làm điểm nhấn trên cánh tủ hoặc kệ bếp. Ướm mẫu cạnh mặt bàn và tay nắm để chọn sắc độ hợp với ánh sáng trong bếp.' },
+  '1': { icon: 'M3 5h18M5 5l4 7h6l4-7M9 16h6m-4 3h2', text: 'Phối một mảng trần vân đá với đèn hắt để làm nổi đường vân. Khảo sát nền trần và bố trí đường ghép theo hướng nhìn chính của căn phòng.' },
+  '2': { icon: 'M5 21V3h14v18M3 21h18m-6-9h1', text: 'Làm mới cửa phòng hoặc cửa tủ bằng vân đá đồng điệu với vách. Ướm hướng vân khi cửa đóng và kiểm tra phần cạnh quanh tay nắm.' },
+  '3': { icon: 'M3 7h18v4H3zM5 11v9m14-9v9', text: 'Dùng vân đá để làm nổi mặt bàn hoặc quầy bar. Chọn mẫu theo khổ bề mặt, độ bo mép và mức tiếp xúc với nước hay nguồn nhiệt.' },
+};
+const sampleCopy: Record<string, { name: string; description: string }> = {
+  '04': { name: 'Đen vân trắng', description: 'Đường vân trắng mảnh trên nền đen, hợp làm điểm nhấn cho cánh tủ hoặc mặt quầy.' },
+  '05': { name: 'Xám vân trắng', description: 'Nền xám trầm với vân trắng rõ nét, dễ phối cùng gỗ sáng hoặc phụ kiện kim loại.' },
+  '03': { name: 'Kem vân mây', description: 'Tông kem ấm với vân loang nhẹ, phù hợp khi muốn bề mặt tủ hoặc quầy trông mềm hơn.' },
+  '02': { name: 'Trắng vân xám nhạt', description: 'Nền trắng với vân xám nhẹ, phù hợp với cánh tủ sáng màu và không gian trung tính.' },
+  '01': { name: 'Trắng kem vân be', description: 'Vệt be trên nền trắng kem tạo điểm nhấn ấm cho mặt bàn, kệ hoặc vách.' },
 };
 const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
 ---
@@ -68,11 +75,18 @@ const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
   <section class="container marble-section marble-product-photos" aria-labelledby="marble-photos-title">
     <h2 id="marble-photos-title">Sản phẩm film vân đá cẩm thạch có tại iDecal</h2>
     <div class="marble-photo-grid">
-      {product.images.map((src, index) => (
-        <a href={src} aria-label={`Mở ảnh ${index + 1} của ${product.name}`}>
-          <ProductImage src={src} alt={`${product.name} – ảnh ${index + 1}`} productSlug={product.slug} />
-        </a>
-      ))}
+      {product.images.map((src, index) => {
+        const sample = sampleCopy[src.match(/924-(\d{2})/)?.[1] ?? ''];
+        const alt = sample ? 'Film vân đá cẩm thạch TODA ' + sample.name.toLocaleLowerCase('vi') : product.name + ' – ảnh ' + (index + 1);
+        return (
+          <figure>
+            <a href={src} aria-label={'Mở ảnh ' + alt}>
+              <ProductImage src={src} alt={alt} productSlug={product.slug} />
+            </a>
+            {sample && <figcaption><h3>{sample.name}</h3><p>{sample.description}</p></figcaption>}
+          </figure>
+        );
+      })}
     </div>
   </section>
 
@@ -94,7 +108,7 @@ const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
       </div>
       <div class="marble-description">
         <h2>Mô tả sản phẩm</h2>
-        <p>Film nội thất TODA tái hiện đường vân cẩm thạch trên bề mặt đồ nội thất. Film phù hợp để làm mới các mảng phẳng sau khi kiểm tra độ nhẵn và độ bám của nền dán.</p>
+        <p>Film dán nội thất vân đá cẩm thạch TODA tại iDecal có các tông đen, xám, trắng và kem để phối cho tủ, cửa, mặt bàn và quầy bar. Hãy đối chiếu mẫu thật dưới ánh sáng tại chỗ, đồng thời kiểm tra độ phẳng và độ bám của nền trước khi dán.</p>
         <a href="/dich-vu-film-dan-noi-that/">Xem dịch vụ thi công film nội thất →</a>
       </div>
       <ProductEditor product={product} />
