@@ -5,7 +5,7 @@
   justify-content: space-between;
   gap: 4px 12px;
   padding: 10px 12px;
-  background: rgb(13 27 48 / 80%);
+  background: #0d1b30;
   color: #fff;
   --heading-surface-ink: #fff;
 }
