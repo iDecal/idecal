@@ -72,7 +72,7 @@
     font-family:var(--heading-font)!important;
     font-size:17px!important;
   }
-  body h3, body h3 * {font-size:19px!important;}
+  body h3, body h3 * {font-size:var(--heading-h3-local,19px)!important;}
   /* Surface tokens inherit into headings; a nested light card resets them. */
   body :is(.brand-dark,[data-theme='dark'],[data-heading-theme='dark'],.hero-gradient,.home-consult,.office-why,.home-service-cover,.product-landing-image-badge,#site-footer) {
     --heading-surface-ink:#fff;

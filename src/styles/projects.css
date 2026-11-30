@@ -54,7 +54,11 @@
 
 .project-card-caption {
   padding: clamp(12px, 1.6vw, 20px);
-  background: #fff;
+  position: absolute;
+  inset: auto 0 0;
+  background: rgb(0 0 0 / 62%);
+  color: #fff;
+  --heading-surface-ink: #fff;
 }
 
 .project-caption-location {
@@ -62,14 +66,14 @@
   align-items: center;
   gap: 6px;
   margin-bottom: 6px;
-  color: var(--text-muted);
+  color: #fff;
   font-size: 13px;
 }
-.project-caption-location svg { flex: 0 0 16px; color: var(--ui-primary); }
+.project-caption-location svg { flex: 0 0 16px; color: currentColor; }
 
 .projects-grid .project-card-caption h3 {
   margin: 0;
-  --heading-h3-local: clamp(16px, 1.4vw, 20px);
+  --heading-h3-local: 15px;
   line-height: 1.35;
 }
 
@@ -80,7 +84,7 @@
   -webkit-line-clamp: 3;
   margin: 6px 0 0;
   font-size: 15px;
-  color: var(--text-muted);
+  color: #fff;
 }
 
 @media (min-width: 1024px) {
@@ -107,23 +111,11 @@
     height: 100%;
   }
 
-  .projects-grid .project-card-caption {
-    z-index: 1;
-    margin-top: auto;
-  }
 }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .projects-grid .project-card-caption {
-    background: rgb(255 255 255 / 88%);
-    opacity: 0;
-    transform: translateY(100%);
-    transition: opacity 180ms ease, transform 180ms ease;
-  }
-
-  .projects-grid .project-card > a:is(:hover, :focus-visible) .project-card-caption {
-    opacity: 1;
-    transform: translateY(0);
+  .projects-grid .project-card > a:not(:hover, :focus-visible) :is(.project-caption-location, .project-card-caption p) {
+    display: none;
   }
 }
 
@@ -182,8 +174,4 @@
 
 @media (max-width: 639px) {
   .projects-grid { grid-template-columns: 1fr; gap: 18px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .projects-grid .project-card-caption { transition: none; }
 }
