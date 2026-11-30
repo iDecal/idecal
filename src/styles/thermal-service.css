@@ -560,10 +560,25 @@
   background: #fff;
 }
 
-.thermal-film-landing .faq-layout {
+main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
   display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 80px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.thermal-film-landing .faq-main [data-service-faq-heading] {
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 20px;
+}
+
+.thermal-film-landing .faq-main [data-service-faq-toggle] {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.thermal-film-landing .faq-layout[data-service-faq] > .guide {
+  margin-top: 0;
 }
 
 .thermal-film-landing .faq-item {
@@ -665,9 +680,8 @@
 }
 
 @media (max-width:900px) {
-  .thermal-film-landing .faq-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
+  main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
+    grid-template-columns: minmax(0, 1fr);
   }
   .thermal-film-landing .benefits {
     grid-template-columns: repeat(2,minmax(0, 1fr));
@@ -902,17 +916,20 @@
 }
 
 .thermal-film-landing .film-process .step-num {
-  display: inline-block;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
   margin: 0 0 8px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #dcecff;
-  color: #17578e;
+  border-radius: 50%;
+  background: #17578e;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
 }
 
 .thermal-film-landing .film-process .step:nth-child(even) .step-num {
-  background: #d8eee8;
-  color: #1a6256;
+  background: #1a6256;
 }
 
 .thermal-film-landing .film-process .step h3 {

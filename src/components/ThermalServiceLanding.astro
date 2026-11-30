@@ -194,12 +194,11 @@ const catalogueFilms = films.flatMap(film => {
     <div class="container px-4">
       <div class="section-head">
         <h2>{copy.process.heading}</h2>
-        <p>{copy.process.intro}</p>
       </div>
-      <ol class="process film-process">
+      <ol class="process film-process" role="list">
         {copy.process.items.map((item, index) => (
           <li class="step">
-            <span class="step-num">Bước {index + 1}</span>
+            <span class="step-num">{index + 1}</span>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
           </li>
@@ -213,19 +212,20 @@ const catalogueFilms = films.flatMap(film => {
   </section>
   <span id="cau-hoi-phim" class="legacy-anchor" aria-hidden="true"></span>
   <section class="section faq-section" id="faq">
-    <div class="container px-4 faq-layout" data-service-faq>
-      <div data-service-faq-heading>
-        <div class="kicker" data-heading-label="">Câu hỏi thường gặp</div>
-        <h2>{copy.faqHeading}</h2>
-        <ServiceFaqToggle />
-      </div>
-      <div class="faq" data-service-faq-list>
-        {thermalFaqs.map(item => (
-          <details class="faq-item">
-            <summary class="faq-trigger">{item.question}<span class="faq-icon" aria-hidden="true"></span></summary>
-            <div class="faq-content">{item.answer}</div>
-          </details>
-        ))}
+    <div class="container px-4 faq-layout" class:list={{ "faq-layout-with-guide": relatedPosts.length > 0 }} data-service-faq>
+      <div class="faq-main">
+        <div data-service-faq-heading>
+          <h2>{copy.faqHeading}</h2>
+          <ServiceFaqToggle />
+        </div>
+        <div class="faq" data-service-faq-list>
+          {thermalFaqs.map(item => (
+            <details class="faq-item">
+              <summary class="faq-trigger">{item.question}<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-content">{item.answer}</div>
+            </details>
+          ))}
+        </div>
       </div>
       {relatedPosts.length > 0 && (
         <aside class="guide" aria-labelledby="thermal-related-title">
