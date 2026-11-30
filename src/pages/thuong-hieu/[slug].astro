@@ -4,11 +4,12 @@ import ProductCatalog from '../../components/ProductCatalog.astro';
 import ProductImage from '../../components/ProductImage.astro';
 import ProductBrandLogo from '../../components/ProductBrandLogo.astro';
 import brands from '../../data/product-brands.json';
+import { isOfferedThermalBrand } from '../../data/site-offerings';
 import { products } from '../../data/catalogue';
 import { productLandings } from '../../data/site-offerings';
 import '../../styles/catalogue.css';
 export function getStaticPaths() {
-  return brands.map(brand => ({ params: { slug: brand.slug }, props: { brand } }));
+  return brands.filter(brand => brand.groups.some(group => group !== 'phim-cach-nhiet-nha-kinh') || isOfferedThermalBrand(brand.name)).map(brand => ({ params: { slug: brand.slug }, props: { brand } }));
 }
 interface Props { brand: (typeof brands)[number]; }
 const { brand } = Astro.props;

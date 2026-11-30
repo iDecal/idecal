@@ -1,6 +1,6 @@
 {
   "seoTitle": "Phim Cách Nhiệt Nhà Kính Chống Nóng 99%, Báo Giá Mới Nhất",
-  "description": "Thi công phim cách nhiệt nhà kính chính hãng (3M, Ntech, Llumar...). Cản 99% tia UV, giảm tới 8°C nhiệt độ phòng, bảo hành 10 năm. Khảo sát & dán mẫu tận nơi!",
+  "description": "Tư vấn và thi công phim cách nhiệt nhà kính IceTouch và Rainier. Chọn mẫu theo hướng nắng, loại kính và nhu cầu giữ sáng. Khảo sát và dán mẫu tận nơi.",
   "title": "Phim Cách Nhiệt Nhà Kính- Giải pháp chống nóng toàn diện",
   "intro": [
     "Phim cách nhiệt giúp giảm nóng, giảm chói và hạn chế tia UV mà vẫn giữ tầm nhìn qua kính. iDecal tư vấn mẫu phim theo loại kính, hướng nắng và nhu cầu giữ sáng."
@@ -53,9 +53,6 @@
   "brands": {
     "heading": "Thương hiệu phim cách nhiệt",
     "items": [
-      "3M™",
-      "LLumar",
-      "V-KOOL",
       "Rainier",
       "IceTouch"
     ]
@@ -105,48 +102,11 @@
   },
   "pricing": {
     "heading": "Bảng giá thi công phim cách nhiệt nhà kính mới nhất",
-    "intro": "Dưới đây là bảng báo giá tham khảo trọn gói (đã bao gồm vật tư phim và nhân công lắp đặt hoàn thiện):",
-    "columns": [
-      "Phân khúc / Thương hiệu",
-      "Tỷ lệ cản hồng ngoại (IRR)",
-      "Tỷ lệ cản tia UV",
-      "Độ xuyên sáng (VLT)",
-      "Đơn giá tham khảo (VNĐ/m²)",
-      "Bảo hành"
-    ],
+    "intro": "iDecal báo giá trọn gói vật tư và nhân công sau khi xác nhận mã phim và điều kiện thi công.",
+    "columns": ["Thương hiệu", "Đơn giá thi công", "Bảo hành"],
     "rows": [
-      [
-        "Phim phản quang phổ thông",
-        "65% – 80%",
-        "99%",
-        "15% – 35%",
-        "220.000 – 320.000đ",
-        "5 – 7 năm"
-      ],
-      [
-        "Phim Hàn Quốc (Ntech / Anygard)",
-        "70% – 85%",
-        "99%",
-        "20% – 60%",
-        "300.000 – 480.000đ",
-        "7 – 10 năm"
-      ],
-      [
-        "Phim Nano Ceramic cao cấp",
-        "85% – 95%",
-        "99,9%",
-        "30% – 70%",
-        "550.000 – 850.000đ",
-        "10 – 15 năm"
-      ],
-      [
-        "Phim 3M Crystalline (Mỹ)",
-        "97%",
-        "99,9%",
-        "20% – 70%",
-        "1.100.000 – 1.600.000đ",
-        "10 năm điện tử"
-      ]
+      ["IceTouch (Hàn Quốc)", "Báo giá theo mã phim và công trình", "Theo mã phim"],
+      ["Rainier (Mỹ)", "Báo giá theo mã phim và công trình", "Theo mã phim"]
     ],
     "notes": [
       "Đơn giá thực tế phụ thuộc vào mã phim cụ thể, độ khó địa hình thi công (vách kính thông tầng, giếng trời cao) và khối lượng công trình.",

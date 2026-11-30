@@ -4,6 +4,7 @@ import { getEntry } from 'astro:content';
 import ThermalIcon from './ThermalIcon.astro';
 import ProductImage from './ProductImage.astro';
 import { products } from '../data/catalogue';
+import { isOfferedThermalBrand } from '../data/site-offerings';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import { getServiceCta } from '../data/service-cta';
 import { thermalCopy as copy, thermalFaqs, thermalPhotos, thermalTitle } from '../data/thermal-service';
@@ -12,9 +13,8 @@ import '../styles/thermal-service.css';
 
 const benefitIcons = ['heat', 'sun', 'eye', 'shield'] as const;
 const relatedPosts = (await Promise.all([
-  '5-lua-chon-phim-cach-nhiet-tai-tphcm-gia-tham-khao',
-  'bao-gia-decal-chong-nang-phim-cach-nhiet-dan-kinh-2025',
-  'dan-phim-cach-nhiet-3m-chinh-hang-5-noi-nen-can-nhac',
+  'tim-hieu-ve-cac-thong-so-ky-thuat-cua-phim-chong-nang',
+  'loi-ich-cua-decal-dan-kinh-chong-nang',
 ].map(id => getEntry('blog', id)))).filter(post => post !== undefined);
 const applicationPhotos = [
   { src: '/images/cong-trinh-thuc-te/15-film-cua-kinh-ban-cong.webp', alt: 'Tầm nhìn qua kính ban công căn hộ' },
@@ -26,7 +26,7 @@ const quote = getServiceCta('phim-cach-nhiet').href;
 const catalogueBySlug = new Map(products.map(product => [product.slug, product]));
 const catalogueFilms = films.flatMap(film => {
   const product = catalogueBySlug.get(film.productSlug);
-  if (!product) return [];
+  if (!product || !isOfferedThermalBrand(product.brand)) return [];
   const image = product.images.find(src => src.startsWith('/images/')) ?? product.images[0];
   const alt = product.imageMetadata?.find(item => item.src === image)?.alt ?? product.name;
   return [{ ...film, image, alt, href: `/san-pham/${product.slug}` }];
@@ -115,12 +115,11 @@ const catalogueFilms = films.flatMap(film => {
       <div class="section-head">
         <div>
           <div class="kicker" data-heading-label="">Danh mục 2026</div>
-          <h2>8 sắc phim, một lựa chọn đúng cho từng mặt kính.</h2>
+          <h2>Mẫu phim cách nhiệt IceTouch và Rainier</h2>
         </div>
         <div class="filters" role="group" aria-label="Lọc mẫu phim" data-film-filters hidden>
-          <button class="filter" data-filter="all" aria-pressed="true" type="button">Tất cả (8)</button>
+          <button class="filter" data-filter="all" aria-pressed="true" type="button">Tất cả ({catalogueFilms.length})</button>
           <button class="filter" data-filter="reflective" aria-pressed="false" type="button">Phản gương</button>
-          <button class="filter" data-filter="smoke" aria-pressed="false" type="button">Khói trung tính</button>
           <button class="filter" data-filter="cool" aria-pressed="false" type="button">Xanh dịu mắt</button>
         </div>
       </div>
