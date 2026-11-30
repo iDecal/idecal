@@ -1,25 +1,11 @@
 ---
 import { contactHref, navLinks } from '../data/header-navigation';
-import socialProfiles from '../data/social-profiles.json';
-const headerSocials = socialProfiles.filter(profile => ['facebook', 'vimeo', 'pinterest', 'linkedin'].includes(profile.key));
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const isCurrent = (href: string) => !/[?#]/.test(href) && currentPath === href.replace(/\/$/, '');
 const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 ---
 
 <header class="site-header sticky top-0 w-full z-[100] bg-white border-b border-border">
-  <div class="header-utility hidden lg:flex">
-    <ul class="header-contact-list" aria-label="Thông tin liên hệ">
-      <li><a href="tel:0866077040"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>0866 077 040</a></li>
-      <li><a href="mailto:hi@idecal.vn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>hi@idecal.vn</a></li>
-      <li class="header-hours"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Thứ Hai – Thứ Bảy, 08:00 – 18:00</li>
-    </ul>
-    <ul class="header-socials" aria-label="Mạng xã hội iDecal">
-      {headerSocials.map(profile => <li><a href={profile.url} aria-label={profile.name}>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={profile.path}/></svg>
-      </a></li>)}
-    </ul>
-  </div>
   <nav aria-label="Điều hướng chính">
   <div class="header-shell relative">
     <div class="header-row flex justify-between items-center gap-4">
@@ -262,13 +248,6 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 
 <style>
   .site-header { --header-row-height: 72px; }
-  .header-utility { justify-content: space-between; align-items: center; gap: 12px; padding-inline: clamp(16px, 2.5vw, 42px); border-bottom: 1px solid var(--ui-accent-surface); color: var(--ui-accent-ink); }
-  .header-contact-list, .header-socials { display: flex; align-items: center; padding: 0; margin: 0; list-style: none; }
-  .header-contact-list { gap: clamp(14px, 2vw, 32px); font-size: 13px; }
-  .header-socials { gap: 2px; }
-  .header-contact-list a, .header-hours, .header-socials a { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; }
-  .header-socials a { justify-content: center; width: 40px; }
-  .header-utility svg { width: 16px; height: 16px; flex: none; }
   .header-row { height: var(--header-row-height); gap: 0; }
   .header-brand { height: 100%; gap: 10px; }
   .header-brand-name { color: var(--ui-accent-ink); font-size: clamp(20px, 1.5vw, 24px); font-weight: 650; letter-spacing: -.03em; }
