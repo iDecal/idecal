@@ -1,7 +1,6 @@
 ---
 import DirectoryHero from '../../components/DirectoryHero.astro';
 import Layout from '../../layouts/Layout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 import '../../styles/projects.css';
 import { projectTypes } from '../../data/project-types';
@@ -29,7 +28,19 @@ const categories = ['Tất cả', ...projectTypes.filter(category => projects.so
         </div>
       )}
       <p id="project-count" class="sr-only" role="status" aria-live="polite" aria-atomic="true">{projects.length} công trình</p>
-      <div id="project-grid" class="projects-grid">{projects.map(project => <ProjectCard compact project={project} headingLevel="h3" />)}</div>
+      <div id="project-grid" class="projects-grid">
+        {projects.map(({ id, data }) => (
+          <article class="project-card" data-category={data.category}>
+            <a href={`/du-an/${id}`} aria-labelledby={`project-title-${id}`}>
+              <img src={data.image} alt={data.title} loading="lazy" decoding="async" width="800" height="600" />
+              <div class="project-card-caption">
+                <h3 id={`project-title-${id}`}>{data.title}</h3>
+                <p>{data.description}</p>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
       <div id="project-empty" class="projects-empty" hidden><h3>Chưa có công trình được cập nhật cho nhóm này</h3><p>Bạn có thể xem các công trình khác hoặc liên hệ iDecal để trao đổi về không gian của mình.</p><button id="project-reset" type="button" class="btn-idecal-bold">Xem tất cả công trình <span aria-hidden="true">→</span></button></div>
     </section>
     <section class="projects-contact"><div class="container projects-contact-grid"><div><h2>Bắt đầu từ một mẫu bạn thích</h2><p>Gửi hình ảnh không gian hoặc công trình tham khảo. iDecal sẽ trao đổi về mẫu, vật liệu và phương án thực hiện phù hợp.</p></div><div class="projects-contact-actions"><a href="/lien-he-idecal?dich-vu=thi-cong-decal" class="btn-primary-solid">Trao đổi về công trình <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14" /></svg></span></a><a href="https://zalo.me/0866077040" class="btn-idecal-bold">Tư vấn qua Zalo</a></div></div></section>
