@@ -91,7 +91,7 @@
   .case-intro-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
-  .case-related-grid { grid-template-columns: minmax(0, 1fr); }
+  .case-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-comparison-grid figcaption { display: block; }
   .case-comparison-grid figcaption span { display: block; }
 }
