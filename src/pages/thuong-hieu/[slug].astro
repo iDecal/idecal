@@ -62,11 +62,5 @@ const photoCaption = featuredProduct?.name ?? `Ảnh minh họa ${groups[0]?.nam
         <p>Catalogue hiện chưa có mẫu riêng của hãng này. Bạn có thể gửi mã hoặc ảnh mẫu cho iDecal để trao đổi quy cách và ứng dụng.</p>
       </section>
     )}
-    <section class="container brand-section brand-related" aria-labelledby="brand-related-title">
-      <h2 id="brand-related-title">Xem thêm theo nhóm vật liệu</h2>
-      <ul>
-        {groups.map(group => <li><a href={'/' + group.slug + '/'}>{group.name} <span aria-hidden="true">→</span></a></li>)}
-      </ul>
-    </section>
   </div>
 </Layout>

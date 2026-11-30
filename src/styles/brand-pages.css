@@ -29,10 +29,6 @@
 .brand-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1.7; object-fit: cover; }
 .brand-photo figcaption { color: var(--brand-muted); padding: 9px 14px; font-size: 14px; }
 .brand-section, .brand-pages [data-catalog] { padding-block: clamp(28px, 4vw, 54px); }
-.brand-related { border-top: 1px solid var(--brand-line); }
-.brand-related h2 { margin-bottom: 8px; }
-.brand-related ul { display: flex; flex-wrap: wrap; gap: 0 26px; padding: 0; list-style: none; margin: 0; }
-.brand-related a { display: inline-flex; align-items: center; gap: 8px; }
 @media (max-width: 767px) {
   .brand-detail-grid { grid-template-columns: minmax(0, 1fr); }
   .brand-photo { max-width: 560px; }
