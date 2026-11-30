@@ -39,8 +39,14 @@ const articleSchema={'@type':'BlogPosting','@id':canonical+'#article',headline:e
 ---
 
 <Layout title={seoTitle} description={seoDescription} image={entry.data.image} type="article" publishedTime={entry.data.pubDate.toISOString()} modifiedTime={entry.data.updatedDate?.toISOString()} structuredData={[articleSchema]}>
+  <nav class="blog-breadcrumb" aria-label="Đường dẫn bài viết">
+    <ol class="container">
+      <li><a href="/">Trang chủ</a></li>
+      <li><span aria-hidden="true">/</span><a href={blogCategoryPath(category.slug)}>{category.name}</a></li>
+      <li><span aria-hidden="true">/</span><span aria-current="page">{entry.data.title}</span></li>
+    </ol>
+  </nav>
   <div class="blog-detail container">
-    <a class="blog-back" href="/blog">← Trở lại Blog</a>
     <div class="blog-article-layout">
       <article class="blog-article">
         <header class="blog-article-header">
