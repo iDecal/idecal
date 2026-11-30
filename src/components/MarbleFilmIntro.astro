@@ -1,4 +1,7 @@
 ---
+import ProductImage from './ProductImage.astro';
+import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
+import interiorPhotos from '../data/interior-film-photos.json';
 import ProductEditor from './ProductEditor.astro';
 import { formatPrice, type Product } from '../data/catalogue';
 import '../styles/marble-film-intro.css';
@@ -7,6 +10,8 @@ interface Props { product: Product; descriptionParagraphs: string[]; }
 const { product, descriptionParagraphs } = Astro.props;
 const params = new URLSearchParams({ 'san-pham': product.slug, 'dich-vu': 'mua-san-pham' });
 const quoteHref = '/lien-he-idecal/?' + params + '#yeu-cau';
+const installationIds = ['quay-sau-thi-cong', 'quay-vach-cong', 'cua-don-sac'];
+const installations = interiorPhotos.images.filter(photo => installationIds.includes(photo.id));
 const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
 ---
 <div class="marble-film">
@@ -17,6 +22,7 @@ const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
         <h1>{product.name}</h1>
         <p class="marble-lead">Bề mặt vân cẩm thạch cho tủ, bàn và vách. Xem mẫu thật để chọn màu và hướng vân phù hợp với không gian của bạn.</p>
         <dl class="marble-facts">
+          <div><dt>Đơn vị cung cấp</dt><dd>iDecal</dd></div>
           <div><dt>Thương hiệu</dt><dd>{product.brand}</dd></div>
           <div><dt>Mã sản phẩm</dt><dd>{product.code}</dd></div>
           <div><dt>Giá</dt><dd>{formatPrice(product.price)}</dd></div>
@@ -44,6 +50,26 @@ const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
     </div>
   </section>
 
+  <section class="container marble-section marble-product-photos" aria-labelledby="marble-photos-title">
+    <h2 id="marble-photos-title">Hình ảnh sản phẩm {product.code}</h2>
+    <div class="marble-photo-grid">
+      {product.images.map((src, index) => (
+        <a href={src} aria-label={`Mở ảnh ${index + 1} của ${product.name}`}>
+          <ProductImage src={src} alt={`${product.name} – ảnh ${index + 1}`} productSlug={product.slug} />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <div class="container marble-installation">
+    <InstallationPhotoGallery
+      id="anh-thi-cong-film-noi-that"
+      heading="Hình ảnh thi công film nội thất"
+      introduction={`Tham khảo ảnh thi công cửa, vách và quầy bằng các mẫu film khác. Mẫu ${product.code} có ảnh riêng ở phần hình ảnh sản phẩm.`}
+      photos={installations}
+    />
+  </div>
+
   <section class="marble-sample" aria-labelledby="marble-sample-title">
     <div class="container marble-section marble-sample-grid">
       <div>
@@ -55,12 +81,6 @@ const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
         <details>
           <summary>Mô tả sản phẩm</summary>
           {descriptionParagraphs.map(paragraph => <p>{paragraph}</p>)}
-        </details>
-        <details>
-          <summary>Ảnh tham khảo của sản phẩm</summary>
-          <ul>
-            {product.images.map((src, index) => <li><a href={src}>Mở ảnh sản phẩm {index + 1}</a></li>)}
-          </ul>
         </details>
         <a href="/dich-vu-film-dan-noi-that/">Xem dịch vụ thi công film nội thất →</a>
       </div>

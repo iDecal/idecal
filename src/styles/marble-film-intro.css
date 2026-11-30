@@ -33,3 +33,11 @@
   .marble-hero-grid, .marble-sample-grid, .marble-uses { grid-template-columns: minmax(0, 1fr); }
   .marble-figure img { aspect-ratio: 1.3; }
 }
+.marble-product-photos, .marble-installation { border-top: 1px solid var(--marble-line); }
+.marble-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 22px); }
+.marble-photo-grid a { display: block; aspect-ratio: 1; border: 1px solid var(--marble-line); border-radius: 12px; overflow: hidden; }
+.marble-photo-grid img { object-fit: contain; }
+.marble-installation .installation-upload-gallery { padding-block: clamp(28px, 4vw, 52px); }
+@media (max-width: 639px) {
+  .marble-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
