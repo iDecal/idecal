@@ -43,7 +43,17 @@ const categories = ['Tất cả', ...projectTypes.filter(category => projects.so
       </div>
       <div id="project-empty" class="projects-empty" hidden><h3>Chưa có công trình được cập nhật cho nhóm này</h3><p>Bạn có thể xem các công trình khác hoặc liên hệ iDecal để trao đổi về không gian của mình.</p><button id="project-reset" type="button" class="btn-idecal-bold">Xem tất cả công trình <span aria-hidden="true">→</span></button></div>
     </section>
-    <section class="projects-contact"><div class="container projects-contact-grid"><div><h2>Bắt đầu từ một mẫu bạn thích</h2><p>Gửi hình ảnh không gian hoặc công trình tham khảo. iDecal sẽ trao đổi về mẫu, vật liệu và phương án thực hiện phù hợp.</p></div><div class="projects-contact-actions"><a href="/lien-he-idecal?dich-vu=thi-cong-decal" class="btn-primary-solid">Trao đổi về công trình <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14" /></svg></span></a><a href="https://zalo.me/0866077040" class="btn-idecal-bold">Tư vấn qua Zalo</a></div></div></section>
+    <section class="projects-consult" data-heading-theme="dark" aria-labelledby="projects-contact-title">
+      <div class="projects-contact-copy">
+        <h2 id="projects-contact-title">Bắt đầu từ một mẫu bạn thích</h2>
+        <p>Gửi hình ảnh không gian hoặc công trình tham khảo. iDecal sẽ trao đổi về mẫu, vật liệu và phương án thực hiện phù hợp.</p>
+        <div class="projects-contact-actions">
+          <a href="/lien-he-idecal?dich-vu=thi-cong-decal" class="btn-primary-solid">Trao đổi về công trình</a>
+          <a href="https://zalo.me/0866077040" class="btn-idecal-bold">Tư vấn qua Zalo</a>
+        </div>
+      </div>
+      <img class="projects-contact-image" src="/images/Banner/dich-vu-thiet-ke-decal.webp" alt="Bảng mẫu màu và bản phác thảo thiết kế Decal" loading="lazy" decoding="async" />
+    </section>
   </div>
 </Layout>
 <script>
