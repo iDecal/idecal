@@ -14,9 +14,6 @@ const mobileProductNames: Record<string, string> = {
   'decal-mo-van-phong': 'Decal mờ văn phòng',
   'decal-3d-van-song': '3D vân sóng',
   'film-trang-tri': 'Hoa văn / màu',
-  'van-go': 'Vân gỗ',
-  'van-da': 'Vân đá / bê tông',
-  'kim-loai': 'Kim loại / màu trơn',
   'decal-sua-pvc': 'Decal sữa PVC',
   'decal-trong': 'Decal trong',
   'decal-luoi': 'Decal lưới',
@@ -29,12 +26,25 @@ const thermalMenuItems: MenuItem[] = [
   { name: 'Phim cách nhiệt - chống nắng iDecal', href: '/thuong-hieu/idecal/' },
 ];
 
+const interiorFilmMenuItems: MenuItem[] = [
+  { name: 'Film vân gỗ', href: '/san-pham/film-dan-noi-that-van-go/' },
+  { name: 'Film vân đá cẩm thạch', href: '/san-pham/film-dan-noi-that-van-da-cam-thach/' },
+  { name: 'Film vân xi măng', href: '/san-pham/film-dan-noi-that-van-xi-mang/' },
+  { name: 'Film vân kim loại', href: '/san-pham/film-dan-noi-that-van-kim-loai/' },
+  { name: 'Film vân đơn sắc', href: '/san-pham/film-dan-noi-that-van-don-sac/' },
+];
+
+const directProductMenuItems: Record<string, MenuItem[] | undefined> = {
+  'phim-cach-nhiet': thermalMenuItems,
+  'film-dan-noi-that': interiorFilmMenuItems,
+};
+
 export const navLinks: MenuLink[] = [
   { id: 'products', name: 'Sản phẩm', href: '/san-pham/', groups: productMenu.map(group => ({
     title: group.title,
     href: productGroupPath(group.slug),
-    showItemsOnMobile: group.slug === 'phim-cach-nhiet',
-    items: group.slug === 'phim-cach-nhiet' ? thermalMenuItems : group.items.map(item => ({ name: item.name, mobileName: mobileProductNames[item.slug], href: productTopicPath(group.slug, item.slug) })),
+    showItemsOnMobile: Boolean(directProductMenuItems[group.slug]),
+    items: directProductMenuItems[group.slug] ?? group.items.map(item => ({ name: item.name, mobileName: mobileProductNames[item.slug], href: productTopicPath(group.slug, item.slug) })),
   })) },
   { id: 'services', name: 'Dịch vụ', href: '/dich-vu/', groups: [{ items: [...installationMenu, ...serviceMenu.filter(service => service.slug !== 'thi-cong-decal')] }, {
     title: 'Khu vực phục vụ', href: '/khu-vuc/', items: [
