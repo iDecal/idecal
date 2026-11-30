@@ -41,7 +41,7 @@
 .wave-soft { background:#f7f9fb; }
 .wave-benefits { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center; gap:64px; }
 .wave-catalogue-photo { margin:0; align-self:start; aspect-ratio:2/3; max-height:710px; border-radius:14px; overflow:hidden; }
-.wave-catalogue-photo :is(.interior-film-image,img) { object-fit:contain; background:#fff; }
+.wave-catalogue-photo :is(.interior-film-image,img) { object-fit:cover; background:#fff; }
 .wave-benefits .wave-section-heading { margin-bottom:26px; }
 .wave-benefit-list { list-style:none; display:grid; gap:19px; padding:0; margin:0; }
 .wave-benefit-list li { display:flex; gap:14px; align-items:start; }

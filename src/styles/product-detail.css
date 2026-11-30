@@ -18,7 +18,7 @@
   overflow: hidden;
 }
 .product-showcase .product-main-gallery [data-product-image] { background: transparent; }
-.product-showcase .product-main-gallery img { object-fit: contain; }
+.product-showcase .product-main-gallery img { object-fit:cover; }
 .product-zoom {
   position: absolute;
   z-index: 1;

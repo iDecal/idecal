@@ -86,7 +86,7 @@
 .blog-article-header .blog-card-meta>a:hover{text-decoration:underline}
 .blog-article-header h1{margin:0 0 20px}
 .blog-article-intro{font-size:17px;line-height:1.8;margin-bottom:24px}
-.blog-article-cover{display:block;width:auto;height:auto;max-width:100%;max-height:420px;object-fit:contain;border-radius:8px}
+.blog-article-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:420px;object-fit:cover;border-radius:8px}
 @media(min-width:1024px){.blog-article-cover{width:100%;max-height:none}}
 .blog-article-body{font-size:17px;line-height:1.85;overflow-wrap:anywhere}
 .blog-article-body :is(h2,h3,h4){scroll-margin-top:110px;line-height:1.45;font-weight:550;margin:30px 0 14px}

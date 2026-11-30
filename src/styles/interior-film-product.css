@@ -30,7 +30,7 @@
 .interior-product-product-photos, .interior-product-installation { border-top: 1px solid var(--interior-product-line); }
 .interior-product-photo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 2vw, 22px); }
 .interior-product-photo-grid a { display: block; aspect-ratio: 1; border: 1px solid var(--interior-product-line); border-radius: 12px; overflow: hidden; }
-.interior-product-photo-grid img { object-fit: contain; }
+.interior-product-photo-grid img { object-fit:cover; }
 .interior-product-installation .installation-upload-gallery { padding-block: clamp(28px, 4vw, 52px); }
 @media (max-width: 639px) {
   .interior-product-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

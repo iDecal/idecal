@@ -66,7 +66,7 @@
 .interior-film-source-images figure{width:150px;height:80px}
 .interior-film-source-images figure:last-child{width:90px;height:90px}
 .interior-film-source-images a{display:block;height:100%}
-.interior-film-source-images :is(.interior-film-image,img){object-fit:contain;background:white}
+.interior-film-source-images :is(.interior-film-image,img){object-fit:cover;background:white}
 .interior-film-source-images .interior-film-image span{font-size:10px;min-height:0;padding:8px}
 .interior-film-soft{background:#f5f8fc}
 .interior-film-benefits-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:54px;align-items:center}
