@@ -9,7 +9,7 @@
 .marble-facts dt { color: var(--marble-ink); font-size: .875rem; }
 .marble-facts dd { margin: 3px 0 0; font-weight: 650; color: #102e57; }
 .marble-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
-.marble-actions > a, .marble-details > a { display: inline-flex; align-items: center; }
+.marble-actions > a, .marble-description > a { display: inline-flex; align-items: center; }
 .marble-figure { margin: 0; }
 .marble-figure a { display: block; overflow: hidden; border-radius: 16px; background: #eee8df; }
 .marble-figure img { display: block; width: 100%; height: auto; aspect-ratio: 1.22; object-fit: cover; object-position: center 49%; }
@@ -22,22 +22,27 @@
 .marble-uses p { margin: 0; }
 .marble-sample { background: #f7f4ef; }
 .marble-sample-grid { align-items: start; }
-.marble-details details { border-bottom: 1px solid var(--marble-line); }
-.marble-details details:first-child { border-top: 1px solid var(--marble-line); }
-.marble-details summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 10px 0; font-weight: 650; }
-.marble-details summary::after { content: '+' / ''; }
-.marble-details details[open] summary::after { content: '−' / ''; }
-.marble-details ul { padding-left: 18px; margin: 0 0 12px; list-style: disc; }
 #ung-dung-film { scroll-margin-top: 90px; }
 @media (max-width: 767px) {
   .marble-hero-grid, .marble-sample-grid, .marble-uses { grid-template-columns: minmax(0, 1fr); }
   .marble-figure img { aspect-ratio: 1.3; }
 }
 .marble-product-photos, .marble-installation { border-top: 1px solid var(--marble-line); }
-.marble-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 22px); }
+.marble-photo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 2vw, 22px); }
 .marble-photo-grid a { display: block; aspect-ratio: 1; border: 1px solid var(--marble-line); border-radius: 12px; overflow: hidden; }
 .marble-photo-grid img { object-fit: contain; }
 .marble-installation .installation-upload-gallery { padding-block: clamp(28px, 4vw, 52px); }
 @media (max-width: 639px) {
   .marble-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.marble-use-icon { display: block; width: 36px; height: 36px; color: #1b4f7a; margin-bottom: 12px; }
+.marble-related ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+.marble-related li { border-top: 1px solid var(--marble-line); }
+.marble-related a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 9px 0; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .marble-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .marble-related ul { grid-template-columns: minmax(0, 1fr); }
 }

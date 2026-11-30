@@ -6,8 +6,8 @@ import ProductEditor from './ProductEditor.astro';
 import { formatPrice, type Product } from '../data/catalogue';
 import '../styles/marble-film-intro.css';
 
-interface Props { product: Product; descriptionParagraphs: string[]; }
-const { product, descriptionParagraphs } = Astro.props;
+interface Props { product: Product; related: Product[]; }
+const { product, related } = Astro.props;
 const params = new URLSearchParams({ 'san-pham': product.slug, 'dich-vu': 'mua-san-pham' });
 const quoteHref = '/lien-he-idecal/?' + params + '#yeu-cau';
 const installationIds = ['quay-sau-thi-cong', 'quay-vach-cong', 'cua-don-sac'];
@@ -36,7 +36,7 @@ const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
         <a href={image} aria-label="Xem lớn ảnh minh họa mẫu film vân đá">
           <img src={image} alt="Tấm mẫu film vân đá xám trong khu trưng bày" width="941" height="1280" fetchpriority="high" />
         </a>
-        <figcaption>Ảnh minh họa film vân đá. Đối chiếu màu và vân trên mẫu TODA IDC-047 trước khi đặt.</figcaption>
+        <figcaption>Ảnh minh họa film vân đá. Đối chiếu màu và vân trên mẫu vân đá cẩm thạch TODA trước khi đặt.</figcaption>
       </figure>
     </div>
   </header>
@@ -44,14 +44,14 @@ const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
   <section id="ung-dung-film" class="container marble-section" aria-labelledby="marble-use-title">
     <h2 id="marble-use-title">Ứng dụng trong nội thất</h2>
     <div class="marble-uses">
-      <div><h3>Tủ và kệ</h3><p>Làm mới cánh tủ quần áo, kệ sách và các mảng phẳng. Thống nhất hướng vân giữa các cánh liền nhau.</p></div>
-      <div><h3>Bàn và quầy</h3><p>Tham khảo cho bàn làm việc, bàn bếp hoặc quầy bar. Kiểm tra mép, góc bo và điều kiện tiếp xúc với nước, nhiệt trước khi chọn.</p></div>
-      <div><h3>Vách điểm nhấn</h3><p>Phối vân đá cho một mảng tường trong nhà hoặc văn phòng. Lên vị trí ghép để vân nối hài hòa.</p></div>
+      <div><svg class="marble-use-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM12 3v18M9 10v3m6-3v3" /></svg><h3>Tủ và kệ</h3><p>Làm mới cánh tủ quần áo, kệ sách và các mảng phẳng. Thống nhất hướng vân giữa các cánh liền nhau.</p></div>
+      <div><svg class="marble-use-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v4H3zM5 11v9m14-9v9" /></svg><h3>Bàn và quầy</h3><p>Tham khảo cho bàn làm việc, bàn bếp hoặc quầy bar. Kiểm tra mép, góc bo và điều kiện tiếp xúc với nước, nhiệt trước khi chọn.</p></div>
+      <div><svg class="marble-use-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM10 4v16m5-16v16" /></svg><h3>Vách điểm nhấn</h3><p>Phối vân đá cho một mảng tường trong nhà hoặc văn phòng. Lên vị trí ghép để vân nối hài hòa.</p></div>
     </div>
   </section>
 
   <section class="container marble-section marble-product-photos" aria-labelledby="marble-photos-title">
-    <h2 id="marble-photos-title">Hình ảnh sản phẩm {product.code}</h2>
+    <h2 id="marble-photos-title">Hình ảnh film vân đá cẩm thạch</h2>
     <div class="marble-photo-grid">
       {product.images.map((src, index) => (
         <a href={src} aria-label={`Mở ảnh ${index + 1} của ${product.name}`}>
@@ -65,7 +65,7 @@ const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
     <InstallationPhotoGallery
       id="anh-thi-cong-film-noi-that"
       heading="Hình ảnh thi công film nội thất"
-      introduction={`Tham khảo ảnh thi công cửa, vách và quầy bằng các mẫu film khác. Mẫu ${product.code} có ảnh riêng ở phần hình ảnh sản phẩm.`}
+      introduction="Ảnh thi công cửa, vách và quầy bằng các mẫu film khác để tham khảo cách hoàn thiện."
       photos={installations}
     />
   </div>
@@ -77,14 +77,22 @@ const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
         <p>Gửi ảnh bề mặt và kích thước từng phần để đối chiếu màu, quy cách và cách xử lý nền. Nếu cần thi công, gửi thêm địa điểm và thời gian dự kiến.</p>
         <a href={quoteHref} class="btn-primary-solid">Gửi yêu cầu tư vấn</a>
       </div>
-      <div class="marble-details">
-        <details>
-          <summary>Mô tả sản phẩm</summary>
-          {descriptionParagraphs.map(paragraph => <p>{paragraph}</p>)}
-        </details>
+      <div class="marble-description">
+        <h2>Mô tả sản phẩm</h2>
+        <p>Film nội thất TODA tái hiện đường vân cẩm thạch trên bề mặt đồ nội thất. Film phù hợp để làm mới các mảng phẳng sau khi kiểm tra độ nhẵn và độ bám của nền dán.</p>
         <a href="/dich-vu-film-dan-noi-that/">Xem dịch vụ thi công film nội thất →</a>
       </div>
       <ProductEditor product={product} />
     </div>
   </section>
+  {related.length > 0 && (
+    <section class="container marble-section marble-related" aria-labelledby="marble-related-title">
+      <h2 id="marble-related-title">Sản phẩm liên quan</h2>
+      <ul>
+        {related.map(item => (
+          <li><a href={'/san-pham/' + item.slug + '/'}>{item.name}<span aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
 </div>
