@@ -85,7 +85,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
           <div class="mobile-menu-groups">
             <ul class="mobile-menu-links">
               {link.groups.flatMap(group => group.title && group.href
-                ? [{ name: group.title, href: group.href }]
+                ? [{ name: group.title, href: group.href }, ...(group.showItemsOnMobile ? group.items : [])]
                 : group.items
               ).map(item => (
                 <li><a href={item.href} aria-current={current(item.href)}>{item.name}</a></li>

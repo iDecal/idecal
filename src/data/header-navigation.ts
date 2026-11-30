@@ -4,16 +4,13 @@ import { productGroupPath, productMenu, productTopicPath } from './product-navig
 import { projectMenuCategories } from './project-types';
 
 interface MenuItem { name: string; href: string; mobileName?: string }
-interface MenuGroup { title?: string; href?: string; items: MenuItem[] }
+interface MenuGroup { title?: string; href?: string; items: MenuItem[]; showItemsOnMobile?: boolean }
 interface MenuLink extends MenuItem { id: string; groups: MenuGroup[] }
 
 export const aboutHref = '/gioi-thieu-idecal/';
 export const contactHref = '/lien-he-idecal/';
 
 const mobileProductNames: Record<string, string> = {
-  'van-phong': 'Văn phòng',
-  'nha-kinh': 'Nhà kính',
-  'bao-ve-kinh': 'Bảo vệ an toàn kính',
   'decal-mo-van-phong': 'Decal mờ văn phòng',
   'decal-3d-van-song': '3D vân sóng',
   'film-trang-tri': 'Hoa văn / màu',
@@ -26,11 +23,18 @@ const mobileProductNames: Record<string, string> = {
   'tem-nhan-cat-be': 'Tem nhãn, sticker',
 };
 
+const thermalMenuItems: MenuItem[] = [
+  { name: 'Phim cách nhiệt Rainier', href: '/thuong-hieu/rainier/' },
+  { name: 'Phim cách nhiệt icetouch', href: '/thuong-hieu/icetouch/' },
+  { name: 'Phim cách nhiệt - chống nắng iDecal', href: '/thuong-hieu/idecal/' },
+];
+
 export const navLinks: MenuLink[] = [
   { id: 'products', name: 'Sản phẩm', href: '/san-pham/', groups: productMenu.map(group => ({
     title: group.title,
     href: productGroupPath(group.slug),
-    items: group.items.map(item => ({ name: item.name, mobileName: mobileProductNames[item.slug], href: productTopicPath(group.slug, item.slug) })),
+    showItemsOnMobile: group.slug === 'phim-cach-nhiet',
+    items: group.slug === 'phim-cach-nhiet' ? thermalMenuItems : group.items.map(item => ({ name: item.name, mobileName: mobileProductNames[item.slug], href: productTopicPath(group.slug, item.slug) })),
   })) },
   { id: 'services', name: 'Dịch vụ', href: '/dich-vu/', groups: [{ items: [...installationMenu, ...serviceMenu.filter(service => service.slug !== 'thi-cong-decal')] }, {
     title: 'Khu vực phục vụ', href: '/khu-vuc/', items: [
