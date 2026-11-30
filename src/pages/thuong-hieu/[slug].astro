@@ -18,29 +18,40 @@ const isLocalImage = (src: string) => src.startsWith('/') && !src.startsWith('//
 const featuredProduct = items.find(item => item.images.some(isLocalImage));
 const featuredImage = featuredProduct?.images.find(isLocalImage);
 const fallbackPhoto = groups[0]?.image ?? '/images/van-phong/office-glass-01.webp';
+const presentation: Record<string, { lead: string; accent: string }> = {
+  rainier: { lead: 'Xem mẫu Rainier R20S và đối chiếu màu phim trên kính trước khi chọn cho cửa sổ hoặc mặt dựng.', accent: 'blue' },
+  icetouch: { lead: 'So sánh các mẫu icetouch theo màu phim, độ sáng và mục đích sử dụng trên kính.', accent: 'teal' },
+  idecal: { lead: 'Khám phá các mẫu phim chống nắng iDecal, từ khói sáng đến khói đen, để chọn độ sáng phù hợp với không gian.', accent: 'blue' },
+  '3m': { lead: 'Nếu bạn đã có mã phim 3M, gửi mã cùng ảnh kính để iDecal trao đổi quy cách và phương án dán.', accent: 'red' },
+  llumar: { lead: 'Gửi mã phim Llumar hoặc nhu cầu giảm nắng, giảm chói để đối chiếu mẫu và loại kính hiện có.', accent: 'orange' },
+  shinglung: { lead: 'Xem mẫu decal mờ và decal PVC Shinglung để chọn độ che phủ, màu nền và cách hoàn thiện phù hợp.', accent: 'teal' },
+  octki: { lead: 'Xem các mẫu decal mờ Octki. Đối chiếu hoa văn và mức che phủ trên kính trước khi chọn.', accent: 'teal' },
+  corance: { lead: 'Khám phá film nội thất Corance theo màu và vân bề mặt. Đối chiếu mẫu thật khi phối với tủ, cửa hoặc vách.', accent: 'bronze' },
+  infeel: { lead: 'Trao đổi về mã film infeel và bề mặt cần dán để chọn mẫu phù hợp với đồ nội thất hiện có.', accent: 'bronze' },
+};
+const profile = presentation[brand.slug];
 const photoCaption = featuredProduct?.name ?? `Ảnh minh họa ${groups[0]?.name.toLocaleLowerCase('vi-VN') ?? 'vật liệu'}`;
 ---
 <Layout title={`${brand.name} – Sản phẩm & tư vấn vật liệu | iDecal`} description={`Tìm hiểu thương hiệu ${brand.name} cho ${groups.map(group => group.name.toLocaleLowerCase('vi-VN')).join(', ')}. Xem mẫu có trong catalogue hoặc liên hệ iDecal để trao đổi mã vật liệu.`}>
-  <div class="brand-pages">
+  <div class="brand-pages" data-brand-accent={profile?.accent}>
     <header class="brand-masthead">
       <div class="container brand-detail-grid">
         <div class="brand-intro">
-          <a class="brand-back" href="/thuong-hieu/">← Tất cả thương hiệu</a>
-          <h1>{brand.name}</h1>
-          <p>{groups.map(group => group.name).join(' · ')}</p>
+          <a class="brand-back" href={groups[0] ? '/' + groups[0].slug + '/' : '/san-pham/'}>← {groups[0]?.name ?? 'Sản phẩm'}</a>
+          <div class="brand-identity">
+            {brand.logo && <div class="brand-wordmark" aria-hidden="true"><ProductBrandLogo name={brand.name} logo={brand.logo} /></div>}
+            <h1>{brand.name}</h1>
+          </div>
+          <p>{profile?.lead ?? groups.map(group => group.name).join(' · ')}</p>
           <div class="brand-actions">
             {items.length > 0 && <a href="#mau-san-pham" class="btn-primary-solid">Xem mẫu {brand.name}</a>}
             <a href="/lien-he-idecal#yeu-cau" class={items.length ? 'brand-text-link' : 'btn-primary-solid'} data-cta-text={items.length > 0 || undefined}>Tư vấn vật liệu</a>
           </div>
         </div>
-        {brand.logo ? (
-          <div class="brand-logo-panel"><ProductBrandLogo name={brand.name} logo={brand.logo} /></div>
-        ) : (
-          <figure class="brand-photo">
-            <img src={featuredImage ?? fallbackPhoto} alt={photoCaption} width="720" height="380" fetchpriority="high" />
-            <figcaption>{photoCaption}</figcaption>
-          </figure>
-        )}
+        <figure class="brand-photo">
+          <img src={featuredImage ?? fallbackPhoto} alt={photoCaption} width="720" height="450" fetchpriority="high" />
+          <figcaption>{photoCaption}</figcaption>
+        </figure>
       </div>
     </header>
     {items.length > 0 ? (
