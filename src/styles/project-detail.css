@@ -54,11 +54,23 @@
   color: var(--case-ink);
 }
 .case-slider-controls button:hover, .project-case .case-project-all:hover { background: var(--case-line); }
-.case-related h2 { margin: 0 0 clamp(18px, 3vw, 36px); }
+.case-related h2 { margin: 0 0 8px; }
+.case-related-intro { max-width: 66ch; margin: 0 0 clamp(18px, 3vw, 36px); color: var(--case-muted); }
 .case-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2.2vw, 32px); }
-.case-related-grid > a { display: block; overflow: hidden; background: var(--case-panel); }
+.case-related-grid > a { position: relative; display: block; overflow: hidden; border-radius: 10px; background: var(--case-panel); }
+.case-related-name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: clamp(8px, 1.5vw, 16px);
+  background: rgb(255 255 255 / 86%);
+  color: var(--case-ink);
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
 .case-related-grid img { aspect-ratio: 1; }
-.case-related-grid a:hover img { opacity: .88; }
+.case-related-grid a:is(:hover, :focus-visible) .case-related-name { background: rgb(255 255 255 / 96%); }
 .case-viewer { width: min(1200px, calc(100% - 24px)); max-height: 94dvh; margin: auto; overflow: auto; padding: 12px; border: 0; border-radius: 10px; background: white; color: var(--case-ink); }
 .case-viewer::backdrop { background: #071725e6; }
 .case-viewer-toolbar, .case-viewer-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
