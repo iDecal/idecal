@@ -251,7 +251,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .header-row { height: var(--header-row-height); gap: 0; }
   .header-brand { height: 100%; gap: 10px; }
   .header-brand-name { color: var(--ui-accent-ink); font-size: clamp(20px, 1.5vw, 24px); font-weight: 650; letter-spacing: -.03em; }
-  .mega-root { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; height: var(--header-row-height); }
+  .mega-root { position: relative; display: flex; align-items: center; justify-content: center; min-width: max-content; height: var(--header-row-height); }
   .header-nav-link { display: flex; align-items: center; min-height: 48px; font-size: clamp(15px, 1.2vw, 18px); font-weight: 500; white-space: nowrap; }
   .header-actions { display: flex; align-items: stretch; height: 100%; }
   .header-search { display: grid; place-items: center; width: 52px; color: var(--ui-accent-ink); }
@@ -321,7 +321,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .mega-items a { display:flex; align-items:center; min-height:42px; padding:6px 0; font-size:15px; line-height:1.45; }
   .mega-items a:hover,.mega-items a[aria-current="page"] { text-decoration:underline!important; text-underline-offset:4px; }
   .mega-root a:focus-visible,.mega-trigger:focus-visible { outline:2px solid #006edc; outline-offset:3px; }
-  .mega-trigger { display:grid; place-items:center; width:28px; min-height:48px; position:relative; }
+  .mega-trigger { display:grid; place-items:center start; width:48px; min-height:48px; padding-inline-start:5px; position:relative; }
   .mega-trigger[aria-expanded="true"]::after { content:""; position:absolute; inset:auto 0 -7px; height:2px; background:#006edc; }
   .mega-trigger[aria-expanded="true"] svg { transform:rotate(180deg); }
   #mobile-menu {
