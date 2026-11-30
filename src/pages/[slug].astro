@@ -42,6 +42,6 @@ const description = newGroup?.description ?? (isAdvertising ? advertisingDescrip
   <ProductBrands group={category.slug === 'film-noi-that' ? 'film-dan-noi-that' : category.slug === 'phim-cach-nhiet' ? 'phim-cach-nhiet-nha-kinh' : category.slug} />
   <ProductCatalog items={items} category={category} />
 </>}
-  {Astro.params.slug && <ProductTopicLinks slug={Astro.params.slug} />}
+  {!isAdvertising && Astro.params.slug && <ProductTopicLinks slug={Astro.params.slug} />}
 </>}
 </Layout>

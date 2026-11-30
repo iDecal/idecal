@@ -15,28 +15,24 @@ export const advertisingQuote=getServiceCta('decal-quang-cao').href;
 export const advertisingCanonical='https://idecal.vn/decal-quang-cao/';
 export const advertisingSeoTitle = 'Thiết kế, in ấn & thi công dán decal quảng cáo | iDecal';
 export const advertisingDescription = 'iDecal thiết kế, in, cắt và thi công dán decal quảng cáo thương hiệu, sản phẩm cho cửa hàng, showroom, bảng hiệu và gian hàng. Xem công trình thực tế và cách nhận báo giá.';
-export const advertisingServices=[
+export const advertisingServices = [
   {
-    title: 'Thiết kế decal theo nhận diện',
-    description: 'Dàn logo, thông điệp hoặc hình ảnh sản phẩm theo kích thước dán. Kiểm tra chính tả, cách chia mảng và hướng nhìn trên bản duyệt.',
+    title: 'Thiết kế',
+    description: 'Dàn logo, thông điệp và hình ảnh sản phẩm theo kích thước dán. Duyệt bố cục trước khi in.',
     href: '/dich-vu/thiet-ke/',
     action: 'Xem dịch vụ thiết kế',
-    image: '/images/Banner/dich-vu-thiet-ke-decal.webp',
-    alt: 'Minh họa thiết kế nhận diện cùng bảng màu và bản in thử',
-    width: 1536,
-    height: 1024,
   },
-  {title:'In Decal theo thiết kế',description:'In hình ảnh, thông điệp và nhận diện thương hiệu. Chọn vật liệu, công nghệ in và cách hoàn thiện theo vị trí sử dụng.',href:'/dich-vu/in-decal/',action:'Xem dịch vụ in Decal',image:'/images/in-decal/dich-vu-in-decal.webp',alt:'Minh họa in hình ảnh và tem nhãn trên cuộn vật liệu',width:1176,height:540},
-  {title:'Cắt chữ, logo & họa tiết',description:'Gia công chữ và hình theo file thiết kế cho kính, bảng hiệu hoặc bề mặt phù hợp. Thống nhất kích thước và màu vật liệu trước khi cắt.',href:'/dich-vu/cat-decal/',action:'Xem dịch vụ cắt Decal',image:'/images/cat-decal/cat-decal-theo-yeu-cau.webp',alt:'Minh họa máy cắt và vật liệu Decal màu',width:600,height:450},
   {
-    title: 'Thi công dán decal quảng cáo',
-    description: 'Kiểm tra nền dán, chia khổ theo vị trí và thống nhất cách xử lý lớp cũ. Khi bàn giao, kiểm tra bố cục, mép dán và mối nối.',
+    title: 'In & gia công',
+    description: 'In theo file đã duyệt, chọn vật liệu và cách cán màng, cắt hoặc bế theo nhu cầu sử dụng.',
+    href: '/dich-vu/in-decal/',
+    action: 'Xem dịch vụ in decal',
+  },
+  {
+    title: 'Thi công dán decal',
+    description: 'Kiểm tra nền dán, chia khổ và xử lý lớp cũ nếu có. Kiểm tra mép dán và mối nối khi bàn giao.',
     href: '/dich-vu/thi-cong-dan-kinh-tron-goi/',
     action: 'Xem dịch vụ thi công',
-    image: '/images/cong-trinh-thuc-te/36-decal-quang-cao-nha-khoa-vin-ocp.webp',
-    alt: 'Decal quảng cáo đã dán lên kính mặt tiền nha khoa VIN OCP',
-    width: 1276,
-    height: 956,
   },
 ];
 export const advertisingMaterials = [
