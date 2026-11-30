@@ -277,7 +277,10 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .header-actions { display: flex; align-items: stretch; height: 100%; }
   .header-search { display: grid; place-items: center; width: 52px; color: var(--ui-accent-ink); }
   .header-search svg { width: 23px; height: 23px; }
-  .header-search:hover, .mega-root:has(> .header-nav-link[aria-current="page"]), .mega-root:has(> .mega-trigger[aria-expanded="true"]) { background: var(--ui-accent-surface); }
+  .header-search:hover, .mega-root:has(> .header-nav-link[aria-current="page"]) { background: var(--ui-accent-surface); }
+  .mega-root:has(> .mega-trigger[aria-expanded="true"]) {
+    background: repeating-linear-gradient(135deg, transparent 0 7px, rgb(16 46 87 / 5%) 7px 9px), #fff;
+  }
   .header-search:focus-visible, .header-brand:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -3px; }
   @media (min-width: 1024px) {
     .header-identity { width: clamp(160px, 17vw, 280px); height: 100%; background: var(--ui-accent-surface); }
@@ -317,10 +320,19 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .desktop-mega[hidden] { display:none!important; }
   .desktop-dropdown-group { position:relative; }
   .desktop-dropdown-group + .desktop-dropdown-group { border-top:1px solid #e1eaf4; }
-  .desktop-dropdown-group summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:46px; padding:8px 16px; list-style:none; cursor:pointer; font-size:16px; font-weight:650; }
+  .desktop-dropdown-group summary { display:flex; align-items:center; gap:10px; min-height:46px; padding:8px 16px; list-style:none; cursor:pointer; font-size:16px; font-weight:650; }
   .desktop-dropdown-group summary::-webkit-details-marker { display:none; }
-  .desktop-dropdown-group summary::after { content:""; flex:0 0 7px; height:7px; border:solid currentColor; border-width:1.5px 1.5px 0 0; transform:rotate(45deg); }
-  .desktop-dropdown-group[open]>summary,.desktop-mega .mega-items a:hover { background:#f1f6fc; }
+  .desktop-dropdown-group summary::before {
+    content: "";
+    flex: 0 0 12px;
+    height: 12px;
+    color: var(--ui-primary);
+    background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+                linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  }
+  .desktop-dropdown-group[open] > summary::before { background-size: 100% 1.5px, 0 0; }
+  .desktop-mega :is(summary, .mega-items a):is(:hover, :focus-visible),
+  .desktop-dropdown-group[open] > summary { background: var(--ui-accent-surface); }
   .desktop-dropdown-group .desktop-flyout { inset-inline-start:100%; top:-1px; width:280px; max-height:min(52vh,400px); overflow:auto; overscroll-behavior:contain; border-radius:8px; }
   .desktop-mega .mega-items a { min-height:42px; padding:8px 16px; font-size:15px; }
   .desktop-dropdown-group summary:focus-visible { outline:2px solid #006edc; outline-offset:-3px; }
