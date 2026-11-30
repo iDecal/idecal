@@ -3,11 +3,11 @@ import DirectoryHero from '../../components/DirectoryHero.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import '../../styles/projects.css';
-import { projectTypes } from '../../data/project-types';
+import { projectGroupForCategory, projectMenuCategories } from '../../data/project-types';
 const projects = (await getCollection('projects'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
 const featured = projects.find(project => project.id === 'decal-dan-kinh-geely-binh-duong') ?? projects[0];
-const categories = ['Tất cả', ...projectTypes.filter(category => projects.some(project => project.data.category === category))];
+const categories = [{ slug: 'all', name: 'Tất cả' }, ...projectMenuCategories];
 ---
 <Layout title="Công trình thực tế | Thi công decal iDecal" description="Xem hình ảnh thực tế các công trình Decal văn phòng, showroom và quảng cáo do iDecal thực hiện. Tham khảo hạng mục, vật liệu và chất lượng hoàn thiện.">
   <div class="projects-page">
@@ -23,14 +23,14 @@ const categories = ['Tất cả', ...projectTypes.filter(category => projects.so
       {categories.length > 1 && (
         <div class="project-category-filters" role="group" aria-label="Lọc theo loại công trình" hidden>
           {categories.map(category => (
-            <button type="button" class="project-filter" data-category={category} aria-pressed={category === 'Tất cả'}>{category}</button>
+            <button type="button" class="project-filter" data-category={category.slug} aria-pressed={category.slug === 'all'}>{category.name}</button>
           ))}
         </div>
       )}
       <p id="project-count" class="sr-only" role="status" aria-live="polite" aria-atomic="true">{projects.length} công trình</p>
       <div id="project-grid" class="projects-grid">
         {projects.map(({ id, data }) => (
-          <article class="project-card" data-category={data.category}>
+          <article class="project-card" data-category={projectGroupForCategory(data.category)}>
             <a href={`/du-an/${id}`} aria-labelledby={`project-title-${id}`}>
               <img src={data.image} alt={data.title} loading="lazy" decoding="async" width="800" height="600" />
               <div class="project-card-caption">
@@ -71,15 +71,15 @@ const categories = ['Tất cả', ...projectTypes.filter(category => projects.so
   const selectCategory = (category: string) => {
     let visible = 0;
     cards.forEach(card => {
-      card.hidden = category !== 'Tất cả' && card.dataset.category !== category;
+      card.hidden = category !== 'all' && card.dataset.category !== category;
       if (!card.hidden) visible++;
     });
     filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter.dataset.category === category)));
     if (empty) empty.hidden = visible > 0;
-    if (count) count.textContent = category === 'Tất cả' ? `${visible} công trình` : `${visible} / ${cards.length} công trình`;
+    if (count) count.textContent = category === 'all' ? `${visible} công trình` : `${visible} / ${cards.length} công trình`;
   };
   const initialGroup = new URLSearchParams(location.search).get('nhom');
-  const initialCategory = projectMenuCategories.find(item => item.slug === initialGroup || item.legacySlug === initialGroup)?.category;
+  const initialCategory = projectMenuCategories.find(item => item.slug === initialGroup || item.legacySlug === initialGroup)?.slug;
   if (initialCategory) selectCategory(initialCategory);
   const clearMenuCategory = () => {
     const url = new URL(location.href);
@@ -87,10 +87,10 @@ const categories = ['Tất cả', ...projectTypes.filter(category => projects.so
     url.searchParams.delete('nhom');
     history.replaceState(history.state, '', url);
   };
-  filters.forEach(button => button.addEventListener('click', () => { clearMenuCategory(); selectCategory(button.dataset.category ?? 'Tất cả'); }));
+  filters.forEach(button => button.addEventListener('click', () => { clearMenuCategory(); selectCategory(button.dataset.category ?? 'all'); }));
   document.getElementById('project-reset')?.addEventListener('click', () => {
     clearMenuCategory();
-    selectCategory('Tất cả');
+    selectCategory('all');
     filters[0]?.focus();
   });
 </script>

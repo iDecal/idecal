@@ -1,0 +1,6 @@
+---
+import ProjectCategoryPage from '../../components/ProjectCategoryPage.astro';
+import { projectMenuCategories } from '../../data/project-types';
+const group = projectMenuCategories.find(item => item.slug === 'trang-tri-su-kien')!;
+---
+<ProjectCategoryPage group={group} />

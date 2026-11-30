@@ -52,7 +52,7 @@ export const navLinks: MenuLink[] = [
     { name: 'Bảng giá dán film nội thất', href: '/bang-gia/#gia-film-noi-that' },
     { name: 'Bảng giá in & thi công decal quảng cáo', href: '/decal-quang-cao/#bao-gia-quang-cao' },
   ] }] },
-  { id: 'projects', name: 'Dự án', href: '/du-an/', groups: [{ items: projectMenuCategories.map(item => ({
+  { id: 'projects', name: 'Công trình', href: '/du-an/', groups: [{ items: projectMenuCategories.map(item => ({
     name: item.name,
     href: `/du-an/${item.slug}/`,
   })) }] },
