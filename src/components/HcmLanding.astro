@@ -1,7 +1,7 @@
 ---
 import { regionPath } from '../data/navigation-paths';
 import {getServicePath} from '../data/service-routes';
-import ContactLocations from './ContactLocations.astro';
+import { contactLocations } from '../data/contact-locations';
 import regionContext from '../data/region-context.json';
 import LocalInstallationPhotos from './LocalInstallationPhotos.astro';
 import LocalAreaFaq from './LocalAreaFaq.astro';
@@ -14,6 +14,8 @@ import { districtServiceTypes } from '../data/districts';
 import '../styles/hcm-landing.css';
 const title='Dán Decal & film tại TP.HCM — theo phường, xã mới';
 const description='iDecal tư vấn Decal mờ, in logo, phim cách nhiệt và film nội thất tại TP.HCM. Xem dịch vụ theo khu vực và gửi hiện trạng để trao đổi phương án.';
+const hcmAddress = contactLocations.find(location => location.slug === 'tp-hcm')!.address;
+const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hcmAddress)}`;
 const services=Object.values(districtServiceTypes);
 const areas=[{title:'Kính văn phòng & nhận diện trung tâm',text:'Tại các phường Sài Gòn, Bến Thành, Tân Định, Cầu Ông Lãnh — khu vực Quận 1 trước đây — có thể phối logo, dải mờ và chỉ dẫn theo từng ô kính. Với tòa nhà đang hoạt động, cần trao đổi quy định tiếp cận và giờ thi công.',link:'/decal-dan-kinh-van-phong'},
 {title:'Nhà ở & văn phòng phía Đông',text:'Hiệp Bình, Linh Xuân, Tăng Nhơn Phú, Bình Trưng, An Khánh… là những tên phường mới trong khu vực TP. Thủ Đức trước đây, nơi khách vẫn thường tìm theo Quận 2, Quận 9 hoặc Thủ Đức. Chọn vật liệu theo hướng nắng, loại kính và nhu cầu riêng tư.',link:'/phim-cach-nhiet-nha-kinh/'},
@@ -26,8 +28,17 @@ const schema=[{'@type':'Service',name:'Tư vấn và thi công Decal, film tại
 <section class="hcm-hero" data-feature-hero><div class="container hcm-hero-grid" data-hero-layout><div><p class="hcm-kicker">iDecal · Tư vấn theo vị trí công trình</p><h1>Giải pháp Decal & film<br />cho không gian tại TP.HCM</h1><p>Từ vách kính văn phòng, mặt tiền cửa hàng đến cửa sổ nhà ở. Gửi địa chỉ phường/xã hiện tại và ảnh thực tế để chọn đúng vật liệu, bố cục và cách hoàn thiện.</p><div class="hcm-actions"><a href="/lien-he-idecal?khu-vuc=tp-hcm#yeu-cau" class="btn-primary-solid">Trao đổi công trình →</a><a href="#phuong-xa" class="btn-idecal-bold">Xem dịch vụ theo khu vực ↓</a></div></div><figure data-hero-media><img src="/images/Banner/dich-vu-thiet-ke-decal.webp" alt="Minh họa trao đổi mẫu màu và thiết kế Decal" width="960" height="640" fetchpriority="high" /><figcaption>Từ nhu cầu thực tế đến phương án phù hợp</figcaption></figure></div></section>
 <section id="dich-vu" class="container hcm-section"><div class="hcm-section-heading"><div><p class="hcm-kicker">Vật liệu & cách ứng dụng</p><h2>Bạn muốn thay đổi điều gì?</h2></div><a href="/dich-vu">Xem các dịch vụ →</a></div><div class="hcm-services">{services.map(item=><article><a href={getServicePath(item.service)}><img src={item.image} alt={`Minh họa ${item.title.toLocaleLowerCase('vi-VN')}`} width="800" height="600" loading="lazy" /><h3>{item.title}</h3></a><p>{item.text}</p><a href={`/${item.product}`}>Vật liệu & mẫu tham khảo →</a></article>)}</div></section>
 <section class="hcm-soft"><div class="container hcm-section"><div class="hcm-section-heading"><div><p class="hcm-kicker">Địa chỉ mới, khu vực vẫn quen</p><h2>Chọn giải pháp theo cách sử dụng</h2></div></div><p>{regionContext['tp-hcm']}</p><div class="hcm-contexts">{areas.map(area=><article><h3>{area.title}</h3><p>{area.text}</p><a href={area.link}>Tìm hiểu giải pháp →</a></article>)}</div></div></section>
-<ContactLocations area="tp-hcm" />
-<HcmWardDirectory />
+<div class="container hcm-section hcm-location-grid">
+  <section class="hcm-location-card" aria-labelledby="contact-locations-title">
+    <h2 id="contact-locations-title">Địa chỉ iDecal TP.HCM</h2>
+    <address>{hcmAddress}</address>
+    <a class="hcm-location-directions" href={directionsUrl} target="_blank" rel="noopener noreferrer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      Chỉ đường
+    </a>
+  </section>
+  <HcmWardDirectory />
+</div>
 <LocalInstallationPhotos areaKey="tp-hcm" areaName="TP.HCM" />
 <LocalAreaFaq title={localFaq.title} items={localFaq.items} />
 <section id="bao-gia" class="container hcm-contact"><div><h2>Bắt đầu từ ảnh và địa chỉ của bạn</h2><p>Chuẩn bị kích thước dự kiến, vị trí dán, mẫu hoặc file logo nếu có. iDecal trao đổi phương án, phạm vi chi phí và lịch phù hợp trước khi thực hiện.</p></div><a href="/lien-he-idecal?khu-vuc=tp-hcm#yeu-cau" class="btn-primary-solid">Gửi yêu cầu tại TP.HCM →</a><nav><a href="/dich-vu#bang-gia-dich-vu">Bảng giá tham khảo →</a><a href="/lien-he-idecal#yeu-cau">Thông tin đặt dịch vụ →</a></nav></section>

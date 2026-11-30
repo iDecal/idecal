@@ -1,13 +1,22 @@
 ---
 import { districts, districtUrl } from '../data/districts';
 ---
-<section id="phuong-xa" class="container hcm-section">
+<section id="phuong-xa" class="hcm-district-map" aria-labelledby="hcm-district-map-title">
   <span id="quan-huyen" class="hcm-anchor-alias" aria-hidden="true"></span>
-  <div class="hcm-section-heading">
-    <h2>Dịch vụ theo khu vực tại TP.HCM</h2>
-    <p>Chọn quận/huyện cũ để xem dịch vụ tại khu vực tương ứng.</p>
-  </div>
+  <h2 id="hcm-district-map-title">Bản đồ khu vực TP.HCM</h2>
+  <iframe
+    title="Bản đồ OpenStreetMap khu vực TP.HCM"
+    src="https://www.openstreetmap.org/export/embed.html?bbox=106.34%2C10.35%2C107.13%2C11.17&layer=mapnik"
+    width="700"
+    height="360"
+    loading="lazy"
+  ></iframe>
   <nav class="hcm-old-districts" aria-label="Dịch vụ theo quận huyện cũ">
-    {districts.map(district => <a href={districtUrl(district.slug)}>{district.name} <span aria-hidden="true">↗</span></a>)}
+    {districts.map(district => (
+      <a href={districtUrl(district.slug)}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        {district.name}
+      </a>
+    ))}
   </nav>
 </section>

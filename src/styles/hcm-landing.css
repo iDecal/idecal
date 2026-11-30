@@ -3,3 +3,47 @@
 .hcm-old-districts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.hcm-old-districts a{display:inline-flex;gap:12px;align-items:center;padding:9px 13px;border:1px solid #dfe9f3;border-radius:8px;background:var(--idecal-faint-gradient);color:#315574;font-size:13px}.hcm-old-districts a:hover{border-color:#a6c4de;background:var(--idecal-chip-gradient)}
 
 .hcm-ward-item{display:flex;flex-direction:column;gap:5px;min-width:140px;padding-bottom:8px}.hcm-ward-links .hcm-ward-former{min-height:28px;padding:2px 4px;border:0;background:transparent;font-size:11px;color:#52677c}.hcm-ward-links .hcm-ward-former:hover{color:#0d6b96;text-decoration:underline}
+
+.hcm-location-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(20px, 4vw, 56px);
+}
+
+.hcm-location-card {
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 16px;
+  background: #f2f7fb;
+}
+
+.hcm-location-grid h2 {
+  --heading-h2-local: clamp(22px, 2.3vw, 30px);
+  margin: 0 0 16px;
+}
+
+.hcm-location-card address { font-style: normal; }
+
+.hcm-location-directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  margin-top: 8px;
+  font-weight: 650;
+}
+
+.hcm-district-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 36vw, 360px);
+  border: 1px solid #dfe9f3;
+  border-radius: 12px;
+}
+
+.hcm-district-map .hcm-old-districts { margin: 16px 0 0; }
+.hcm-district-map .hcm-old-districts a { gap: 6px; min-height: 44px; }
+
+@media (max-width: 767px) {
+  .hcm-location-grid { grid-template-columns: minmax(0, 1fr); }
+}
