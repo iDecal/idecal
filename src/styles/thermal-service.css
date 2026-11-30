@@ -712,7 +712,10 @@ main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
     margin-top: 14px;
   }
   .thermal-film-landing .benefits {
-    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .thermal-film-landing .benefit {
+    padding: 12px;
   }
   .thermal-film-landing .brand-strip-inner {
     display: block;

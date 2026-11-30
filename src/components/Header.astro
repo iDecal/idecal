@@ -18,13 +18,22 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 
       <div class="header-main-links hidden lg:flex flex-1 justify-center items-center">
         {navLinks.map(link => (
-          <div class="mega-root">
+          <div class:list={["mega-root", link.id === "products" && "mega-root-products"]}>
             <a class="header-nav-link" href={link.href} aria-current={current(link.href)}>{link.name}</a>
             <button id={`mega-trigger-${link.id}`} type="button" aria-label={`Mở mục ${link.name}`} aria-expanded="false" aria-controls={`desktop-mega-${link.id}`} class="mega-trigger">
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4" /></svg>
             </button>
-            <div id={`desktop-mega-${link.id}`} hidden inert class="desktop-mega">
-              {link.groups.map(group => group.title ? (
+            <div id={`desktop-mega-${link.id}`} hidden inert class:list={["desktop-mega", link.id === "products" && "desktop-product-mega"]}>
+              {link.id === 'products' ? link.groups.map(group => (
+                <div class="desktop-product-column">
+                  <p class="mega-heading">{group.href
+                    ? <a href={group.href} aria-current={current(group.href)}>{group.title}</a>
+                    : group.title}</p>
+                  <ul class="mega-items">
+                    {group.items.map(item => <li><a href={item.href} aria-current={current(item.href)}>{item.name}</a></li>)}
+                  </ul>
+                </div>
+              )) : link.groups.map(group => group.title ? (
                 <details class="desktop-dropdown-group">
                   <summary>{group.title}</summary>
                   <ul class="mega-items desktop-flyout">
@@ -248,6 +257,21 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 
   .desktop-mega,.desktop-flyout { position:absolute; width:260px; background:#fff; border:1px solid #e3ebf4; border-radius:0 0 8px 8px; box-shadow:0 12px 26px #102e571f; }
   .desktop-mega { top:100%; inset-inline-start:0; padding:4px 0; }
+  .mega-root-products { position: static; }
+  .desktop-product-mega {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 32px);
+    inset-inline: 16px;
+    width: auto;
+    max-height: calc(100dvh - var(--header-row-height) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(18px, 2vw, 30px);
+  }
+  .desktop-product-column { min-width: 0; }
+  .desktop-product-column .mega-heading a { display: block; color: var(--ui-primary); }
+  .desktop-product-mega .mega-items a { padding-inline: 0; }
   .desktop-mega[hidden] { display:none!important; }
   .desktop-dropdown-group { position:relative; }
   .desktop-dropdown-group + .desktop-dropdown-group { border-top:1px solid #e1eaf4; }
