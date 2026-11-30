@@ -56,10 +56,7 @@
 .wave-questions details[open] summary>span { transform:rotate(45deg); }
 .wave-answer { padding-bottom:24px; font-size:14px; }
 .wave-gallery { border-top:1px solid #e5ebf0; }
-.wave-gallery-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); gap:64px; align-items:center; }
-.wave-gallery-layout>figure { margin:0; aspect-ratio:1; border-radius:14px; overflow:hidden; }
-.wave-contact h3 { margin:0 0 18px; color:#173b62; font-size:29px; line-height:1.4; font-weight:550; }
-.wave-contact>p:not(.wave-eyebrow) { font-size:15px; line-height:1.85; color:#52677c; }
+.wave-gallery .installation-upload-gallery { padding: 0; }
 .wave-glass-page :is(a,summary):focus-visible { outline:2px solid #0d6b96; outline-offset:5px; }
 @media(max-width:1023px) {
   .wave-hero { gap:32px; }
@@ -67,10 +64,10 @@
   .wave-model-copy { padding:20px; }
   .wave-model h3 { font-size:18px; }
   .wave-model-bottom { align-items:start; flex-direction:column; gap:4px; }
-  .wave-benefits,.wave-faq,.wave-gallery-layout { gap:32px; }
+  .wave-benefits,.wave-faq { gap:32px; }
 }
 @media(max-width:767px) {
-  .wave-hero,.wave-benefits,.wave-faq,.wave-gallery-layout { grid-template-columns:1fr; }
+  .wave-hero,.wave-benefits,.wave-faq { grid-template-columns:1fr; }
   .wave-hero { padding-block:28px 32px; gap:28px; }
   .wave-hero h1 { font-size:30px; }
   .wave-hero-photo { border-radius:14px 14px 40px 14px; }

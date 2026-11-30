@@ -3,6 +3,7 @@ import ServiceFaqToggle from './ServiceFaqToggle.astro';
 import BannerBenefits from './BannerBenefits.astro';
 import source from '../data/wave-glass-original.json';
 import InteriorFilmImage from './InteriorFilmImage.astro';
+import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import '../styles/wave-glass.css';
 ---
 <div class="wave-glass-page">
@@ -57,11 +58,13 @@ import '../styles/wave-glass.css';
     <header class="wave-section-heading" data-service-faq-heading><p class="wave-eyebrow">Trước khi chọn & thi công</p><h2 id={source.faq.heading.id}>{source.faq.heading.title}</h2><ServiceFaqToggle /><a data-cta-text href="/decal-dan-kinh-van-phong/" class="btn-idecal-bold">Xem giải pháp Decal kính văn phòng →</a></header>
     <div class="wave-questions" data-service-faq-list>{source.faq.items.map(item=><details><summary>{item.question}<span aria-hidden="true">+</span></summary><div class="wave-original wave-answer" set:html={item.answer.html} /></details>)}</div>
   </section>
-  <section id="thi-cong-van-song" class="container wave-section wave-gallery">
-    <header class="wave-section-heading"><h2 id={source.gallery.heading.id}>{source.gallery.heading.title}</h2></header>
-    <div class="wave-gallery-layout">
-      {source.gallery.images.map(image=><figure><InteriorFilmImage image={image} /></figure>)}
-      <div class="wave-contact"><p class="wave-eyebrow">Tư vấn chọn mẫu</p><h3>Thêm chiều sâu cho không gian kính</h3><p>Gửi kích thước, ảnh ô kính và mẫu bạn thích để iDecal tư vấn phương án phù hợp.</p><div class="wave-actions">{source.hero.cta.map(link=><a href={link.href} class="btn-primary-solid">{link.label}<span aria-hidden="true">→</span></a>)}<a href="/film-trang-tri-kinh/" class="btn-idecal-bold">Xem thêm film trang trí kính →</a></div></div>
-    </div>
-  </section>
+  <div class="container wave-section wave-gallery">
+    <InstallationPhotoGallery
+      id="thi-cong-van-song"
+      headingId={source.gallery.heading.id}
+      heading={source.gallery.heading.title}
+      numbers={[25, 26, 27, 28, 29, 30]}
+      introduction="Xem decal vân sóng sau khi dán trên cửa và vách kính văn phòng. Các góc chụp cho thấy cách vân nổi làm dịu tầm nhìn qua kính khi ánh sáng thay đổi."
+    />
+  </div>
 </div>

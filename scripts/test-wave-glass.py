@@ -15,7 +15,7 @@ with sync_playwright() as p:
         assert page.locator('.wave-glass-page h1').count()==1
         assert page.locator('.wave-model').count()==3
         assert page.locator('.wave-price').all_text_contents()==['Giá từ 280.000đ/m2']*3
-        assert page.locator('.wave-glass-page img').count()==6
+        assert page.locator('.wave-glass-page [data-interior-film-image] img').count()==5
         assert page.locator('.wave-questions details').count()==5
         assert page.locator('.wave-questions details[open]').count()==0
         page.locator('.wave-questions summary').first.click()
@@ -27,8 +27,13 @@ with sync_playwright() as p:
         page.locator('.wave-hero a[href="#mau-decal-van-song"]').click()
         assert page.url.endswith('#mau-decal-van-song')
         page.locator('.wave-gallery').scroll_into_view_if_needed()
-        assert page.locator('.wave-glass-page [data-film-image-fallback]:visible').count()==6
-        print(width,'px: models/prices, image fallback, anchors, keyboard FAQ and no overflow verified')
+        photos=page.locator('.wave-gallery [data-upload-photo]')
+        assert photos.count()==6
+        photos.first.click()
+        assert page.locator('.wave-gallery dialog[open]').is_visible()
+        page.keyboard.press('Escape')
+        assert not page.locator('.wave-gallery dialog').is_visible()
+        print(width,'px: models/prices, gallery, anchors, keyboard FAQ and no overflow verified')
     assert not errors,errors
     page.goto('http://127.0.0.1:4321/dich-vu/decal-mo-3d-van-song/',wait_until='networkidle')
     assert page.locator('link[rel=canonical]').get_attribute('href')=='https://idecal.vn/decal-dan-kinh-3d-van-song/'

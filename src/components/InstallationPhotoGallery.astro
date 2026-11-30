@@ -1,11 +1,11 @@
 ---
 import {getInstallationPhotos} from '../data/installation-photo-links';
 interface GalleryPhoto {src:string;alt:string;title:string;caption:string;width:number;height:number;}
-interface Props {numbers?:number[];photos?:GalleryPhoto[];heading?:string;id?:string;introduction?:string;}
-const {numbers=[],photos:providedPhotos,heading='Ảnh thi công thực tế từ iDecal',id='anh-thi-cong-bo-sung',introduction='Hình ảnh do iDecal cung cấp, giúp bạn tham khảo cách ứng dụng tại công trình. Bấm vào ảnh để xem lớn.'}=Astro.props;
+interface Props {numbers?:number[];photos?:GalleryPhoto[];heading?:string;headingId?:string;id?:string;introduction?:string;}
+const {numbers=[],photos:providedPhotos,heading='Ảnh thi công thực tế từ iDecal',id='anh-thi-cong-bo-sung',headingId=`${id}-title`,introduction='Hình ảnh do iDecal cung cấp, giúp bạn tham khảo cách ứng dụng tại công trình. Bấm vào ảnh để xem lớn.'}=Astro.props;
 const photos=providedPhotos??getInstallationPhotos(numbers).filter(photo=>photo.kind==='installation');
 ---
-{photos.length>0&&<section class="installation-upload-gallery" id={id} data-installation-gallery aria-labelledby={`${id}-title`}><h2 id={`${id}-title`}>{heading}</h2><p class="upload-gallery-intro">{introduction}</p><div class="upload-gallery-grid">{photos.map(photo=><figure><a href={photo.src} target="_blank" rel="noopener" data-upload-photo aria-label={`Xem ảnh lớn: ${photo.alt}`} data-caption={photo.caption}><img src={photo.src} alt={photo.alt} title={photo.title} width={photo.width} height={photo.height} loading="lazy" decoding="async" /></a><figcaption>{photo.caption}</figcaption></figure>)}</div><dialog aria-label="Xem ảnh thi công thực tế"><button type="button" data-gallery-close>Đóng ×</button><img alt="Ảnh thi công phóng lớn"/><p></p></dialog></section>}
+{photos.length>0&&<section class="installation-upload-gallery" id={id} data-installation-gallery aria-labelledby={headingId}><h2 id={headingId}>{heading}</h2><p class="upload-gallery-intro">{introduction}</p><div class="upload-gallery-grid">{photos.map(photo=><figure><a href={photo.src} target="_blank" rel="noopener" data-upload-photo aria-label={`Xem ảnh lớn: ${photo.alt}`} data-caption={photo.caption}><img src={photo.src} alt={photo.alt} title={photo.title} width={photo.width} height={photo.height} loading="lazy" decoding="async" /></a><figcaption>{photo.caption}</figcaption></figure>)}</div><dialog aria-label="Xem ảnh thi công thực tế"><button type="button" data-gallery-close>Đóng ×</button><img alt="Ảnh thi công phóng lớn"/><p></p></dialog></section>}
 <script>
 for(const root of document.querySelectorAll<HTMLElement>('[data-installation-gallery]')){
  const dialog=root.querySelector<HTMLDialogElement>('dialog')!;const image=dialog.querySelector('img')!;const caption=dialog.querySelector('p')!;

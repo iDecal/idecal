@@ -21,10 +21,15 @@ for(const leaf of proof.sourceTextNodes)assert.ok(rendered.includes(normalize(le
 assert.equal(source.cards.length,3);
 const prices=nodes.filter(node=>(attr(node,'class')??'').split(' ').includes('wave-price')).map(text);
 assert.deepEqual(prices,proof.prices,'Preserve all three original price strings');
-const images=nodes.filter(node=>node.tagName==='img'&&proof.images.some(image=>image.src===attr(node,'src')));
-assert.equal(images.length,6);
+const sampleImages=new Set(source.gallery.images.map(image=>image.src));
+const retainedImages=proof.images.filter(image=>!sampleImages.has(image.src));
+const images=nodes.filter(node=>node.tagName==='img'&&retainedImages.some(image=>image.src===attr(node,'src')));
+assert.equal(images.length,retainedImages.length);
+const installationImages=mainNodes.filter(node=>node.tagName==='img'&&attr(node.parentNode,'data-upload-photo')!==undefined);
+assert.equal(installationImages.length,6);
+for(const image of installationImages) assert.match(attr(image,'src'),/^\/images\/cong-trinh-thuc-te\/(25|26|27|28|29|30)-film-van-song-vach-kinh-/);
 assert.equal(proof.images.filter(image=>image.source==='background').length,3);
-for(const image of proof.images){
+for(const image of retainedImages){
  const actual=images.find(node=>attr(node,'src')===image.src);
  assert.ok(actual,'Missing source image, including CSS/lazy image: '+image.src);
  const metadata=getImageSeo(image.src,image.alt);
@@ -49,4 +54,4 @@ assert.ok(redirects.includes('/dich-vu/decal-mo-3d-van-song/ /decal-dan-kinh-3d-
 assert.ok(redirects.includes('/decal-mo-3d-van-song /san-pham/decal-mo-3d-van-song/ 301'),'Keep the separate product route');
 assert.ok((await readFile('dist/film-trang-tri-kinh/index.html','utf8')).includes('href="/decal-dan-kinh-3d-van-song/"'));
 assert.ok((await readFile('dist/sitemap.xml','utf8')).includes('<loc>'+proof.sourceCanonical+'</loc>'));
-console.log('Wave glass passed: '+proof.sourceTextNodes.length+' original text nodes, 3 models/prices, 6 source images (3 CSS backgrounds), 5 closed FAQs, canonical, sitemap and working internal links.');
+console.log('Wave glass passed: '+proof.sourceTextNodes.length+' original text nodes, 3 models/prices, retained product images and 6 installation photos, 5 closed FAQs, canonical, sitemap and working internal links.');
