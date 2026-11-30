@@ -1,13 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import materialData from '../../data/project-materials.json';
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import '../../styles/project-detail.css';
 export async function getStaticPaths() {
   return (await getCollection('projects')).map(entry => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
-const { Content } = await render(entry);
 const gallery = [...new Set([entry.data.image, ...entry.data.gallery])];
 type Material={name:string;description:string;guide:string;guideLabel:string;service:string;serviceLabel:string};
 const materials=(materialData as Record<string,Material[]>)[entry.id]??[];
@@ -21,7 +20,6 @@ const related = projects.filter(project => project.id !== entry.id)
   .slice(0, 3);
 const optimizedImages:Record<string,string>={'/images/cong-trinh/Trang-tri-kinh-phong-kham-FDcare.png':'/images/thi-cong-thuc-te/fdcare-quan-9.webp','/images/cong-trinh/thi-cong-dan-decal-luoi-mat-tien-toyota-tan-binh.jpg':'/images/thi-cong-thuc-te/toyota-ly-thuong-kiet.webp'};
 const displayImage=(source:string)=>optimizedImages[source]??source;
-const bookingUrl = '/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
 const orderedGallery=entry.id==='film-van-song-vach-kinh-van-phong'&&gallery.length>2?[gallery[2],...gallery.filter((_,index)=>index!==2)]:gallery;
 const comparison=entry.data.beforeAfter;
 const investor = entry.data.investor ?? (entry.data.client !== 'Khách hàng iDecal' ? entry.data.client : undefined);
@@ -72,52 +70,18 @@ const comparisonImages = comparison ? [
     </section>
 
     <div class="container case-body">
-      <div class="case-detail-layout">
-        <aside class="case-project-notes" aria-label="Hạng mục và vật liệu công trình">
-          <div>
-            <h2>Hạng mục thực hiện</h2>
-            <p>{entry.data.service ?? (materials.length ? materials.map(item => item.name).join(' · ') : entry.data.category)}</p>
-          </div>
-          <div>
-            <h2>Vật liệu sử dụng</h2>
-            {materials.length ? (
-              <ul class="case-material-list">
-                {materials.map(material => <li>
-                  <p class="case-material-name">{material.name}</p>
-                  <p>{material.description}</p>
-                  <a href={material.guide}>{material.guideLabel} →</a>
-                  <a href={material.service}>{material.serviceLabel} →</a>
-                </li>)}
-              </ul>
-            ) : <a href="/lien-he-idecal/">Trao đổi về vật liệu công trình →</a>}
-          </div>
-        </aside>
-
-        <div class="case-main">
-          {comparison && <section class="case-comparison" aria-labelledby="case-comparison-title">
-            <h2 id="case-comparison-title">Trước &amp; sau thi công</h2>
-            {comparison.placeholder && <p class="case-comparison-note">Ảnh minh họa bố cục trước–sau, chưa phải cặp ảnh đối chiếu thực tế.</p>}
-            <div class="case-comparison-grid">
-              {comparisonImages.map(item => <figure>
-                <a href={item.src} target="_blank" rel="noopener" aria-label={`Xem lớn: ${item.label}`}>
-                  <img src={displayImage(item.src)} alt={item.alt ?? `${entry.data.title} – ${item.label.toLowerCase()}`} width="1000" height="700" loading="lazy" />
-                </a>
-                <figcaption>{item.label}{comparison.placeholder && <span>Ảnh minh họa</span>}</figcaption>
-              </figure>)}
-            </div>
-          </section>}
-
-          <section class="case-story-content" aria-label="Thông tin chi tiết công trình"><Content /></section>
+      {comparison && <section class="case-comparison" aria-labelledby="case-comparison-title">
+        <h2 id="case-comparison-title">Trước &amp; sau thi công</h2>
+        {comparison.placeholder && <p class="case-comparison-note">Ảnh minh họa bố cục trước–sau, chưa phải cặp ảnh đối chiếu thực tế.</p>}
+        <div class="case-comparison-grid">
+          {comparisonImages.map(item => <figure>
+            <a href={item.src} target="_blank" rel="noopener" aria-label={`Xem lớn: ${item.label}`}>
+              <img src={displayImage(item.src)} alt={item.alt ?? `${entry.data.title} – ${item.label.toLowerCase()}`} width="1000" height="700" loading="lazy" />
+            </a>
+            <figcaption>{item.label}{comparison.placeholder && <span>Ảnh minh họa</span>}</figcaption>
+          </figure>)}
         </div>
-      </div>
-
-      <section class="case-quote">
-        <h2>Tư vấn cho công trình của bạn</h2>
-        <div class="case-contact-actions">
-          <a class="btn-primary-solid" href={bookingUrl}>Trao đổi phương án</a>
-          <a href="https://zalo.me/0866077040">Nhắn Zalo iDecal</a>
-        </div>
-      </section>
+      </section>}
 
       <nav class="case-project-nav" aria-label="Điều hướng dự án">
         {previous && <a class="case-project-prev" href={`/du-an/${previous.id}/`} rel="prev" aria-label={`Dự án trước: ${previous.data.title}`}>
