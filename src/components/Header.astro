@@ -70,16 +70,14 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
         <details name="mobile-menu-sections" class="mobile-menu-section">
           <summary class="mobile-menu-heading">{link.name}</summary>
           <div class="mobile-menu-groups">
-            {link.groups.map(group => (
-              <div class="mobile-menu-group">
-                {group.title && <p class="mobile-menu-group-name">{group.href ? <a href={group.href} aria-current={current(group.href)}>{group.title}</a> : group.title}</p>}
-                <ul class="mobile-menu-links">
-                  {group.items.map(item => (
-                    <li><a href={item.href} aria-current={current(item.href)}>{item.mobileName ?? item.name}</a></li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <ul class="mobile-menu-links">
+              {link.groups.flatMap(group => group.title && group.href
+                ? [{ name: group.title, href: group.href }]
+                : group.items
+              ).map(item => (
+                <li><a href={item.href} aria-current={current(item.href)}>{item.name}</a></li>
+              ))}
+            </ul>
             <a class="mobile-overview-link" href={link.href} aria-current={current(link.href)}>Xem tất cả {link.name.toLocaleLowerCase('vi')} →</a>
           </div>
         </details>
@@ -295,17 +293,17 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .mobile-menu-heading::-webkit-details-marker { display: none; }
   .mobile-menu-heading::after {
     content: "";
-    flex: 0 0 14px;
-    height: 14px;
+    flex: 0 0 9px;
+    height: 9px;
+    margin-right: 3px;
     color: var(--text-muted);
-    background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
-                linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    transform: translateY(-2px) rotate(45deg);
   }
   .mobile-menu-section[open] > .mobile-menu-heading { color: var(--ui-primary); }
-  .mobile-menu-section[open] > .mobile-menu-heading::after { background-size: 100% 1px, 0 0; }
+  .mobile-menu-section[open] > .mobile-menu-heading::after { transform: translateY(2px) rotate(225deg); }
   .mobile-menu-groups { display: grid; gap: 12px; padding: 4px 8px 12px 20px; }
-  .mobile-menu-group-name { margin: 0; color: var(--text-muted); font-size: 14px; }
-  .mobile-menu-group-name a { color: inherit; }
   .mobile-menu-links { margin: 0; padding: 0; list-style: none; }
   .mobile-menu-links a {
     display: flex; align-items: center; min-height: 48px; padding: 8px 0;
@@ -316,7 +314,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
     display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
     border: 1px solid var(--mobile-menu-border); border-radius: 8px; color: var(--mobile-menu-ink);
   }
-  #mobile-menu :is(a, summary, .mobile-menu-group-name) { font-weight: 400; }
+  #mobile-menu :is(a, summary) { font-weight: 400; }
   .mobile-overview-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--ui-primary); font-size: 14px; }
   .mobile-menu-hotline { margin: 14px 8px 0; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
   .mobile-menu-hotline a { color: var(--ui-primary); text-decoration: underline; }
