@@ -24,7 +24,6 @@ const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
         <dl class="marble-facts">
           <div><dt>Đơn vị cung cấp</dt><dd>iDecal</dd></div>
           <div><dt>Thương hiệu</dt><dd>{product.brand}</dd></div>
-          <div><dt>Mã sản phẩm</dt><dd>{product.code}</dd></div>
           <div><dt>Giá</dt><dd>{formatPrice(product.price)}</dd></div>
         </dl>
         <div class="marble-actions">
@@ -43,15 +42,16 @@ const image = '/images/film-noi-that/cong-trinh/mau-film-van-da.jpg';
 
   <section id="ung-dung-film" class="container marble-section" aria-labelledby="marble-use-title">
     <h2 id="marble-use-title">Ứng dụng trong nội thất</h2>
+    <p class="marble-use-intro">Vân cẩm thạch tạo điểm nhấn cho từng mảng nội thất. Chọn tông màu và hướng vân trên mẫu thật để phối với đồ đạc và ánh sáng sẵn có.</p>
     <div class="marble-uses">
-      <div><svg class="marble-use-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM12 3v18M9 10v3m6-3v3" /></svg><h3>Tủ và kệ</h3><p>Làm mới cánh tủ quần áo, kệ sách và các mảng phẳng. Thống nhất hướng vân giữa các cánh liền nhau.</p></div>
-      <div><svg class="marble-use-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v4H3zM5 11v9m14-9v9" /></svg><h3>Bàn và quầy</h3><p>Tham khảo cho bàn làm việc, bàn bếp hoặc quầy bar. Kiểm tra mép, góc bo và điều kiện tiếp xúc với nước, nhiệt trước khi chọn.</p></div>
-      <div><svg class="marble-use-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM10 4v16m5-16v16" /></svg><h3>Vách điểm nhấn</h3><p>Phối vân đá cho một mảng tường trong nhà hoặc văn phòng. Lên vị trí ghép để vân nối hài hòa.</p></div>
+      <div><svg class="marble-use-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM12 3v18M9 10v3m6-3v3" /></svg><h3>Tủ và kệ</h3><p>Làm mới cánh tủ quần áo, kệ sách và các mảng phẳng. Đặt mẫu cạnh tay nắm và màu tủ để chọn tông phù hợp, rồi thống nhất hướng vân giữa các cánh liền nhau.</p></div>
+      <div><svg class="marble-use-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v4H3zM5 11v9m14-9v9" /></svg><h3>Bàn và quầy</h3><p>Tham khảo cho bàn làm việc, bàn bếp hoặc quầy bar. Xem mẫu dưới ánh sáng tại chỗ và kiểm tra mép, góc bo cũng như khả năng tiếp xúc với nước, nhiệt trước khi chọn.</p></div>
+      <div><svg class="marble-use-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM10 4v16m5-16v16" /></svg><h3>Vách điểm nhấn</h3><p>Phối vân đá cho một mảng tường trong nhà hoặc văn phòng. Chọn mảng sau quầy tiếp tân hoặc sau kệ TV và dự tính đường ghép để vân nối hài hòa.</p></div>
     </div>
   </section>
 
   <section class="container marble-section marble-product-photos" aria-labelledby="marble-photos-title">
-    <h2 id="marble-photos-title">Hình ảnh film vân đá cẩm thạch</h2>
+    <h2 id="marble-photos-title">Sản phẩm film vân đá cẩm thạch có tại iDecal</h2>
     <div class="marble-photo-grid">
       {product.images.map((src, index) => (
         <a href={src} aria-label={`Mở ảnh ${index + 1} của ${product.name}`}>

@@ -17,7 +17,7 @@
 .marble-section { padding-block: clamp(32px, 4.6vw, 64px); }
 .marble-section h2 { margin: 0 0 18px; }
 .marble-uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 36px; }
-.marble-uses > div { border-top: 1px solid var(--marble-line); padding-top: 16px; }
+.marble-use-intro { max-width: 66ch; margin: 0 0 24px; }
 .marble-uses h3 { margin: 0 0 5px; }
 .marble-uses p { margin: 0; }
 .marble-sample { background: #f7f4ef; }
