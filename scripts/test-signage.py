@@ -1,4 +1,4 @@
-"""Verify Vietnamese copy, price cards, sticky navigation and quote handoff."""
+"""Verify Vietnamese copy, scrollable price tables, sticky navigation and quote handoff."""
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
@@ -44,16 +44,15 @@ with sync_playwright() as p:
         assert page.url.endswith(pricing_hash)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
         assert page.locator('.sign-pricing').evaluate('node=>node.compareDocumentPosition(document.querySelector(".sign-process")) & Node.DOCUMENT_POSITION_FOLLOWING')
-        assert page.locator('.sign-table-scroll').first.evaluate('node=>node.scrollWidth<=node.clientWidth')
+        table_region=page.locator('.sign-table-scroll').first
         if width<768:
-            row=page.locator('.sign-table-scroll tbody tr').first
-            row.scroll_into_view_if_needed()
-            assert row.locator('td').count()==3
-            assert row.locator('td').nth(2).is_visible()
-            for cell in row.locator('td').all():
-                box=cell.bounding_box()
-                assert box['x']>=20 and box['x']+box['width']<=width-20
-            assert row.locator('td').nth(2).get_attribute('data-label')=='Ghi Chú'
+            assert table_region.evaluate('node=>node.scrollWidth>node.clientWidth')
+            assert table_region.locator('thead').is_visible()
+            assert table_region.locator('tbody tr').first.locator('td').count()==3
+            table_region.evaluate('node=>node.scrollLeft=node.scrollWidth')
+            assert table_region.evaluate('node=>node.scrollLeft>0')
+        else:
+            assert table_region.evaluate('node=>node.scrollWidth<=node.clientWidth')
         page.locator('.sign-price-options a').nth(1).click()
         assert page.url.endswith('#bao-gia-lam-bang-hieu-dan-decal')
         work_gallery=page.locator('#cong-trinh-bang-hieu')

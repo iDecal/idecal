@@ -1,0 +1,43 @@
+@layer scrollable-tables {
+  @media (max-width:767px) {
+    [data-table-scroll] {
+      display:block !important;
+      min-width:0;
+      max-width:100%;
+      overflow-x:auto !important;
+      overscroll-behavior-inline:contain;
+      border:1px solid #dce8f4;
+      border-radius:14px;
+      background:#fff;
+    }
+
+    .site-table-wrapper { margin-block:20px; }
+    [data-table-scroll]:focus-visible { outline:2px solid var(--ui-primary); outline-offset:3px; }
+
+    [data-table-scroll] > table {
+      display:table !important;
+      width:100% !important;
+      min-width:var(--table-mobile-width) !important;
+      max-width:none !important;
+      margin:0 !important;
+      border-collapse:collapse;
+      table-layout:auto !important;
+      overflow:visible !important;
+      background:#fff !important;
+      color:var(--ui-accent-ink);
+    }
+
+    [data-table-scroll] > table > thead :is(th,td),
+    [data-table-scroll] > table > tbody > tr > th[scope="col"] {
+      background:var(--ui-accent-ink) !important;
+      color:#fff !important;
+    }
+    [data-table-scroll] > table > thead a { color:#fff !important; }
+    [data-table-scroll] > table > tbody > tr:nth-child(even) { background:#f4f8fc !important; }
+    [data-table-scroll] > table :is(th,td) {
+      padding:12px 14px !important;
+      vertical-align:middle;
+      border-bottom:1px solid #dce8f4;
+    }
+  }
+}

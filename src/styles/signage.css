@@ -137,18 +137,6 @@
   .signage-page h2 { font-size:26px; }
   .sign-price-options { gap:8px; }
   .sign-price-options a { font-size:12px; padding:9px 11px; gap:12px; }
-  .sign-table-scroll { overflow:visible; border:0; border-radius:0; }
-  .sign-table-scroll table,.sign-table-scroll tbody { display:block; }
-  .sign-table-scroll thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-  .sign-table-scroll tbody { display:grid; gap:14px; }
-  .sign-table-scroll tbody tr { display:grid; grid-template-columns:minmax(0,1fr); border:1px solid #e0e8ef; border-radius:9px; padding:18px; background:#fff; }
-  .sign-table-scroll tbody tr:nth-child(even) { background:#fff; }
-  .sign-table-scroll td { display:block; padding:0; width:auto; border:0!important; }
-  .sign-table-scroll td:first-child { color:#173b62; font-size:15px; font-weight:500; line-height:1.6; }
-  .sign-table-scroll td:nth-child(2) { width:auto; font-size:20px; margin-block:10px 14px; white-space:normal; }
-  .sign-table-scroll td:nth-child(2)::before { content:attr(data-label); display:block; color:#52677c; font-size:11px; font-weight:400; margin-bottom:2px; }
-  .sign-table-scroll td:nth-child(3) { padding-top:12px; border-top:1px solid #e4eaf0!important; font-size:13px; }
-  .sign-table-scroll td:nth-child(3)::before { content:attr(data-label); display:block; font-size:11px; color:#52677c; margin-bottom:4px; }
   .sign-price-followup { grid-template-columns:1fr; gap:18px; }
   .sign-price-followup>a { justify-self:start; }
   .sign-contact { gap:24px; }
