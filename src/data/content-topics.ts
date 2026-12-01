@@ -1,9 +1,15 @@
 import type { CollectionEntry } from 'astro:content';
 export const contentTopics=['frosted','thermal','interior','advertising','cutting','printing','materials','installation','design','pricing','local','event','protection'] as const;
 export type ContentTopic=typeof contentTopics[number];
+export const contentTopicLabels: Record<ContentTopic, string> = {
+ frosted: 'Decal mờ', thermal: 'Phim cách nhiệt', interior: 'Film nội thất',
+ advertising: 'Decal quảng cáo', cutting: 'Cắt decal', printing: 'In decal',
+ materials: 'Vật liệu decal', installation: 'Thi công', design: 'Thiết kế',
+ pricing: 'Báo giá', local: 'Khu vực', event: 'Sự kiện', protection: 'Bảo vệ bề mặt',
+};
 const normalize=(text:string)=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 export function inferTopics(context:string):ContentTopic[]{
- const text=normalize(context);const result=new Set<ContentTopic>();
+ const text=normalize(context).replace(/[\s–—]+/g, '-');const result=new Set<ContentTopic>();
  if(/bao-ve|ppf|safety/.test(text))result.add('protection');
  if(/cach-nhiet|chong-nang|thermal/.test(text))result.add('thermal');
  if(/noi-that|van-go|gach-bong/.test(text))result.add('interior');
