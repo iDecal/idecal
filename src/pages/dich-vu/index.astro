@@ -1,5 +1,14 @@
 ---
-import DirectoryHero from '../../components/DirectoryHero.astro';
+import BlogPostCard from '../../components/BlogPostCard.astro';
+import ContactRequestForm from '../../components/ContactRequestForm.astro';
+import { getCollection } from 'astro:content';
+import about from '../../data/about-page.json';
+import { sortBlogPosts } from '../../data/blog-categories';
+import { contactLocations } from '../../data/contact-locations';
+import '../../styles/blog.css';
+import '../../styles/booking.css';
+import '../../styles/contact.css';
+import '../../styles/services-directory.css';
 import Layout from '../../layouts/Layout.astro';
 import LocalAreaFaq from '../../components/LocalAreaFaq.astro';
 import { regions } from '../../data/regions';
@@ -51,140 +60,148 @@ const services = [
     return { ...item, image: offering.image, description: offering.description, highlights: offering.deliverables.slice(0, 2) };
   }),
 ].map(service => ({ ...service, price: priceSummaries[service.slug] }));
+const latestPosts = sortBlogPosts(await getCollection('blog')).slice(0, 3);
+const featuredProject = (await getCollection('projects')).find(project => project.id === 'decal-mo-logo-fam-interior');
+const mainLocation = contactLocations[0];
 ---
 <Layout title="Dịch vụ thiết kế, in ấn & thi công Decal | iDecal" description="Khám phá dịch vụ thiết kế, in Decal, cắt Decal và thi công Decal tại iDecal.">
-  <DirectoryHero
-    headingId="services-title"
-    fact={{ value: services.length, label: "Dịch vụ theo yêu cầu" }}
-    title="Dịch vụ Decal"
-    description="Thiết kế, in, cắt và thi công Decal, film dán kính theo yêu cầu cho nhà ở, văn phòng và cửa hàng."
-    image={{ src: "/images/phim-cach-nhiet/Thi-cong-dan-phim-cach-nhiet-van-phong-cong-ty.webp", alt: "Thi công phim cách nhiệt trên kính văn phòng", width: 1702, height: 1135 }}
-  />
-
-  <section id="cac-dich-vu" class="container services-offerings" aria-label="Danh sách dịch vụ">
-    <div class="services-card-grid">
-      {services.map(service => (
-        <article class="services-card">
-          <a href={service.href} class="services-card-photo" aria-label={`Xem dịch vụ ${service.name}`}>
-            <img src={service.image} alt={service.name} width="800" height="500" loading="lazy" decoding="async" />
-          </a>
-          <div class="services-card-copy">
-            <h2><a href={service.href}>{service.name}</a></h2>
-            <p>{service.description}</p>
-            {service.highlights.length > 0 && (
-              <div class="services-card-highlights">
-                <ul>
-                  {service.highlights.map(highlight => (
-                    <li>
-                      <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="10" cy="10" r="8" /><path d="m6.5 10 2.2 2.2 4.8-4.8" />
-                      </svg>
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-          <footer class="services-card-footer">
-            {service.price && (
-              <div class="services-card-price">
-                <span class="services-price-label">{service.price.unit ? 'Giá tham khảo' : 'Chi phí thiết kế'}</span>
-                <div class="services-price-value">
-                  <strong>{service.price.amount}</strong>
-                  {service.price.unit && <span>{service.price.unit}</span>}
-                </div>
-                <span class="services-price-scope">{service.price.scope}</span>
-              </div>
-            )}
-            <a class="services-read-more" data-cta-text href={service.href} aria-label={`Xem thêm về dịch vụ ${service.name}`}><span>Xem thêm</span><span aria-hidden="true">→</span></a>
-          </footer>
-        </article>
-      ))}
-    </div>
-    <p id="bang-gia-dich-vu" class="services-price-guide">
-      Giá trên là mức tham khảo. <a href="/bang-gia/"><span>Xem bảng giá đầy đủ</span></a>
-    </p>
-  </section>
-
-  <section class="services-areas" aria-labelledby="services-areas-title">
-    <div class="container services-areas-grid">
-      <div>
-        <h2 id="services-areas-title">Các khu vực thi công</h2>
-        <p>Chọn khu vực để xem phạm vi phục vụ và thông tin khảo sát tại địa phương.</p>
-        <ul class="services-areas-list">
-          {regions.map(region => (
-            <li><a href={regionPath(region.slug)}>{region.name} <span aria-hidden="true">→</span></a></li>
-          ))}
-        </ul>
+  <div class="services-directory">
+    <section class="directory-service-hero" aria-labelledby="services-title">
+      <img src="/images/phim-cach-nhiet/Thi-cong-dan-phim-cach-nhiet-van-phong-cong-ty.webp" alt="Thi công phim cách nhiệt trên kính văn phòng" width="1702" height="1135" fetchpriority="high" />
+      <div class="container">
+        <div class="directory-hero-copy">
+          <h1 id="services-title">Dịch vụ Decal</h1>
+          <p>Thiết kế, in, cắt và thi công Decal, film dán kính theo yêu cầu cho nhà ở, văn phòng và cửa hàng.</p>
+          <div class="directory-actions"><a class="btn-primary-solid" href="#yeu-cau-dich-vu">Nhận tư vấn</a><a class="directory-outline" href="#cac-dich-vu">Xem các dịch vụ <span aria-hidden="true">↓</span></a></div>
+        </div>
       </div>
-      <figure class="services-area-map">
-        <img src="/images/ban-do-khu-vuc-thi-cong.svg" width="640" height="520" alt="Bản đồ Việt Nam đánh dấu các khu vực thi công của iDecal" loading="lazy" />
-        <figcaption>Vị trí minh họa trên bản đồ</figcaption>
-      </figure>
-    </div>
-  </section>
-  <LocalAreaFaq title="Câu hỏi thường gặp về dịch vụ Decal" items={serviceFaqs} />
-</Layout>
+    </section>
 
-<style>
-  .services-offerings { padding-block: clamp(38px, 7vw, 94px); scroll-margin-top: 100px; }
-  .services-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 52px) clamp(18px, 3vw, 32px); }
-  .services-card, .services-card-copy { display: flex; flex-direction: column; min-width: 0; }
-  .services-card { overflow: hidden; border: 1px solid #e1eaf2; border-radius: 20px; background: #fff; }
-  .services-card-photo { display: block; aspect-ratio: 1.7; overflow: hidden; background: #eef3f7; }
-  .services-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .services-card-copy { flex: 1; padding: 20px clamp(16px, 2vw, 24px); }
-  .services-card-copy h2 { --heading-h2-local: 22px; margin: 0 0 12px; }
-  .services-card-copy p { margin: 0; font-size: 16px; line-height: 1.6; }
-  .services-card-highlights { margin-top: 16px; padding-top: 12px; border-top: 1px solid #e1eaf2; color: var(--text-main); }
-  .services-card-highlights li > span { font-size: 14px; line-height: 1.6; }
-  .services-card-highlights ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .services-card-highlights li { display: flex; align-items: flex-start; gap: 8px; }
-  .services-card-highlights svg { flex: 0 0 18px; margin-top: 3px; color: #006edc; }
-  .services-card-footer {
-    display: grid;
-    justify-items: start;
-    gap: 6px;
-    padding: 16px clamp(16px, 2vw, 24px) 8px;
-    border-top: 1px solid #e1eaf2;
-    background: #f5f9fd;
-  }
-  .services-card-price { display: grid; gap: 4px; min-width: 0; color: #102e57; }
-  .services-price-label { font-size: 12px; font-weight: 600; color: #405875; }
-  .services-price-value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 4px; }
-  .services-price-value strong { font-size: clamp(17px, 1.3vw, 21px); font-variant-numeric: tabular-nums; line-height: 1.3; }
-  .services-price-value span, .services-price-scope { font-size: 13px; }
-  .services-price-scope { color: #52677c; }
-  .services-read-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 48px;
-    color: var(--ui-primary);
-    font-size: 15px;
-    font-weight: 650;
-  }
-  .services-read-more:hover > span:first-child { text-decoration: underline; text-underline-offset: 4px; }
-  .services-price-guide { margin: 24px 0 0; scroll-margin-top: 108px; }
-  .services-price-guide a span { text-decoration: underline; text-underline-offset: 4px; }
-  .services-offerings a:focus-visible { outline: 2px solid #006edc; outline-offset: 4px; }
-  .services-areas { padding-block: clamp(30px, 6vw, 72px); background: #f5f9fc; }
-  .services-areas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(24px, 5vw, 64px); }
-  .services-areas h2 { margin: 0 0 12px; }
-  .services-areas p { max-width: 48ch; }
-  .services-areas-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin-top: 18px; }
-  .services-areas-list a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; border-bottom: 1px solid #d7e6f2; }
-  .services-area-map { margin: 0; border: 1px solid #d7e6f2; border-radius: 12px; overflow: hidden; }
-  .services-area-map img { display: block; width: 100%; height: auto; }
-  .services-area-map figcaption { padding: 8px 12px; color: #52677c; background: #fff; font-size: 13px; }
-  @media (max-width: 767px) {
-    .services-areas-grid { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 1023px) {
-    .services-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 639px) {
-    .services-card-grid { grid-template-columns: minmax(0, 1fr); }
-  }
-</style>
+    <section id="cac-dich-vu" class="container directory-section" aria-labelledby="directory-offerings-title">
+      <header class="directory-section-header">
+        <h2 id="directory-offerings-title">Dịch vụ theo nhu cầu</h2>
+        <p>Chọn hạng mục bạn cần, từ thiết kế và gia công đến thi công tại công trình.</p>
+      </header>
+      <div class="directory-grid">
+        {services.map(service => (
+          <article class="directory-service-card">
+            <a class="directory-service-photo" href={service.href} aria-label={`Xem dịch vụ ${service.name}`}>
+              <img src={service.image} alt="" width="800" height="520" loading="lazy" />
+            </a>
+            <h3>{service.name}</h3>
+            <p>{service.description}</p>
+            <a class="directory-outline" href={service.href} aria-label={`Chi tiết: ${service.name}`}>Xem dịch vụ <span aria-hidden="true">↗</span></a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="directory-soft">
+      <div class="container directory-section directory-split">
+        <div class="directory-copy">
+          <h2>Từ ý tưởng đến phương án thi công</h2>
+          <p>Gửi ảnh hiện trạng, kích thước và mẫu bạn thích. iDecal sẽ tư vấn vật liệu, cách hoàn thiện và phạm vi công việc theo nhu cầu của bạn.</p>
+          <a class="btn-primary-solid" href="#yeu-cau-dich-vu">Gửi nhu cầu</a>
+        </div>
+        <div class="directory-collage">
+          <img src="/images/van-phong/thi-cong-vach-kinh.webp" alt="Thi công dán decal trên vách kính" width="600" height="560" loading="lazy" />
+          <img src="/images/Banner/dich-vu-thiet-ke-decal.webp" alt="Trao đổi mẫu màu và thiết kế decal" width="480" height="340" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="container directory-section" aria-labelledby="directory-team-title">
+      <header class="directory-section-header">
+        <h2 id="directory-team-title">Đội ngũ iDecal</h2>
+        <p>Đội ngũ hỗ trợ từ khâu tư vấn đến lúc hoàn thiện tại công trình.</p>
+      </header>
+      <div class="directory-grid">
+        {about.people.map(person => (
+          <article class="directory-team-card">
+            <img src={person.image} alt={person.name} width="600" height="450" loading="lazy" />
+            <h3>{person.name}</h3>
+            <p>{person.role}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="directory-soft" aria-labelledby="services-areas-title">
+      <div class="container directory-section directory-split">
+        <figure class="directory-map">
+          <img src="/images/ban-do-khu-vuc-thi-cong.svg" width="640" height="520" alt="Bản đồ khu vực thi công của iDecal" loading="lazy" />
+          <figcaption>Vị trí minh họa trên bản đồ</figcaption>
+        </figure>
+        <div class="directory-copy">
+          <h2 id="services-areas-title">Các khu vực thi công</h2>
+          <p>Chọn khu vực để xem phạm vi phục vụ và thông tin khảo sát tại địa phương.</p>
+          <ul class="directory-areas">
+            {regions.map(region => <li><a href={regionPath(region.slug)}>{region.name}</a></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="bang-gia-dich-vu" class="directory-pricing" aria-labelledby="directory-pricing-title">
+      <div class="container directory-section">
+        <header class="directory-pricing-header" data-heading-theme="dark">
+          <h2 id="directory-pricing-title">Chi phí dịch vụ tham khảo</h2>
+          <p>Mức giá theo từng hạng mục. Báo giá thực tế được xác nhận sau khi kiểm tra vật liệu và hiện trạng.</p>
+        </header>
+        <div class="directory-grid">
+          {services.map(service => (
+            <article class="directory-price-card">
+              <h3>{service.name}</h3>
+              <p class="directory-price"><strong>{service.price.amount}</strong> {service.price.unit}</p>
+              <p>{service.price.scope}</p>
+              <ul>{service.highlights.map(highlight => <li>{highlight}</li>)}</ul>
+              <a class="directory-outline" href={service.href}>Chi tiết dịch vụ <span aria-hidden="true">↗</span></a>
+            </article>
+          ))}
+        </div>
+        <a class="btn-primary-solid directory-pricing-link" href="/bang-gia/">Mở bảng giá đầy đủ</a>
+      </div>
+    </section>
+
+    {featuredProject && (
+      <section class="container directory-section directory-split" aria-labelledby="directory-project-title">
+        <div class="directory-copy">
+          <h2 id="directory-project-title">Công trình đã thực hiện</h2>
+          <p>Xem cách iDecal phối decal mờ và logo trên vách kính văn phòng.</p>
+          <a class="btn-primary-solid" href="/du-an/">Xem tất cả công trình</a>
+        </div>
+        <article class="directory-project">
+          <img src={featuredProject.data.image} alt={featuredProject.data.title} width="800" height="520" loading="lazy" />
+          <h3><a href={`/du-an/${featuredProject.id}/`}>{featuredProject.data.title}</a></h3>
+          <p>{featuredProject.data.description}</p>
+        </article>
+      </section>
+    )}
+
+    <section class="container directory-section" aria-labelledby="directory-blog-title">
+      <header class="directory-section-header">
+        <h2 id="directory-blog-title">Kinh nghiệm chọn và sử dụng Decal</h2>
+        <a href="/blog/">Xem tất cả bài viết <span aria-hidden="true">→</span></a>
+      </header>
+      <div class="blog-post-grid">
+        {latestPosts.map(post => <BlogPostCard post={post} heading="h3" />)}
+      </div>
+    </section>
+
+    <LocalAreaFaq title="Câu hỏi thường gặp về dịch vụ Decal" items={serviceFaqs} />
+
+    <section id="yeu-cau-dich-vu" class="directory-soft contact-page" aria-labelledby="directory-contact-title">
+      <div class="container directory-section directory-split directory-contact">
+        <div class="directory-copy">
+          <h2 id="directory-contact-title">Liên hệ iDecal</h2>
+          <ul class="directory-contact-links">
+            <li><strong>Điện thoại</strong><a href="tel:0866077040">0866 077 040</a></li>
+            <li><strong>Email</strong><a href="mailto:hi@idecal.vn">hi@idecal.vn</a></li>
+            <li><strong>{mainLocation.name}</strong><span>{mainLocation.address}</span><a href="/lien-he-idecal/">Xem các địa điểm liên hệ</a></li>
+          </ul>
+        </div>
+        <ContactRequestForm />
+      </div>
+    </section>
+  </div>
+</Layout>
