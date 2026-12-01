@@ -30,6 +30,7 @@
     body :is(.page-content,.homepage-original) :is(p,li,td,th,dd,dt,label,input,select,textarea,summary) {font-size:max(16px,1em)!important;}
     body :is(.page-content,.homepage-original) :is(a[class*='btn'],a[class*='button'],button,summary) {font-size:16px!important;}
     body :is(.page-content,.homepage-original) :is(p,li) {line-height:1.7!important;}
+    body .page-content .blog-breadcrumb li {font-size:inherit!important;line-height:inherit!important;}
     body :is(.cut-service-grid,.printing-material-grid,.thermal-product-grid)>* {min-width:0;}
     body :is(.interior-film-material-picker,.interior-film-application-tabs) {gap:10px!important;}
     body :is(.interior-film-material-picker a,.interior-film-application-tabs button) {min-height:48px!important;}

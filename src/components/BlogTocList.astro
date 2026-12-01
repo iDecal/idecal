@@ -1,14 +1,17 @@
 ---
 import type { BlogTocItem } from '../lib/blog-toc';
 
-interface Props { items: BlogTocItem[] }
-const { items } = Astro.props;
+interface Props { items: BlogTocItem[]; prefix?: string }
+const { items, prefix = '' } = Astro.props;
 ---
-<ul class="blog-toc-list">
-  {items.map(item => (
-    <li>
-      <a href={`#${encodeURIComponent(item.slug)}`}><span>{item.text}</span></a>
-      {item.children.length > 0 && <Astro.self items={item.children} />}
-    </li>
-  ))}
-</ul>
+<ol class="blog-toc-list" role="list">
+  {items.map((item, index) => {
+    const number = prefix ? `${prefix}.${index + 1}` : String(index + 1);
+    return (
+      <li>
+        <a href={`#${encodeURIComponent(item.slug)}`}><span class="blog-toc-number" aria-hidden="true">{number}</span><span>{item.text}</span></a>
+        {item.children.length > 0 && <Astro.self items={item.children} prefix={number} />}
+      </li>
+    );
+  })}
+</ol>
