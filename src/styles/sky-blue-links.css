@@ -6,6 +6,8 @@
  body .blog-magazine .blog-category-chip {color:var(--ui-primary)!important;}
  body .blog-magazine .blog-spotlight-meta a.blog-category-chip {color:var(--ui-primary)!important;}
  body .blog-magazine .blog-category-chip[aria-current='page'] {color:#fff!important;-webkit-text-fill-color:#fff!important;}
+ body .site-header .header-contact-strip a {color:#fff!important;}
+ body .site-header .header-contact-strip a:hover {color:var(--ui-accent-on-dark)!important;}
  body .site-header .header-row .header-main-links > div > :is(a,button),
  body .site-header .desktop-mega .mega-items a,
  body .site-header #mobile-menu .mobile-menu-quote {color:#102e57!important;}

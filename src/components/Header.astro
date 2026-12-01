@@ -6,6 +6,21 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 ---
 
 <header class="site-header sticky top-0 w-full z-[100] bg-white border-b border-border">
+  <div class="header-contact-strip" aria-label="Thông tin liên hệ">
+    <div class="header-contact-inner">
+      <span class="header-hours"><span aria-hidden="true"></span>Thứ Hai – Thứ Bảy, 08:00 – 18:00</span>
+      <div class="header-contact-links">
+        <a href="tel:0866077040">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2z"/></svg>
+          0866 077 040
+        </a>
+        <a href="mailto:hi@idecal.vn">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          hi@idecal.vn
+        </a>
+      </div>
+    </div>
+  </div>
   <nav aria-label="Điều hướng chính">
   <div class="header-shell relative">
     <div class="header-row flex justify-between items-center gap-4">
@@ -56,7 +71,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
         </a>
         <div class="header-quote hidden lg:flex">
-          <a class="btn-primary-solid" href={contactHref} aria-current={current(contactHref)}>Liên hệ / Báo giá</a>
+          <a class="btn-primary-solid" href={contactHref} aria-current={current(contactHref)}>Liên hệ / Báo giá <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></a>
         </div>
         <button id="menu-toggle" class="lg:hidden p-2 text-brand-navy" aria-label="Mở menu" aria-controls="mobile-menu" aria-expanded="false">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -246,12 +261,22 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 </script>
 
 <style>
-  .site-header { --header-row-height: 72px; }
+  .site-header { --header-row-height: 68px; }
+  .header-shell, .header-contact-inner { width:min(100%, 1376px); margin-inline:auto; padding-inline:clamp(16px, 4vw, 48px); }
+  .header-contact-strip { background:var(--ui-accent-ink); color:#fff; }
+  .header-contact-inner { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:34px; font-size:.8125rem; }
+  .header-hours, .header-contact-links, .header-contact-links a { display:flex; align-items:center; gap:8px; }
+  .header-hours > span { width:7px; height:7px; flex:none; border-radius:50%; background:var(--ui-accent-on-dark); }
+  .header-contact-links a { min-height:34px; white-space:nowrap; }
+  .header-contact-links a + a { border-inline-start:1px solid #ffffff40; padding-inline-start:12px; }
+  .header-contact-links svg { width:16px; height:16px; flex:none; }
+  .header-quote > a { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+  .header-quote svg { flex:none; }
   .header-row { height: var(--header-row-height); gap: 0; }
   .header-brand { height: 100%; gap: 10px; }
   .header-brand-name { color: var(--ui-accent-ink); font-size: clamp(20px, 1.5vw, 24px); font-weight: 650; letter-spacing: -.03em; }
   .mega-root { position: relative; display: flex; align-items: center; justify-content: center; min-width: max-content; height: var(--header-row-height); }
-  .header-nav-link { display: flex; align-items: center; min-height: 48px; font-size: clamp(15px, 1.2vw, 18px); font-weight: 500; white-space: nowrap; }
+  .header-nav-link { display: flex; align-items: center; min-height: 48px; font-size: clamp(14px, 1.1vw, 17px); font-weight: 500; white-space: nowrap; }
   .header-actions { display: flex; align-items: stretch; height: 100%; }
   .header-search { display: grid; place-items: center; width: 52px; color: var(--ui-accent-ink); }
   .header-search svg { width: 23px; height: 23px; }
@@ -261,17 +286,18 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   }
   .header-search:focus-visible, .header-brand:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -3px; }
   @media (min-width: 1024px) {
-    .header-identity { width: clamp(160px, 17vw, 280px); height: 100%; background: var(--ui-accent-surface); }
-    .header-brand { justify-content: center; }
-    .header-main-links { height: 100%; }
-    .mega-root { flex: 1; border-inline-start: 1px solid #e3ebf4; }
-    .header-search, .header-quote { border-inline-start: 1px solid #e3ebf4; }
-    .header-search { width: clamp(50px, 5vw, 80px); }
-    .header-quote { align-items: center; padding-inline: clamp(8px, 1.2vw, 20px); }
+    .header-identity { height:100%; }
+    .header-brand img { height:42px; }
+    .header-main-links { height:100%; gap:clamp(4px, 1vw, 16px); }
+    .mega-root { flex:0 0 auto; }
+    .header-search { width:48px; }
+    .header-quote { align-items:center; padding-inline-start:8px; }
   }
   @media (max-width: 1023px) {
     .site-header { --header-row-height: 60px; }
-    .header-shell { padding-inline: 16px; }
+    .header-shell, .header-contact-inner { padding-inline:16px; }
+    .header-hours { display:none; }
+    .header-contact-inner { justify-content:center; }
   }
   @media (max-width: 639px) {
     .header-brand-name { display: none; }
@@ -287,7 +313,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
     gap: clamp(16px, 2vw, 32px);
     inset-inline: 16px;
     width: auto;
-    max-height: calc(100dvh - var(--header-row-height) - 58px);
+    max-height: calc(100dvh - var(--header-row-height) - 48px);
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: clamp(18px, 2vw, 30px);
