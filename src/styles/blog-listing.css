@@ -122,7 +122,7 @@
 }
 .blog-magazine .blog-category-chip:hover { background: var(--ui-accent-surface); }
 .blog-magazine .blog-category-chip[aria-current="page"] { background: var(--ui-primary); border-color: var(--ui-primary); }
-.blog-magazine .blog-card-image { border-radius: 15px; aspect-ratio: 3 / 2; }
+.blog-magazine .blog-card-image { aspect-ratio: 3 / 2; }
 .blog-magazine .blog-card-content { padding-top: 15px; }
 .blog-magazine .blog-card-content .blog-card-byline { text-transform: none; letter-spacing: normal !important; font-weight: 500; margin-bottom: 8px; }
 .blog-magazine .blog-card-content h2 { margin-bottom: 8px; }
