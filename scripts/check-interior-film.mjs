@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {parse} from 'parse5';
 import {createHash} from 'node:crypto';
 import {getImageSeo} from '../src/data/image-seo.ts';
+import {interiorFilmProductIntros} from '../src/data/interior-film-product-intros.ts';
 const source=JSON.parse(await readFile('src/data/interior-film-original.json','utf8'));
 const proof=JSON.parse(await readFile('docs/interior-film-source.json','utf8'));
 const photos=JSON.parse(await readFile('src/data/interior-film-photos.json','utf8'));
@@ -19,10 +20,11 @@ const rendered=normalize(text(main));
 assert.equal(source.sourceSha256,proof.sourceSha256);
 assert.equal(text(nodes.find(node=>node.tagName==='h1')),proof.heading);
 const removedIntro=source.faq.intro;
+const replacedMaterialDetails=source.patterns.flatMap(pattern=>pattern.blocks.slice(2));
 const removedPhoneLabel=source.hero.contact.find(link=>link.href==='tel:0866077040').label;
-const retainedBlocks=proof.blocks.filter(block=>block!==removedPhoneLabel&&!removedIntro.some(item=>item.text===block));
+const retainedBlocks=proof.blocks.filter(block=>block!==removedPhoneLabel&&![...removedIntro,...replacedMaterialDetails].some(item=>item.text===block));
 const textLeaves=node=>node.nodeName==='#text'?[node.value.trim()].filter(Boolean):(node.childNodes??[]).flatMap(textLeaves);
-const removedLeaves=new Set([removedPhoneLabel,...removedIntro.flatMap(item=>textLeaves(parse(item.html)))]);
+const removedLeaves=new Set([removedPhoneLabel,...[...removedIntro,...replacedMaterialDetails].flatMap(item=>textLeaves(parse(item.html)))]);
 for(const block of retainedBlocks)assert.ok(rendered.includes(normalize(block)),'Missing source text: '+block);
 for(const leaf of proof.sourceTextNodes.filter(leaf=>!removedLeaves.has(leaf)))assert.ok(rendered.includes(normalize(leaf)),'Missing original source text node: '+leaf);
 for(const block of removedIntro)assert.ok(!rendered.includes(normalize(block.text)),'Requested FAQ introduction must be removed');
@@ -41,6 +43,17 @@ assert.equal(Object.keys(photos.replacements).length,7);
 for(const photo of photos.images){
  assert.equal(createHash('sha256').update(await readFile('public'+photo.src)).digest('hex'),photo.sha256,'Uploaded JPEG must retain its original bytes: '+photo.src);
  assert.ok(mainNodes.some(node=>node.tagName==='a'&&attr(node,'data-upload-photo')!==undefined&&attr(node,'href')===photo.src),'Missing gallery photo: '+photo.src);
+}
+const materialCards=mainNodes.filter(node=>(attr(node,'class')??'').split(' ').includes('interior-film-pattern'));
+assert.equal(materialCards.length,source.patterns.length);
+for(const [index,card] of materialCards.entries()){
+ const slug=source.patterns[index].links[0].href.split('/').filter(Boolean).at(-1);
+ const descendants=[];
+ const collect=node=>{descendants.push(node);for(const child of node.childNodes??[])collect(child);};
+ collect(card);
+ assert.ok(!descendants.some(node=>node.tagName==='details'),'Material uses should be visible by default');
+ assert.deepEqual(descendants.filter(node=>node.tagName==='li').map(text),interiorFilmProductIntros[slug].uses.map(use=>use.title));
+ assert.ok(descendants.some(node=>node.tagName==='a'&&attr(node,'href')===source.patterns[index].links[0].href));
 }
 const questions=mainNodes.find(node=>(attr(node,'class')??'').split(/\s+/).includes('interior-film-questions'));
 const within=(node,ancestor)=>{for(let parent=node;parent;parent=parent.parentNode)if(parent===ancestor)return true;return false;};
