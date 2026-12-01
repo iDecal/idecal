@@ -15,6 +15,11 @@ const featured = entries.filter((post, index) =>
 const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone:'Asia/Ho_Chi_Minh'});
 ---
 <div class="blog-listing blog-magazine" data-blog-listing>
+  <header class="blog-magazine-intro container">
+    <h1>{title}</h1>
+    <p>{description}</p>
+    <a class="blog-browse" href="#blog-listing-title">Khám phá bài viết <span aria-hidden="true">↓</span></a>
+  </header>
   {featured.length > 0 && (
     <section class="blog-spotlight" aria-label="Bài viết nổi bật" data-heading-theme="dark">
       {featured.map((post, index) => {
@@ -40,14 +45,13 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone
   )}
   <section class="container blog-list-section" aria-labelledby="blog-listing-title">
     <div class="blog-listing-header">
-      <h1 id="blog-listing-title">{title}</h1>
+      <h2 id="blog-listing-title">{categorySlug ? 'Bài viết trong chuyên mục' : 'Tất cả bài viết'}</h2>
       <form class="blog-search" role="search" action="/tim-kiem/" data-blog-search>
         <label class="sr-only" for="blog-query">Tìm bài viết</label>
         <input id="blog-query" name="q" type="search" placeholder="Tìm bài viết" maxlength="120" />
         <button type="submit" aria-label="Tìm bài viết"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button>
       </form>
     </div>
-    {categorySlug && <p class="blog-listing-intro">{description}</p>}
     <nav class="blog-filters" aria-label="Chuyên mục Blog">
       <a class="blog-category-chip" href="/blog" aria-current={!categorySlug?'page':undefined}>Tất cả bài viết</a>
       {blogCategories.map(category=><a class="blog-category-chip" href={blogCategoryPath(category.slug)} aria-current={categorySlug===category.slug?'page':undefined}>{category.name}</a>)}
