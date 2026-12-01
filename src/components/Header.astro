@@ -3,6 +3,7 @@ import { contactHref, navLinks } from '../data/header-navigation';
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const isCurrent = (href: string) => !/[?#]/.test(href) && currentPath === href.replace(/\/$/, '');
 const current = (href: string) => isCurrent(href) ? 'page' : undefined;
+const mobileSubmenus = new Set(['products', 'services']);
 ---
 
 <header class="site-header sticky w-full z-[100] bg-white border-b border-border">
@@ -84,7 +85,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
     class="fixed inset-0 bg-white z-[110] lg:hidden flex flex-col h-[100dvh] overflow-hidden">
     <div class="mobile-menu-header">
       <a class="mobile-menu-brand" href="/" aria-label="Trang chủ iDecal">
-        <img src="/images/idecal-logo.png" alt="" width="40" height="40" /><span>iDecal</span>
+        <img src="/images/idecal-logo.png" alt="" width="44" height="44" />
       </a>
       <button id="menu-close" type="button" aria-label="Đóng menu">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18" /></svg>
@@ -92,7 +93,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
     </div>
 
     <div class="mobile-menu-content">
-      {navLinks.map(link => (
+      {navLinks.map(link => mobileSubmenus.has(link.id) ? (
         <details name="mobile-menu-sections" class="mobile-menu-section">
           <summary class="mobile-menu-heading">{link.name}</summary>
           <div class="mobile-menu-groups">
@@ -107,8 +108,10 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
             <a class="mobile-overview-link" href={link.href} aria-current={current(link.href)}>Xem tất cả {link.name.toLocaleLowerCase('vi')} →</a>
           </div>
         </details>
+      ) : (
+        <a class="mobile-menu-heading mobile-direct-nav" href={link.href} aria-current={current(link.href)}>{link.name}</a>
       ))}
-      <a class="mobile-menu-heading mobile-contact-nav" href={contactHref} aria-current={current(contactHref)}>Liên hệ</a>
+      <a class="mobile-menu-heading mobile-direct-nav mobile-contact-nav" href={contactHref} aria-current={current(contactHref)}>Liên hệ</a>
       <div class="mobile-menu-hotline" aria-label="Thông tin liên hệ"><a href="tel:0866077040">0866 077 040</a><a href="mailto:hi@idecal.vn">hi@idecal.vn</a></div>
     </div>
     <div class="mobile-menu-contact-actions">
@@ -355,31 +358,29 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
     --mobile-menu-padding: clamp(14px, 4vw, 26px);
     --mobile-menu-ink: theme('colors.brand.navy');
     --mobile-menu-border: theme('colors.border');
-    background:#f5f9fd;
   }
   #mobile-menu[hidden] { display: none !important; }
   .mobile-menu-header {
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none;
-    padding: max(8px, env(safe-area-inset-top)) var(--mobile-menu-padding) 8px;
+    padding: max(14px, env(safe-area-inset-top)) var(--mobile-menu-padding) 14px;
     background:#fff;
     border-bottom: 1px solid var(--mobile-menu-border);
   }
-  .mobile-menu-brand { display:flex; align-items:center; gap:8px; min-height:48px; color:var(--mobile-menu-ink); font-size:21px; font-weight:700; }
+  .mobile-menu-brand { display:grid; place-items:center; min-width:48px; min-height:48px; }
   .mobile-menu-brand img { display: block; object-fit: contain; }
   #menu-close {
     display: grid; place-items: center; flex: none; width: 44px; height: 44px;
-    color: var(--mobile-menu-ink); cursor: pointer; border-radius:50%; background:var(--ui-accent-surface);
+    color: var(--mobile-menu-ink); cursor: pointer;
   }
-  .mobile-menu-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px var(--mobile-menu-padding) 16px; }
-  :is(.mobile-menu-section,.mobile-contact-nav) {
-    margin-bottom:7px; border:1px solid var(--mobile-menu-border); border-radius:12px; background:#fff;
-  }
+  .mobile-menu-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--mobile-menu-padding) 16px; }
+  :is(.mobile-menu-section,.mobile-direct-nav) { border-bottom:1px solid var(--mobile-menu-border); }
   .mobile-menu-heading {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    min-height:52px; padding:10px 14px; list-style: none; color: var(--mobile-menu-ink);
-    font-size:17px; font-weight:650; cursor: pointer;
+    min-height:64px; padding:16px 8px; list-style: none; color: var(--mobile-menu-ink);
+    font-size:22px; font-weight:400; cursor: pointer;
   }
-  .mobile-contact-nav::after { content:"→"; }
+  .mobile-direct-nav { width:100%; }
+  :global(#mobile-menu) .mobile-direct-nav:not(.mobile-contact-nav):not([aria-current="page"]) { color:var(--mobile-menu-ink); }
   .mobile-menu-heading::-webkit-details-marker { display: none; }
   summary.mobile-menu-heading::after {
     content: "";
@@ -393,7 +394,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   }
   .mobile-menu-section[open] > .mobile-menu-heading { color: var(--ui-primary); }
   .mobile-menu-section[open] > .mobile-menu-heading::after { transform: translateY(2px) rotate(225deg); }
-  .mobile-menu-groups { display: grid; gap: 12px; padding: 0 14px 8px; }
+  .mobile-menu-groups { display: grid; gap: 12px; padding: 4px 8px 12px 20px; }
   .mobile-menu-links { margin: 0; padding: 0; list-style: none; }
   .mobile-menu-links a {
     display: flex; align-items: center; min-height: 48px; padding: 8px 0;
