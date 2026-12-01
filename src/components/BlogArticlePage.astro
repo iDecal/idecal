@@ -67,18 +67,14 @@ const articleSchema={'@type':'BlogPosting','@id':canonical+'#article',headline:e
         <section aria-labelledby="blog-latest-title">
           <h2 id="blog-latest-title">Bài viết mới</h2>
           <ul class="blog-latest">
-            {latestPosts.map(post => {
-              const date = post.data.date ?? post.data.pubDate;
-              return <li>
+            {latestPosts.map(post => (
+              <li>
                 <a href={`/blog/${post.id}`}>
                   <img src={post.data.image} alt="" width="72" height="72" loading="lazy" />
-                  <span>
-                    <strong>{post.data.title}</strong>
-                    <time datetime={date.toISOString()}>{dateLabel(date)}</time>
-                  </span>
+                  <span class="blog-latest-title">{post.data.title}</span>
                 </a>
-              </li>;
-            })}
+              </li>
+            ))}
           </ul>
         </section>
         <nav class="blog-sidebar-categories" aria-labelledby="blog-sidebar-title">
