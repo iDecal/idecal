@@ -1,9 +1,8 @@
 @layer call-buttons {
   a[data-site-call] {
-    --call-fill: #007eab;
+    --call-fill: var(--ui-primary);
     --call-ink: #fff;
-    --call-icon-surface: #fff;
-    --call-hover: #00688e;
+    --call-hover: var(--ui-primary-hover);
     display: inline-flex !important;
     align-items: center !important;
     gap: .625rem !important;
@@ -24,9 +23,8 @@
 
   :is(.home-consult, #site-footer, [data-heading-theme="dark"]) a[data-site-call] {
     --call-fill: #fff;
-    --call-ink: #00739e;
-    --call-icon-surface: #e9f4ff;
-    --call-hover: #e9f7fc;
+    --call-ink: var(--ui-primary);
+    --call-hover: #e9f4ff;
   }
 
   a[data-site-call]:hover { background: var(--call-hover) !important; }
@@ -39,8 +37,8 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 50%;
-    background: var(--call-icon-surface) !important;
-    color: var(--ui-primary) !important;
+    background: var(--call-ink) !important;
+    color: var(--call-fill) !important;
   }
 
   a[data-site-call] > .site-call-icon svg {
