@@ -1,6 +1,6 @@
 @layer light-blue-section-surfaces {
   main :is(
-    .why-idecal,
+    .home-process-compact,
     .interior-product-sample,
     .interior-film-soft,
     .office-why,
@@ -11,5 +11,8 @@
     [data-light-blue-surface]
   ) {
     background: var(--ui-accent-surface) !important;
+  }
+  main .why-idecal {
+    background: #fff !important;
   }
 }
