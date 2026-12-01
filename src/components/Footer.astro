@@ -15,6 +15,11 @@ const groups = [
     { name: 'Hướng dẫn đo kính', href: '/huong-dan-do-kinh/' },
     { name: 'Đặt dịch vụ', href: '/dat-dich-vu/' },
   ] },
+  { title: 'Liên hệ', links: [
+    { name: '0866 077 040', href: 'tel:0866077040' },
+    { name: 'hi@idecal.vn', href: 'mailto:hi@idecal.vn' },
+    { name: 'Gửi yêu cầu', href: '/lien-he-idecal/#yeu-cau' },
+  ] },
 ];
 ---
 <footer id="site-footer" class="site-footer footer-reference" aria-label="Thông tin và liên hệ iDecal">
@@ -42,14 +47,14 @@ const groups = [
           <ul>{group.links.map(link => <li><a href={link.href}>{link.name}</a></li>)}</ul>
         </nav>
       ))}
-      <section class="footer-group" aria-labelledby="footer-contact-title">
-        <h2 id="footer-contact-title">Liên hệ</h2>
-        <ul>
-          <li><a href="tel:0866077040">0866 077 040</a></li>
-          <li><a href="mailto:hi@idecal.vn">hi@idecal.vn</a></li>
-          <li><a href="/lien-he-idecal/#yeu-cau">Gửi yêu cầu</a></li>
-        </ul>
-      </section>
+      <nav class="footer-mobile-groups" aria-label="Liên kết cuối trang">
+        {groups.map(group => (
+          <details name="footer-mobile-links">
+            <summary>{group.title}</summary>
+            <ul>{group.links.map(link => <li><a href={link.href}>{link.name}</a></li>)}</ul>
+          </details>
+        ))}
+      </nav>
     </div>
 
     <div class="footer-bottom">
@@ -118,13 +123,28 @@ const groups = [
   .footer-bottom :global(.social-links) { display:flex; flex-wrap:wrap; gap:2px; }
   .footer-bottom :global(.social-links a) { border:0; background:transparent; }
 
+  .footer-mobile-groups { display:none; }
+
   @media (max-width:950px) {
     .footer-directory { grid-template-columns:repeat(4,minmax(0,1fr)); }
     .footer-brand { grid-column:1/-1; }
   }
   @media (max-width:767px) {
     .footer-newsletter { display:none; }
-    .footer-directory { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .footer-group a { min-height:44px; }
+    .footer-directory { grid-template-columns:minmax(0,1fr); gap:20px; padding-block:24px 16px; }
+    .footer-directory > .footer-group { display:none; }
+    .footer-mobile-groups { display:block; border-block:1px solid #ffffff25; }
+    .footer-mobile-groups details + details { border-top:1px solid #ffffff25; }
+    .footer-mobile-groups summary {
+      display:flex; align-items:center; justify-content:space-between;
+      min-height:48px; padding:8px 4px; list-style:none; cursor:pointer;
+      color:#fff; font-size:16px; font-weight:650;
+    }
+    .footer-mobile-groups summary::-webkit-details-marker { display:none; }
+    .footer-mobile-groups summary::after { content:'+'; color:var(--ui-accent-on-dark); font-size:20px; line-height:1; }
+    .footer-mobile-groups details[open] summary::after { content:'−'; }
+    .footer-mobile-groups ul { list-style:none; padding:0 4px 8px; margin:0; }
+    .footer-mobile-groups a { display:flex; align-items:center; min-height:44px; font-size:14px; }
+    .footer-bottom { flex-direction:column-reverse; align-items:flex-start; gap:4px; padding-bottom:20px; border-top:0; }
   }
 </style>

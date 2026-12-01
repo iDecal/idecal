@@ -41,6 +41,9 @@
     color: var(--quote-fill) !important;
   }
 
+  #mobile-menu a[data-site-quote] { width:100% !important; font-size:.8125rem !important; padding-inline-start:.7rem !important; gap:.375rem !important; text-align:start; }
+  #mobile-menu a[data-site-quote] > .site-quote-icon { width:1.75rem; height:1.75rem; flex-basis:1.75rem; }
+
   a[data-site-quote] > .site-quote-icon svg {
     width: 1rem !important;
     height: 1rem !important;

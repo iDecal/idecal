@@ -3,7 +3,7 @@ import {parseFragment} from 'parse5';
 const get = (node, key) => node.attrs?.find(attr => attr.name === key)?.value ?? '';
 const text = node => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join('');
 const actionClass = /(?:^|\s)(?:[\w-]*(?:btn|button|cta)[\w-]*|[\w-]*-(?:primary|secondary)|consult-quote|footer-zalo|mobile-menu-quote|booking-reset)(?:\s|$)/;
-const quoteLabel = /^(?:nhận\s+(?:tư vấn\s*&\s*)?báo giá|tư vấn(?: mẫu)?\s*&\s*báo giá|gửi kích thước báo giá)/i;
+const quoteLabel = /^(?:nhận\s+(?:tư vấn\s*&\s*)?báo giá|tư vấn(?: mẫu)?\s*&\s*báo giá|gửi kích thước báo giá|báo giá miễn phí)/i;
 const quoteArrow = '<span class="site-quote-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>';
 
 export function presentActionButtons(nodes) {

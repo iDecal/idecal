@@ -48,5 +48,7 @@
   }
 
   a[data-site-call] > .site-call-label { color: inherit !important; }
+  #mobile-menu a[data-site-call] { font-size: .8125rem !important; padding-inline-end:.65rem !important; gap:.375rem !important; white-space:nowrap; }
+  #mobile-menu a[data-site-call] > .site-call-icon { width:1.75rem; height:1.75rem; flex-basis:1.75rem; }
   a[data-site-call]::before, a[data-site-call]::after { content: none !important; }
 }

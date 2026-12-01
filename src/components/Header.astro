@@ -84,7 +84,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
     class="fixed inset-0 bg-white z-[110] lg:hidden flex flex-col h-[100dvh] overflow-hidden">
     <div class="mobile-menu-header">
       <a class="mobile-menu-brand" href="/" aria-label="Trang chủ iDecal">
-        <img src="/images/idecal-logo.png" alt="" width="44" height="44" />
+        <img src="/images/idecal-logo.png" alt="" width="40" height="40" /><span>iDecal</span>
       </a>
       <button id="menu-close" type="button" aria-label="Đóng menu">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18" /></svg>
@@ -109,11 +109,11 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
         </details>
       ))}
       <a class="mobile-menu-heading mobile-contact-nav" href={contactHref} aria-current={current(contactHref)}>Liên hệ</a>
-      <p class="mobile-menu-hotline">Hotline <a href="tel:0866077040">0866 077 040</a> · <a href="mailto:hi@idecal.vn">hi@idecal.vn</a></p>
+      <div class="mobile-menu-hotline" aria-label="Thông tin liên hệ"><a href="tel:0866077040">0866 077 040</a><a href="mailto:hi@idecal.vn">hi@idecal.vn</a></div>
     </div>
     <div class="mobile-menu-contact-actions">
       <a class="mobile-call-logo" href="tel:0866077040" aria-label="Gọi ngay 0866 077 040">Gọi ngay</a>
-      <a class="mobile-menu-quote" href={contactHref}>Nhận báo giá miễn phí</a>
+      <a class="mobile-menu-quote" href={contactHref} aria-label="Nhận báo giá miễn phí">Báo giá miễn phí</a>
     </div>
   </div>
   </nav>
@@ -355,27 +355,31 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
     --mobile-menu-padding: clamp(14px, 4vw, 26px);
     --mobile-menu-ink: theme('colors.brand.navy');
     --mobile-menu-border: theme('colors.border');
+    background:#f5f9fd;
   }
   #mobile-menu[hidden] { display: none !important; }
   .mobile-menu-header {
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none;
-    padding: max(14px, env(safe-area-inset-top)) var(--mobile-menu-padding) 14px;
+    padding: max(8px, env(safe-area-inset-top)) var(--mobile-menu-padding) 8px;
+    background:#fff;
     border-bottom: 1px solid var(--mobile-menu-border);
   }
-  .mobile-menu-brand { display: grid; place-items: center; min-width: 48px; min-height: 48px; }
+  .mobile-menu-brand { display:flex; align-items:center; gap:8px; min-height:48px; color:var(--mobile-menu-ink); font-size:21px; font-weight:700; }
   .mobile-menu-brand img { display: block; object-fit: contain; }
   #menu-close {
     display: grid; place-items: center; flex: none; width: 44px; height: 44px;
-    color: var(--mobile-menu-ink); cursor: pointer;
+    color: var(--mobile-menu-ink); cursor: pointer; border-radius:50%; background:var(--ui-accent-surface);
   }
-  .mobile-menu-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--mobile-menu-padding) max(16px, env(safe-area-inset-bottom)); }
-  .mobile-menu-section { border-bottom: 1px solid var(--mobile-menu-border); }
+  .mobile-menu-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px var(--mobile-menu-padding) 16px; }
+  :is(.mobile-menu-section,.mobile-contact-nav) {
+    margin-bottom:7px; border:1px solid var(--mobile-menu-border); border-radius:12px; background:#fff;
+  }
   .mobile-menu-heading {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    min-height: 64px; padding: 16px 8px; list-style: none; color: var(--mobile-menu-ink);
-    font-size: 22px; font-weight: 400; cursor: pointer;
+    min-height:52px; padding:10px 14px; list-style: none; color: var(--mobile-menu-ink);
+    font-size:17px; font-weight:650; cursor: pointer;
   }
-  .mobile-contact-nav { border-bottom:1px solid var(--mobile-menu-border); }
+  .mobile-contact-nav::after { content:"→"; }
   .mobile-menu-heading::-webkit-details-marker { display: none; }
   summary.mobile-menu-heading::after {
     content: "";
@@ -389,24 +393,23 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   }
   .mobile-menu-section[open] > .mobile-menu-heading { color: var(--ui-primary); }
   .mobile-menu-section[open] > .mobile-menu-heading::after { transform: translateY(2px) rotate(225deg); }
-  .mobile-menu-groups { display: grid; gap: 12px; padding: 4px 8px 12px 20px; }
+  .mobile-menu-groups { display: grid; gap: 12px; padding: 0 14px 8px; }
   .mobile-menu-links { margin: 0; padding: 0; list-style: none; }
   .mobile-menu-links a {
     display: flex; align-items: center; min-height: 48px; padding: 8px 0;
-    color: var(--mobile-menu-ink); font-size: 17px;
+    color: var(--mobile-menu-ink); font-size:15px;
   }
   .mobile-menu-links a[aria-current="page"] { color: var(--ui-primary); text-decoration: underline; }
   .mobile-menu-contact-actions a {
     display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
     border: 1px solid var(--mobile-menu-border); border-radius: 8px; color: var(--mobile-menu-ink);
   }
-  #mobile-menu :is(a, summary) { font-weight: 400; }
   .mobile-overview-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--ui-primary); font-size: 14px; }
-  .mobile-menu-hotline { margin: 14px 8px 0; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
-  .mobile-menu-hotline a { color: var(--ui-primary); text-decoration: underline; }
+  .mobile-menu-hotline { display:flex; flex-wrap:wrap; align-items:center; column-gap:16px; padding-inline:8px; }
+  .mobile-menu-hotline a { align-content:center; font-size:13px; }
   .mobile-menu-contact-actions {
-    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(5px, 2vw, 10px); flex: none;
-    padding: 12px var(--mobile-menu-padding) max(12px, env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap:8px; flex: none;
+    padding: 8px var(--mobile-menu-padding) max(8px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--mobile-menu-border); background: white;
   }
   .mobile-menu-contact-actions a { padding-inline: clamp(6px, 2vw, 12px); font-size: clamp(12px, 3.7vw, 15px); text-align: center; }
