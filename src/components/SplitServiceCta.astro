@@ -1,0 +1,28 @@
+---
+import '../styles/split-service-cta.css';
+
+interface Action { href: string; label: string }
+interface Props {
+  id?: string;
+  headingId: string;
+  title: string;
+  description: string;
+  image: { src: string; alt: string; width: number; height: number };
+  primary: Action;
+  secondary?: Action;
+}
+const { id, headingId, title, description, image, primary, secondary } = Astro.props;
+---
+<section id={id} class="split-service-cta" aria-labelledby={headingId} data-heading-theme="dark">
+  <div class="split-service-cta-copy">
+    <h2 id={headingId}>{title}</h2>
+    <p>{description}</p>
+    <div class="split-service-cta-actions">
+      <a href={primary.href} class="split-service-cta-primary">{primary.label} <span aria-hidden="true">↗</span></a>
+      {secondary && <a href={secondary.href} class="split-service-cta-secondary">{secondary.label} <span aria-hidden="true">→</span></a>}
+    </div>
+  </div>
+  <div class="split-service-cta-image">
+    <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+  </div>
+</section>

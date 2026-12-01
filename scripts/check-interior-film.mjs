@@ -44,7 +44,7 @@ for(const photo of photos.images){
 }
 const questions=mainNodes.find(node=>(attr(node,'class')??'').split(/\s+/).includes('interior-film-questions'));
 const within=(node,ancestor)=>{for(let parent=node;parent;parent=parent.parentNode)if(parent===ancestor)return true;return false;};
-const contactActions=mainNodes.find(node=>(attr(node,'class')??'').split(/\s+/).includes('interior-film-contact-actions'));
+const contactActions=mainNodes.find(node=>attr(node,'id')==='tu-van-film-noi-that');
 assert.ok(contactActions,'Missing interior film consultation actions');
 assert.deepEqual(mainNodes.filter(node=>node.tagName==='a'&&within(node,contactActions)).map(node=>attr(node,'href')),[
  '/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau',

@@ -1,4 +1,5 @@
 ---
+import SplitServiceCta from './SplitServiceCta.astro';
 import ServiceFaqToggle from './ServiceFaqToggle.astro';
 import { getEntry } from 'astro:content';
 import ThermalIcon from './ThermalIcon.astro';
@@ -243,17 +244,14 @@ const catalogueFilms = films.flatMap(film => {
       )}
     </div>
   </section>
-  <section class="cta">
-    <div class="container px-4">
-      <div class="cta-box">
-        <div>
-          <h2>{copy.contactHeading}</h2>
-          <p>{copy.contactIntro}</p>
-        </div>
-        <a class="button primary" href={quote}>Đăng ký tư vấn</a>
-      </div>
-    </div>
-  </section>
+  <SplitServiceCta
+    headingId="thermal-consultation-title"
+    title="Chọn phim cách nhiệt theo hướng nắng"
+    description="Chia sẻ ảnh và kích thước kính để iDecal tư vấn độ truyền sáng, khảo sát và mang mẫu phim đến tận nơi miễn phí."
+    image={{ src: '/images/Banner/iDecal-don-vi-dan-phim-cach-nhiet-nha-kinh-tphcm.jpeg', alt: 'Tham khảo phim cách nhiệt trên kính nhà', width: 1024, height: 768 }}
+    primary={{ href: quote, label: 'Đăng ký khảo sát & dán mẫu' }}
+    secondary={{ href: '#bao-gia', label: 'Xem bảng giá tham khảo' }}
+  />
 </div>
 
 <script>

@@ -45,7 +45,7 @@ assert.ok(nodes.some(n=>n.tagName==='link'&&attr(n,'rel')==='canonical'&&attr(n,
 assert.ok(!html.includes('google.com/search?q=link-subpage-logo'),'Replace source placeholder with the real cutting service');
 console.log(`Office glass passed: ${snapshot.blocks.length} archived source blocks, 5 concise solutions, ${source.images.length} archived source images, 5 solution photos and 4 service icons, keyword H1, edited headings, application contexts, original canonical, source table and ${faqs.length} closed FAQs.`);
 
-const closing=nodes.find(node=>node.tagName==='section'&&attr(node,'class')==='office-final-cta');
+const closing=nodes.find(node=>node.tagName==='section'&&attr(node,'aria-labelledby')==='office-cta-title');
 assert.ok(closing,'Concise closing CTA is required');
 const closingNodes=[];const collectClosing=node=>{closingNodes.push(node);for(const child of node.childNodes??[])collectClosing(child)};collectClosing(closing);
 assert.equal(closingNodes.filter(node=>node.tagName==='p').length,1,'CTA keeps one concise paragraph');
