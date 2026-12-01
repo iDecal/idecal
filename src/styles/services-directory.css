@@ -8,7 +8,10 @@
 .directory-service-hero > img { width: 68%; left: auto; object-fit: cover; object-position: center; z-index: -2; }
 .directory-service-hero::after { content: ''; width: 100%; background:linear-gradient(90deg,#fff 25%,#fff 34%,#fffffff0 42%,#ffffff08 70%); z-index:-1; }
 .directory-hero-copy { max-width: 490px; padding-block: 28px; }
-.directory-hero-copy p { max-width: 38ch; margin: 14px 0 22px; }
+.directory-hero-copy p { max-width: 45ch; margin: 14px 0 16px; }
+.directory-strengths { display:grid; gap:7px; margin:0 0 20px; padding:0; list-style:none; }
+.directory-strengths li { display:flex; align-items:flex-start; gap:8px; color:var(--ui-accent-ink); font-size:14px; line-height:1.5; }
+.directory-strengths svg { flex:none; margin-top:2px; color:var(--ui-primary); }
 .directory-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
 .directory-actions a { justify-content:center; }
 .directory-outline { display:inline-flex; align-items:center; gap:8px; align-self:flex-start; padding:9px 15px; border:1px solid #b9d4f0; border-radius:999px; background:#fff; font-size:14px; font-weight:650; }
