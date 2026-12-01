@@ -45,17 +45,11 @@ const priceSummaries: Record<string, { amount: string; unit?: string; scope: str
   'decal-dan-kinh-van-phong': { amount: '120.000–320.000đ', unit: '/m²', scope: 'Decal mờ dán kính, gồm vật liệu và công dán.' },
 };
 
-const installationHighlights: Record<string, string[]> = {
-  'decal-dan-kinh-van-phong': ['Đo và chia mẫu theo từng ô kính', 'Kết hợp Decal mờ, logo hoặc họa tiết'],
-  'phim-cach-nhiet': ['Chọn phim theo hướng nắng và độ xuyên sáng', 'Dán theo kích thước từng ô kính'],
-  'film-noi-that': ['Chọn vân và phối màu theo nội thất', 'Tư vấn xử lý nền và các mép dán'],
-};
-
 const services = [
-  ...installationMenu.map(item => ({ ...item, highlights: installationHighlights[item.slug] ?? [] })),
+  ...installationMenu,
   ...serviceMenu.filter(item => item.slug !== 'thi-cong-decal').map(item => {
     const offering = serviceOfferings.find(service => service.slug === item.slug)!;
-    return { ...item, image: offering.image, description: offering.description, highlights: offering.deliverables.slice(0, 2) };
+    return { ...item, image: offering.image, description: offering.description };
   }),
 ].map(service => ({ ...service, price: priceSummaries[service.slug] }));
 const projectSlugs = [
@@ -94,17 +88,15 @@ const mainLocation = contactLocations[0];
             <a class="directory-service-photo" href={service.href} aria-label={`Xem dịch vụ ${service.name}`}>
               <img src={service.image} alt="" width="800" height="520" loading="lazy" />
             </a>
-            <h3>{service.name}</h3>
-            <p>{service.description}</p>
-            <ul class="directory-service-highlights">
-              {service.highlights.map(highlight => <li>{highlight}</li>)}
-            </ul>
-            <div class="directory-inline-price">
-              <span>{service.price.unit ? 'Giá tham khảo' : 'Chi phí thiết kế'}</span>
-              <p><strong>{service.price.amount}</strong>{service.price.unit && <span> {service.price.unit}</span>}</p>
-              <p>{service.price.scope}</p>
+            <div class="directory-service-copy">
+              <h3>{service.name}</h3>
+              <p>{service.description}</p>
+              <div class="directory-inline-price">
+                <p>{service.price.unit && <span>Tham khảo · </span>}<strong>{service.price.amount}</strong>{service.price.unit && <span> {service.price.unit}</span>}</p>
+                <p>{service.price.scope}</p>
+              </div>
+              <a class="directory-service-link" href={service.href} aria-label={`Chi tiết: ${service.name}`}>Xem dịch vụ <span aria-hidden="true">→</span></a>
             </div>
-            <a class="directory-outline" href={service.href} aria-label={`Chi tiết: ${service.name}`}>Xem dịch vụ <span aria-hidden="true">↗</span></a>
           </article>
         ))}
       </div>
