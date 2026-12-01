@@ -41,10 +41,9 @@ const quote='/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
               <h3 id={pattern.heading.id}>{pattern.heading.title}</h3>
               <div class="interior-film-original-copy" set:html={pattern.blocks[0].html} />
               {uses.length > 0 && (
-                <div class="interior-film-material-uses">
-                  <p>{pattern.blocks[1].text}</p>
-                  <ul>{uses.map(use => <li>{use.title}</li>)}</ul>
-                </div>
+                <ul class="interior-film-material-uses" role="list" aria-label="Ứng dụng phổ biến">
+                  {uses.map(use => <li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 6 3 3 5-7" /></svg>{use.title}</li>)}
+                </ul>
               )}
               {pattern.links.map(link => <a href={link.href} class="interior-film-link">{link.label}<span aria-hidden="true">→</span></a>)}
             </div>

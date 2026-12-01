@@ -20,7 +20,7 @@ const rendered=normalize(text(main));
 assert.equal(source.sourceSha256,proof.sourceSha256);
 assert.equal(text(nodes.find(node=>node.tagName==='h1')),proof.heading);
 const removedIntro=source.faq.intro;
-const replacedMaterialDetails=source.patterns.flatMap(pattern=>pattern.blocks.slice(2));
+const replacedMaterialDetails=source.patterns.flatMap(pattern=>pattern.blocks.slice(1));
 const removedPhoneLabel=source.hero.contact.find(link=>link.href==='tel:0866077040').label;
 const retainedBlocks=proof.blocks.filter(block=>block!==removedPhoneLabel&&![...removedIntro,...replacedMaterialDetails].some(item=>item.text===block));
 const textLeaves=node=>node.nodeName==='#text'?[node.value.trim()].filter(Boolean):(node.childNodes??[]).flatMap(textLeaves);
@@ -53,6 +53,7 @@ for(const [index,card] of materialCards.entries()){
  const collect=node=>{descendants.push(node);for(const child of node.childNodes??[])collect(child);};
  collect(card);
  assert.ok(!descendants.some(node=>node.tagName==='details'),'Material uses should be visible by default');
+ assert.ok(!normalize(text(card)).includes(normalize(source.patterns[index].blocks[1].text)),'Material uses should omit the visible label');
  assert.deepEqual(descendants.filter(node=>node.tagName==='li').map(text),interiorFilmProductIntros[slug].uses.map(use=>use.title));
  assert.ok(descendants.some(node=>node.tagName==='a'&&attr(node,'href')===source.patterns[index].links[0].href));
 }

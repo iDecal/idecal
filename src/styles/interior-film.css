@@ -52,10 +52,9 @@
 .interior-film-original-copy :is(ul,ol){padding-left:20px;margin:0;display:grid;gap:10px;list-style:disc}
 .interior-film-original-copy li::marker{color:#6aa5d8}
 .interior-film-original-copy strong{font-weight:600}
-.interior-film-material-uses{border-top:1px solid var(--film-line);margin-top:20px;padding-block:14px;font-size:13px}
-.interior-film-material-uses p{margin:0 0 5px;font-weight:650;color:#1b4f7a}
-.interior-film-material-uses ul{margin:0;padding-inline-start:18px;list-style:disc}
-.interior-film-material-uses li+li{margin-top:3px}
+.interior-film-material-uses{display:flex;flex-wrap:wrap;gap:6px 14px;border-top:1px solid var(--film-line);margin:20px 0 0;padding:14px 0;list-style:none;font-size:13px}
+.interior-film-material-uses li{display:flex;align-items:center;gap:5px}
+.interior-film-material-uses svg{flex:none;color:#006edc}
 .interior-film-page summary::-webkit-details-marker{display:none}
 .interior-film-link{display:inline-flex;align-items:center;gap:26px;justify-content:space-between;min-height:44px;padding:9px 0;font-size:13px;font-weight:600;color:#006edc}
 .interior-film-pattern-copy>.interior-film-link{width:100%;border-top:1px solid var(--film-line)}
@@ -193,6 +192,6 @@ main .interior-film-faq [data-service-faq-toggle] {
 
 @layer ux-policy {
   @media (max-width: 767px) {
-    body .page-content .interior-film-material-uses :is(p,li) { font-size:14px!important; }
+    body .page-content .interior-film-material-uses li { font-size:14px!important; }
   }
 }
