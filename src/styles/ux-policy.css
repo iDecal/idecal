@@ -14,6 +14,9 @@
   }
   body :is(button,summary,select,textarea,input:not([type='checkbox'],[type='radio'],[type='hidden'])) {min-height:48px!important;}
   body button {min-width:48px!important;}
+  @media (min-width: 768px) {
+    body .blog-search input[type="search"] {min-height:34px!important;}
+  }
   body :is(.header-brand,.footer-logo,.blog-toc a,.interior-film-jump>a,.cut-jump a,.footer-link-group li>a,.footer-social a) {min-height:48px!important;}
   body .header-brand {min-width:48px!important;}
   body :is(.page-content,.homepage-original,.site-header,#site-footer) a:not(:where(p a,li a,h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,td a,dd a,.blog-magazine :is(.blog-filters,.blog-spotlight-meta) > .blog-category-chip)) {min-height:48px!important;min-width:48px!important;}
