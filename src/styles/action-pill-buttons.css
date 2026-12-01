@@ -1,0 +1,49 @@
+@layer action-pill-buttons {
+  :is([data-pill-action], [data-site-cta]:not([data-cta-text])) {
+    border-radius: 999px !important;
+  }
+
+  a[data-site-quote] {
+    --quote-fill: var(--ui-primary);
+    --quote-ink: #fff;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: .75rem !important;
+    width: fit-content !important;
+    max-width: 100%;
+    min-height: 48px !important;
+    padding: .3rem .3rem .3rem 1rem !important;
+    border: 1px solid transparent !important;
+    background: var(--quote-fill) !important;
+    color: var(--quote-ink) !important;
+    font-weight: 650 !important;
+    text-decoration: none !important;
+  }
+
+  :is(.home-consult, #site-footer, [data-heading-theme="dark"]) a[data-site-quote] {
+    --quote-fill: #fff;
+    --quote-ink: var(--ui-primary);
+  }
+
+  a[data-site-quote]:hover { box-shadow: inset 0 0 0 2px var(--quote-ink) !important; }
+  a[data-site-quote]:focus-visible { outline: 2px solid var(--quote-fill) !important; outline-offset: 3px; }
+  a[data-site-quote]::before, a[data-site-quote]::after { content: none !important; }
+  a[data-site-quote] > .site-quote-label { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+  a[data-site-quote] > .site-quote-icon {
+    display: grid !important;
+    place-items: center;
+    flex: 0 0 2.25rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--quote-ink) !important;
+    color: var(--quote-fill) !important;
+  }
+
+  a[data-site-quote] > .site-quote-icon svg {
+    width: 1rem !important;
+    height: 1rem !important;
+    color: inherit !important;
+  }
+}

@@ -8,6 +8,7 @@ import {presentServiceHeroes} from './present-service-heroes.mjs';
 import {presentHeroMedia} from './present-hero-media.mjs';
 import {presentCtaArrows} from './present-cta-arrows.mjs';
 import {presentCallButtons} from './present-call-buttons.mjs';
+import {presentActionButtons} from './present-action-buttons.mjs';
 const root=resolve('dist');
 const files=async dir=>(await Promise.all((await readdir(dir,{withFileTypes:true})).map(e=>e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)]))).flat();
 const walk=n=>[n,...(n.childNodes??[]).flatMap(walk)];
@@ -40,7 +41,8 @@ async function imageInfo(src){
  cache.set(src,result);return result;
 }
 for(const file of (await files(root)).filter(f=>f.endsWith('.html')&&!f.includes('/admin/'))){
- const doc=parse(await readFile(file,'utf8')),nodes=walk(doc);let changed=presentCtaArrows(doc,'/'+file.slice(root.length+1));
+ const doc=parse(await readFile(file,'utf8')),nodes=walk(doc);let changed=presentActionButtons(nodes);
+ if(presentCtaArrows(doc,'/'+file.slice(root.length+1)))changed=true;
  if(presentCallButtons(nodes))changed=true;
  if(presentHeroMedia(nodes))changed=true;
  if(await presentServiceHeroes(nodes,'/'+file.slice(root.length+1)))changed=true;

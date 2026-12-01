@@ -98,7 +98,6 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
       <p class="mobile-menu-hotline">Hotline <a href="tel:0866077040">0866 077 040</a> · <a href="mailto:hi@idecal.vn">hi@idecal.vn</a></p>
     </div>
     <div class="mobile-menu-contact-actions">
-      <a class="mobile-zalo-logo" href="https://zalo.me/0866077040" aria-label="Nhắn Zalo iDecal"><img src="/icons/mobile-zalo.svg" width="37" height="34" alt="Zalo" /></a>
       <a class="mobile-call-logo" href="tel:0866077040" aria-label="Gọi ngay 0866 077 040">Gọi ngay</a>
       <a class="mobile-menu-quote" href={contactHref} aria-current={current(contactHref)}>Liên hệ / Báo giá</a>
     </div>
@@ -377,7 +376,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .mobile-menu-hotline { margin: 14px 8px 0; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
   .mobile-menu-hotline a { color: var(--ui-primary); text-decoration: underline; }
   .mobile-menu-contact-actions {
-    display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: clamp(5px, 2vw, 10px); flex: none;
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(5px, 2vw, 10px); flex: none;
     padding: 12px var(--mobile-menu-padding) max(12px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--mobile-menu-border); background: white;
   }
