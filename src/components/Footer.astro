@@ -1,6 +1,5 @@
 ---
 import SocialLinks from './SocialLinks.astro';
-import { contactLocations } from '../data/contact-locations';
 import { installationMenu } from '../data/navigation-paths';
 
 const groups = [
@@ -35,7 +34,7 @@ const groups = [
     <div class="footer-directory">
       <div class="footer-brand">
         <a class="footer-logo" href="/" aria-label="iDecal – trang chủ"><img src="/images/idecal-logo.png" alt="" width="42" height="42" /><span>iDecal</span></a>
-        <p class="footer-description">Giải pháp Decal và film cho kính, nội thất và nhận diện thương hiệu.</p>
+        <p class="footer-description">iDecal chuyên giải pháp Decal trang trí &amp; Chống nóng toàn diện</p>
       </div>
       {groups.map(group => (
         <nav class="footer-group" aria-label={group.title}>
@@ -53,11 +52,6 @@ const groups = [
       </section>
     </div>
 
-    <section class="footer-addresses" aria-label="Địa chỉ iDecal">
-      {contactLocations.map(location => (
-        <address><strong>{location.name}</strong><span>{location.address}</span></address>
-      ))}
-    </section>
     <div class="footer-bottom">
       <p>© {new Date().getFullYear()} iDecal. All rights reserved.</p>
       <SocialLinks compact dark label="Kết nối với iDecal trên mạng xã hội" />
@@ -119,9 +113,6 @@ const groups = [
   .footer-description { max-width:32ch; margin:10px 0 0; font-size:14px; line-height:1.65; }
   .footer-group ul { display:grid; gap:4px; margin:0; padding:0; list-style:none; }
   .footer-group a { display:inline-flex; align-items:center; min-height:32px; font-size:14px; overflow-wrap:anywhere; }
-  .footer-addresses { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; padding-block:18px; border-top:1px solid #ffffff25; }
-  .footer-addresses address { display:grid; gap:3px; font-size:13px; line-height:1.55; font-style:normal; }
-  .footer-addresses strong { color:white; }
   .footer-bottom { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-block:12px; border-top:1px solid #ffffff25; }
   .footer-bottom p { margin:0; font-size:12px; }
   .footer-bottom :global(.social-links) { display:flex; flex-wrap:wrap; gap:2px; }
@@ -135,6 +126,5 @@ const groups = [
     .footer-newsletter { display:none; }
     .footer-directory { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .footer-group a { min-height:44px; }
-    .footer-addresses { grid-template-columns:1fr; }
   }
 </style>
