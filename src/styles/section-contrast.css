@@ -6,9 +6,9 @@
  }
  body:not(.is-blog) :is(.office-final-cta,.printing-cta,.cut-final-cta,.interior-film-final,.interior-film-quote,.advertising-contact,.elevator-contact,.sign-contact,.regional-contact,.projects-contact,.home-consult,.contact-hours){
   --heading-surface-ink:#102e57!important;--airify-muted:#465a6c!important;--content-link-color:#153e68!important;--content-link-hover:#102e57!important;--contrast-text:#465a6c;--contrast-focus:#153e68;--contrast-label-bg:#d9e9f4;--contrast-label-ink:#234e70;
-  color:#465a6c!important;background:#e4f2fc!important;background-image:none!important;
+  color:#465a6c!important;background:var(--ui-accent-surface)!important;background-image:none!important;
  }
- body:not(.is-blog) :is(.office-pricing,.cut-pricing,.thermal-price-surface,.printing-materials,.regional-soft,.interior-film-faq-wrap,.thermal-soft,.lp-faq,.project-detail-related,.project-detail-gallery-section,.blog-related){background:#e4eef2!important;background-image:none!important;}
+ body:not(.is-blog) :is(.office-pricing,.cut-pricing,.thermal-price-surface,.printing-materials,.regional-soft,.interior-film-faq-wrap,.thermal-soft,.lp-faq,.project-detail-related,.project-detail-gallery-section,.blog-related){background:var(--ui-accent-surface)!important;background-image:none!important;}
  body:not(.is-blog) :is(.office-services,.office-audiences,.printing-guides,.cut-service-grid,.local-installations,.installation-upload-gallery){background:#fff!important;background-image:none!important;}
  body.is-blog .blog-hero-panel::after{background:linear-gradient(90deg,#0d1b36f2,#0d1b3670)!important;}
  /* Inherited variables let nested white cards remain legible on a dark section. */
@@ -51,7 +51,7 @@
   --heading-surface-ink:#fff!important;--airify-muted:#e4f2fc!important;--content-link-color:#e4f2fc!important;--content-link-hover:#fff!important;--contrast-text:#e4f2fc;--contrast-focus:#8bd0f5;--contrast-label-bg:#ffffff16;--contrast-label-ink:#e4f2fc;
   color:#e4f2fc!important;background:#153e68!important;background-image:none!important;
  }
- body.is-blog :is(.office-pricing,.cut-pricing,.thermal-price-surface,.printing-materials,.regional-soft,.interior-film-faq-wrap,.thermal-soft,.lp-faq,.project-detail-related,.project-detail-gallery-section,.blog-related){background:#e4eef2!important;background-image:none!important;}
+ body.is-blog :is(.office-pricing,.cut-pricing,.thermal-price-surface,.printing-materials,.regional-soft,.interior-film-faq-wrap,.thermal-soft,.lp-faq,.project-detail-related,.project-detail-gallery-section,.blog-related){background:var(--ui-accent-surface)!important;background-image:none!important;}
  body.is-blog :is(.office-services,.office-audiences,.printing-guides,.cut-service-grid,.local-installations,.installation-upload-gallery){background:#fff!important;background-image:none!important;}
  body.is-blog .blog-hero-panel::after{background:linear-gradient(90deg,#0d1b36f2,#0d1b3670)!important;}
  /* Inherited variables let nested white cards remain legible on a dark section. */

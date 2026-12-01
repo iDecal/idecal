@@ -1,8 +1,4 @@
-@layer warm-section-surfaces {
-  :root {
-    --ui-warm-section-surface: #f7f4ef;
-  }
-
+@layer light-blue-section-surfaces {
   main :is(
     .why-idecal,
     .interior-product-sample,
@@ -12,8 +8,8 @@
     .wave-soft,
     .thermal-benefits,
     .contact-help,
-    [data-warm-surface]
+    [data-light-blue-surface]
   ) {
-    background: var(--ui-warm-section-surface) !important;
+    background: var(--ui-accent-surface) !important;
   }
 }
