@@ -50,4 +50,4 @@ assert.ok(closing,'Concise closing CTA is required');
 const closingNodes=[];const collectClosing=node=>{closingNodes.push(node);for(const child of node.childNodes??[])collectClosing(child)};collectClosing(closing);
 assert.equal(closingNodes.filter(node=>node.tagName==='p').length,1,'CTA keeps one concise paragraph');
 assert.ok(closingNodes.some(node=>node.tagName==='a'&&attr(node,'href')==='/lien-he-idecal?dich-vu=thi-cong-decal'));
-assert.ok(closingNodes.some(node=>node.tagName==='a'&&attr(node,'href')==='https://zalo.me/0866077040'));
+assert.ok(!closingNodes.some(node=>node.tagName==='a'&&attr(node,'href')==='https://zalo.me/0866077040'),'Closing CTA omits the Zalo button');
