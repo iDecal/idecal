@@ -162,7 +162,7 @@
 .blog-toc a>span{min-width:0;color:var(--ui-accent-ink)}.blog-toc a:hover>span{color:var(--ui-primary-hover)}
 .blog-related{margin-top:48px;border-top:1px solid #e1eaf4;padding-top:32px}
 .blog-related .blog-section-title { align-items:center; flex-wrap:wrap; gap:10px; }
-.blog-related .blog-section-title a { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding-inline:16px; font-size:14px; font-weight:650; white-space:nowrap; }
+.blog-related .blog-section-title a { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding-inline:16px; font-size:14px; font-weight:650; white-space:nowrap; }
 .blog-continue-link {
   display: inline-flex;
   align-items: center;

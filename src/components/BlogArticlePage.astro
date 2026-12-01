@@ -106,7 +106,10 @@ const articleSchema={'@type':'BlogPosting','@id':canonical+'#article',headline:e
       <section class="blog-related" aria-labelledby="blog-related-title">
         <div class="blog-section-title">
           <h2 id="blog-related-title">Bài cùng chủ đề</h2>
-          <a class="btn-primary-solid" href={blogCategoryPath(category.slug)}>Xem tất cả</a>
+          <a class="btn-primary-solid" href={blogCategoryPath(category.slug)}>
+            Xem tất cả
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
         </div>
         <div class="blog-post-grid">
           {relatedPosts.map(post => <BlogPostCard post={post} heading="h3" />)}
