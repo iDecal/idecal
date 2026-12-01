@@ -48,8 +48,8 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone
       <h2 id="blog-listing-title">{categorySlug ? 'Bài viết trong chuyên mục' : 'Tất cả bài viết'}</h2>
       <form class="blog-search" role="search" action="/tim-kiem/" data-blog-search>
         <label class="sr-only" for="blog-query">Tìm bài viết</label>
-        <input id="blog-query" name="q" type="search" placeholder="Tìm bài viết" maxlength="120" />
-        <button type="submit" aria-label="Tìm bài viết"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button>
+        <input id="blog-query" name="q" type="search" placeholder="Tìm bài viết" enterkeyhint="search" maxlength="120" />
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
       </form>
     </div>
     <nav class="blog-filters" aria-label="Chuyên mục Blog">
