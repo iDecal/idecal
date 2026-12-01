@@ -16,7 +16,7 @@
   body button {min-width:48px!important;}
   body :is(.header-brand,.footer-logo,.blog-toc a,.interior-film-jump>a,.cut-jump a,.footer-link-group li>a,.footer-social a) {min-height:48px!important;}
   body .header-brand {min-width:48px!important;}
-  body :is(.page-content,.homepage-original,.site-header,#site-footer) a:not(:where(p a,li a,h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,td a,dd a)) {min-height:48px!important;min-width:48px!important;}
+  body :is(.page-content,.homepage-original,.site-header,#site-footer) a:not(:where(p a,li a,h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,td a,dd a,.blog-magazine :is(.blog-filters,.blog-card-content) > .blog-category-chip)) {min-height:48px!important;min-width:48px!important;}
   body :is(.page-content,.homepage-original) a:not(:where(p a,li a,h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,td a,dd a)):not(:has(img,svg,div,figure,h1,h2,h3,h4,h5,h6)) {display:inline-flex;align-items:center;}
   body nav[class*='breadcrumb'] a {display:inline-flex;align-items:center;}
   body :is(.blog-back,.blog-toc a,.footer-link-group li>a) {display:inline-flex;align-items:center;}

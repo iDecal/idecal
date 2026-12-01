@@ -88,10 +88,11 @@
 .blog-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 14px 16px; }
 
 .blog-magazine .blog-category-chip {
+  --blog-category-chip-height: 32px;
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  min-height: 34px;
+  min-height: var(--blog-category-chip-height);
   padding: 4px 12px;
   border: 1px solid var(--ui-accent-surface-hover);
   border-radius: 999px;
@@ -112,5 +113,5 @@
   .blog-magazine .blog-list-section, .blog-magazine .blog-spotlight { width: calc(100% - 32px); padding-inline: 0; }
   .blog-magazine .blog-spotlight-slide { padding-bottom: 56px; }
   .blog-slide-controls { bottom: 6px; }
-  .blog-filters .blog-category-chip { min-height: 44px; }
+  .blog-magazine .blog-category-chip { --blog-category-chip-height: 36px; }
 }
