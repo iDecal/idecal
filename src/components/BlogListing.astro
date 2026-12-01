@@ -69,7 +69,7 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone
     )}
     <p class="sr-only" role="status" data-blog-search-status></p>
     <div id="blog-grid" class="blog-post-grid">
-      {entries.map((post,index)=><BlogPostCard post={post} listing priority={index===0 && featured.length===0} />)}
+      {entries.map((post,index)=><BlogPostCard post={post} searchable priority={index===0 && featured.length===0} />)}
     </div>
     <p class="blog-empty" data-blog-empty hidden={entries.length>0}>{entries.length ? 'Không tìm thấy bài viết phù hợp.' : 'Chuyên mục đang được cập nhật.'}</p>
   </section>

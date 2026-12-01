@@ -5,14 +5,21 @@
  body .blog-listing .blog-category-grid > a:is(:hover,[aria-current="page"]) {
   color: var(--ui-primary) !important;
  }
- body .blog-listing :is(.blog-section-title h2,.blog-card-content h2,.blog-card-content h3) {
+ body :is(.blog-listing,.blog-related) :is(.blog-section-title h2,.blog-card-content h2,.blog-card-content h3) {
   --heading-surface-ink:var(--ui-accent-ink)!important;
  }
- body .blog-listing :is(.blog-section-title h2,.blog-post-grid .blog-card-content h2) {
+ body .blog-listing .blog-section-title h2 {
   --heading-h2-local:20px!important;
  }
+ body .blog-related .blog-section-title h2 {
+  --heading-h2-local:clamp(24px,2.4vw,32px)!important;
+ }
+ body .blog-post-grid .blog-card-content :is(h2,h3) {
+  font-size:calc(20px + var(--heading-h2-bump,0px))!important;
+ }
  @media(max-width:639px) {
-  body .blog-listing :is(.blog-section-title h2,.blog-post-grid .blog-card-content h2) {
+  body .blog-post-grid .blog-card-content :is(h2,h3) {font-size:18px!important;}
+  body .blog-listing .blog-section-title h2 {
    --heading-h2-local:16px!important;
   }
  }

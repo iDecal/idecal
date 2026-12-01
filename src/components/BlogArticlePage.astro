@@ -102,6 +102,16 @@ const articleSchema={'@type':'BlogPosting','@id':canonical+'#article',headline:e
         </nav>
       </aside>
     </div>
-    {relatedPosts.length>0&&<section class="blog-related"><div class="blog-section-title"><h2>Bài cùng chủ đề</h2><a href={blogCategoryPath(category.slug)}>Xem thêm →</a></div><div class="blog-post-grid">{relatedPosts.map(post=><BlogPostCard post={post} heading="h3" />)}</div></section>}
+    {relatedPosts.length > 0 && (
+      <section class="blog-related" aria-labelledby="blog-related-title">
+        <div class="blog-section-title">
+          <h2 id="blog-related-title">Bài cùng chủ đề</h2>
+          <a class="btn-primary-solid" href={blogCategoryPath(category.slug)}>Xem tất cả</a>
+        </div>
+        <div class="blog-post-grid">
+          {relatedPosts.map(post => <BlogPostCard post={post} heading="h3" />)}
+        </div>
+      </section>
+    )}
   </div>
 </Layout>
