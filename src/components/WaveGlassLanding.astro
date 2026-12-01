@@ -5,6 +5,17 @@ import source from '../data/wave-glass-original.json';
 import InteriorFilmImage from './InteriorFilmImage.astro';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import '../styles/wave-glass.css';
+import '../styles/project-photo-bar.css';
+
+const samplePhotos = [
+  ['01', 'Mẫu vân sóng tông xám'],
+  ['02', 'Mẫu vân sóng trong sáng'],
+  ['03', 'Mẫu vân sóng tông khói đậm'],
+  ['04', 'Mẫu vân sóng tông trà'],
+  ['05', 'Mẫu bề mặt mờ tông ấm'],
+  ['06', 'Mẫu bề mặt mờ tông xám'],
+  ['07', 'Mẫu bề mặt mờ sáng'],
+].map(([id, name]) => ({ src: '/images/van-song-3d/mau-thuc-te/mau-van-song-' + id + '.jpg', name }));
 ---
 <div class="wave-glass-page">
   <section class="wave-hero" data-feature-hero data-service-hero><div class="container" data-hero-layout>
@@ -57,6 +68,21 @@ import '../styles/wave-glass.css';
   <section id="hoi-dap-van-song" class="container wave-section wave-faq" data-service-faq>
     <header class="wave-section-heading" data-service-faq-heading><p class="wave-eyebrow">Trước khi chọn & thi công</p><h2 id={source.faq.heading.id}>{source.faq.heading.title}</h2><ServiceFaqToggle /><a data-cta-text href="/decal-dan-kinh-van-phong/" class="btn-idecal-bold">Xem giải pháp Decal kính văn phòng →</a></header>
     <div class="wave-questions" data-service-faq-list>{source.faq.items.map(item=><details><summary>{item.question}<span aria-hidden="true">+</span></summary><div class="wave-original wave-answer" set:html={item.answer.html} /></details>)}</div>
+  </section>
+  <section id="anh-mau-van-song" class="container wave-section" aria-labelledby="wave-sample-photos-title">
+    <h2 id="wave-sample-photos-title">Ảnh mẫu kính 3D vân sóng</h2>
+    <p>So sánh mẫu vân nổi và mẫu mờ khi đặt trước nền kính. Bấm vào ảnh để xem khung hình đầy đủ.</p>
+    <div class="wave-sample-photos">
+      {samplePhotos.map(({ src, name }) => (
+        <a href={src} target="_blank" rel="noopener" aria-label={'Xem ảnh lớn: ' + name}>
+          <img src={src} alt={name + ' cầm trước vách kính'} width="960" height="1280" loading="lazy" decoding="async" />
+          <span class="project-photo-bar">
+            <span class="project-photo-bar-title">{name}</span>
+            <span class="project-photo-bar-action" aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
   </section>
   <div class="container wave-section wave-gallery">
     <InstallationPhotoGallery

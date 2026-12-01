@@ -88,3 +88,10 @@
   .wave-contact h3 { font-size:25px; }
   .wave-measure-link { align-items:start; }
 }
+
+.wave-sample-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.wave-sample-photos > a { display: grid; grid-template-rows: 1fr auto; min-width: 0; overflow: hidden; border-radius: 12px; }
+.wave-sample-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+@media (max-width: 767px) {
+  .wave-sample-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
