@@ -1,0 +1,19 @@
+@layer warm-section-surfaces {
+  :root {
+    --ui-warm-section-surface: #f7f4ef;
+  }
+
+  main :is(
+    .why-idecal,
+    .interior-product-sample,
+    .interior-film-soft,
+    .office-why,
+    .printing-order-section,
+    .wave-soft,
+    .thermal-benefits,
+    .contact-help,
+    [data-warm-surface]
+  ) {
+    background: var(--ui-warm-section-surface) !important;
+  }
+}

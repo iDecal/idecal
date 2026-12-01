@@ -31,7 +31,7 @@ const signageImage=signageProject?{src:signageProject.data.image,alt:signageProj
     </div>
   </section>
 
-  <section id="ung-dung-quang-cao" class="advertising-soft"><div class="container advertising-section"><header class="advertising-heading"><p data-heading-label>Ứng dụng theo không gian</p><h2>Decal quảng cáo phù hợp ở đâu?</h2></header><div class="advertising-uses">{landing.uses.map(item=><article><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
+  <section id="ung-dung-quang-cao" class="advertising-soft" data-warm-surface><div class="container advertising-section"><header class="advertising-heading"><p data-heading-label>Ứng dụng theo không gian</p><h2>Decal quảng cáo phù hợp ở đâu?</h2></header><div class="advertising-uses">{landing.uses.map(item=><article><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
 
   <div class="advertising-catalogue"><ProductCatalog items={advertisingProducts} heading="Mẫu Decal quảng cáo & sản phẩm trưng bày"/></div>
   <div class="container advertising-gallery"><InstallationPhotoGallery photos={advertisingPhotos} id="cong-trinh-quang-cao" heading="Hình ảnh Decal quảng cáo tại công trình" introduction="Tham khảo cách thể hiện nội dung trên kính cửa hàng và tại không gian quảng cáo. Bấm vào ảnh để xem lớn."/></div>
