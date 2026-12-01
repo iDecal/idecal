@@ -6,15 +6,16 @@ interface Props {
   project: CollectionEntry<'projects'>;
   headingLevel?: 'h2' | 'h3';
   filterCategory?: string;
+  image?: string;
 }
 
-const { project, headingLevel: Heading = 'h3', filterCategory } = Astro.props;
+const { project, headingLevel: Heading = 'h3', filterCategory, image = project.data.image } = Astro.props;
 const titleId = 'project-title-' + project.id;
 ---
 <article class="project-card" data-category={filterCategory ?? project.data.category} data-search={`${project.data.title} ${project.data.client} ${project.data.location ?? ''} ${project.data.description}`}>
   <a href={'/du-an/' + project.id + '/'} aria-labelledby={titleId}>
     <div class="project-card-photo">
-      <img src={project.data.image} alt={project.data.title} loading="lazy" decoding="async" width="800" height="600" />
+      <img src={image} alt={project.data.title} loading="lazy" decoding="async" width="800" height="600" />
     </div>
     <div class="project-photo-bar">
       <Heading id={titleId} class="project-photo-bar-title">{project.data.title}</Heading>
@@ -25,7 +26,7 @@ const titleId = 'project-title-' + project.id;
 <style>
 .project-card { min-width: 0; }
 .project-card > a { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
-.project-card-photo { position: relative; min-height: 0; aspect-ratio: 3 / 2; overflow: hidden; background: #edf4f8; }
+.project-card-photo { position: relative; min-height: 0; aspect-ratio: 2 / 1; overflow: hidden; background: #edf4f8; }
 .project-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .project-card .project-photo-bar-title { margin: 0; --heading-h2-local: 16px; --heading-h3-local: 16px; }
 </style>

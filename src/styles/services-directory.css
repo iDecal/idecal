@@ -39,9 +39,6 @@
 .directory-service-link { display:inline-flex; align-items:center; align-self:flex-start; gap:7px; min-height:48px; font-size:14px; font-weight:650; }
 .directory-team-card img { aspect-ratio:3 / 2; border-radius:17px; }
 .directory-team-card h3 { margin:12px 0 6px; }
-.directory-projects .project-card { border-radius:17px; overflow:hidden; }
-.directory-projects .project-photo-bar-action { color:#fff; }
-.directory-projects .project-card > a:focus-visible { outline-offset:-4px !important; }
 .directory-soft { background:var(--ui-accent-surface); }
 .directory-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,6vw,84px); align-items:center; }
 .directory-copy { max-width:530px; }
