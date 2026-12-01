@@ -26,10 +26,11 @@ for(const route of [primary,...aliases]){
  const cards=content.filter(node=>attr(node,'data-film-group')!==undefined);
  assert.deepEqual(cards.map(card=>clean(all(card).find(node=>node.tagName==='h3'))),expectedFilms);
  assert.deepEqual(content.filter(node=>node.tagName==='section'&&sectionIds.includes(attr(node,'id'))).map(node=>attr(node,'id')),sectionIds);
- for(const id of ['mau-san-pham','bao-gia-phim-cach-nhiet','chon-phim','ung-dung-phim','thi-cong-phim','anh-thi-cong-phim','cau-hoi-phim'])assert.ok(ids.includes(id),'Lost section link: '+id);
+ for(const id of ['mau-san-pham','bao-gia-phim-cach-nhiet','ung-dung-phim','thi-cong-phim','anh-thi-cong-phim','cau-hoi-phim'])assert.ok(ids.includes(id),'Lost section link: '+id);
  const table=content.find(node=>(attr(node,'class')??'').includes('film-price-table'));
  assert.deepEqual(all(table).filter(node=>node.tagName==='td').map(clean),copy.pricing.rows.flatMap(row=>row.slice(1)));
- for(const group of [copy.benefits,copy.types,copy.applications,copy.process]) {
+ assert.ok(!ids.includes('chon-phim') && !clean(main).includes(copy.types.heading));
+ for(const group of [copy.benefits,copy.applications,copy.process]) {
    assert.ok(clean(main).includes(group.heading));
    for(const item of group.items) assert.ok(clean(main).includes(item.description));
  }

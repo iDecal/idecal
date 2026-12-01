@@ -826,7 +826,6 @@ main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
   gap: 15px;
 }
 
-.thermal-film-landing #chon-phim { background: var(--paper); }
 
 .thermal-film-landing .film-price-scroll {
   overflow-x: auto;
