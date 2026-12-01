@@ -29,7 +29,8 @@ for(const block of retainedBlocks)assert.ok(rendered.includes(normalize(block)),
 for(const leaf of proof.sourceTextNodes.filter(leaf=>!removedLeaves.has(leaf)))assert.ok(rendered.includes(normalize(leaf)),'Missing original source text node: '+leaf);
 for(const block of removedIntro)assert.ok(!rendered.includes(normalize(block.text)),'Requested FAQ introduction must be removed');
 assert.equal(source.patterns.length,6);assert.equal(source.benefits.items.length,4);assert.equal(source.applications.items.length,4);assert.equal(source.faq.items.length,5);
-for(const image of proof.images){
+assert.ok(!mainNodes.some(node=>(attr(node,'class')??'').split(' ').includes('interior-film-brand-row')));
+for(const image of proof.images.filter(image=>!source.brandImages.some(brand=>brand.src===image.src))){
  const replacement=photos.replacements[image.src];
  const expected=replacement?photos.images.find(photo=>photo.id===replacement):image;
  assert.ok(expected,'Missing approved photo replacement: '+replacement);

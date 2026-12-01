@@ -52,7 +52,6 @@ const quote='/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
         );
       })}
     </div>
-    <div class="interior-film-brand-row"><div><p class="interior-film-eyebrow" data-heading-label>Thương hiệu & vật liệu</p><p>Mỗi thương hiệu có màu sắc, bề mặt và thông số khác nhau. Với film nhập khẩu, nên đối chiếu xuất xứ, mẫu thực tế và tài liệu kỹ thuật để chọn ứng dụng phù hợp với thiết kế, phong cách hiện đại của không gian.</p></div><div class="interior-film-source-images" aria-label="Thương hiệu và vật liệu từ nội dung nguồn">{source.brandImages.map(image=><figure>{image.href?<a href={image.href} aria-label={image.alt}><InteriorFilmImage image={image} /></a>:<InteriorFilmImage image={image} />}</figure>)}</div></div>
   </section>
 
   <section id="loi-ich-film-noi-that" class="interior-film-soft" aria-labelledby={source.benefits.heading.id}>

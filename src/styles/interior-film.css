@@ -52,21 +52,13 @@
 .interior-film-original-copy :is(ul,ol){padding-left:20px;margin:0;display:grid;gap:10px;list-style:disc}
 .interior-film-original-copy li::marker{color:#6aa5d8}
 .interior-film-original-copy strong{font-weight:600}
-.interior-film-material-uses{border-top:1px solid var(--film-line);margin-top:20px;padding-block:14px}
+.interior-film-material-uses{border-top:1px solid var(--film-line);margin-top:20px;padding-block:14px;font-size:13px}
 .interior-film-material-uses p{margin:0 0 5px;font-weight:650;color:#1b4f7a}
 .interior-film-material-uses ul{margin:0;padding-inline-start:18px;list-style:disc}
 .interior-film-material-uses li+li{margin-top:3px}
 .interior-film-page summary::-webkit-details-marker{display:none}
 .interior-film-link{display:inline-flex;align-items:center;gap:26px;justify-content:space-between;min-height:44px;padding:9px 0;font-size:13px;font-weight:600;color:#006edc}
 .interior-film-pattern-copy>.interior-film-link{width:100%;border-top:1px solid var(--film-line)}
-.interior-film-brand-row{display:flex;align-items:center;justify-content:space-between;gap:36px;border-top:1px solid var(--film-line);margin-top:40px;padding-top:30px}
-.interior-film-brand-row>div>p:not(.interior-film-eyebrow){font-size:14px;line-height:1.8;color:var(--film-muted)}
-.interior-film-source-images{display:flex;gap:24px;align-items:center}
-.interior-film-source-images figure{width:150px;height:80px}
-.interior-film-source-images figure:last-child{width:90px;height:90px}
-.interior-film-source-images a{display:block;height:100%}
-.interior-film-source-images :is(.interior-film-image,img){object-fit:cover;background:white}
-.interior-film-source-images .interior-film-image span{font-size:10px;min-height:0;padding:8px}
 .interior-film-soft{background:#f5f8fc}
 .interior-film-benefits-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:54px;align-items:center}
 .interior-film-benefits-layout>figure{aspect-ratio:1;overflow:hidden;border-radius:14px}
@@ -174,10 +166,6 @@ main .interior-film-faq [data-service-faq-toggle] {
  .interior-film-pattern>figure{aspect-ratio:1.5}
  .interior-film-pattern-copy{padding:20px}
  .interior-film-original-copy{font-size:14px;line-height:1.85}
- .interior-film-brand-row{display:block;margin-top:28px;padding-top:26px}
- .interior-film-source-images{margin-top:20px;gap:24px}
- .interior-film-source-images figure{width:140px;height:70px}
- .interior-film-source-images figure:last-child{width:80px;height:80px}
  .interior-film-benefits-layout{grid-template-columns:1fr;gap:28px}
  .interior-film-benefits-layout>figure{aspect-ratio:4/3}
  .interior-film-benefits{gap:24px}
@@ -202,3 +190,9 @@ main .interior-film-faq [data-service-faq-toggle] {
 @media(prefers-reduced-motion:reduce){.interior-film-pattern>figure img,.interior-film-button-secondary{transition:none}.interior-film-pattern:hover>figure img{transform:none}}
 @media(max-width:479px){.interior-film-page .interior-film-projects .upload-gallery-grid{grid-template-columns:1fr}}
 @media print{.interior-film-nav-wrap,.interior-film-application-tabs{display:none}.interior-film-applications>[hidden]{display:grid!important}.interior-film-original-copy{color:#000}}
+
+@layer ux-policy {
+  @media (max-width: 767px) {
+    body .page-content .interior-film-material-uses :is(p,li) { font-size:14px!important; }
+  }
+}
