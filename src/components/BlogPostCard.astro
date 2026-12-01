@@ -1,25 +1,27 @@
 ---
 import type {CollectionEntry} from 'astro:content';
+import { postCategory } from '../data/blog-categories';
+import { blogCategoryPath } from '../data/navigation-paths';
 import { blogCardExcerpt } from '../data/blog-card-excerpts';
-interface Props {post:CollectionEntry<'blog'>;heading?:'h2'|'h3';priority?:boolean;}
-const {post,heading='h2',priority=false}=Astro.props;
+interface Props {post:CollectionEntry<'blog'>;heading?:'h2'|'h3';priority?:boolean;listing?:boolean;}
+const {post,heading='h2',priority=false,listing=false}=Astro.props;
 const Heading=heading;
 const excerpt = blogCardExcerpt(post.id, post.data.description);
-const date = post.data.pubDate;
+const category = postCategory(post);
+const date = listing ? post.data.date ?? post.data.pubDate : post.data.pubDate;
 const dateLabel = date.toLocaleDateString('vi-VN', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh',
 });
 ---
-<article class="post-card">
+<article class="post-card" data-blog-card={listing ? [post.data.title, post.data.description, category.name].join(' ') : undefined}>
   <a class="blog-card-image" href={`/blog/${post.id}`} aria-label={`Đọc ${post.data.title}`}><img src={post.data.image} alt={post.data.title} width="800" height="550" loading={priority?'eager':'lazy'} fetchpriority={priority?'high':undefined} /></a>
   <div class="blog-card-content">
     <p class="blog-card-byline">
       <time datetime={date.toISOString()}>{dateLabel}</time>
-      <span aria-hidden="true">/</span>
-      <span>{post.data.category}</span>
+      {!listing && <><span aria-hidden="true">/</span><span>{post.data.category}</span></>}
     </p>
     <Heading><a href={`/blog/${post.id}`}>{post.data.title}</a></Heading>
     {excerpt && <p class="blog-card-excerpt">{excerpt}</p>}
-    <a class="blog-read-link" href={`/blog/${post.id}`} aria-label={`Đọc thêm: ${post.data.title}`}>Đọc thêm <span aria-hidden="true">+</span></a>
+    {listing ? <a class="blog-category-chip" href={blogCategoryPath(category.slug)}>{category.name}</a> : <a class="blog-read-link" href={`/blog/${post.id}`} aria-label={`Đọc thêm: ${post.data.title}`}>Đọc thêm <span aria-hidden="true">+</span></a>}
   </div>
 </article>
