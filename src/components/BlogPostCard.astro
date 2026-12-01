@@ -1,7 +1,6 @@
 ---
 import type {CollectionEntry} from 'astro:content';
 import { postCategory } from '../data/blog-categories';
-import { blogCategoryPath } from '../data/navigation-paths';
 import { blogCardExcerpt } from '../data/blog-card-excerpts';
 interface Props {post:CollectionEntry<'blog'>;heading?:'h2'|'h3';priority?:boolean;listing?:boolean;}
 const {post,heading='h2',priority=false,listing=false}=Astro.props;
@@ -22,6 +21,6 @@ const dateLabel = date.toLocaleDateString('vi-VN', {
     </p>
     <Heading><a href={`/blog/${post.id}`}>{post.data.title}</a></Heading>
     {excerpt && <p class="blog-card-excerpt">{excerpt}</p>}
-    {listing ? <a class="blog-category-chip" href={blogCategoryPath(category.slug)}>{category.name}</a> : <a class="blog-read-link" href={`/blog/${post.id}`} aria-label={`Đọc thêm: ${post.data.title}`}>Đọc thêm <span aria-hidden="true">+</span></a>}
+    {listing ? <a class="blog-continue-link" href={`/blog/${post.id}`} aria-label={`Đọc tiếp: ${post.data.title}`}><span class="blog-continue-label">Đọc tiếp</span><span aria-hidden="true">+</span></a> : <a class="blog-read-link" href={`/blog/${post.id}`} aria-label={`Đọc thêm: ${post.data.title}`}>Đọc thêm <span aria-hidden="true">+</span></a>}
   </div>
 </article>
