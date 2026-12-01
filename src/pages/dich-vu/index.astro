@@ -1,11 +1,9 @@
 ---
-import BlogPostCard from '../../components/BlogPostCard.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
 import ContactRequestForm from '../../components/ContactRequestForm.astro';
 import { getCollection } from 'astro:content';
 import about from '../../data/about-page.json';
-import { sortBlogPosts } from '../../data/blog-categories';
 import { contactLocations } from '../../data/contact-locations';
-import '../../styles/blog.css';
 import '../../styles/booking.css';
 import '../../styles/contact.css';
 import '../../styles/services-directory.css';
@@ -60,8 +58,16 @@ const services = [
     return { ...item, image: offering.image, description: offering.description, highlights: offering.deliverables.slice(0, 2) };
   }),
 ].map(service => ({ ...service, price: priceSummaries[service.slug] }));
-const latestPosts = sortBlogPosts(await getCollection('blog')).slice(0, 3);
-const featuredProject = (await getCollection('projects')).find(project => project.id === 'decal-mo-logo-fam-interior');
+const projectSlugs = [
+  'decal-mo-logo-fam-interior',
+  'toyota-showroom',
+  'film-van-song-vach-kinh-van-phong',
+  'thi-cong-dan-decal-bang-hieu-cong-ty-hoa-dat-thu-duc',
+  'thi-cong-dan-decal-gian-hang-trien-lam-hong-son-llc',
+  'dan-decal-quang-cao-xe-tai-cho-ubc-tivi',
+];
+const projects = await getCollection('projects');
+const featuredProjects = projectSlugs.flatMap(slug => projects.filter(project => project.id === slug));
 const mainLocation = contactLocations[0];
 ---
 <Layout title="Dịch vụ thiết kế, in ấn & thi công Decal | iDecal" description="Khám phá dịch vụ thiết kế, in Decal, cắt Decal và thi công Decal tại iDecal.">
@@ -80,9 +86,9 @@ const mainLocation = contactLocations[0];
     <section id="cac-dich-vu" class="container directory-section" aria-labelledby="directory-offerings-title">
       <header class="directory-section-header">
         <h2 id="directory-offerings-title">Dịch vụ theo nhu cầu</h2>
-        <p>Chọn hạng mục bạn cần, từ thiết kế và gia công đến thi công tại công trình.</p>
+        <p>Giá trong từng thẻ là mức tham khảo. iDecal xác nhận báo giá sau khi kiểm tra vật liệu và hiện trạng.</p>
       </header>
-      <div class="directory-grid">
+      <div id="bang-gia-dich-vu" class="directory-grid">
         {services.map(service => (
           <article class="directory-service-card">
             <a class="directory-service-photo" href={service.href} aria-label={`Xem dịch vụ ${service.name}`}>
@@ -90,6 +96,14 @@ const mainLocation = contactLocations[0];
             </a>
             <h3>{service.name}</h3>
             <p>{service.description}</p>
+            <ul class="directory-service-highlights">
+              {service.highlights.map(highlight => <li>{highlight}</li>)}
+            </ul>
+            <div class="directory-inline-price">
+              <span>{service.price.unit ? 'Giá tham khảo' : 'Chi phí thiết kế'}</span>
+              <p><strong>{service.price.amount}</strong>{service.price.unit && <span> {service.price.unit}</span>}</p>
+              <p>{service.price.scope}</p>
+            </div>
             <a class="directory-outline" href={service.href} aria-label={`Chi tiết: ${service.name}`}>Xem dịch vụ <span aria-hidden="true">↗</span></a>
           </article>
         ))}
@@ -142,51 +156,17 @@ const mainLocation = contactLocations[0];
       </div>
     </section>
 
-    <section id="bang-gia-dich-vu" class="directory-pricing" aria-labelledby="directory-pricing-title">
-      <div class="container directory-section">
-        <header class="directory-pricing-header" data-heading-theme="dark">
-          <h2 id="directory-pricing-title">Chi phí dịch vụ tham khảo</h2>
-          <p>Mức giá theo từng hạng mục. Báo giá thực tế được xác nhận sau khi kiểm tra vật liệu và hiện trạng.</p>
-        </header>
-        <div class="directory-grid">
-          {services.map(service => (
-            <article class="directory-price-card">
-              <h3>{service.name}</h3>
-              <p class="directory-price"><strong>{service.price.amount}</strong> {service.price.unit}</p>
-              <p>{service.price.scope}</p>
-              <ul>{service.highlights.map(highlight => <li>{highlight}</li>)}</ul>
-              <a class="directory-outline" href={service.href}>Chi tiết dịch vụ <span aria-hidden="true">↗</span></a>
-            </article>
-          ))}
-        </div>
-        <a class="btn-primary-solid directory-pricing-link" href="/bang-gia/">Mở bảng giá đầy đủ</a>
-      </div>
-    </section>
-
-    {featuredProject && (
-      <section class="container directory-section directory-split" aria-labelledby="directory-project-title">
-        <div class="directory-copy">
+    {featuredProjects.length > 0 && (
+      <section class="container directory-section" aria-labelledby="directory-project-title">
+        <header class="directory-section-header">
           <h2 id="directory-project-title">Công trình đã thực hiện</h2>
-          <p>Xem cách iDecal phối decal mờ và logo trên vách kính văn phòng.</p>
-          <a class="btn-primary-solid" href="/du-an/">Xem tất cả công trình</a>
+          <a class="directory-outline" href="/du-an/">Xem tất cả công trình <span aria-hidden="true">→</span></a>
+        </header>
+        <div class="directory-grid directory-projects">
+          {featuredProjects.map(project => <ProjectCard project={project} />)}
         </div>
-        <article class="directory-project">
-          <img src={featuredProject.data.image} alt={featuredProject.data.title} width="800" height="520" loading="lazy" />
-          <h3><a href={`/du-an/${featuredProject.id}/`}>{featuredProject.data.title}</a></h3>
-          <p>{featuredProject.data.description}</p>
-        </article>
       </section>
     )}
-
-    <section class="container directory-section" aria-labelledby="directory-blog-title">
-      <header class="directory-section-header">
-        <h2 id="directory-blog-title">Kinh nghiệm chọn và sử dụng Decal</h2>
-        <a href="/blog/">Xem tất cả bài viết <span aria-hidden="true">→</span></a>
-      </header>
-      <div class="blog-post-grid">
-        {latestPosts.map(post => <BlogPostCard post={post} heading="h3" />)}
-      </div>
-    </section>
 
     <LocalAreaFaq title="Câu hỏi thường gặp về dịch vụ Decal" items={serviceFaqs} />
 
