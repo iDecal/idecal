@@ -57,10 +57,10 @@ export const navLinks: MenuLink[] = [
     ],
   }] },
   { id: 'pricing', name: 'Bảng giá', href: '/bang-gia/', groups: [{ items: [
-    { name: 'Bảng giá dán phim cách nhiệt', href: '/bang-gia/#gia-phim-cach-nhiet' },
-    { name: 'Bảng giá dán decal kính văn phòng', href: '/bang-gia/#gia-decal-mo' },
-    { name: 'Bảng giá dán film nội thất', href: '/bang-gia/#gia-film-noi-that' },
-    { name: 'Bảng giá in & thi công decal quảng cáo', href: '/decal-quang-cao/#bao-gia-quang-cao' },
+    { name: 'Dán phim cách nhiệt', href: '/bang-gia/#gia-phim-cach-nhiet' },
+    { name: 'Dán decal kính văn phòng', href: '/bang-gia/#gia-decal-mo' },
+    { name: 'Dán film nội thất', href: '/bang-gia/#gia-film-noi-that' },
+    { name: 'In & thi công decal quảng cáo', href: '/decal-quang-cao/#bao-gia-quang-cao' },
   ] }] },
   { id: 'projects', name: 'Công trình', href: '/du-an/', groups: [{ items: projectMenuCategories.map(item => ({
     name: item.name,

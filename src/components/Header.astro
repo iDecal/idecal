@@ -68,9 +68,6 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
       </div>
 
       <div class="header-actions">
-        <a class="header-search" href="/tim-kiem/" aria-label="Tìm kiếm" aria-current={current('/tim-kiem/')}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
-        </a>
         <div class="header-quote hidden lg:flex">
           <a class="btn-primary-solid" href={contactHref}>Nhận báo giá miễn phí <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></a>
         </div>
@@ -281,19 +278,16 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
   .mega-root { position: relative; display: flex; align-items: center; justify-content: center; min-width: max-content; height: var(--header-row-height); }
   .header-nav-link { display: flex; align-items: center; min-height: 48px; font-size: clamp(14px, 1.1vw, 17px); font-weight: 500; white-space: nowrap; }
   .header-actions { display: flex; align-items: stretch; height: 100%; }
-  .header-search { display: grid; place-items: center; width: 52px; color: var(--ui-accent-ink); }
-  .header-search svg { width: 23px; height: 23px; }
-  .header-search:hover, .mega-root:has(> .header-nav-link[aria-current="page"]) { background: var(--ui-accent-surface); }
+  .mega-root:has(> .header-nav-link[aria-current="page"]) { background: var(--ui-accent-surface); }
   .mega-root:has(> .mega-trigger[aria-expanded="true"]) {
     background: repeating-linear-gradient(135deg, transparent 0 7px, rgb(16 46 87 / 5%) 7px 9px), #fff;
   }
-  .header-search:focus-visible, .header-brand:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -3px; }
+  .header-brand:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -3px; }
   @media (min-width: 1024px) {
     .header-identity { height:100%; }
     .header-brand img { height:42px; }
     .header-main-links { height:100%; gap:clamp(4px, 1vw, 16px); }
     .mega-root { flex:0 0 auto; }
-    .header-search { width:48px; }
     .header-quote { align-items:center; padding-inline-start:8px; }
   }
   @media (1024px <= width <= 1199px) {
