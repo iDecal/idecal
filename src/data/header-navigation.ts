@@ -66,7 +66,7 @@ export const navLinks: MenuLink[] = [
     name: item.name,
     href: `/du-an/${item.slug}/`,
   })) }] },
-  { id: 'advice', name: 'Góc tư vấn', href: '/blog/', groups: [{ items: blogCategories.map(category => ({
+  { id: 'advice', name: 'Blog', href: '/blog/', groups: [{ items: blogCategories.map(category => ({
     name: category.name,
     href: blogCategoryPath(category.slug),
   })) }] },

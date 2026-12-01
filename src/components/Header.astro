@@ -5,10 +5,10 @@ const isCurrent = (href: string) => !/[?#]/.test(href) && currentPath === href.r
 const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 ---
 
-<header class="site-header sticky top-0 w-full z-[100] bg-white border-b border-border">
+<header class="site-header sticky w-full z-[100] bg-white border-b border-border">
   <div class="header-contact-strip" aria-label="Thông tin liên hệ">
     <div class="header-contact-inner">
-      <span class="header-hours"><span aria-hidden="true"></span>Thứ Hai – Thứ Bảy, 08:00 – 18:00</span>
+      <span class="header-hours"><span aria-hidden="true"></span>Tư vấn 24/7</span>
       <div class="header-contact-links">
         <a href="tel:0866077040">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2z"/></svg>
@@ -64,6 +64,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
             </div>
           </div>
         ))}
+        <a class="header-nav-link header-contact-nav" href={contactHref} aria-current={current(contactHref)}>Liên hệ</a>
       </div>
 
       <div class="header-actions">
@@ -71,7 +72,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
         </a>
         <div class="header-quote hidden lg:flex">
-          <a class="btn-primary-solid" href={contactHref} aria-current={current(contactHref)}>Liên hệ / Báo giá <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a class="btn-primary-solid" href={contactHref}>Nhận báo giá miễn phí <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></a>
         </div>
         <button id="menu-toggle" class="lg:hidden p-2 text-brand-navy" aria-label="Mở menu" aria-controls="mobile-menu" aria-expanded="false">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -110,11 +111,12 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
           </div>
         </details>
       ))}
+      <a class="mobile-menu-heading mobile-contact-nav" href={contactHref} aria-current={current(contactHref)}>Liên hệ</a>
       <p class="mobile-menu-hotline">Hotline <a href="tel:0866077040">0866 077 040</a> · <a href="mailto:hi@idecal.vn">hi@idecal.vn</a></p>
     </div>
     <div class="mobile-menu-contact-actions">
       <a class="mobile-call-logo" href="tel:0866077040" aria-label="Gọi ngay 0866 077 040">Gọi ngay</a>
-      <a class="mobile-menu-quote" href={contactHref} aria-current={current(contactHref)}>Liên hệ / Báo giá</a>
+      <a class="mobile-menu-quote" href={contactHref}>Nhận báo giá miễn phí</a>
     </div>
   </div>
   </nav>
@@ -261,13 +263,14 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 </script>
 
 <style>
-  .site-header { --header-row-height: 68px; }
+  .site-header { --header-row-height: 68px; --header-strip-height:34px; top:calc(-1 * var(--header-strip-height)); }
+  .site-header:has(.header-contact-strip :focus-visible) { top:0; }
   .header-shell, .header-contact-inner { width:min(100%, 1376px); margin-inline:auto; padding-inline:clamp(16px, 4vw, 48px); }
   .header-contact-strip { background:var(--ui-accent-ink); color:#fff; }
-  .header-contact-inner { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:34px; font-size:.8125rem; }
+  .header-contact-inner { display:flex; justify-content:space-between; align-items:center; gap:12px; height:var(--header-strip-height); font-size:.8125rem; }
   .header-hours, .header-contact-links, .header-contact-links a { display:flex; align-items:center; gap:8px; }
   .header-hours > span { width:7px; height:7px; flex:none; border-radius:50%; background:var(--ui-accent-on-dark); }
-  .header-contact-links a { min-height:34px; white-space:nowrap; }
+  .header-contact-links a { height:var(--header-strip-height); white-space:nowrap; }
   .header-contact-links a + a { border-inline-start:1px solid #ffffff40; padding-inline-start:12px; }
   .header-contact-links svg { width:16px; height:16px; flex:none; }
   .header-quote > a { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
@@ -293,11 +296,16 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
     .header-search { width:48px; }
     .header-quote { align-items:center; padding-inline-start:8px; }
   }
+  @media (1024px <= width <= 1199px) {
+    .header-shell, .header-contact-inner { padding-inline:16px; }
+    .header-main-links { gap:4px; }
+  }
   @media (max-width: 1023px) {
     .site-header { --header-row-height: 60px; }
     .header-shell, .header-contact-inner { padding-inline:16px; }
-    .header-hours { display:none; }
-    .header-contact-inner { justify-content:center; }
+    .header-contact-inner { gap:6px; font-size:.75rem; }
+    .header-contact-links, .header-contact-links a, .header-hours { gap:5px; }
+    .header-contact-links a + a { padding-inline-start:7px; }
   }
   @media (max-width: 639px) {
     .header-brand-name { display: none; }
@@ -373,8 +381,9 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
     min-height: 64px; padding: 16px 8px; list-style: none; color: var(--mobile-menu-ink);
     font-size: 22px; font-weight: 400; cursor: pointer;
   }
+  .mobile-contact-nav { border-bottom:1px solid var(--mobile-menu-border); }
   .mobile-menu-heading::-webkit-details-marker { display: none; }
-  .mobile-menu-heading::after {
+  summary.mobile-menu-heading::after {
     content: "";
     flex: 0 0 9px;
     height: 9px;
