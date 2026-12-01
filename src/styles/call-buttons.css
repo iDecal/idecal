@@ -1,0 +1,52 @@
+@layer call-buttons {
+  a[data-site-call] {
+    --call-fill: #007eab;
+    --call-ink: #fff;
+    --call-hover: #00688e;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: .625rem !important;
+    width: fit-content !important;
+    max-width: 100%;
+    min-height: 48px !important;
+    padding: .3rem .95rem .3rem .3rem !important;
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+    background: var(--call-fill) !important;
+    color: var(--call-ink) !important;
+    font-size: .9375rem !important;
+    font-weight: 650 !important;
+    line-height: 1.3 !important;
+    letter-spacing: normal !important;
+    text-decoration: none !important;
+  }
+
+  :is(.home-consult, #site-footer, [data-heading-theme="dark"]) a[data-site-call] {
+    --call-fill: #fff;
+    --call-ink: #00739e;
+    --call-hover: #e9f7fc;
+  }
+
+  a[data-site-call]:hover { background: var(--call-hover) !important; }
+  a[data-site-call]:focus-visible { outline: 2px solid var(--call-fill) !important; outline-offset: 3px; }
+
+  a[data-site-call] > .site-call-icon {
+    display: grid !important;
+    place-items: center;
+    flex: 0 0 2.25rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--call-ink) !important;
+    color: var(--call-fill) !important;
+  }
+
+  a[data-site-call] > .site-call-icon svg {
+    width: 1rem !important;
+    height: 1rem !important;
+    color: inherit !important;
+  }
+
+  a[data-site-call] > .site-call-label { color: inherit !important; }
+  a[data-site-call]::before, a[data-site-call]::after { content: none !important; }
+}
