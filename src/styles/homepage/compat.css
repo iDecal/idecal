@@ -155,11 +155,12 @@
 }
 
 /* Readable type and a more compact service section. */
-.homepage-original h1,
 .homepage-original h2,
 .homepage-original h3 { letter-spacing: 0; word-spacing: normal; }
-.homepage-original #gspb_heading-id-gspb-UdG4q3VW8rfFITty4mInj { letter-spacing: 0; line-height: 1.25; margin-bottom: 20px; }
-.homepage-original #gspb_container-id-gsbp-cb40e80 > .wp-block-paragraph { line-height: 1.85; }
+.homepage-original #gspb_container-id-gsbp-cc0ff42 { padding-block-start: clamp(12px, 1.5vw, 24px); }
+.homepage-original #gspb_heading-id-gspb-UdG4q3VW8rfFITty4mInj { margin-bottom: 20px; }
+.homepage-original #gspb_container-id-gsbp-cb40e80 > .wp-block-paragraph { font-size: 1rem; color: var(--ui-text-muted); }
+.homepage-original #dich-vu { scroll-margin-top: 88px; }
 .homepage-original #gspb_iconsList-id-gsbp-0e0111d { display: flex; flex-wrap: wrap; column-gap: 20px; row-gap: 12px; }
 .homepage-original #gspb_iconsList-id-gsbp-0e0111d .gspb_iconsList__item { gap: 8px; margin: 0; }
 .homepage-original #gspb_row-id-gsbp-c9028b0.home-process { padding-top: 48px; padding-bottom: 48px; }
@@ -178,8 +179,6 @@
   .homepage-original #gspb_container-id-gsbp-cc0ff42,
   .homepage-original #gspb_container-id-gsbp-a7c2a6f { width: calc(100% - 40px); max-width: none; margin-left: auto; margin-right: auto; }
   .homepage-original #gspb_row-id-gsbp-2ad1bfb { width: 100%; max-width: none; margin-left: 0; margin-right: 0; padding-bottom: 68px; }
-  .homepage-original #gspb_heading-id-gspb-UdG4q3VW8rfFITty4mInj { font-size: 32px; line-height: 1.35; letter-spacing: 0; margin-top: 0; margin-bottom: 20px; }
-  .homepage-original #gspb_container-id-gsbp-cb40e80 > .wp-block-paragraph { font-size: 16px; line-height: 1.8; }
   .homepage-original #gspb_iconsList-id-gsbp-0e0111d { flex-direction: column; align-items: flex-start; gap: 12px; }
   .homepage-original #gspb_row-id-gsbp-c9028b0.home-process,
   .homepage-original #gspb_row-id-gsbp-c9f30fb.why-idecal { width: 100%; margin-left: 0; margin-right: 0; padding: 36px 20px; }
@@ -299,14 +298,8 @@
   .homepage-original .process-card { padding: 16px; }
   .homepage-original .process-card-top { margin-bottom: 10px; min-height: 36px; }
 }
-.homepage-original #gspb_heading-id-gspb-UdG4q3VW8rfFITty4mInj { line-height: 1.2; margin-bottom: 20px; }
-.homepage-original #gspb_container-id-gsbp-cb40e80 > .wp-block-paragraph { color: #294d6a; }
 .homepage-original .gs-accordion .gs-accordion-item__title,
 .homepage-original .gs-accordion .gs-accordion-item__text { font-weight: 450 !important; }
-@media(max-width:767px) {
-  .homepage-original #gspb_heading-id-gspb-UdG4q3VW8rfFITty4mInj { line-height: 1.3; }
-}
-
 /* Center the service overview and its three illustrations. */
 .homepage-original #gspb_row-id-gsbp-c9028b0.home-process-compact{padding-block:clamp(32px,5vw,64px);background:#f7faff}
 .homepage-original .home-process-compact #home-process-title{margin:0 0 clamp(24px,4vw,44px);text-align:center}
@@ -344,7 +337,7 @@
 }
 
 .homepage-original #gspb_container-id-gspb-JsG1aisOgl9SNGw56xSt2 .home-stat-value {
-  --airify-muted: #0066c8;
+  --airify-muted: #b64a0b;
   margin: 0;
 }
 
