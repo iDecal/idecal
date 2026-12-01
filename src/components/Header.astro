@@ -260,7 +260,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 </script>
 
 <style>
-  .site-header { --header-row-height: 68px; --header-strip-height:34px; top:calc(-1 * var(--header-strip-height)); }
+  .site-header { --header-row-height: 74px; --header-strip-height:34px; top:calc(-1 * var(--header-strip-height)); }
   .site-header:has(.header-contact-strip :focus-visible) { top:0; }
   .header-shell, .header-contact-inner { width:min(100%, 1376px); margin-inline:auto; padding-inline:clamp(16px, 4vw, 48px); }
   .header-contact-strip { background:var(--ui-accent-ink); color:#fff; }
@@ -295,7 +295,7 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
     .header-main-links { gap:4px; }
   }
   @media (max-width: 1023px) {
-    .site-header { --header-row-height: 60px; }
+    .site-header { --header-row-height: 64px; }
     .header-shell, .header-contact-inner { padding-inline:16px; }
     .header-contact-inner { gap:6px; font-size:.75rem; }
     .header-contact-links, .header-contact-links a, .header-hours { gap:5px; }

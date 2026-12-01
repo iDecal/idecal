@@ -66,6 +66,7 @@
   font-size: 14px; font-weight: 500; line-height: 1.6; margin: 0 0 20px;
 }
 .homepage-original #gspb_button-id-gsbp-4b5e15a { margin-top: 24px; margin-bottom: 24px; }
+.homepage-original #gspb_button-id-gsbp-4b5e15a .gspb-buttonbox-title { font-size: 14px; font-weight: 700; }
 .homepage-original #gspb_iconsList-id-gsbp-0e0111d { margin-top: 0; }
 .homepage-original .why-benefits { margin-bottom: 36px; }
 .homepage-original .why-idecal-photo { aspect-ratio: 1 / 1.1; }
@@ -337,7 +338,7 @@
 }
 
 .homepage-original #gspb_container-id-gspb-JsG1aisOgl9SNGw56xSt2 .home-stat-value {
-  --airify-muted: #b64a0b;
+  --airify-muted: #17abeb;
   margin: 0;
 }
 
