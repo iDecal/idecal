@@ -2,6 +2,7 @@
   a[data-site-call] {
     --call-fill: #007eab;
     --call-ink: #fff;
+    --call-icon-surface: #fff;
     --call-hover: #00688e;
     display: inline-flex !important;
     align-items: center !important;
@@ -24,6 +25,7 @@
   :is(.home-consult, #site-footer, [data-heading-theme="dark"]) a[data-site-call] {
     --call-fill: #fff;
     --call-ink: #00739e;
+    --call-icon-surface: #e9f4ff;
     --call-hover: #e9f7fc;
   }
 
@@ -37,8 +39,8 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 50%;
-    background: var(--call-ink) !important;
-    color: var(--call-fill) !important;
+    background: var(--call-icon-surface) !important;
+    color: var(--ui-primary) !important;
   }
 
   a[data-site-call] > .site-call-icon svg {
