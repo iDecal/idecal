@@ -39,6 +39,11 @@ const samplePhotos = [
       <p class="wave-eyebrow">Chọn mẫu cho không gian của bạn</p>
       <h2 id={source.modelsHeading.id}>{source.modelsHeading.title}</h2>
       <div class="wave-original" set:html={source.modelsIntro} />
+      <ul class="wave-model-specs">
+        <li><strong>Khổ cuộn:</strong> 1,52 m × 50 m</li>
+        <li><strong>Độ dày:</strong> 0,03 mm</li>
+        <li><strong>Kiểu vân:</strong> Sóng to và sóng nhỏ</li>
+      </ul>
     </header>
     <div class="wave-models">
       {source.cards.map(card=><article class="wave-model">
