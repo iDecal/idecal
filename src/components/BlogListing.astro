@@ -71,6 +71,9 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone
     <div id="blog-grid" class="blog-post-grid">
       {entries.map((post,index)=><BlogPostCard post={post} searchable priority={index===0 && featured.length===0} />)}
     </div>
+    <div class="blog-load-actions" hidden data-blog-load-actions>
+      <button class="btn-primary-solid" type="button" aria-controls="blog-grid" data-blog-load-more>Xem thêm bài viết <span aria-hidden="true">↓</span></button>
+    </div>
     <p class="blog-empty" data-blog-empty hidden={entries.length>0}>{entries.length ? 'Không tìm thấy bài viết phù hợp.' : 'Chuyên mục đang được cập nhật.'}</p>
   </section>
 </div>
@@ -96,18 +99,32 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone
     const cards = [...listing.querySelectorAll<HTMLElement>('[data-blog-card]')];
     const status = listing.querySelector<HTMLElement>('[data-blog-search-status]')!;
     const empty = listing.querySelector<HTMLElement>('[data-blog-empty]')!;
+    const loadActions = listing.querySelector<HTMLElement>('[data-blog-load-actions]')!;
+    const loadMore = listing.querySelector<HTMLButtonElement>('[data-blog-load-more]')!;
+    const mobile = window.matchMedia('(max-width: 767px)');
     const termsByCard = cards.map(card => normalize(card.dataset.blogCard ?? ''));
-    const filterPosts = () => {
+    let batches = 1;
+
+    const renderPosts = () => {
       const terms = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
-      let visible = 0;
-      cards.forEach((card,index) => {
-        card.hidden = !terms.every(term => termsByCard[index].includes(term));
-        if (!card.hidden) visible++;
-      });
-      empty.hidden = visible > 0;
-      status.textContent = terms.length ? `${visible} bài viết phù hợp` : '';
+      const limit = batches * (mobile.matches ? 6 : 12);
+      const matches = cards.filter((_, index) => terms.every(term => termsByCard[index].includes(term)));
+      const shown = new Set(matches.slice(0, limit));
+      for (const card of cards) card.hidden = !shown.has(card);
+      loadActions.hidden = shown.size === matches.length;
+      empty.hidden = matches.length > 0;
+      status.textContent = matches.length ? `Đang hiển thị ${shown.size} trên ${matches.length} bài viết` : '';
+      return matches;
     };
+    const filterPosts = () => { batches = 1; renderPosts(); };
     search.addEventListener('submit', event => { event.preventDefault(); filterPosts(); });
     query.addEventListener('input', filterPosts);
+    mobile.addEventListener('change', renderPosts);
+    loadMore.addEventListener('click', () => {
+      const firstNewIndex = batches * (mobile.matches ? 6 : 12);
+      batches++;
+      renderPosts()[firstNewIndex]?.querySelector('a')?.focus();
+    });
+    renderPosts();
   }
 </script>

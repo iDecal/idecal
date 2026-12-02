@@ -122,6 +122,8 @@
 }
 .blog-magazine .blog-category-chip:hover { background: var(--ui-accent-surface); }
 .blog-magazine .blog-category-chip[aria-current="page"] { background: var(--ui-primary); border-color: var(--ui-primary); }
+.blog-load-actions { display:flex; justify-content:center; margin-block-start:28px; }
+.blog-load-actions button { display:inline-flex; align-items:center; gap:10px; }
 .blog-magazine [hidden] { display: none !important; }
 
 @media (max-width: 639px) {
