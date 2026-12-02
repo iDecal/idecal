@@ -21,32 +21,38 @@ const groups = [
     { name: 'Gửi yêu cầu', href: '/lien-he-idecal/#yeu-cau' },
   ] },
 ];
+const [services, company, support] = groups;
+const desktopGroups = [{ ...services, links: [...services.links, ...support.links] }, company];
 ---
 <footer id="site-footer" class="site-footer footer-reference" aria-label="Thông tin và liên hệ iDecal">
   <div class="container">
-    <section class="footer-newsletter" aria-labelledby="footer-newsletter-title">
-      <div>
-        <h2 id="footer-newsletter-title">Nhận tin từ iDecal</h2>
-        <p>Gửi email đăng ký để nhận bài viết và cập nhật từ iDecal.</p>
-      </div>
-      <form class="footer-newsletter-form" action="mailto:hi@idecal.vn?subject=%C4%90%C4%83ng%20k%C3%BD%20nh%E1%BA%ADn%20tin%20iDecal" method="post" enctype="text/plain">
-        <label class="sr-only" for="footer-newsletter-email">Email đăng ký nhận tin</label>
-        <input id="footer-newsletter-email" type="email" name="Email" placeholder="Nhập địa chỉ email" autocomplete="email" maxlength="254" required />
-        <button class="footer-newsletter-submit" type="submit">Mở email đăng ký</button>
-      </form>
-    </section>
-
     <div class="footer-directory">
       <div class="footer-brand">
         <a class="footer-logo" href="/" aria-label="iDecal – trang chủ"><img src="/images/idecal-logo.png" alt="" width="42" height="42" /><span>iDecal</span></a>
         <p class="footer-description">iDecal chuyên giải pháp Decal trang trí &amp; Chống nóng toàn diện</p>
+        <a class="footer-hotline" href="tel:0866077040">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2Z"/></svg>
+          0866 077 040
+        </a>
       </div>
-      {groups.map(group => (
+      {desktopGroups.map(group => (
         <nav class="footer-group" aria-label={group.title}>
           <h2>{group.title}</h2>
           <ul>{group.links.map(link => <li><a href={link.href}>{link.name}</a></li>)}</ul>
         </nav>
       ))}
+      <section class="footer-newsletter" aria-labelledby="footer-newsletter-title">
+        <div>
+          <h2 id="footer-newsletter-title">Nhận tin từ iDecal</h2>
+          <p>Gửi email đăng ký để nhận bài viết và cập nhật từ iDecal.</p>
+        </div>
+        <form class="footer-newsletter-form" action="mailto:hi@idecal.vn?subject=%C4%90%C4%83ng%20k%C3%BD%20nh%E1%BA%ADn%20tin%20iDecal" method="post" enctype="text/plain">
+          <label class="sr-only" for="footer-newsletter-email">Email đăng ký nhận tin</label>
+          <input id="footer-newsletter-email" type="email" name="Email" placeholder="Nhập địa chỉ email" autocomplete="email" maxlength="254" required />
+          <button class="footer-newsletter-submit" type="submit">Mở email đăng ký</button>
+        </form>
+        <SocialLinks compact label="Kết nối với iDecal trên mạng xã hội" />
+      </section>
       <nav class="footer-mobile-groups" aria-label="Liên kết cuối trang">
         {groups.map(group => (
           <details name="footer-mobile-links">
@@ -57,34 +63,27 @@ const groups = [
       </nav>
     </div>
 
-    <div class="footer-bottom">
-      <p>© {new Date().getFullYear()} iDecal. All rights reserved.</p>
-      <SocialLinks compact dark label="Kết nối với iDecal trên mạng xã hội" />
-    </div>
+    <div class="footer-social-mobile"><SocialLinks compact label="Kết nối với iDecal trên mạng xã hội" /></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© {new Date().getFullYear()} iDecal. All rights reserved.</p>
   </div>
 </footer>
 
 <style>
-  .site-footer { color:#c7d4e2; }
+  .site-footer { color:var(--ui-text-muted); --footer-line:#d7e2ef; }
   #site-footer :is(.footer-newsletter,.footer-group) h2 {
-    --heading-h2-local:15px;
-    margin:0 0 8px;
+    --heading-h2-local:17px;
+    margin:0 0 12px;
   }
-  .footer-newsletter {
-    display:grid;
-    grid-template-columns: 1fr minmax(280px, .75fr);
-    align-items:center;
-    gap:clamp(16px,4vw,60px);
-    padding-block:clamp(24px,4vw,48px);
-    border-bottom:1px solid #ffffff25;
-  }
-  .footer-newsletter p { margin:0; font-size:14px; color:#bfcddd; }
+  .footer-newsletter { min-width:0; }
+  .footer-newsletter p { margin:0 0 12px; font-size:14px; }
   .footer-newsletter-form {
     display:flex;
     align-items:center;
     padding:4px;
     border-radius:999px;
-    background:var(--ui-accent-surface);
+    background:#fff;
   }
   .footer-newsletter-form input {
     flex:1;
@@ -109,42 +108,41 @@ const groups = [
   .footer-newsletter-submit:hover { background:var(--ui-primary-hover); }
   .footer-directory {
     display:grid;
-    grid-template-columns:minmax(0, 1.8fr) repeat(4, minmax(0, 1fr));
+    grid-template-columns:minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, .8fr) minmax(280px, 1.35fr);
     align-items:start;
     gap:clamp(18px,3vw,42px);
     padding-block:clamp(26px,4vw,52px);
   }
   .footer-logo { display:inline-flex; align-items:center; gap:10px; font-size:24px; font-weight:700; }
   .footer-description { max-width:32ch; margin:10px 0 0; font-size:14px; line-height:1.65; }
+  .footer-hotline { display:inline-flex; align-items:center; gap:8px; margin-top:10px; font-weight:650; font-size:14px; }
   .footer-group ul { display:grid; gap:4px; margin:0; padding:0; list-style:none; }
   .footer-group a { display:inline-flex; align-items:center; min-height:32px; font-size:14px; overflow-wrap:anywhere; }
-  .footer-bottom { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-block:12px; border-top:1px solid #ffffff25; }
+  .footer-bottom { padding:12px 16px; text-align:center; }
   .footer-bottom p { margin:0; font-size:12px; }
-  .footer-bottom :global(.social-links) { display:flex; flex-wrap:wrap; gap:2px; }
-  .footer-bottom :global(.social-links a) { border:0; background:transparent; }
+  .site-footer :global(.social-links) { gap:0; margin-top:8px; }
+  .site-footer :global(.social-links a) { border:0; background:transparent; }
+  .footer-mobile-groups, .footer-social-mobile { display:none; }
 
-  .footer-mobile-groups { display:none; }
-
-  @media (max-width:950px) {
-    .footer-directory { grid-template-columns:repeat(4,minmax(0,1fr)); }
-    .footer-brand { grid-column:1/-1; }
+  @media (768px <= width <= 950px) {
+    .footer-directory { grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
   @media (max-width:767px) {
     .footer-newsletter { display:none; }
     .footer-directory { grid-template-columns:minmax(0,1fr); gap:20px; padding-block:24px 16px; }
     .footer-directory > .footer-group { display:none; }
-    .footer-mobile-groups { display:block; border-block:1px solid #ffffff25; }
-    .footer-mobile-groups details + details { border-top:1px solid #ffffff25; }
+    .footer-mobile-groups { display:block; border-block:1px solid var(--footer-line); }
+    .footer-mobile-groups details + details { border-top:1px solid var(--footer-line); }
     .footer-mobile-groups summary {
       display:flex; align-items:center; justify-content:space-between;
       min-height:48px; padding:8px 4px; list-style:none; cursor:pointer;
-      color:#fff; font-size:16px; font-weight:650;
+      color:var(--ui-accent-ink); font-size:16px; font-weight:650;
     }
     .footer-mobile-groups summary::-webkit-details-marker { display:none; }
-    .footer-mobile-groups summary::after { content:'+'; color:var(--ui-accent-on-dark); font-size:20px; line-height:1; }
+    .footer-mobile-groups summary::after { content:'+'; color:var(--ui-primary); font-size:20px; line-height:1; }
     .footer-mobile-groups details[open] summary::after { content:'−'; }
     .footer-mobile-groups ul { list-style:none; padding:0 4px 8px; margin:0; }
     .footer-mobile-groups a { display:flex; align-items:center; min-height:44px; font-size:14px; }
-    .footer-bottom { flex-direction:column-reverse; align-items:flex-start; gap:4px; padding-bottom:20px; border-top:0; }
+    .footer-social-mobile { display:block; padding-bottom:12px; }
   }
 </style>

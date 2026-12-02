@@ -74,7 +74,7 @@
   }
   body h3, body h3 * {font-size:var(--heading-h3-local,19px)!important;}
   /* Surface tokens inherit into headings; a nested light card resets them. */
-  body :is(.brand-dark,[data-theme='dark'],[data-heading-theme='dark'],.hero-gradient,.home-consult,.office-why,.home-service-cover,.product-landing-image-badge,#site-footer) {
+  body :is(.brand-dark,[data-theme='dark'],[data-heading-theme='dark'],.hero-gradient,.home-consult,.office-why,.home-service-cover,.product-landing-image-badge) {
     --heading-surface-ink:#fff;
     --heading-surface-gradient:none;
   }
