@@ -25,7 +25,7 @@
   body :is(.blog-back,.blog-toc a,.footer-link-group li>a) {display:inline-flex;align-items:center;}
   body :is(input:not([type='checkbox'],[type='radio'],[type='hidden']),select,textarea) {border-color:#74879b!important;}
   body :is(a,button,input,select,textarea,summary):focus-visible {outline:3px solid #006edc!important;outline-offset:3px!important;}
-  body :is(.brand-dark,[data-heading-theme='dark'],#site-footer) :is(a,button,summary):focus-visible {outline-color:#8bd7ff!important;}
+  body :is(.brand-dark,[data-heading-theme='dark']) :is(a,button,summary):focus-visible {outline-color:#8bd7ff!important;}
   @media(max-width:767px) {
     body :is(.page-content,.homepage-original) :is(p,li,td,th,dd,dt,label,input,select,textarea,summary) {font-size:max(16px,1em)!important;}
     body :is(.page-content,.homepage-original) :is(a[class*='btn'],a[class*='button'],button,summary) {font-size:16px!important;}
