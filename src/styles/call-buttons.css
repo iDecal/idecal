@@ -21,7 +21,7 @@
     text-decoration: none !important;
   }
 
-  :is(.home-consult, #site-footer, [data-heading-theme="dark"]) a[data-site-call] {
+  :is(.home-consult, [data-heading-theme="dark"]) a[data-site-call] {
     --call-fill: #fff;
     --call-ink: var(--ui-primary);
     --call-hover: #e9f4ff;
