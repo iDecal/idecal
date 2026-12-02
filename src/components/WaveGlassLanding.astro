@@ -75,9 +75,15 @@ const samplePhotos = [
     <div class="wave-questions" data-service-faq-list>{source.faq.items.map(item=><details><summary>{item.question}<span aria-hidden="true">+</span></summary><div class="wave-original wave-answer" set:html={item.answer.html} /></details>)}</div>
   </section>
   <section id="anh-mau-van-song" class="container wave-section" aria-labelledby="wave-sample-photos-title">
-    <h2 id="wave-sample-photos-title">Ảnh mẫu kính 3D vân sóng</h2>
+    <div class="wave-sample-heading">
+      <h2 id="wave-sample-photos-title">Ảnh mẫu kính 3D vân sóng</h2>
+      <div class="wave-sample-controls" hidden>
+        <button type="button" aria-label="Ảnh mẫu trước" aria-controls="wave-sample-track" data-wave-prev><span aria-hidden="true">←</span></button>
+        <button type="button" aria-label="Ảnh mẫu tiếp theo" aria-controls="wave-sample-track" data-wave-next><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
     <p>So sánh mẫu vân nổi và mẫu mờ khi đặt trước nền kính. Bấm vào ảnh để xem khung hình đầy đủ.</p>
-    <div class="wave-sample-photos">
+    <div id="wave-sample-track" class="wave-sample-photos" role="group" aria-label="Bộ ảnh mẫu vân sóng" tabindex="0">
       {samplePhotos.map(({ src, name }) => (
         <a href={src} target="_blank" rel="noopener" aria-label={'Xem ảnh lớn: ' + name}>
           <img src={src} alt={name + ' cầm trước vách kính'} width="960" height="1280" loading="lazy" decoding="async" />
@@ -99,3 +105,35 @@ const samplePhotos = [
     />
   </div>
 </div>
+
+<script>
+  const track = document.querySelector<HTMLElement>('#wave-sample-track');
+  const controls = document.querySelector<HTMLElement>('.wave-sample-controls');
+  const previous = controls?.querySelector<HTMLButtonElement>('[data-wave-prev]');
+  const next = controls?.querySelector<HTMLButtonElement>('[data-wave-next]');
+
+  if (track && controls && previous && next) {
+    const updateControls = () => {
+      const end = track.scrollWidth - track.clientWidth;
+      controls.hidden = end <= 1;
+      previous.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
+      next.setAttribute('aria-disabled', String(track.scrollLeft >= end - 1));
+    };
+
+    for (const [button, direction] of [[previous, -1], [next, 1]] as const) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        const first = track.children[0] as HTMLElement;
+        const second = track.children[1] as HTMLElement;
+        track.scrollBy({
+          left: direction * (second.offsetLeft - first.offsetLeft),
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        });
+      });
+    }
+
+    track.addEventListener('scroll', updateControls, { passive: true });
+    new ResizeObserver(updateControls).observe(track);
+    updateControls();
+  }
+</script>
