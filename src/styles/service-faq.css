@@ -66,13 +66,12 @@ main [data-service-faq] [data-service-faq-list] > details:first-child {
   border-top: 1px solid #d5dee5;
 }
 
-main [data-service-faq] [data-service-faq-list] > details > summary {
+:is(main, .homepage-original) :is(details[data-faq-item], [data-faq-list] > details, [data-service-faq-list] > details) > summary {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 16px;
-  min-height: clamp(64px, 6vw, 84px);
-  padding: 16px 0;
+  min-height: 56px;
+  padding-block: 14px;
   list-style: none;
   color: #102e57;
   font-size: clamp(15px, 1.5vw, 18px);
@@ -81,29 +80,46 @@ main [data-service-faq] [data-service-faq-list] > details > summary {
   cursor: pointer;
 }
 
-main [data-service-faq-list] > details > summary::-webkit-details-marker {
+:is(main, .homepage-original) :is(details[data-faq-item], [data-faq-list] > details, [data-service-faq-list] > details) > summary::-webkit-details-marker {
   display: none;
 }
 
-main [data-service-faq] [data-service-faq-list] > details > summary > [aria-hidden="true"] {
+:is(main, .homepage-original) :is(details[data-faq-item], [data-faq-list] > details, [data-service-faq-list] > details) > summary > [aria-hidden="true"] {
   display: none;
 }
 
-main [data-service-faq-list] > details > summary::after {
+:is(main, .homepage-original) :is(details[data-faq-item], [data-faq-list] > details, [data-service-faq-list] > details) > summary::after {
   content: "";
-  flex: 0 0 20px;
-  height: 20px;
-  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
-              linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  flex: 0 0 16px;
+  height: 16px;
+  margin-inline-start: auto;
+  color: #102e57;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+              linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
 }
 
-main [data-service-faq-list] > details[open] > summary::after {
-  background-size: 100% 1px, 0 0;
+:is(main, .homepage-original) :is(details[data-faq-item], [data-faq-list] > details, [data-service-faq-list] > details)[open] > summary::after {
+  background-size: 100% 2px, 0 0;
 }
 
-main [data-service-faq] :is(summary, [data-service-faq-toggle]):focus-visible {
+:is(main, .homepage-original) :is(details[data-faq-item], [data-faq-list] > details, [data-service-faq-list] > details) > summary:focus-visible,
+main [data-service-faq-toggle]:focus-visible {
   outline: 2px solid #18766d;
   outline-offset: 3px;
+}
+
+.blog-article-body details[data-faq-item] > summary > h3 {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+:is(.home-faq-list, .blog-article-body) > details[data-faq-item] {
+  border-top: 1px solid #d5dee5;
+}
+
+.home-faq-answer {
+  padding-block-end: 12px;
 }
 
 main [data-service-faq] > .guide {

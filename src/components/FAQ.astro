@@ -39,14 +39,14 @@ const faqs = [
     <div class="grid lg:grid-cols-2 gap-x-12 gap-y-6 items-start">
       {faqs.map((faq) => (
         <div class="faq-item transition-all duration-300">
-          <details class="faq-details group lg:pointer-events-none cursor-pointer lg:cursor-default">
+          <details data-faq-item>
             
             <summary class="flex items-center justify-between list-none py-4 font-bold text-secondary group-open:text-primary transition-colors leading-tight px-2">
               <span class="flex gap-4 items-start">
                 <span class="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary text-[10px] flex items-center justify-center font-black">Q</span>
                 <span class="text-[15px] md:text-base text-secondary">{faq.q}</span>
               </span>
-              <span class="lg:hidden transform group-open:rotate-180 transition-transform duration-300 text-brand-inverse">
+              <span aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
@@ -64,50 +64,3 @@ const faqs = [
     </div>
   </div>
 </section>
-
-<style>
-  /* Hiệu ứng mượt mà khi hiện nội dung */
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .animate-fadeIn {
-    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  /* Desktop: Luôn hiển thị câu trả lời */
-  @media (min-width: 1024px) {
-    .faq-details { display: block !important; }
-    .faq-details div { display: flex !important; }
-  }
-
-  /* Mobile: Tinh chỉnh khoảng cách khi mở */
-  @media (max-width: 1023px) {
-    .faq-details div { display: none; }
-    .faq-details[open] div { display: flex; }
-    .faq-details[open] { @apply mb-4; }
-  }
-</style>
-
-<script>
-  function handleFAQState() {
-    const isDesktop = window.innerWidth >= 1024;
-    const faqDetails = document.querySelectorAll('.faq-details');
-    
-    faqDetails.forEach(el => {
-      if (isDesktop) {
-        el.setAttribute('open', '');
-      } else {
-        el.removeAttribute('open');
-      }
-    });
-  }
-
-  // Chạy khi load trang và khi resize màn hình
-  handleFAQState();
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', handleFAQState);
-</script>
