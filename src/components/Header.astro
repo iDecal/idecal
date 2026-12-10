@@ -102,7 +102,9 @@ const mobileSubmenus = new Set(['products', 'services']);
     </div>
     <div class="mobile-menu-contact-actions">
       <a class="mobile-call-logo" href="tel:0866077040" aria-label="Gọi ngay 0866 077 040">Gọi ngay</a>
-      <a class="mobile-menu-quote" href={contactHref} aria-label="Nhận báo giá miễn phí">Báo giá miễn phí</a>
+      <a class="mobile-menu-zalo" href="https://zalo.me/0866077040" aria-label="Nhắn Zalo cho iDecal">
+        <img src="/icons/mobile-zalo.svg" alt="Zalo" width="48" height="44" />
+      </a>
     </div>
   </div>
   </nav>
@@ -384,12 +386,12 @@ const mobileSubmenus = new Set(['products', 'services']);
   .mobile-menu-hotline { display:flex; flex-wrap:wrap; align-items:center; column-gap:16px; padding:4px; }
   .mobile-menu-hotline a { align-content:center; min-height:44px; font-size:14px; }
   .mobile-menu-contact-actions {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap:10px; flex: none;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px; flex: none;
     padding: 8px var(--mobile-menu-padding) max(8px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--mobile-menu-border); background: white;
   }
   .mobile-menu-contact-actions a { padding-inline: clamp(6px, 2vw, 12px); font-size: clamp(12px, 3.7vw, 15px); text-align: center; }
-  .mobile-menu-contact-actions .mobile-menu-quote { background:#0064c8; border-color:#0064c8; color:#fff; font-weight:650; }
+  .mobile-menu-contact-actions .mobile-menu-zalo { background:#edf5ff; border-color:#cce2ff; }
   .mobile-menu-contact-actions img { display: block; object-fit: contain; }
   #mobile-menu :is(a, button, summary):focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
 </style>
