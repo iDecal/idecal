@@ -7,18 +7,17 @@ const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 const mobileProducts = navLinks.find(link => link.id === 'products')!;
 const mobileServices = navLinks.find(link => link.id === 'services')!;
 const mobileShortcuts = navLinks.filter(link => link !== mobileProducts && link !== mobileServices);
-const mobileGroupStyles: Record<string, { icon: string; hint: string; tone: string }> = {
-  '/phim-cach-nhiet/': { icon: 'phim-cach-nhiet-nha-kinh', hint: 'Rainier · IceTouch · iDecal', tone: 'amber' },
-  '/decal-dan-kinh/': { icon: 'decal-dan-kinh-van-phong', hint: 'Mờ · 3D vân sóng · Hoa văn', tone: 'blue' },
-  '/film-dan-noi-that/': { icon: 'film-dan-noi-that', hint: 'Gỗ · Đá · Xi măng · Kim loại', tone: 'sand' },
-  '/decal-quang-cao/': { icon: 'decal-quang-cao', hint: 'PVC · Lưới · Tem nhãn', tone: 'violet' },
+const mobileGroupStyles: Record<string, { icon: string; hint: string }> = {
+  '/phim-cach-nhiet/': { icon: 'phim-cach-nhiet-nha-kinh', hint: 'Rainier · IceTouch · iDecal' },
+  '/decal-dan-kinh/': { icon: 'decal-dan-kinh-van-phong', hint: 'Mờ · 3D vân sóng · Hoa văn' },
+  '/film-dan-noi-that/': { icon: 'film-dan-noi-that', hint: 'Gỗ · Đá · Xi măng · Kim loại' },
+  '/decal-quang-cao/': { icon: 'decal-quang-cao', hint: 'PVC · Lưới · Tem nhãn' },
 };
 const mobileSwatches = ['Gỗ', 'Đá cẩm thạch', 'Xi măng', 'Kim loại', 'Đơn sắc'];
 const mobileServiceIcons = [
   'decal-dan-kinh-van-phong', 'phim-cach-nhiet-nha-kinh', 'film-dan-noi-that',
   'mobile-cut', 'mobile-design', 'mobile-print',
 ];
-const mobileServiceTones = ['blue', 'amber', 'sand', 'violet', 'blue', 'amber'];
 ---
 
 <header class="site-header sticky w-full z-[100] bg-white border-b border-border">
@@ -103,7 +102,7 @@ const mobileServiceTones = ['blue', 'amber', 'sand', 'violet', 'blue', 'amber'];
             const swatches = group.href === '/film-dan-noi-that/';
             return (
               <details class="mobile-product-group" name="mobile-product-groups" open={swatches} data-mobile-default-open={swatches || undefined}>
-                <summary class="mobile-product-heading" data-tone={style?.tone}>
+                <summary class="mobile-product-heading">
                   <ProductGroupIcon slug={style?.icon ?? ''} />
                   <span>{group.title}{style && <small>{style.hint}</small>}</span>
                 </summary>
@@ -127,7 +126,7 @@ const mobileServiceTones = ['blue', 'amber', 'sand', 'violet', 'blue', 'amber'];
         <div class="mobile-menu-groups">
           <div class="mobile-service-grid">
             {mobileServices.groups.flatMap(group => group.title ? [] : group.items).map((item, index) => (
-              <a class="mobile-service-tile" href={item.href} aria-current={current(item.href)} data-tone={mobileServiceTones[index]}>
+              <a class="mobile-service-tile" href={item.href} aria-current={current(item.href)}>
                 <ProductGroupIcon slug={mobileServiceIcons[index] ?? ''} />{item.name}
               </a>
             ))}
@@ -412,11 +411,8 @@ const mobileServiceTones = ['blue', 'amber', 'sand', 'violet', 'blue', 'amber'];
   .mobile-product-heading { justify-content:flex-start; min-height:64px; padding:8px 12px; font-size:15px; font-weight:700; }
   .mobile-product-heading > span:nth-child(2) { flex:1; min-width:0; }
   .mobile-product-heading small { display:block; margin-top:2px; color:#52677c; font-size:12px; font-weight:400; }
-  #mobile-menu :global(.product-group-icon) { width:40px; height:40px; background:var(--mobile-tile-bg, #e0edff); color:var(--mobile-tile-color, #0a4fb8); }
-  #mobile-menu :global(.product-group-icon svg) { width:22px; height:22px; }
-  [data-tone="amber"] { --mobile-tile-bg:#fff0db; --mobile-tile-color:#9a4d00; }
-  [data-tone="sand"] { --mobile-tile-bg:#f3e7da; --mobile-tile-color:#7a4a1e; }
-  [data-tone="violet"] { --mobile-tile-bg:#efe6ff; --mobile-tile-color:#5b2db0; }
+  #mobile-menu :global(.product-group-icon) { width:40px; height:40px; background:#f3f4f6; color:#667085; }
+  #mobile-menu :global(.product-group-icon svg) { width:20px; height:20px; }
   .mobile-menu-links { margin:0; padding:0 12px; list-style:none; }
   .mobile-menu-links a { display:flex; align-items:center; min-height:44px; padding:6px 0; color:var(--mobile-menu-ink); font-size:14px; }
   .mobile-menu-links a[aria-current="page"] { color:var(--ui-primary); text-decoration:underline; }
