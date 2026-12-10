@@ -1,19 +1,34 @@
 ---
 import ProductCard from './ProductCard.astro';
-import { type Product, type ProductCategory } from '../data/catalogue';
-interface Props { items: Product[]; category?: ProductCategory; heading?: string; }
-const { items, category, heading } = Astro.props;
+import { productCategories, type Product, type ProductCategory } from '../data/catalogue';
+import '../styles/catalogue-shop.css';
+
+interface Props { items: Product[]; category?: ProductCategory; heading?: string; shop?: boolean; }
+const { items, category, heading, shop = false } = Astro.props;
+const categories = productCategories.filter(option => items.some(product => product.category === option.slug));
+const brands = [...new Set(items.map(product => product.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
 ---
-<section id="mau-san-pham" class="scroll-mt-24 py-14 md:py-20" data-catalog>
+<section id={shop ? 'danh-muc' : 'mau-san-pham'} class="shop-catalogue scroll-mt-24" data-catalog>
   <div class="container min-w-0">
-    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-      <div><p data-heading-label class="!mb-3 text-xs font-medium uppercase tracking-widest text-primary">Trưng bày mẫu</p><h2 class="brand-heading !mb-0">{heading ?? (category ? `Mẫu ${category.name.toLocaleLowerCase('vi-VN')}` : 'Khám phá catalogue sản phẩm')}</h2></div>
-      <a href="/san-pham" class="text-sm font-medium text-primary hover:underline">Xem toàn bộ sản phẩm →</a>
-    </div>
-    <p class="mb-6 text-xs text-text-muted">Giá trong catalogue là giá tham khảo. Liên hệ để xác nhận đơn vị tính, quy cách, vật liệu và phần thi công.</p>
-    <div class="grid grid-cols-2 items-stretch gap-4 md:grid-cols-3 lg:grid-cols-4 md:gap-5" data-catalog-grid>{items.map(product => <ProductCard product={product} />)}</div>
-    <div class="mt-8 text-center"><button type="button" data-catalog-more hidden class="min-h-12 rounded border border-brand-navy px-7 text-sm font-medium text-brand-navy hover:bg-surface">Xem thêm mẫu</button></div>
+    <header class="shop-catalogue-heading">
+      <h2 class="brand-heading">{heading ?? (category ? `Mẫu ${category.name.toLocaleLowerCase('vi-VN')}` : 'Khám phá catalogue sản phẩm')}</h2>
+      {!shop && <a href="/san-pham/" class="text-sm font-medium text-primary hover:underline">Xem toàn bộ sản phẩm →</a>}
+    </header>
+    <p class="shop-price-note">Giá bán là giá tham khảo của sản phẩm. Giá thi công hiển thị theo nhóm khi có bảng giá. Liên hệ để xác nhận quy cách, đơn vị tính và báo giá theo mẫu.</p>
+    {items.length > 0 && (
+      <div class="shop-filters" data-catalog-filters hidden>
+        <label>Tìm sản phẩm<input type="search" data-catalog-search placeholder="Tên hoặc mã sản phẩm" maxlength="120" /></label>
+        {categories.length > 1 && <label>Danh mục<select data-catalog-category><option value="">Tất cả danh mục</option>{categories.map(option => <option value={option.slug}>{option.name}</option>)}</select></label>}
+        {brands.length > 1 && <label>Thương hiệu<select data-catalog-brand><option value="">Tất cả thương hiệu</option>{brands.map(brand => <option value={brand}>{brand}</option>)}</select></label>}
+        <label>Mức giá<select data-catalog-price><option value="">Tất cả sản phẩm</option><option value="sale">Có giá bán</option><option value="installation">Có giá thi công tham khảo</option><option value="both">Có cả hai mức giá</option></select></label>
+        <label>Sắp xếp<select data-catalog-sort><option value="">Mặc định</option><option value="asc">Giá bán thấp đến cao</option><option value="desc">Giá bán cao đến thấp</option></select></label>
+        <button type="button" data-catalog-reset>Xóa bộ lọc</button>
+      </div>
+    )}
+    <p class="shop-results" data-catalog-status role="status">{items.length} sản phẩm</p>
+    <div class="shop-product-grid" data-catalog-grid>{items.map(product => <ProductCard product={product} />)}</div>
+    <p class="shop-empty" data-catalog-empty hidden>Không tìm thấy sản phẩm phù hợp.</p>
+    <div class="shop-more"><button type="button" data-catalog-more hidden>Xem thêm sản phẩm</button></div>
   </div>
 </section>
-<style>[data-catalog] :global([hidden]) { display: none !important; }</style>
 <script>import '../scripts/catalogue';</script>

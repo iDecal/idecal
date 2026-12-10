@@ -1,82 +1,30 @@
 ---
-import DirectoryHero from '../../components/DirectoryHero.astro';
 import Layout from '../../layouts/Layout.astro';
-import ProductImage from '../../components/ProductImage.astro';
-import { products, productsInCategory } from '../../data/catalogue';
-import { landingProducts } from '../../data/site-offerings';
+import ProductCatalog from '../../components/ProductCatalog.astro';
+import { products } from '../../data/catalogue';
 import { catalogueGroups } from '../../data/catalogue-groups';
-
-const groups = catalogueGroups.map(category => ({
-  ...category,
-  count: 'select' in category ? landingProducts(category).length : productsInCategory(category.slug).length,
-}));
-const totalGroups = groups.length;
 ---
 <Layout
   title="Sản phẩm decal dán kính, phim cách nhiệt & film nội thất | iDecal"
-  description={`Khám phá ${totalGroups} nhóm sản phẩm iDecal: Decal mờ, Decal PVC, phim cách nhiệt, film nội thất và các vật liệu trang trí, bảo vệ.`}
+  description="Danh mục decal, phim cách nhiệt và film nội thất với bộ lọc theo nhóm, thương hiệu, giá bán và giá thi công tham khảo."
 >
-  <DirectoryHero
-    headingId="materials-title"
-    fact={{ value: totalGroups, label: "Nhóm sản phẩm" }}
-    title="Decal dán kính, phim cách nhiệt & film nội thất"
-    description="Chọn vật liệu cho văn phòng, showroom, cửa hàng và nhà ở. Mỗi nhóm có mẫu, thông tin vật liệu và giá tham khảo."
-    image={{ src: "/images/van-phong/office-glass-01.webp", alt: "Vách kính văn phòng dán decal mờ", width: 881, height: 768 }}
-  >
-    <nav slot="breadcrumb" class="shop-breadcrumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a><span aria-hidden="true"> / </span><span aria-current="page">Sản phẩm</span></nav>
-  </DirectoryHero>
-
-  <section id="danh-muc" class="container materials-categories" aria-labelledby="materials-categories-title">
-    <h2 id="materials-categories-title">Chọn nhóm sản phẩm của bạn</h2>
-    <div class="materials-grid">
-      {groups.map(category => (
-        <article class="materials-card group">
-          <a href={`/${category.slug}`} class="materials-card-link" aria-labelledby={`material-${category.slug}`}>
-            <div class="materials-card-image">
-              <ProductImage src={category.image} alt={category.name} />
-            </div>
-            <div class="materials-card-body">
-              <h3 id={`material-${category.slug}`}>{category.name}</h3>
-              <p>{category.description}</p>
-              <div class="materials-card-footer">
-                <span>{category.count} mẫu</span>
-                <span class="materials-card-action">Xem nhóm sản phẩm</span>
-              </div>
-            </div>
-          </a>
-        </article>
-      ))}
+  <header class="shop-intro">
+    <div class="container">
+      <nav class="shop-breadcrumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a><span aria-hidden="true"> / </span><span aria-current="page">Sản phẩm</span></nav>
+      <h1>Decal dán kính, phim cách nhiệt &amp; film nội thất</h1>
+      <nav class="shop-group-links" aria-label="Nhóm sản phẩm">
+        {catalogueGroups.map(group => <a href={`/${group.slug}`}>{group.name}</a>)}
+      </nav>
     </div>
-  </section>
+  </header>
+  <ProductCatalog items={products} heading="Tất cả sản phẩm" shop />
 </Layout>
 
 <style>
-  .shop-breadcrumb { margin-bottom: 16px; color: var(--text-muted); font-size: .875rem; }
-  .materials-categories { padding-block: clamp(36px, 5vw, 72px); scroll-margin-top: 108px; }
-  .materials-categories h2 { margin-bottom: 24px; }
-  .materials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-  .materials-card { overflow: hidden; border: 1px solid #dce7f2; border-radius: 16px; background: #fff; }
-  .materials-card:focus-within { outline: 2px solid #006edc; outline-offset: 3px; }
-  .materials-card-link { display: flex; flex-direction: column; height: 100%; }
-  .materials-card-image { aspect-ratio: 3 / 2; overflow: hidden; }
-  .materials-card-body { display: flex; flex: 1; flex-direction: column; padding: 20px; }
-  .materials-card-body h3 { margin: 0 0 8px; }
-  .materials-card-body p { margin: 0 0 18px; font-size: 15px; line-height: 1.65; }
-  .materials-card-footer {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-    gap: 6px 12px; margin-top: auto; padding-top: 12px; border-top: 1px solid #e0eaf4;
-    color: #52677c; font-size: 14px;
-  }
-  .materials-card-action { color: #0056b3; font-weight: 600; }
-  .materials-card-link:is(:hover,:focus-visible) .materials-card-action { text-decoration: underline; text-underline-offset: 3px; }
-
-  @media (max-width: 1023px) {
-    .materials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 767px) {
-    .materials-grid { gap: 16px; }
-  }
-  @media (max-width: 559px) {
-    .materials-grid { grid-template-columns: minmax(0, 1fr); }
-  }
+  .shop-intro { padding-block:clamp(20px, 3.5vw, 44px); background:#edf5ff; }
+  .shop-intro h1 { margin-block:10px 16px; }
+  .shop-breadcrumb { display:flex; gap:8px; color:#52677c; font-size:14px; }
+  .shop-group-links { display:flex; flex-wrap:wrap; gap:8px; }
+  .shop-group-links a { display:inline-flex; align-items:center; min-height:44px; padding:6px 12px; border:1px solid #d4e4f5; border-radius:8px; background:#fff; color:#174b80; font-size:14px; }
+  .shop-group-links a:hover { border-color:#006edc; }
 </style>

@@ -168,8 +168,9 @@ for (const product of catalogueProducts) {
   }
   assert.ok(legacyRedirects.includes(`/${product.slug} /san-pham/${product.slug}/ 301`), `Missing legacy redirect: ${product.slug}`);
 }
-assert.equal((catalogueIndex.match(/class="catalogue-card\b/g) ?? []).length, 0, 'Product index must show category cards');
-assert.ok(catalogueIndex.includes('class="materials-card group"'), 'Product index must render the category grid');
+assert.equal((catalogueIndex.match(/class="catalogue-card\b/g) ?? []).length, catalogueProducts.length, 'Product index must list all products');
+assert.ok(catalogueIndex.includes('data-catalog-filters'), 'Product index must offer catalogue filters');
+assert.ok(catalogueIndex.includes('Giá bán sản phẩm') && catalogueIndex.includes('Giá thi công'), 'Product cards must distinguish both price types');
 
 let references = 0;
 const failures = [];

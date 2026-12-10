@@ -1,36 +1,31 @@
 ---
+import { catalogueInstallationPrices } from '../data/catalogue-installation-prices';
 import ProductImage from './ProductImage.astro';
 import { formatPrice, type Product } from '../data/catalogue';
 interface Props { product: Product; heading?: 'h2' | 'h3'; }
 const { product, heading = 'h3' } = Astro.props;
 const Heading = heading;
+const salePrice = product.price && product.price > 0 ? product.price : null;
+const installation = catalogueInstallationPrices[product.category];
 ---
-<article class="catalogue-card group flex h-full flex-col overflow-hidden rounded-brand border border-border bg-white transition-shadow hover:shadow-brand" data-product-id={product.slug} data-product-name={product.name} data-category={product.category} data-search={`${product.name} ${product.subcategory} ${product.uses.join(' ')}`} data-price={product.price ?? ''}>
+<article class="catalogue-card group flex h-full flex-col overflow-hidden rounded-brand border border-border bg-white transition-shadow hover:shadow-brand" data-product-id={product.slug} data-product-name={product.name} data-category={product.category} data-search={`${product.name} ${product.code} ${product.brand} ${product.subcategory} ${product.uses.join(' ')}`} data-brand={product.brand} data-price={salePrice ?? ''} data-installation={installation ? 'yes' : undefined}>
   <a href={`/san-pham/${product.slug}`} class="relative block aspect-square overflow-hidden" aria-label={`Xem ${product.name}`}>
     <ProductImage src={product.images[0]} alt={product.name} productSlug={product.slug} />
   </a>
   <div class="product-card-copy">
     <Heading class="product-card-title"><a href={`/san-pham/${product.slug}`} class="hover:text-primary">{product.name}</a></Heading>
-    <div class="product-card-footer">
-      {product.price != null && <span class="product-card-price">{formatPrice(product.price)}</span>}
-      <a href={`/san-pham/${product.slug}`} class="product-card-read">Đọc thêm<span class="sr-only"> về {product.name}</span></a>
-    </div>
+    <dl class="product-card-prices">
+      <div><dt>Giá bán sản phẩm</dt><dd>{formatPrice(salePrice)}</dd></div>
+      <div><dt>Giá thi công</dt><dd>{installation ?? 'Liên hệ báo giá'}</dd></div>
+    </dl>
   </div>
 </article>
 <style>
-  .catalogue-card { border-radius:16px; border-color:#e1eaf4; box-shadow:none; }
-  .product-card-copy { display:flex; flex:1; flex-direction:column; padding:20px; }
-  .product-card-title { margin:0 0 20px; font-size:16px; line-height:1.55; font-weight:500; color:#244766; }
-  .product-card-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:14px; border-top:1px solid #e1eaf4; }
-  .product-card-price { white-space:nowrap; font-size:14px; font-weight:600; color:#244766; }
-  .product-card-read { display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; min-height:44px; margin-left:auto; white-space:nowrap; font-size:13px; color:#0d6b96; }
-  .product-card-read:hover { text-decoration:underline; }
-  .product-card-read:focus-visible { outline:2px solid #0d6b96; outline-offset:3px; border-radius:3px; }
-  @media(max-width:639px) {
-    .product-card-copy { padding:10px; }
-    .product-card-title { font-size:14px; margin-bottom:16px; }
-    .product-card-footer { gap:5px; padding-top:8px; }
-    .product-card-price { font-size:11px; }
-    .product-card-read { gap:4px; font-size:11px; }
-  }
+  .catalogue-card { border-radius:12px; border-color:#e1eaf4; box-shadow:none; }
+  .catalogue-card:focus-within { border-color:#006edc; }
+  .product-card-copy { display:flex; flex:1; flex-direction:column; padding:clamp(10px, 1.3vw, 18px); }
+  .product-card-title { margin:0 0 12px; font-size:15px; line-height:1.45; font-weight:600; overflow-wrap:anywhere; }
+  .product-card-prices { display:grid; gap:8px; margin:auto 0 0; padding-top:10px; border-top:1px solid #e1eaf4; }
+  .product-card-prices dt { color:#52677c; font-size:12px; }
+  .product-card-prices dd { margin:0; color:#173b62; font-size:14px; font-weight:650; overflow-wrap:anywhere; }
 </style>

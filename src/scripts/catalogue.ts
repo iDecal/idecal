@@ -1,19 +1,71 @@
-document.querySelectorAll<HTMLElement>('[data-catalog]').forEach(root => {
-  const more = root.querySelector<HTMLButtonElement>('[data-catalog-more]');
-  const cards = Array.from(root.querySelectorAll<HTMLElement>('.catalogue-card'));
-  let limit = 8;
+import { normalizeSearch } from '../lib/site-search';
 
-  function showProducts() {
-    cards.forEach((card, index) => { card.hidden = index >= limit; });
-    if (more) {
-      more.hidden = cards.length <= limit;
-      more.textContent = `Xem thêm ${Math.min(8, Math.max(0, cards.length - limit))} mẫu`;
-    }
+const batch = 12;
+for (const root of document.querySelectorAll<HTMLElement>('[data-catalog]')) {
+  const filters = root.querySelector<HTMLElement>('[data-catalog-filters]');
+  const grid = root.querySelector<HTMLElement>('[data-catalog-grid]');
+  if (!filters || !grid) continue;
+
+  const search = filters.querySelector<HTMLInputElement>('[data-catalog-search]');
+  const category = filters.querySelector<HTMLSelectElement>('[data-catalog-category]');
+  const brand = filters.querySelector<HTMLSelectElement>('[data-catalog-brand]');
+  const price = filters.querySelector<HTMLSelectElement>('[data-catalog-price]');
+  const sort = filters.querySelector<HTMLSelectElement>('[data-catalog-sort]');
+  const more = root.querySelector<HTMLButtonElement>('[data-catalog-more]');
+  const empty = root.querySelector<HTMLElement>('[data-catalog-empty]');
+  const status = root.querySelector<HTMLElement>('[data-catalog-status]');
+  const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-product-id]')).map(element => ({
+    element,
+    text: normalizeSearch(element.dataset.search ?? ''),
+    price: Number(element.dataset.price) || null,
+    installation: element.dataset.installation === 'yes',
+  }));
+  let limit = batch;
+
+  function update() {
+    const words = normalizeSearch(search?.value ?? '').split(' ').filter(Boolean);
+    const matches = cards.filter(card => {
+      const { dataset } = card.element;
+      if (category?.value && category.value !== dataset.category) return false;
+      if (brand?.value && brand.value !== dataset.brand) return false;
+      if ((price?.value === 'sale' || price?.value === 'both') && card.price === null) return false;
+      if ((price?.value === 'installation' || price?.value === 'both') && !card.installation) return false;
+      return words.every(word => card.text.includes(word));
+    });
+    if (sort?.value) matches.sort((a, b) => {
+      if (a.price === null) return b.price === null ? 0 : 1;
+      if (b.price === null) return -1;
+      return sort.value === 'asc' ? a.price - b.price : b.price - a.price;
+    });
+
+    const shown = new Set(matches.slice(0, limit));
+    for (const card of cards) card.element.hidden = !shown.has(card);
+    grid?.append(...Array.from(shown, card => card.element));
+
+    if (status) status.textContent = `${shown.size} / ${matches.length} sản phẩm`;
+    if (empty) empty.hidden = matches.length !== 0;
+    if (more) more.hidden = shown.size === matches.length;
   }
 
-  more?.addEventListener('click', () => {
-    limit += 8;
-    showProducts();
+  function resetLimit() {
+    limit = batch;
+    update();
+  }
+
+  filters.addEventListener('input', resetLimit);
+  filters.querySelector('[data-catalog-reset]')?.addEventListener('click', () => {
+    for (const control of filters.querySelectorAll('input, select')) {
+      (control as HTMLInputElement | HTMLSelectElement).value = '';
+    }
+    resetLimit();
+    search?.focus();
   });
-  showProducts();
-});
+  more?.addEventListener('click', () => {
+    const previous = limit;
+    limit += batch;
+    update();
+    grid.querySelectorAll<HTMLElement>('[data-product-id]:not([hidden])')[previous]?.querySelector('a')?.focus();
+  });
+  filters.hidden = false;
+  update();
+}
