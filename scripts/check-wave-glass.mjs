@@ -44,7 +44,8 @@ const schemas=nodes.filter(node=>node.tagName==='script'&&attr(node,'type')==='a
 const faq=schemas.find(item=>item['@type']==='FAQPage');
 assert.equal(faq.mainEntity.length,5);
 for(const item of faq.mainEntity){assert.ok(rendered.includes(normalize(item.name)));assert.ok(rendered.includes(normalize(item.acceptedAnswer.text)));}
-assert.ok(!/greenshift|gs-accordion-item__title|wp-admin|<form\b/i.test(html),'Do not import saved scripts or admin forms');
+assert.ok(!/greenshift|gs-accordion-item__title|wp-admin/i.test(html),'Do not import saved scripts or admin forms');
+assert.ok(!mainNodes.some(node=>node.tagName==='form'),'Do not import forms into the page content');
 for(const link of source.linkMap){
  const path=new URL(link.resolved,'https://idecal.vn').pathname.replace(/\/$/,'');
  assert.ok((await stat('dist'+path+'/index.html')).isFile(),'Imported link must resolve: '+link.resolved);

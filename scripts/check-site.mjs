@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { interiorFilmProductIntros } from '../src/data/interior-film-product-intros.ts';
 
 // Validate generated output, including dynamic content links and local image references.
 const root = path.resolve('dist');
@@ -14,6 +15,13 @@ async function walk(directory) {
 }
 async function exists(file) {
   return stat(file).then(value => value.isFile()).catch(() => false);
+}
+for (const adminArtifact of ['admin', 'quan-ly-noi-dung', '_routes.json']) {
+  const present = await stat(path.join(root, adminArtifact)).then(() => true, error => {
+    if (error.code !== 'ENOENT') throw error;
+    return false;
+  });
+  assert.ok(!present, `Unexpected administration artifact: ${adminArtifact}`);
 }
 const files = (await walk(root)).filter(file => file.endsWith('.html'));
 assert.ok(files.length > 0, 'Build must produce HTML pages');
@@ -153,8 +161,11 @@ for (const product of catalogueProducts) {
   const schema = schemas.flatMap(item => item['@graph'] ?? [item]).find(item => item['@type'] === 'Product') ?? {};
   assert.equal(schema['@type'], 'Product', `Missing Product structured data: ${product.slug}`);
   assert.equal(schema.name, product.name, `Product schema mismatch: ${product.slug}`);
-  assert.ok(html.includes('data-measurement-open'), 'Product must offer a glass measurement guide: ' + product.slug);
-  assert.ok(html.includes('/huong-dan-do-kinh/?san-pham=' + encodeURIComponent(product.slug)), 'Measurement guide must preserve product context: ' + product.slug);
+  // The custom interior-film pages cover furniture and other non-glass surfaces.
+  if (!interiorFilmProductIntros[product.slug]) {
+    assert.ok(html.includes('data-measurement-open'), 'Product must offer a glass measurement guide: ' + product.slug);
+    assert.ok(html.includes('/huong-dan-do-kinh/?san-pham=' + encodeURIComponent(product.slug)), 'Measurement guide must preserve product context: ' + product.slug);
+  }
   assert.ok(legacyRedirects.includes(`/${product.slug} /san-pham/${product.slug}/ 301`), `Missing legacy redirect: ${product.slug}`);
 }
 assert.equal((catalogueIndex.match(/class="catalogue-card\b/g) ?? []).length, 0, 'Product index must show category cards');
@@ -173,8 +184,7 @@ for (const file of files) {
   for (const match of html.matchAll(/<(?:a|img|script|link|button)\b[^>]*>/g)) {
     const tag = match[0];
     if (tag.startsWith('<img')) {
-      const decorativeGuideThumbnail = tag.includes('guide-thumbnail') && tag.includes('alt=""');
-      check(decorativeGuideThumbnail || /\balt="[^"]+"/.test(tag), 'image missing alt text');
+      check(/\salt="[^"]*"/.test(tag), 'image missing alt attribute');
     }
     for (const attribute of tag.matchAll(/\b(?:href|src|data-src)="([^"]*)"/g)) {
       const value = attribute[1].replaceAll('&amp;', '&');

@@ -99,5 +99,6 @@ for(const link of source.linkMap){
  assert.ok((await stat('dist'+pathname+'/index.html')).isFile(),'Invalid imported internal link: '+link.resolved);
 }
 assert.ok((await readFile('dist/sitemap.xml','utf8')).includes('<loc>'+proof.sourceCanonical+'</loc>'));
-assert.ok(!/wp-admin|cozyBlock|<form\b|onerror=|onclick=/i.test(html),'Do not import saved admin/plugin scripts or handlers');
+assert.ok(!/wp-admin|cozyBlock|onerror=|onclick=/i.test(html),'Do not import saved admin/plugin scripts or handlers');
+assert.ok(!all(main).some(node=>node.tagName==='form'),'Do not import forms into the page content');
 console.log('Signage passed: '+retainedBlocks.length+' preserved source blocks plus 5 concise numbered process steps, '+proof.sourceTextNodes.length+' archived text nodes, 6 original images, 6 verified local installation photos, 13 unchanged prices, responsive table labels, quote/call actions, parent links and canonical.');

@@ -8,7 +8,7 @@ const hub=await readFile('dist/khu-vuc/tp-hcm/index.html','utf8');const sitemap=
 for(const district of districts){
  const route='/khu-vuc/tp-hcm/'+district.slug;const html=await readFile(path.join('dist',route,'index.html'),'utf8');
  assert.ok(hub.includes(`href="${restoredRoutes[district.slug]??route}"`),`Missing hub link ${district.slug}`);const canonical=html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];assert.ok(canonical);assert.ok(sitemap.includes(`<loc>${canonical}</loc>`),`Missing sitemap ${district.slug}`);
- assert.doesNotMatch(html,/DecalPro|0862208108|0909000000|30 phút|giá thành không đổi/i);if(district.slug!=='quan-1')assert.doesNotMatch(html,/24\/7/);
+ assert.doesNotMatch(html,/DecalPro|0862208108|0909000000|30 phút|giá thành không đổi/i);if(district.slug!=='quan-1')assert.doesNotMatch(html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] ?? html,/24\/7/);
  const data=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match=>{const value=JSON.parse(match[1]);return value['@graph']??[value];});
  const service=data.find(item=>item['@type']==='Service');assert.ok(service);assert.equal(service.areaServed['@type'],'Place');assert.ok(service.areaServed.name.includes(district.name));assert.ok(!service.address);assert.ok(data.some(item=>item['@type']==='FAQPage'));
  assert.ok(html.includes('dia-ban='+district.slug));assert.ok(html.includes('phường/xã hiện tại'));

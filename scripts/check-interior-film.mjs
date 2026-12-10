@@ -73,7 +73,8 @@ assert.ok(nodes.some(node=>node.tagName==='link'&&attr(node,'rel')==='canonical'
 const schemas=nodes.filter(node=>node.tagName==='script'&&attr(node,'type')==='application/ld+json').flatMap(node=>{const data=JSON.parse((node.childNodes??[]).map(child=>child.value??'').join(''));return data['@graph']??[data]});
 const faq=schemas.find(item=>item['@type']==='FAQPage');assert.equal(faq.mainEntity.length,summaries.length);
 for(const question of faq.mainEntity){assert.ok(rendered.includes(normalize(question.name)));assert.ok(rendered.includes(normalize(question.acceptedAnswer.text)));}
-assert.ok(!/greenshift|gs-accordion-item__title|wp-admin|filmnoithat\/infeel|<form\b/i.test(html),'Do not import source scripts, admin forms or invalid links');
+assert.ok(!/greenshift|gs-accordion-item__title|wp-admin|filmnoithat\/infeel/i.test(html),'Do not import source scripts, admin forms or invalid links');
+assert.ok(!mainNodes.some(node=>node.tagName==='form'),'Do not import forms into the page content');
 const redirects=await readFile('public/_redirects','utf8');
 assert.ok(redirects.includes('/dich-vu/film-noi-that/ /dich-vu-film-dan-noi-that/ 301'));
 assert.ok((await readFile('dist/film-dan-noi-that/index.html','utf8')).includes('href="/dich-vu-film-dan-noi-that/"'));
