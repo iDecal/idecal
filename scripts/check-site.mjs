@@ -169,8 +169,7 @@ for (const file of files) {
   check(/<title>[^<]+<\/title>/.test(html), 'missing title');
   check((html.match(/<h1\b/g) ?? []).length === 1, 'expected exactly one h1');
   check((html.match(/<main\b/g) ?? []).length === 1, 'expected exactly one main landmark');
-  const isPrivateEditor = route === '/admin/xay-dung-trang/' && html.includes('content="noindex, nofollow"');
-  if (!isPrivateEditor) check(/rel="canonical" href="https:\/\/idecal\.vn\//.test(html), 'invalid canonical URL');
+  check(/rel="canonical" href="https:\/\/idecal\.vn\//.test(html), 'invalid canonical URL');
   for (const match of html.matchAll(/<(?:a|img|script|link|button)\b[^>]*>/g)) {
     const tag = match[0];
     if (tag.startsWith('<img')) {
@@ -184,13 +183,6 @@ for (const file of files) {
       check(value !== '#', 'placeholder anchor');
       const url = new URL(value, `https://idecal.vn${route}`);
       const pathname = decodeURIComponent(url.pathname).replace(/^\/+/, '');
-      if (pathname === 'api/admin/auth') {
-        check(await exists(path.resolve('functions/api/admin/[[path]].js')), 'missing admin auth handler');
-        const routes = JSON.parse(await readFile(path.join(root, '_routes.json'), 'utf8'));
-        check(routes.include.includes('/api/admin/*'), 'admin auth route not registered');
-        references++;
-        continue;
-      }
       const target = path.join(root, pathname);
       const resolved = await exists(target) ? target : path.join(target, 'index.html');
       check(await exists(resolved), `missing local reference: ${value}`);

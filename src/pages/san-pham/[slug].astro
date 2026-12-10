@@ -4,7 +4,6 @@ import '../../styles/catalogue.css';
 import GlassMeasurementGuide from '../../components/GlassMeasurementGuide.astro';
 import InteriorFilmProductIntro from '../../components/InteriorFilmProductIntro.astro';
 import { interiorFilmProductIntros } from '../../data/interior-film-product-intros';
-import ProductEditor from '../../components/ProductEditor.astro';
 import filmSpecifications from '../../data/film-specifications.json';
 import Layout from '../../layouts/Layout.astro';
 import ProductImage from '../../components/ProductImage.astro';
@@ -133,7 +132,6 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
       </details>}
     </div>
     <nav class="product-help-links" aria-label="Hỗ trợ chọn và đặt sản phẩm"><a href={getServicePath(category.service)} class="product-service-link">Xem dịch vụ thi công liên quan →</a></nav>
-    <ProductEditor product={product} />
   </section>
   <dialog class="product-lightbox" data-product-lightbox aria-label="Ảnh sản phẩm phóng lớn">
     <button type="button" data-product-zoom-close autofocus aria-label="Đóng ảnh">×</button>

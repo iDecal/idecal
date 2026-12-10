@@ -1,9 +1,2 @@
-/admin/*
-  X-Robots-Tag: noindex, nofollow
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: same-origin
-  Cache-Control: no-cache
-/quan-ly-noi-dung/*
-  X-Robots-Tag: noindex, nofollow
 /search-index.json
   Cache-Control: public, max-age=0, must-revalidate

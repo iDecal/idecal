@@ -10,7 +10,6 @@ with sync_playwright() as p:
     context = browser.new_context(viewport={'width': 1440, 'height': 1000})
     context.grant_permissions(['clipboard-read', 'clipboard-write'], origin=BASE)
     page = context.new_page()
-    page.route('**/api/admin/session', lambda route: route.fulfill(json={'authenticated': False, 'configured': True}))
     for width in [1440, 390]:
         page.set_viewport_size({'width': width, 'height': 900 if width == 1440 else 844})
         for slug in [SLUG, 'decal-trang']:

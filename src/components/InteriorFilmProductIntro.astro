@@ -2,7 +2,6 @@
 import ProductImage from './ProductImage.astro';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import interiorPhotos from '../data/interior-film-photos.json';
-import ProductEditor from './ProductEditor.astro';
 import { formatPrice, type Product } from '../data/catalogue';
 import { interiorFilmProductIntros } from '../data/interior-film-product-intros';
 import '../styles/interior-film-product.css';
@@ -122,7 +121,6 @@ const installations = interiorPhotos.images.filter(item => intro.installationIds
           : intro.description}</p>
         <a href="/dich-vu-film-dan-noi-that/">Xem dịch vụ thi công film nội thất →</a>
       </div>
-      <ProductEditor product={product} />
     </div>
   </section>
   {related.length > 0 && (

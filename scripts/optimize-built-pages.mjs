@@ -41,7 +41,7 @@ async function imageInfo(src){
  }catch(error){if(error.code!=='ENOENT')console.warn('Image delivery skipped:',src,error.message);}
  cache.set(src,result);return result;
 }
-for(const file of (await files(root)).filter(f=>f.endsWith('.html')&&!f.includes('/admin/'))){
+for(const file of (await files(root)).filter(f=>f.endsWith('.html'))){
  const doc=parse(await readFile(file,'utf8')),nodes=walk(doc);let changed=presentActionButtons(nodes);
  if(presentCtaArrows(doc,'/'+file.slice(root.length+1)))changed=true;
  if(presentCallButtons(nodes))changed=true;
