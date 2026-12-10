@@ -53,48 +53,74 @@ const breadcrumbs = [{
   image={heroImage.src}
   structuredData={breadcrumbs}
 >
-  <DirectoryHero headingId="pricing-title" title="Bảng giá dịch vụ Decal 2026" description={pricing.intro} image={heroImage} fact={{ value: pricing.groups.length, label: "Nhóm báo giá tham khảo" }}>
-    <nav slot="breadcrumb" class="pricing-breadcrumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Bảng giá</span></nav>
-    <Fragment slot="actions">
-      <a class="btn-primary-solid" href="#bang-gia-dich-vu">Xem bảng giá</a>
-      <a class="btn-idecal-bold" href={consultation.href}>Nhận tư vấn &amp; báo giá</a>
-    </Fragment>
-  </DirectoryHero>
+  <div class="pricing-page">
+    <DirectoryHero headingId="pricing-title" title="Bảng giá dịch vụ Decal 2026" description={pricing.intro} image={heroImage} fact={{ value: pricing.groups.length, label: "Nhóm báo giá tham khảo" }}>
+      <nav slot="breadcrumb" class="pricing-breadcrumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Bảng giá</span></nav>
+      <Fragment slot="actions">
+        <a class="btn-primary-solid" href="#bang-gia-dich-vu">Xem bảng giá</a>
+        <a class="btn-idecal-bold" href={consultation.href}>Nhận tư vấn &amp; báo giá</a>
+      </Fragment>
+    </DirectoryHero>
 
-  <ServicePricing standalone images={images} />
+    <ServicePricing standalone images={images} />
 
-  <LocalAreaFaq title="Câu hỏi thường gặp về bảng giá" items={pricingFaqs}>
-    <img
-      slot="illustration"
-      class="pricing-faq-image"
-      src="/images/van-phong/tu-van-mau-decal.webp"
-      alt="Các mẫu màu và vật liệu trên bàn tư vấn thiết kế Decal"
-      width="1200"
-      height="800"
-      loading="lazy"
-      decoding="async"
-    />
-  </LocalAreaFaq>
+    <LocalAreaFaq title="Câu hỏi thường gặp về bảng giá" items={pricingFaqs}>
+      <img
+        slot="illustration"
+        class="pricing-faq-image"
+        src="/images/van-phong/tu-van-mau-decal.webp"
+        alt="Các mẫu màu và vật liệu trên bàn tư vấn thiết kế Decal"
+        width="1200"
+        height="800"
+        loading="lazy"
+        decoding="async"
+      />
+    </LocalAreaFaq>
 
-  <div class="container pricing-contact-wrap">
-    <section class="pricing-contact" aria-labelledby="pricing-contact-title">
-      <div>
-        <h2 id="pricing-contact-title">Cần báo giá cho công trình của bạn?</h2>
-        <p>{consultation.description}</p>
-      </div>
-      <a class="btn-primary-solid" href={consultation.href}>Gửi yêu cầu tư vấn</a>
-    </section>
+    <div class="container pricing-contact-wrap">
+      <section class="pricing-contact" aria-labelledby="pricing-contact-title">
+        <div>
+          <h2 id="pricing-contact-title">Cần báo giá cho công trình của bạn?</h2>
+          <p>{consultation.description}</p>
+        </div>
+        <a class="btn-primary-solid" href={consultation.href}>Gửi yêu cầu tư vấn</a>
+      </section>
+    </div>
   </div>
 </Layout>
 
 <style>
+  .pricing-page :global(.directory-hero) { background: #edf5ff; }
+  .pricing-page :global(.directory-hero-grid) {
+    max-width: 1280px;
+    min-height: 0;
+    margin-inline: auto;
+    padding: clamp(24px, 4vw, 48px) 24px;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 48px);
+    align-items: center;
+  }
+  .pricing-page :global(.directory-hero-copy-split) { padding: 0; }
+  .pricing-page :global(.directory-hero-photo) {
+    clip-path: none;
+    aspect-ratio: 2 / 1;
+    border-radius: 16px;
+  }
+  .pricing-page :global(.directory-hero-fact) { padding: 8px 12px; border-radius: 10px; }
+  .pricing-page :global(.directory-hero-fact strong) { font-size: 24px; }
+  .pricing-page :global(.local-area-faq) { gap: clamp(16px, 4vw, 40px); }
+  .pricing-page :global(.area-faq-list summary) { padding-block: 12px; }
+  @media (max-width: 767px) {
+    .pricing-page :global(.directory-hero-grid) { grid-template-columns: minmax(0, 1fr); padding-inline: 20px; }
+  }
+
   .pricing-breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #52677c; font-size: 14px; }
   .pricing-faq-image {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
-    max-height: 260px;
+    max-height: 170px;
     object-fit: cover;
     border-radius: 16px;
     margin-top: 20px;
@@ -106,9 +132,9 @@ const breadcrumbs = [{
     align-items: center;
     justify-content: space-between;
     gap: 16px 32px;
-    padding: clamp(24px, 4vw, 52px);
+    padding: clamp(18px, 3vw, 30px);
     border: 1px solid #d6e5f4;
-    border-radius: 24px;
+    border-radius: 16px;
     background: #edf5fd;
   }
   .pricing-contact h2 { margin: 0 0 10px; }
