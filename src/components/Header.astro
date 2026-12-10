@@ -144,7 +144,7 @@ const mobileServiceIcons = [
       <div class="mobile-menu-hotline" aria-label="Thông tin liên hệ"><a href="tel:0866077040">0866 077 040</a><a href="mailto:hi@idecal.vn">hi@idecal.vn</a></div>
     </div>
     <div class="mobile-menu-contact-actions">
-      <a class="mobile-call-logo" href="tel:0866077040" aria-label="Gọi ngay 0866 077 040">Gọi ngay</a>
+      <a class="mobile-call-logo" href="tel:0866077040" aria-label="Tư vấn 24/7 qua số 0866 077 040">Tư vấn 24/7</a>
       <a class="mobile-menu-zalo" href="https://zalo.me/0866077040" aria-label="Nhắn Zalo cho iDecal">
         <img src="/icons/mobile-zalo.svg" alt="Zalo" width="48" height="44" />
       </a>
@@ -398,7 +398,7 @@ const mobileServiceIcons = [
     display:flex; align-items:center; justify-content:space-between; gap:12px;
     min-height:54px; list-style:none; color:var(--mobile-menu-ink); cursor:pointer;
   }
-  .mobile-menu-heading { font-size:18px; font-weight:700; }
+  .mobile-menu-heading { font-size:21px; font-weight:700; }
   :is(.mobile-menu-heading,.mobile-product-heading)::-webkit-details-marker { display:none; }
   :is(.mobile-menu-heading,.mobile-product-heading)::after {
     content:""; flex:0 0 8px; height:8px; margin-inline:3px;
@@ -428,7 +428,7 @@ const mobileServiceIcons = [
   .mobile-service-tile { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:12px; font-size:13px; font-weight:600; }
   .mobile-region-link { grid-column:1/-1; display:grid; place-items:center; min-height:48px; border-radius:12px; background:#eef4fd; font-size:14px; font-weight:650; }
   .mobile-shortcuts { padding-top:12px; }
-  .mobile-direct-nav { display:grid; place-items:center; min-height:48px; font-size:15px; font-weight:600; }
+  .mobile-direct-nav { display:grid; place-items:center; min-height:48px; font-size:17px; font-weight:650; }
   #mobile-menu :is(.mobile-direct-nav,.mobile-service-tile):not([aria-current="page"]) { color:var(--mobile-menu-ink); }
   #mobile-menu :is(.mobile-direct-nav,.mobile-service-tile)[aria-current="page"] { background:#edf5ff; color:var(--ui-primary); }
   .mobile-menu-contact-actions a {
@@ -439,12 +439,12 @@ const mobileServiceIcons = [
   .mobile-menu-hotline { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; column-gap:16px; padding:4px; }
   .mobile-menu-hotline a { align-content:center; min-height:44px; font-size:14px; }
   .mobile-menu-contact-actions {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px; flex: none;
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1fr); gap:10px; flex: none;
     padding: 8px var(--mobile-menu-padding) max(8px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--mobile-menu-border); background: white;
   }
   .mobile-menu-contact-actions a { padding-inline: clamp(6px, 2vw, 12px); font-size: clamp(12px, 3.7vw, 15px); text-align: center; }
-  .mobile-menu-contact-actions .mobile-menu-zalo { background:#edf5ff; border-color:#cce2ff; }
+  .mobile-menu-contact-actions .mobile-menu-zalo { padding:0; background:transparent; border:0; }
   .mobile-menu-contact-actions img { display: block; object-fit: contain; }
   #mobile-menu :is(a, button, summary):focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
 </style>
