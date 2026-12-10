@@ -46,11 +46,9 @@ const desktopGroups = [{ ...services, links: [...services.links, ...support.link
           <h2 id="footer-newsletter-title">Nhận tin từ iDecal</h2>
           <p>Gửi email đăng ký để nhận bài viết và cập nhật từ iDecal.</p>
         </div>
-        <form class="footer-newsletter-form" action="mailto:hi@idecal.vn?subject=%C4%90%C4%83ng%20k%C3%BD%20nh%E1%BA%ADn%20tin%20iDecal" method="post" enctype="text/plain">
-          <label class="sr-only" for="footer-newsletter-email">Email đăng ký nhận tin</label>
-          <input id="footer-newsletter-email" type="email" name="Email" placeholder="Nhập địa chỉ email" autocomplete="email" maxlength="254" required />
-          <button class="footer-newsletter-submit" type="submit">Mở email đăng ký</button>
-        </form>
+        <a class="footer-newsletter-link" href={`mailto:hi@idecal.vn?subject=${encodeURIComponent('Đăng ký nhận tin iDecal')}`}>
+          Mở email đăng ký
+        </a>
         <SocialLinks compact label="Kết nối với iDecal trên mạng xã hội" />
       </section>
       <nav class="footer-mobile-groups" aria-label="Liên kết cuối trang">
@@ -78,26 +76,11 @@ const desktopGroups = [{ ...services, links: [...services.links, ...support.link
   }
   .footer-newsletter { min-width:0; }
   .footer-newsletter p { margin:0 0 12px; font-size:14px; }
-  .footer-newsletter-form {
-    display:flex;
+  #site-footer .footer-newsletter-link {
+    display:inline-flex;
     align-items:center;
-    padding:4px;
-    border-radius:999px;
-    background:#fff;
-  }
-  .footer-newsletter-form input {
-    flex:1;
-    width:0;
-    min-width:0;
-    padding:6px 10px 6px 14px;
-    border:0;
-    border-radius:999px;
-    background:transparent;
-    color:var(--ui-accent-ink);
-    font-size:14px;
-  }
-  .footer-newsletter-submit {
-    flex:none;
+    min-height:44px;
+    margin-bottom:8px;
     padding:8px 14px;
     border-radius:999px;
     background:var(--ui-primary);
@@ -105,7 +88,7 @@ const desktopGroups = [{ ...services, links: [...services.links, ...support.link
     font-size:13px;
     font-weight:650;
   }
-  .footer-newsletter-submit:hover { background:var(--ui-primary-hover); }
+  #site-footer .footer-newsletter-link:hover { background:var(--ui-primary-hover); }
   .footer-directory {
     display:grid;
     grid-template-columns:minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, .8fr) minmax(280px, 1.35fr);
