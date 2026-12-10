@@ -46,9 +46,13 @@ const desktopGroups = [{ ...services, links: [...services.links, ...support.link
           <h2 id="footer-newsletter-title">Nhận tin từ iDecal</h2>
           <p>Gửi email đăng ký để nhận bài viết và cập nhật từ iDecal.</p>
         </div>
-        <a class="footer-newsletter-link" href={`mailto:hi@idecal.vn?subject=${encodeURIComponent('Đăng ký nhận tin iDecal')}`}>
-          Mở email đăng ký
-        </a>
+        <div class="footer-newsletter-fields">
+          <label class="sr-only" for="footer-newsletter-email">Email đăng ký nhận tin</label>
+          <input id="footer-newsletter-email" type="email" placeholder="Nhập địa chỉ email" autocomplete="email" maxlength="254" required hidden />
+          <a class="footer-newsletter-link" href={`mailto:hi@idecal.vn?subject=${encodeURIComponent('Đăng ký nhận tin iDecal')}`}>
+            Mở email đăng ký
+          </a>
+        </div>
         <SocialLinks compact label="Kết nối với iDecal trên mạng xã hội" />
       </section>
       <nav class="footer-mobile-groups" aria-label="Liên kết cuối trang">
@@ -68,6 +72,28 @@ const desktopGroups = [{ ...services, links: [...services.links, ...support.link
   </div>
 </footer>
 
+<script>
+  const email = document.querySelector<HTMLInputElement>('#footer-newsletter-email');
+  const link = document.querySelector<HTMLAnchorElement>('.footer-newsletter-link');
+
+  if (email && link) {
+    const composeLink = link.href;
+    email.hidden = false;
+
+    link.addEventListener('click', event => {
+      if (!email.reportValidity()) {
+        event.preventDefault();
+        return;
+      }
+      link.href = `${composeLink}&body=${encodeURIComponent(`Email đăng ký: ${email.value.trim()}`)}`;
+    });
+
+    email.addEventListener('keydown', event => {
+      if (event.key === 'Enter') link.click();
+    });
+  }
+</script>
+
 <style>
   .site-footer { color:var(--ui-text-muted); --footer-line:#d7e2ef; }
   #site-footer :is(.footer-newsletter,.footer-group) h2 {
@@ -76,19 +102,40 @@ const desktopGroups = [{ ...services, links: [...services.links, ...support.link
   }
   .footer-newsletter { min-width:0; }
   .footer-newsletter p { margin:0 0 12px; font-size:14px; }
+  .footer-newsletter-fields {
+    display:flex;
+    align-items:center;
+    gap:4px;
+    margin-bottom:8px;
+    padding:4px;
+    border-radius:999px;
+    background:#fff;
+  }
+  .footer-newsletter-fields input {
+    flex:1;
+    width:0;
+    min-width:0;
+    padding:8px 4px 8px 12px;
+    border:0;
+    border-radius:999px;
+    background:transparent;
+    color:#102e57;
+    font-size:14px;
+  }
+  .footer-newsletter-fields input::placeholder { color:#52677c; }
   #site-footer .footer-newsletter-link {
     display:inline-flex;
     align-items:center;
     min-height:44px;
-    margin-bottom:8px;
+    flex:none;
     padding:8px 14px;
     border-radius:999px;
-    background:var(--ui-primary);
-    color:white;
+    background:#edf5ff;
+    color:#102e57;
     font-size:13px;
     font-weight:650;
   }
-  #site-footer .footer-newsletter-link:hover { background:var(--ui-primary-hover); }
+  #site-footer .footer-newsletter-link:hover { background:#dcecff; }
   .footer-directory {
     display:grid;
     grid-template-columns:minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, .8fr) minmax(280px, 1.35fr);
