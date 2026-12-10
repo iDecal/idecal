@@ -4,14 +4,6 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const isCurrent = (href: string) => !/[?#]/.test(href) && currentPath === href.replace(/\/$/, '');
 const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 const mobileSubmenus = new Set(['products', 'services']);
-const mobileIcons: Record<string, string> = {
-  products: 'm12 3 9 5v8l-9 5-9-5V8l9-5Zm0 9 9-4m-9 4L3 8m9 4v9',
-  services: 'M4 7h16v13H4zM9 7V4h6v3M4 12h16m-9 0v2h2v-2',
-  pricing: 'M4 4h16v16H4zM8 9h8m-8 6h8',
-  projects: 'M3 21h18M5 21V8h7v13m0-17h7v17M8 12h1m-1 4h1m6-8h1m-1 4h1m-1 4h1',
-  advice: 'M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5',
-  contact: 'M3 5h18v14H3zM3 6l9 7 9-7',
-};
 ---
 
 <header class="site-header sticky w-full z-[100] bg-white border-b border-border">
@@ -89,7 +81,7 @@ const mobileIcons: Record<string, string> = {
     <div class="mobile-menu-content">
       {navLinks.map(link => mobileSubmenus.has(link.id) ? (
         <details name="mobile-menu-sections" class="mobile-menu-section">
-          <summary class="mobile-menu-heading"><span class="mobile-menu-label"><svg class="mobile-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={mobileIcons[link.id]} /></svg>{link.name}</span></summary>
+          <summary class="mobile-menu-heading">{link.name}</summary>
           <div class="mobile-menu-groups">
             <ul class="mobile-menu-links">
               {link.groups.flatMap(group => group.title && group.href
@@ -103,9 +95,9 @@ const mobileIcons: Record<string, string> = {
           </div>
         </details>
       ) : (
-        <a class="mobile-menu-heading mobile-direct-nav" href={link.href} aria-current={current(link.href)}><span class="mobile-menu-label"><svg class="mobile-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={mobileIcons[link.id]} /></svg>{link.name}</span></a>
+        <a class="mobile-menu-heading mobile-direct-nav" href={link.href} aria-current={current(link.href)}>{link.name}</a>
       ))}
-      <a class="mobile-menu-heading mobile-direct-nav mobile-contact-nav" href={contactHref} aria-current={current(contactHref)}><span class="mobile-menu-label"><svg class="mobile-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={mobileIcons['contact']} /></svg>Liên hệ</span></a>
+      <a class="mobile-menu-heading mobile-direct-nav mobile-contact-nav" href={contactHref} aria-current={current(contactHref)}>Liên hệ</a>
       <div class="mobile-menu-hotline" aria-label="Thông tin liên hệ"><a href="tel:0866077040">0866 077 040</a><a href="mailto:hi@idecal.vn">hi@idecal.vn</a></div>
     </div>
     <div class="mobile-menu-contact-actions">
@@ -353,18 +345,14 @@ const mobileIcons: Record<string, string> = {
   .mobile-menu-brand img { display: block; object-fit: contain; }
   #menu-close {
     display: grid; place-items: center; flex: none; width: 44px; height: 44px;
-    color: var(--mobile-menu-ink); cursor: pointer; border-radius:12px; background:#edf5ff;
+    color: var(--mobile-menu-ink); cursor: pointer;
   }
-  .mobile-menu-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px var(--mobile-menu-padding) 16px; }
-  :is(.mobile-menu-section,.mobile-direct-nav) { margin-bottom:8px; border:1px solid var(--mobile-menu-border); border-radius:12px; }
-  .mobile-menu-label { display:flex; align-items:center; gap:12px; }
-  .mobile-nav-icon { width:20px; height:20px; flex:none; color:#155ba1; }
-  .mobile-direct-nav::after { content:"→"; color:#155ba1; }
-  .mobile-menu-heading[aria-current="page"], .mobile-menu-section[open] > .mobile-menu-heading { background:#edf5ff; }
+  .mobile-menu-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px var(--mobile-menu-padding) 16px; }
+  :is(.mobile-menu-section,.mobile-direct-nav) { border-bottom:1px solid var(--mobile-menu-border); }
   .mobile-menu-heading {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    min-height:50px; padding:10px 14px; border-radius:11px; list-style: none; color: var(--mobile-menu-ink);
-    font-size:17px; font-weight:600; cursor: pointer;
+    min-height:54px; padding:10px 4px; list-style: none; color: var(--mobile-menu-ink);
+    font-size:17px; font-weight:550; cursor: pointer;
   }
   .mobile-direct-nav { width:100%; }
   :global(#mobile-menu) .mobile-direct-nav:not(.mobile-contact-nav):not([aria-current="page"]) { color:var(--mobile-menu-ink); }
@@ -381,23 +369,22 @@ const mobileIcons: Record<string, string> = {
   }
   .mobile-menu-section[open] > .mobile-menu-heading { color: var(--ui-primary); }
   .mobile-menu-section[open] > .mobile-menu-heading::after { transform: translateY(2px) rotate(225deg); }
-  .mobile-menu-groups { display:grid; gap:4px; padding:4px 14px 8px 20px; }
+  .mobile-menu-groups { display:grid; gap:4px; margin:0 0 10px 4px; padding:0 0 0 14px; border-inline-start:1px solid var(--mobile-menu-border); }
   .mobile-menu-links { margin: 0; padding: 0; list-style: none; }
   .mobile-menu-links a {
     display: flex; align-items: center; min-height: 48px; padding: 8px 0;
     color: var(--mobile-menu-ink); font-size:15px;
   }
-  .mobile-menu-links li + li { border-top:1px solid var(--mobile-menu-border); }
   .mobile-menu-links a[aria-current="page"] { color: var(--ui-primary); text-decoration: underline; }
   .mobile-menu-contact-actions a {
     display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
-    border: 1px solid var(--mobile-menu-border); border-radius: 12px; color: var(--mobile-menu-ink);
+    border: 1px solid var(--mobile-menu-border); border-radius: 8px; color: var(--mobile-menu-ink);
   }
   .mobile-overview-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--ui-primary); font-size: 14px; }
-  .mobile-menu-hotline { display:flex; flex-wrap:wrap; align-items:center; column-gap:16px; padding:4px 12px; background:#f5f9ff; border-radius:12px; }
+  .mobile-menu-hotline { display:flex; flex-wrap:wrap; align-items:center; column-gap:16px; padding:4px; }
   .mobile-menu-hotline a { align-content:center; min-height:44px; font-size:14px; }
   .mobile-menu-contact-actions {
-    display: grid; grid-template-columns: auto minmax(0, 1fr); gap:8px; flex: none;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap:10px; flex: none;
     padding: 8px var(--mobile-menu-padding) max(8px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--mobile-menu-border); background: white;
   }
