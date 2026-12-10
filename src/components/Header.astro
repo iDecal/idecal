@@ -1,9 +1,24 @@
 ---
+import ProductGroupIcon from './ProductGroupIcon.astro';
 import { contactHref, navLinks } from '../data/header-navigation';
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const isCurrent = (href: string) => !/[?#]/.test(href) && currentPath === href.replace(/\/$/, '');
 const current = (href: string) => isCurrent(href) ? 'page' : undefined;
-const mobileSubmenus = new Set(['products', 'services']);
+const mobileProducts = navLinks.find(link => link.id === 'products')!;
+const mobileServices = navLinks.find(link => link.id === 'services')!;
+const mobileShortcuts = navLinks.filter(link => link !== mobileProducts && link !== mobileServices);
+const mobileGroupStyles: Record<string, { icon: string; hint: string; tone: string }> = {
+  '/phim-cach-nhiet/': { icon: 'phim-cach-nhiet-nha-kinh', hint: 'Rainier · IceTouch · iDecal', tone: 'amber' },
+  '/decal-dan-kinh/': { icon: 'decal-dan-kinh-van-phong', hint: 'Mờ · 3D vân sóng · Hoa văn', tone: 'blue' },
+  '/film-dan-noi-that/': { icon: 'film-dan-noi-that', hint: 'Gỗ · Đá · Xi măng · Kim loại', tone: 'sand' },
+  '/decal-quang-cao/': { icon: 'decal-quang-cao', hint: 'PVC · Lưới · Tem nhãn', tone: 'violet' },
+};
+const mobileSwatches = ['Gỗ', 'Đá cẩm thạch', 'Xi măng', 'Kim loại', 'Đơn sắc'];
+const mobileServiceIcons = [
+  'decal-dan-kinh-van-phong', 'phim-cach-nhiet-nha-kinh', 'film-dan-noi-that',
+  'mobile-cut', 'mobile-design', 'mobile-print',
+];
+const mobileServiceTones = ['blue', 'amber', 'sand', 'violet', 'blue', 'amber'];
 ---
 
 <header class="site-header sticky w-full z-[100] bg-white border-b border-border">
@@ -79,25 +94,54 @@ const mobileSubmenus = new Set(['products', 'services']);
     </div>
 
     <div class="mobile-menu-content">
-      {navLinks.map(link => mobileSubmenus.has(link.id) ? (
-        <details name="mobile-menu-sections" class="mobile-menu-section">
-          <summary class="mobile-menu-heading">{link.name}</summary>
-          <div class="mobile-menu-groups">
-            <ul class="mobile-menu-links">
-              {link.groups.flatMap(group => group.title && group.href
-                ? [{ name: group.title, href: group.href }, ...(group.showItemsOnMobile ? group.items : [])]
-                : group.items
-              ).map(item => (
-                <li><a href={item.href} aria-current={current(item.href)}>{item.name}</a></li>
-              ))}
-            </ul>
-            <a class="mobile-overview-link" href={link.href} aria-current={current(link.href)}>Xem tất cả {link.name.toLocaleLowerCase('vi')} →</a>
+      <details name="mobile-menu-sections" class="mobile-menu-section" open data-mobile-default-open>
+        <summary class="mobile-menu-heading">{mobileProducts.name}</summary>
+        <div class="mobile-menu-groups">
+          {mobileProducts.groups.map(group => {
+            if (!group.href || !group.title) return null;
+            const style = mobileGroupStyles[group.href];
+            const swatches = group.href === '/film-dan-noi-that/';
+            return (
+              <details class="mobile-product-group" name="mobile-product-groups" open={swatches} data-mobile-default-open={swatches || undefined}>
+                <summary class="mobile-product-heading" data-tone={style?.tone}>
+                  <ProductGroupIcon slug={style?.icon ?? ''} />
+                  <span>{group.title}{style && <small>{style.hint}</small>}</span>
+                </summary>
+                <ul class:list={['mobile-menu-links', { 'mobile-film-swatches': swatches }]}>
+                  {group.items.map((item, index) => (
+                    <li><a href={item.href} aria-current={current(item.href)}>
+                      {swatches && <span class="mobile-film-swatch" data-swatch={index} aria-hidden="true"></span>}
+                      {swatches ? mobileSwatches[index] ?? item.name : item.name}
+                    </a></li>
+                  ))}
+                </ul>
+                <a class="mobile-overview-link mobile-group-overview" href={group.href} aria-current={current(group.href)}>Xem nhóm {group.title.toLocaleLowerCase('vi')} →</a>
+              </details>
+            );
+          })}
+          <a class="mobile-overview-link" href={mobileProducts.href} aria-current={current(mobileProducts.href)}>Xem tất cả sản phẩm →</a>
+        </div>
+      </details>
+      <details name="mobile-menu-sections" class="mobile-menu-section">
+        <summary class="mobile-menu-heading">{mobileServices.name}</summary>
+        <div class="mobile-menu-groups">
+          <div class="mobile-service-grid">
+            {mobileServices.groups.flatMap(group => group.title ? [] : group.items).map((item, index) => (
+              <a class="mobile-service-tile" href={item.href} aria-current={current(item.href)} data-tone={mobileServiceTones[index]}>
+                <ProductGroupIcon slug={mobileServiceIcons[index] ?? ''} />{item.name}
+              </a>
+            ))}
+            {mobileServices.groups.filter(group => group.title && group.href).map(group => (
+              <a class="mobile-region-link" href={group.href!} aria-current={current(group.href!)}>{group.title}</a>
+            ))}
           </div>
-        </details>
-      ) : (
-        <a class="mobile-menu-heading mobile-direct-nav" href={link.href} aria-current={current(link.href)}>{link.name}</a>
-      ))}
-      <a class="mobile-menu-heading mobile-direct-nav mobile-contact-nav" href={contactHref} aria-current={current(contactHref)}>Liên hệ</a>
+          <a class="mobile-overview-link" href={mobileServices.href} aria-current={current(mobileServices.href)}>Xem tất cả dịch vụ →</a>
+        </div>
+      </details>
+      <div class="mobile-shortcuts">
+        {mobileShortcuts.map(link => <a class="mobile-direct-nav" href={link.href} aria-current={current(link.href)}>{link.name}</a>)}
+        <a class="mobile-direct-nav" href={contactHref} aria-current={current(contactHref)}>Liên hệ</a>
+      </div>
       <div class="mobile-menu-hotline" aria-label="Thông tin liên hệ"><a href="tel:0866077040">0866 077 040</a><a href="mailto:hi@idecal.vn">hi@idecal.vn</a></div>
     </div>
     <div class="mobile-menu-contact-actions">
@@ -198,7 +242,7 @@ const mobileSubmenus = new Set(['products', 'services']);
   const menuClose = document.getElementById('menu-close');
   const mobileMenu = document.getElementById('mobile-menu');
   const mobileContent = mobileMenu?.querySelector<HTMLElement>('.mobile-menu-content');
-  const mobileSections = mobileMenu?.querySelectorAll<HTMLDetailsElement>('.mobile-menu-section');
+  const mobileSections = mobileMenu?.querySelectorAll<HTMLDetailsElement>('details');
 
   let previousOverflow = '';
 
@@ -211,7 +255,7 @@ const mobileSubmenus = new Set(['products', 'services']);
     mobileMenu.inert = !open;
     menuToggle.setAttribute('aria-expanded', String(open));
     if (open) {
-      mobileSections?.forEach(section => { section.open = false; });
+      mobileSections?.forEach(section => { section.open = section.hasAttribute('data-mobile-default-open'); });
       if (mobileContent) mobileContent.scrollTop = 0;
       setMega();
       previousOverflow = document.body.style.overflow;
@@ -347,43 +391,56 @@ const mobileSubmenus = new Set(['products', 'services']);
   .mobile-menu-brand img { display: block; object-fit: contain; }
   #menu-close {
     display: grid; place-items: center; flex: none; width: 44px; height: 44px;
-    color: var(--mobile-menu-ink); cursor: pointer;
+    color: var(--mobile-menu-ink); cursor: pointer; border-radius:50%; background:#f1f4f9;
   }
   .mobile-menu-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px var(--mobile-menu-padding) 16px; }
-  :is(.mobile-menu-section,.mobile-direct-nav) { border-bottom:1px solid var(--mobile-menu-border); }
-  .mobile-menu-heading {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    min-height:54px; padding:10px 4px; list-style: none; color: var(--mobile-menu-ink);
-    font-size:17px; font-weight:550; cursor: pointer;
+  .mobile-menu-section { border-bottom:1px solid var(--mobile-menu-border); }
+  :is(.mobile-menu-heading,.mobile-product-heading) {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    min-height:54px; list-style:none; color:var(--mobile-menu-ink); cursor:pointer;
   }
-  .mobile-direct-nav { width:100%; }
-  :global(#mobile-menu) .mobile-direct-nav:not(.mobile-contact-nav):not([aria-current="page"]) { color:var(--mobile-menu-ink); }
-  .mobile-menu-heading::-webkit-details-marker { display: none; }
-  summary.mobile-menu-heading::after {
-    content: "";
-    flex: 0 0 9px;
-    height: 9px;
-    margin-right: 3px;
-    color: var(--text-muted);
-    border-right: 2px solid;
-    border-bottom: 2px solid;
-    transform: translateY(-2px) rotate(45deg);
+  .mobile-menu-heading { font-size:18px; font-weight:700; }
+  :is(.mobile-menu-heading,.mobile-product-heading)::-webkit-details-marker { display:none; }
+  :is(.mobile-menu-heading,.mobile-product-heading)::after {
+    content:""; flex:0 0 8px; height:8px; margin-inline:3px;
+    border-right:2px solid; border-bottom:2px solid;
+    transform:translateY(-2px) rotate(45deg);
   }
-  .mobile-menu-section[open] > .mobile-menu-heading { color: var(--ui-primary); }
-  .mobile-menu-section[open] > .mobile-menu-heading::after { transform: translateY(2px) rotate(225deg); }
-  .mobile-menu-groups { display:grid; gap:4px; margin:0 0 10px 4px; padding:0 0 0 14px; border-inline-start:1px solid var(--mobile-menu-border); }
-  .mobile-menu-links { margin: 0; padding: 0; list-style: none; }
-  .mobile-menu-links a {
-    display: flex; align-items: center; min-height: 48px; padding: 8px 0;
-    color: var(--mobile-menu-ink); font-size:15px;
-  }
-  .mobile-menu-links a[aria-current="page"] { color: var(--ui-primary); text-decoration: underline; }
+  details[open] > :is(.mobile-menu-heading,.mobile-product-heading)::after { transform:translateY(2px) rotate(225deg); }
+  .mobile-menu-groups { display:grid; gap:8px; padding-block:8px 12px; }
+  :is(.mobile-product-group,.mobile-service-tile,.mobile-direct-nav) { border:1px solid #e3e8f0; border-radius:14px; }
+  .mobile-product-heading { justify-content:flex-start; min-height:64px; padding:8px 12px; font-size:15px; font-weight:700; }
+  .mobile-product-heading > span:nth-child(2) { flex:1; min-width:0; }
+  .mobile-product-heading small { display:block; margin-top:2px; color:#52677c; font-size:12px; font-weight:400; }
+  #mobile-menu :global(.product-group-icon) { width:40px; height:40px; background:var(--mobile-tile-bg, #e0edff); color:var(--mobile-tile-color, #0a4fb8); }
+  #mobile-menu :global(.product-group-icon svg) { width:22px; height:22px; }
+  [data-tone="amber"] { --mobile-tile-bg:#fff0db; --mobile-tile-color:#9a4d00; }
+  [data-tone="sand"] { --mobile-tile-bg:#f3e7da; --mobile-tile-color:#7a4a1e; }
+  [data-tone="violet"] { --mobile-tile-bg:#efe6ff; --mobile-tile-color:#5b2db0; }
+  .mobile-menu-links { margin:0; padding:0 12px; list-style:none; }
+  .mobile-menu-links a { display:flex; align-items:center; min-height:44px; padding:6px 0; color:var(--mobile-menu-ink); font-size:14px; }
+  .mobile-menu-links a[aria-current="page"] { color:var(--ui-primary); text-decoration:underline; }
+  .mobile-group-overview { margin-inline:12px; }
+  .mobile-film-swatches { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .mobile-film-swatches a { flex-direction:column; gap:4px; text-align:center; font-size:12px; }
+  .mobile-film-swatch { width:100%; height:48px; border-radius:10px; background:#2f5d50; }
+  [data-swatch="0"] { background:repeating-linear-gradient(95deg,#a8713f 0 5px,#c08a52 5px 9px,#8f5b30 9px 11px); }
+  [data-swatch="1"] { background:linear-gradient(125deg,#edebe8 38%,#9a9a9e 41%,#e4e2df 45%,#f4f3f1 70%,#b7b5b3 72%,#eceae7 76%); }
+  [data-swatch="2"] { background:radial-gradient(circle at 30% 35%,#b9bbbc,#8e9193); }
+  [data-swatch="3"] { background:repeating-linear-gradient(90deg,#b8bec6 0 2px,#dde1e6 2px 4px,#a4abb4 4px 5px); }
+  :is(.mobile-service-grid,.mobile-shortcuts) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .mobile-service-tile { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:12px; font-size:13px; font-weight:600; }
+  .mobile-region-link { grid-column:1/-1; display:grid; place-items:center; min-height:48px; border-radius:12px; background:#eef4fd; font-size:14px; font-weight:650; }
+  .mobile-shortcuts { padding-top:12px; }
+  .mobile-direct-nav { display:grid; place-items:center; min-height:48px; font-size:15px; font-weight:600; }
+  #mobile-menu :is(.mobile-direct-nav,.mobile-service-tile):not([aria-current="page"]) { color:var(--mobile-menu-ink); }
+  #mobile-menu :is(.mobile-direct-nav,.mobile-service-tile)[aria-current="page"] { background:#edf5ff; color:var(--ui-primary); }
   .mobile-menu-contact-actions a {
     display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
     border: 1px solid var(--mobile-menu-border); border-radius: 8px; color: var(--mobile-menu-ink);
   }
   .mobile-overview-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--ui-primary); font-size: 14px; }
-  .mobile-menu-hotline { display:flex; flex-wrap:wrap; align-items:center; column-gap:16px; padding:4px; }
+  .mobile-menu-hotline { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; column-gap:16px; padding:4px; }
   .mobile-menu-hotline a { align-content:center; min-height:44px; font-size:14px; }
   .mobile-menu-contact-actions {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px; flex: none;

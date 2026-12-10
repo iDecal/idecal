@@ -3,22 +3,12 @@ import { blogCategoryPath, installationMenu, regionPath, serviceMenu } from './n
 import { productGroupPath, productMenu, productTopicPath } from './product-navigation';
 import { projectMenuCategories } from './project-types';
 
-interface MenuItem { name: string; href: string; mobileName?: string }
-interface MenuGroup { title?: string; href?: string; items: MenuItem[]; showItemsOnMobile?: boolean }
+interface MenuItem { name: string; href: string }
+interface MenuGroup { title?: string; href?: string; items: MenuItem[] }
 interface MenuLink extends MenuItem { id: string; groups: MenuGroup[] }
 
 export const aboutHref = '/gioi-thieu-idecal/';
 export const contactHref = '/lien-he-idecal/';
-
-const mobileProductNames: Record<string, string> = {
-  'decal-mo-van-phong': 'Decal mờ văn phòng',
-  'decal-3d-van-song': '3D vân sóng',
-  'film-trang-tri': 'Hoa văn / màu',
-  'decal-sua-pvc': 'Decal sữa PVC',
-  'decal-trong': 'Decal trong',
-  'decal-luoi': 'Decal lưới',
-  'tem-nhan-cat-be': 'Tem nhãn, sticker',
-};
 
 const thermalMenuItems: MenuItem[] = [
   { name: 'Phim cách nhiệt Rainier', href: '/thuong-hieu/rainier/' },
@@ -43,8 +33,7 @@ export const navLinks: MenuLink[] = [
   { id: 'products', name: 'Sản phẩm', href: '/san-pham/', groups: productMenu.map(group => ({
     title: group.title,
     href: productGroupPath(group.slug),
-    showItemsOnMobile: Boolean(directProductMenuItems[group.slug]),
-    items: directProductMenuItems[group.slug] ?? group.items.map(item => ({ name: item.name, mobileName: mobileProductNames[item.slug], href: productTopicPath(group.slug, item.slug) })),
+    items: directProductMenuItems[group.slug] ?? group.items.map(item => ({ name: item.name, href: productTopicPath(group.slug, item.slug) })),
   })) },
   { id: 'services', name: 'Dịch vụ', href: '/dich-vu/', groups: [{ items: [...installationMenu, ...serviceMenu.filter(service => service.slug !== 'thi-cong-decal')] }, {
     title: 'Khu vực phục vụ', href: '/khu-vuc/', items: [
