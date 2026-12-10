@@ -126,16 +126,17 @@ const desktopGroups = [{ ...services, links: [...services.links, ...support.link
   #site-footer .footer-newsletter-link {
     display:inline-flex;
     align-items:center;
-    min-height:44px;
+    justify-content:center;
+    min-height:48px;
     flex:none;
-    padding:8px 14px;
+    padding:8px clamp(12px, 1.2vw, 18px);
     border-radius:999px;
-    background:#edf5ff;
-    color:#102e57;
+    background:#dbeafe;
+    color:#005ebd;
     font-size:13px;
     font-weight:650;
   }
-  #site-footer .footer-newsletter-link:hover { background:#dcecff; }
+  #site-footer .footer-newsletter-link:hover { background:#cfe3fc; }
   .footer-directory {
     display:grid;
     grid-template-columns:minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, .8fr) minmax(280px, 1.35fr);
