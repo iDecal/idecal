@@ -54,7 +54,7 @@ const samplePhotos = [
             <div set:html={card.paragraphs.slice(1).map(block=>block.html).join('')} />
             <ul>{card.points.map(point=><li>{point}</li>)}</ul>
           </div>
-          <div class="wave-model-bottom"><p class="wave-price">{card.price}</p>{card.links.map(link=><a class="wave-model-link" href={link.href}>{link.label}<span aria-hidden="true">→</span></a>)}</div>
+          <div class="wave-model-bottom"><p class="wave-price"><span class="wave-price-prefix">Chỉ từ</span>{' '}{card.price.replace(/^Giá từ /, '')}</p>{card.links.map(link=><a class="wave-model-link" href={link.href}>{link.label}<span aria-hidden="true">→</span></a>)}</div>
         </div>
       </article>)}
     </div>

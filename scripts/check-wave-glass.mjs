@@ -17,10 +17,15 @@ const rendered=normalize(text(main));
 assert.equal(source.sourceSha256,proof.sourceSha256);
 assert.equal(nodes.filter(node=>node.tagName==='h1').length,1);
 assert.equal(text(nodes.find(node=>node.tagName==='h1')),proof.title);
-for(const leaf of proof.sourceTextNodes)assert.ok(rendered.includes(normalize(leaf)),'Missing original source text: '+leaf);
+const priceLabels=proof.prices.map(price=>price.replace(/^Giá từ /,'Chỉ từ '));
+for(const leaf of proof.sourceTextNodes){
+ const index=proof.prices.indexOf(leaf);
+ const expected=index===-1?leaf:priceLabels[index];
+ assert.ok(rendered.includes(normalize(expected)),'Missing source text: '+expected);
+}
 assert.equal(source.cards.length,3);
 const prices=nodes.filter(node=>(attr(node,'class')??'').split(' ').includes('wave-price')).map(text);
-assert.deepEqual(prices,proof.prices,'Preserve all three original price strings');
+assert.deepEqual(prices,priceLabels,'Preserve all three price amounts with the updated prefix');
 const sampleImages=new Set(source.gallery.images.map(image=>image.src));
 const retainedImages=proof.images.filter(image=>!sampleImages.has(image.src));
 const images=nodes.filter(node=>node.tagName==='img'&&retainedImages.some(image=>image.src===attr(node,'src')));

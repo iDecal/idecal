@@ -36,6 +36,7 @@
 .wave-model-features li { font-size:11px; color:#52677c; padding:5px 9px; background:#f5f8fa; border-radius:4px; }
 .wave-model-bottom { border-top:1px solid #d6e9f5; padding-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center; }
 .wave-price { margin:0; font-weight:600; color:#173b62; font-size:20px; letter-spacing:-.02em; }
+.wave-price-prefix { font-size:.75em; font-weight:500; }
 .wave-model-link { display:inline-flex; gap:14px; align-items:center; padding:8px 0; font-size:13px; color:#0d6b96; }
 .wave-model-link span { color:#5389b1; }
 .wave-measure-link { display:inline-flex; align-items:center; gap:16px; padding-block:10px; margin-top:22px; font-size:13px; color:#0d6b96; border-bottom:1px solid #93bad8; }
