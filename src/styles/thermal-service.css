@@ -571,11 +571,6 @@ main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
   margin-bottom: 20px;
 }
 
-.thermal-film-landing .faq-main [data-service-faq-toggle] {
-  grid-column: 1;
-  justify-self: start;
-}
-
 .thermal-film-landing .faq-layout[data-service-faq] > .guide {
   margin-top: 0;
 }

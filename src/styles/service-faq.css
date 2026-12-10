@@ -13,41 +13,18 @@ main [data-service-faq][data-service-faq] {
 main [data-service-faq] [data-service-faq-heading] {
   position: static;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 12px 24px;
+  gap: 12px;
   margin: 0 0 clamp(24px, 4vw, 48px);
 }
 
 main [data-service-faq-heading] > * {
-  grid-column: 1 / -1;
   margin-block: 0;
-}
-
-main [data-service-faq-heading] > h2 {
-  grid-column: 1;
-  margin: 0;
 }
 
 main [data-service-faq-heading] > a {
   justify-self: start;
-}
-
-main [data-service-faq-toggle] {
-  grid-column: 2;
-  min-height: 48px;
-  padding: 10px 20px;
-  border: 1px solid #8292a2;
-  border-radius: 6px;
-  background: #fff;
-  color: #102e57;
-  font-size: 14px;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-main [data-service-faq-toggle]:hover {
-  background: #f1f6fa;
 }
 
 main [data-service-faq] [data-service-faq-list] {
@@ -102,8 +79,7 @@ main [data-service-faq] [data-service-faq-list] > details:first-child {
   background-size: 100% 2px, 0 0;
 }
 
-:is(main, .homepage-original) :is(details[data-faq-item], [data-faq-list] > details, [data-service-faq-list] > details) > summary:focus-visible,
-main [data-service-faq-toggle]:focus-visible {
+:is(main, .homepage-original) :is(details[data-faq-item], [data-faq-list] > details, [data-service-faq-list] > details) > summary:focus-visible {
   outline: 2px solid #18766d;
   outline-offset: 3px;
 }
@@ -124,12 +100,4 @@ main [data-service-faq-toggle]:focus-visible {
 
 main [data-service-faq] > .guide {
   margin-top: 32px;
-}
-
-@media (max-width: 575px) {
-  main [data-service-faq-heading] > h2,
-  main [data-service-faq-heading] > [data-service-faq-toggle] {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
 }

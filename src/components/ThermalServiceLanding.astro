@@ -1,6 +1,5 @@
 ---
 import SplitServiceCta from './SplitServiceCta.astro';
-import ServiceFaqToggle from './ServiceFaqToggle.astro';
 import { getEntry } from 'astro:content';
 import ThermalIcon from './ThermalIcon.astro';
 import ProductImage from './ProductImage.astro';
@@ -217,7 +216,6 @@ const catalogueFilms = films.flatMap(film => {
       <div class="faq-main">
         <div data-service-faq-heading>
           <h2>{copy.faqHeading}</h2>
-          <ServiceFaqToggle />
         </div>
         <div class="faq" data-service-faq-list>
           {thermalFaqs.map(item => (

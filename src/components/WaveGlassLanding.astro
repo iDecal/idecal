@@ -1,5 +1,4 @@
 ---
-import ServiceFaqToggle from './ServiceFaqToggle.astro';
 import BannerBenefits from './BannerBenefits.astro';
 import source from '../data/wave-glass-original.json';
 import InteriorFilmImage from './InteriorFilmImage.astro';
@@ -71,7 +70,7 @@ const samplePhotos = [
     </div>
   </section>
   <section id="hoi-dap-van-song" class="container wave-section wave-faq" data-service-faq>
-    <header class="wave-section-heading" data-service-faq-heading><p class="wave-eyebrow">Trước khi chọn & thi công</p><h2 id={source.faq.heading.id}>{source.faq.heading.title}</h2><ServiceFaqToggle /><a data-cta-text href="/decal-dan-kinh-van-phong/" class="btn-idecal-bold">Xem giải pháp Decal kính văn phòng →</a></header>
+    <header class="wave-section-heading" data-service-faq-heading><p class="wave-eyebrow">Trước khi chọn & thi công</p><h2 id={source.faq.heading.id}>{source.faq.heading.title}</h2><a data-cta-text href="/decal-dan-kinh-van-phong/" class="btn-idecal-bold">Xem giải pháp Decal kính văn phòng →</a></header>
     <div class="wave-questions" data-service-faq-list>{source.faq.items.map(item=><details><summary>{item.question}<span aria-hidden="true">+</span></summary><div class="wave-original wave-answer" set:html={item.answer.html} /></details>)}</div>
   </section>
   <section id="anh-mau-van-song" class="container wave-section" aria-labelledby="wave-sample-photos-title">
