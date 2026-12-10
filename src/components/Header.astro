@@ -4,24 +4,17 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const isCurrent = (href: string) => !/[?#]/.test(href) && currentPath === href.replace(/\/$/, '');
 const current = (href: string) => isCurrent(href) ? 'page' : undefined;
 const mobileSubmenus = new Set(['products', 'services']);
+const mobileIcons: Record<string, string> = {
+  products: 'm12 3 9 5v8l-9 5-9-5V8l9-5Zm0 9 9-4m-9 4L3 8m9 4v9',
+  services: 'M4 7h16v13H4zM9 7V4h6v3M4 12h16m-9 0v2h2v-2',
+  pricing: 'M4 4h16v16H4zM8 9h8m-8 6h8',
+  projects: 'M3 21h18M5 21V8h7v13m0-17h7v17M8 12h1m-1 4h1m6-8h1m-1 4h1m-1 4h1',
+  advice: 'M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5',
+  contact: 'M3 5h18v14H3zM3 6l9 7 9-7',
+};
 ---
 
 <header class="site-header sticky w-full z-[100] bg-white border-b border-border">
-  <div class="header-contact-strip" aria-label="Thông tin liên hệ">
-    <div class="header-contact-inner">
-      <span class="header-hours"><span aria-hidden="true"></span>Tư vấn 24/7</span>
-      <div class="header-contact-links">
-        <a href="tel:0866077040">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2z"/></svg>
-          0866 077 040
-        </a>
-        <a href="mailto:hi@idecal.vn">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
-          hi@idecal.vn
-        </a>
-      </div>
-    </div>
-  </div>
   <nav aria-label="Điều hướng chính">
   <div class="header-shell relative">
     <div class="header-row flex justify-between items-center gap-4">
@@ -85,7 +78,8 @@ const mobileSubmenus = new Set(['products', 'services']);
     class="fixed inset-0 bg-white z-[110] lg:hidden flex flex-col h-[100dvh] overflow-hidden">
     <div class="mobile-menu-header">
       <a class="mobile-menu-brand" href="/" aria-label="Trang chủ iDecal">
-        <img src="/images/idecal-logo.png" alt="" width="44" height="44" />
+        <img src="/images/idecal-logo.png" alt="" width="36" height="36" />
+        <span>iDecal</span>
       </a>
       <button id="menu-close" type="button" aria-label="Đóng menu">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18" /></svg>
@@ -95,7 +89,7 @@ const mobileSubmenus = new Set(['products', 'services']);
     <div class="mobile-menu-content">
       {navLinks.map(link => mobileSubmenus.has(link.id) ? (
         <details name="mobile-menu-sections" class="mobile-menu-section">
-          <summary class="mobile-menu-heading">{link.name}</summary>
+          <summary class="mobile-menu-heading"><span class="mobile-menu-label"><svg class="mobile-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={mobileIcons[link.id]} /></svg>{link.name}</span></summary>
           <div class="mobile-menu-groups">
             <ul class="mobile-menu-links">
               {link.groups.flatMap(group => group.title && group.href
@@ -109,9 +103,9 @@ const mobileSubmenus = new Set(['products', 'services']);
           </div>
         </details>
       ) : (
-        <a class="mobile-menu-heading mobile-direct-nav" href={link.href} aria-current={current(link.href)}>{link.name}</a>
+        <a class="mobile-menu-heading mobile-direct-nav" href={link.href} aria-current={current(link.href)}><span class="mobile-menu-label"><svg class="mobile-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={mobileIcons[link.id]} /></svg>{link.name}</span></a>
       ))}
-      <a class="mobile-menu-heading mobile-direct-nav mobile-contact-nav" href={contactHref} aria-current={current(contactHref)}>Liên hệ</a>
+      <a class="mobile-menu-heading mobile-direct-nav mobile-contact-nav" href={contactHref} aria-current={current(contactHref)}><span class="mobile-menu-label"><svg class="mobile-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={mobileIcons['contact']} /></svg>Liên hệ</span></a>
       <div class="mobile-menu-hotline" aria-label="Thông tin liên hệ"><a href="tel:0866077040">0866 077 040</a><a href="mailto:hi@idecal.vn">hi@idecal.vn</a></div>
     </div>
     <div class="mobile-menu-contact-actions">
@@ -263,16 +257,8 @@ const mobileSubmenus = new Set(['products', 'services']);
 </script>
 
 <style>
-  .site-header { --header-row-height: 74px; --header-strip-height:34px; top:calc(-1 * var(--header-strip-height)); }
-  .site-header:has(.header-contact-strip :focus-visible) { top:0; }
-  .header-shell, .header-contact-inner { width:min(100%, 1376px); margin-inline:auto; padding-inline:clamp(16px, 4vw, 48px); }
-  .header-contact-strip { background:var(--ui-accent-ink); color:#fff; }
-  .header-contact-inner { display:flex; justify-content:space-between; align-items:center; gap:12px; height:var(--header-strip-height); font-size:.8125rem; }
-  .header-hours, .header-contact-links, .header-contact-links a { display:flex; align-items:center; gap:8px; }
-  .header-hours > span { width:7px; height:7px; flex:none; border-radius:50%; background:var(--ui-accent-on-dark); }
-  .header-contact-links a { height:var(--header-strip-height); white-space:nowrap; }
-  .header-contact-links a + a { border-inline-start:1px solid #ffffff40; padding-inline-start:12px; }
-  .header-contact-links svg { width:16px; height:16px; flex:none; }
+  .site-header { --header-row-height: 74px; top: 0; }
+  .header-shell { width:min(100%, 1376px); margin-inline:auto; padding-inline:clamp(16px, 4vw, 48px); }
   .header-quote > a { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
   .header-quote svg { flex:none; }
   .header-row { height: var(--header-row-height); gap: 0; }
@@ -294,15 +280,12 @@ const mobileSubmenus = new Set(['products', 'services']);
     .header-quote { align-items:center; padding-inline-start:8px; }
   }
   @media (1024px <= width <= 1199px) {
-    .header-shell, .header-contact-inner { padding-inline:16px; }
+    .header-shell { padding-inline:16px; }
     .header-main-links { gap:4px; }
   }
   @media (max-width: 1023px) {
     .site-header { --header-row-height: 64px; }
-    .header-shell, .header-contact-inner { padding-inline:16px; }
-    .header-contact-inner { gap:6px; font-size:.75rem; }
-    .header-contact-links, .header-contact-links a, .header-hours { gap:5px; }
-    .header-contact-links a + a { padding-inline-start:7px; }
+    .header-shell { padding-inline:16px; }
   }
   @media (max-width: 639px) {
     .header-brand-name { display: none; }
@@ -366,18 +349,22 @@ const mobileSubmenus = new Set(['products', 'services']);
     background:#fff;
     border-bottom: 1px solid var(--mobile-menu-border);
   }
-  .mobile-menu-brand { display:grid; place-items:center; min-width:48px; min-height:48px; }
+  .mobile-menu-brand { display:flex; align-items:center; gap:10px; min-height:48px; color:var(--mobile-menu-ink); font-size:22px; font-weight:700; }
   .mobile-menu-brand img { display: block; object-fit: contain; }
   #menu-close {
     display: grid; place-items: center; flex: none; width: 44px; height: 44px;
-    color: var(--mobile-menu-ink); cursor: pointer;
+    color: var(--mobile-menu-ink); cursor: pointer; border-radius:12px; background:#edf5ff;
   }
-  .mobile-menu-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--mobile-menu-padding) 16px; }
-  :is(.mobile-menu-section,.mobile-direct-nav) { border-bottom:1px solid var(--mobile-menu-border); }
+  .mobile-menu-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px var(--mobile-menu-padding) 16px; }
+  :is(.mobile-menu-section,.mobile-direct-nav) { margin-bottom:8px; border:1px solid var(--mobile-menu-border); border-radius:12px; }
+  .mobile-menu-label { display:flex; align-items:center; gap:12px; }
+  .mobile-nav-icon { width:20px; height:20px; flex:none; color:#155ba1; }
+  .mobile-direct-nav::after { content:"→"; color:#155ba1; }
+  .mobile-menu-heading[aria-current="page"], .mobile-menu-section[open] > .mobile-menu-heading { background:#edf5ff; }
   .mobile-menu-heading {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    min-height:64px; padding:16px 8px; list-style: none; color: var(--mobile-menu-ink);
-    font-size:22px; font-weight:400; cursor: pointer;
+    min-height:50px; padding:10px 14px; border-radius:11px; list-style: none; color: var(--mobile-menu-ink);
+    font-size:17px; font-weight:600; cursor: pointer;
   }
   .mobile-direct-nav { width:100%; }
   :global(#mobile-menu) .mobile-direct-nav:not(.mobile-contact-nav):not([aria-current="page"]) { color:var(--mobile-menu-ink); }
@@ -394,27 +381,28 @@ const mobileSubmenus = new Set(['products', 'services']);
   }
   .mobile-menu-section[open] > .mobile-menu-heading { color: var(--ui-primary); }
   .mobile-menu-section[open] > .mobile-menu-heading::after { transform: translateY(2px) rotate(225deg); }
-  .mobile-menu-groups { display: grid; gap: 12px; padding: 4px 8px 12px 20px; }
+  .mobile-menu-groups { display:grid; gap:4px; padding:4px 14px 8px 20px; }
   .mobile-menu-links { margin: 0; padding: 0; list-style: none; }
   .mobile-menu-links a {
     display: flex; align-items: center; min-height: 48px; padding: 8px 0;
     color: var(--mobile-menu-ink); font-size:15px;
   }
+  .mobile-menu-links li + li { border-top:1px solid var(--mobile-menu-border); }
   .mobile-menu-links a[aria-current="page"] { color: var(--ui-primary); text-decoration: underline; }
   .mobile-menu-contact-actions a {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
-    border: 1px solid var(--mobile-menu-border); border-radius: 8px; color: var(--mobile-menu-ink);
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+    border: 1px solid var(--mobile-menu-border); border-radius: 12px; color: var(--mobile-menu-ink);
   }
   .mobile-overview-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--ui-primary); font-size: 14px; }
-  .mobile-menu-hotline { display:flex; flex-wrap:wrap; align-items:center; column-gap:16px; padding-inline:8px; }
-  .mobile-menu-hotline a { align-content:center; font-size:13px; }
+  .mobile-menu-hotline { display:flex; flex-wrap:wrap; align-items:center; column-gap:16px; padding:4px 12px; background:#f5f9ff; border-radius:12px; }
+  .mobile-menu-hotline a { align-content:center; min-height:44px; font-size:14px; }
   .mobile-menu-contact-actions {
     display: grid; grid-template-columns: auto minmax(0, 1fr); gap:8px; flex: none;
     padding: 8px var(--mobile-menu-padding) max(8px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--mobile-menu-border); background: white;
   }
   .mobile-menu-contact-actions a { padding-inline: clamp(6px, 2vw, 12px); font-size: clamp(12px, 3.7vw, 15px); text-align: center; }
-  .mobile-menu-contact-actions .mobile-menu-quote { background: theme('colors.surface'); }
+  .mobile-menu-contact-actions .mobile-menu-quote { background:#0064c8; border-color:#0064c8; color:#fff; font-weight:650; }
   .mobile-menu-contact-actions img { display: block; object-fit: contain; }
   #mobile-menu :is(a, button, summary):focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
 </style>
