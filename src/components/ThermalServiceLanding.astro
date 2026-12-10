@@ -117,16 +117,10 @@ const catalogueFilms = films.flatMap(film => {
           <div class="kicker" data-heading-label="">Danh mục 2026</div>
           <h2>8 sắc phim, một lựa chọn đúng cho từng mặt kính.</h2>
         </div>
-        <div class="filters" role="group" aria-label="Lọc mẫu phim" data-film-filters hidden>
-          <button class="filter" data-filter="all" aria-pressed="true" type="button">Tất cả (8)</button>
-          <button class="filter" data-filter="reflective" aria-pressed="false" type="button">Phản gương</button>
-          <button class="filter" data-filter="smoke" aria-pressed="false" type="button">Khói trung tính</button>
-          <button class="filter" data-filter="cool" aria-pressed="false" type="button">Xanh dịu mắt</button>
-        </div>
       </div>
       <div class="products" id="products" data-film-products="">
         {catalogueFilms.map(film => (
-          <article class="product" data-film-group={film.group}>
+          <article class="product" data-film-product>
             <a class="film-product-photo group" href={film.href} aria-label={`Xem ${film.name}`}>
               <ProductImage src={film.image} alt={film.alt} productSlug={film.productSlug} />
             </a>
@@ -251,20 +245,3 @@ const catalogueFilms = films.flatMap(film => {
     secondary={{ href: '#bao-gia', label: 'Xem bảng giá tham khảo' }}
   />
 </div>
-
-<script>
-  for (const root of document.querySelectorAll<HTMLElement>('.thermal-film-landing')) {
-    const filters = root.querySelector<HTMLElement>('[data-film-filters]');
-    const filterButtons = filters?.querySelectorAll<HTMLButtonElement>('button[data-filter]');
-    const products = root.querySelectorAll<HTMLElement>('[data-film-group]');
-    filters?.addEventListener('click', event => {
-      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
-      if (!button) return;
-      for (const option of filterButtons ?? []) option.setAttribute('aria-pressed', String(option === button));
-      for (const product of products) {
-        product.hidden = button.dataset.filter !== 'all' && product.dataset.filmGroup !== button.dataset.filter;
-      }
-    });
-    if (filters) filters.hidden = false;
-  }
-</script>

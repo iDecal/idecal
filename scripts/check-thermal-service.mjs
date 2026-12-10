@@ -23,7 +23,7 @@ for(const route of [primary,...aliases]){
  assert.equal(headings.length,1);assert.equal(clean(headings[0]),copy.title);
  assert.ok(nodes.some(node=>node.tagName==='link'&&attr(node,'rel')==='canonical'&&attr(node,'href')===canonical));
  const ids=content.map(node=>attr(node,'id')).filter(Boolean);assert.equal(ids.length,new Set(ids).size,'Duplicate HTML IDs on '+route);
- const cards=content.filter(node=>attr(node,'data-film-group')!==undefined);
+ const cards=content.filter(node=>attr(node,'data-film-product')!==undefined);
  assert.deepEqual(cards.map(card=>clean(all(card).find(node=>node.tagName==='h3'))),expectedFilms);
  assert.deepEqual(content.filter(node=>node.tagName==='section'&&sectionIds.includes(attr(node,'id'))).map(node=>attr(node,'id')),sectionIds);
  for(const id of ['mau-san-pham','bao-gia-phim-cach-nhiet','chon-phim','ung-dung-phim','thi-cong-phim','anh-thi-cong-phim','cau-hoi-phim'])assert.ok(ids.includes(id),'Lost section link: '+id);

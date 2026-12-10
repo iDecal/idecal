@@ -329,27 +329,6 @@
   background: var(--paper);
 }
 
-.thermal-film-landing .filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.thermal-film-landing .filter {
-  padding: 10px 13px;
-  border: 1px solid var(--line);
-  background: #fff;
-  border-radius: 9px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.thermal-film-landing .filter[aria-pressed="true"], .thermal-film-landing .filter:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
-}
-
 .thermal-film-landing .products {
   display: grid;
   grid-template-columns: repeat(4,1fr);
@@ -754,18 +733,6 @@ main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
 
 
 
-.thermal-film-landing .filter[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
-}
-
-.thermal-film-landing .filter:not([aria-pressed="true"]):not(:hover) {
-  background: #fff;
-  border-color: var(--line);
-  color: var(--muted);
-}
-
 .thermal-film-landing .gallery {
   display: block;
 }
@@ -787,7 +754,7 @@ main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
   content: '−';
 }
 
-.thermal-film-landing :is(.button, .filter, .text-button) {
+.thermal-film-landing :is(.button, .text-button) {
   min-height: 48px;
 }
 

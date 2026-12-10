@@ -5,8 +5,8 @@ import '../styles/catalogue-shop.css';
 
 interface Props { items: Product[]; category?: ProductCategory; heading?: string; shop?: boolean; }
 const { items, category, heading, shop = false } = Astro.props;
-const categories = productCategories.filter(option => items.some(product => product.category === option.slug));
-const brands = [...new Set(items.map(product => product.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+const categories = shop ? productCategories.filter(option => items.some(product => product.category === option.slug)) : [];
+const brands = shop ? [...new Set(items.map(product => product.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi')) : [];
 ---
 <section id={shop ? 'danh-muc' : 'mau-san-pham'} class="shop-catalogue scroll-mt-24" data-catalog>
   <div class="container min-w-0">
@@ -15,7 +15,7 @@ const brands = [...new Set(items.map(product => product.brand).filter(Boolean))]
       {!shop && <a href="/san-pham/" class="text-sm font-medium text-primary hover:underline">Xem toàn bộ sản phẩm →</a>}
     </header>
     <p class="shop-price-note">Giá bán là giá tham khảo của sản phẩm. Giá thi công hiển thị theo nhóm khi có bảng giá. Liên hệ để xác nhận quy cách, đơn vị tính và báo giá theo mẫu.</p>
-    {items.length > 0 && (
+    {shop && items.length > 0 && (
       <div class="shop-filters" data-catalog-filters hidden>
         <label>Tìm sản phẩm<input type="search" data-catalog-search placeholder="Tên hoặc mã sản phẩm" maxlength="120" /></label>
         {categories.length > 1 && <label>Danh mục<select data-catalog-category><option value="">Tất cả danh mục</option>{categories.map(option => <option value={option.slug}>{option.name}</option>)}</select></label>}
@@ -27,7 +27,7 @@ const brands = [...new Set(items.map(product => product.brand).filter(Boolean))]
     )}
     <p class="shop-results" data-catalog-status role="status">{items.length} sản phẩm</p>
     <div class="shop-product-grid" data-catalog-grid>{items.map(product => <ProductCard product={product} />)}</div>
-    <p class="shop-empty" data-catalog-empty hidden>Không tìm thấy sản phẩm phù hợp.</p>
+    {shop && <p class="shop-empty" data-catalog-empty hidden>Không tìm thấy sản phẩm phù hợp.</p>}
     <div class="shop-more"><button type="button" data-catalog-more hidden>Xem thêm sản phẩm</button></div>
   </div>
 </section>

@@ -4,19 +4,19 @@ const batch = 12;
 for (const root of document.querySelectorAll<HTMLElement>('[data-catalog]')) {
   const filters = root.querySelector<HTMLElement>('[data-catalog-filters]');
   const grid = root.querySelector<HTMLElement>('[data-catalog-grid]');
-  if (!filters || !grid) continue;
+  if (!grid) continue;
 
-  const search = filters.querySelector<HTMLInputElement>('[data-catalog-search]');
-  const category = filters.querySelector<HTMLSelectElement>('[data-catalog-category]');
-  const brand = filters.querySelector<HTMLSelectElement>('[data-catalog-brand]');
-  const price = filters.querySelector<HTMLSelectElement>('[data-catalog-price]');
-  const sort = filters.querySelector<HTMLSelectElement>('[data-catalog-sort]');
+  const search = filters?.querySelector<HTMLInputElement>('[data-catalog-search]');
+  const category = filters?.querySelector<HTMLSelectElement>('[data-catalog-category]');
+  const brand = filters?.querySelector<HTMLSelectElement>('[data-catalog-brand]');
+  const price = filters?.querySelector<HTMLSelectElement>('[data-catalog-price]');
+  const sort = filters?.querySelector<HTMLSelectElement>('[data-catalog-sort]');
   const more = root.querySelector<HTMLButtonElement>('[data-catalog-more]');
   const empty = root.querySelector<HTMLElement>('[data-catalog-empty]');
   const status = root.querySelector<HTMLElement>('[data-catalog-status]');
   const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-product-id]')).map(element => ({
     element,
-    text: normalizeSearch(element.dataset.search ?? ''),
+    text: filters ? normalizeSearch(element.dataset.search ?? '') : '',
     price: Number(element.dataset.price) || null,
     installation: element.dataset.installation === 'yes',
   }));
@@ -52,20 +52,22 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-catalog]')) {
     update();
   }
 
-  filters.addEventListener('input', resetLimit);
-  filters.querySelector('[data-catalog-reset]')?.addEventListener('click', () => {
-    for (const control of filters.querySelectorAll('input, select')) {
-      (control as HTMLInputElement | HTMLSelectElement).value = '';
-    }
-    resetLimit();
-    search?.focus();
-  });
+  if (filters) {
+    filters.addEventListener('input', resetLimit);
+    filters.querySelector('[data-catalog-reset]')?.addEventListener('click', () => {
+      for (const control of filters.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select')) {
+        control.value = '';
+      }
+      resetLimit();
+      search?.focus();
+    });
+    filters.hidden = false;
+  }
   more?.addEventListener('click', () => {
     const previous = limit;
     limit += batch;
     update();
     grid.querySelectorAll<HTMLElement>('[data-product-id]:not([hidden])')[previous]?.querySelector('a')?.focus();
   });
-  filters.hidden = false;
   update();
 }
