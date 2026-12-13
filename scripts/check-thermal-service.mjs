@@ -13,7 +13,8 @@ const text=node=>['script','style','svg'].includes(node.tagName)?'':node.nodeNam
 const clean=node=>text(node).replace(/\s+/g,' ').trim();
 const expectedFilms = [
  'Medium Black 18', 'Xanh dương phản gương', 'Khói sáng P.K18', 'Smoke Black',
- 'IceTouch Nano Ceramic', 'Bạc phản gương', 'Xanh nhạt tự nhiên', 'R20S – Rainier',
+ 'IceTouch Nano Ceramic', 'Bạc phản gương', 'Xanh nhạt tự nhiên', 'R20S – Rainier', 'R10S – Rainier',
+ 'RSBD – Rainier',
 ];
 const sectionIds = ['loi-ich','san-pham','bao-gia','ung-dung','quy-trinh','faq'];
 for(const route of [primary,...aliases]){
@@ -61,4 +62,4 @@ assert.equal(sitemap.filter(url=>url===canonical).length,1);
 for(const alias of aliases)assert.ok(!sitemap.includes('https://idecal.vn'+alias));
 const index=JSON.parse(await readFile('dist/search-index.json','utf8'));
 assert.equal(index.filter(entry=>[primary,...aliases].includes(entry.url)).length,1);
-console.log('Thermal landing passed: imported section order, eight film models, pricing, local gallery, FAQ schema, anchors and canonical redirects.');
+console.log('Thermal landing passed: imported section order, ten film models, pricing, local gallery, FAQ schema, anchors and canonical redirects.');

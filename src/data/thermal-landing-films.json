@@ -78,5 +78,23 @@
     "description": "Cân bằng giữa cách nhiệt, chống chói và độ bền màu.",
     "price": "280.000 ₫/m²",
     "productSlug": "phim-cach-nhiet-rs20"
+  },
+  {
+    "name": "R10S – Rainier",
+    "vlt": "7%",
+    "uv": "99,9%",
+    "ir": "65%",
+    "description": "Tông tối, độ truyền sáng thấp cho vị trí cần giảm chói.",
+    "price": "Liên hệ",
+    "productSlug": "phim-cach-nhiet-r10s"
+  },
+  {
+    "name": "RSBD – Rainier",
+    "vlt": "20%",
+    "uv": "78%",
+    "ir": "70%",
+    "description": "Phim tông xanh thuộc dòng Rainier Building Colorful.",
+    "price": "Liên hệ",
+    "productSlug": "phim-cach-nhiet-rsbd"
   }
 ]
