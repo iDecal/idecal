@@ -48,6 +48,8 @@ Lưu các thiết kế component mới trong `src/components`. Chỉ gắn vào 
 
 [`CompanyHighlights.astro`](../src/components/CompanyHighlights.astro) là mẫu giới thiệu nền trắng với ảnh tròn và số liệu. Truyền `image`, `eyebrow`, `title`, `description` và `highlights` theo nội dung trang đích.
 
+[`ServiceStrengths.astro`](../src/components/ServiceStrengths.astro) là dải ba điểm mạnh nền trắng với icon tròn. Prop `items` nhận tiêu đề, mô tả và một trong các icon `advice`, `pricing`, `installation`. Có thể đặt `id` và `title` cho từng khối.
+
 ## Tài nguyên ảnh
 
 Hai HTML không kèm các thư mục `_files`. Ảnh có `srcset` hoặc URL trong CSS giữ nguồn gốc từ `idecal.vn`; khi nguồn đó không tải được, dùng ảnh tương ứng hiện có trong repository. Riêng ảnh `img.jpg` của phần giải pháp không còn URL gốc trong file, đang dùng ảnh iDecal sẵn có. Danh sách xử lý từng ảnh nằm ở `source-audit.json`.
