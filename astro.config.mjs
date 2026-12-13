@@ -4,4 +4,5 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://idecal.vn',
   output: 'static',
+  devToolbar: { enabled: false },
 });
