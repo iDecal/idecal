@@ -35,7 +35,6 @@ import TechnicalSpecs from '../components/blocks/TechnicalSpecs.astro';
 import ProjectShowcaseGrid from '../components/ProjectShowcaseGrid.astro';
 import HomeRecentProjects from '../components/homepage/HomeRecentProjects.astro';
 import Process from '../components/blocks/Process.astro';
-import AccordionFaq from '../components/blocks/AccordionFaq.astro';
 import HomeConsultation from '../components/homepage/HomeConsultation.astro';
 import QuoteRequest from '../components/QuoteRequest.astro';
 
@@ -253,12 +252,6 @@ const faqs = [
 
     <section class="library-group" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Câu hỏi thường gặp</h2>
-      <BlockExample id="faq-v1" title="V1 · Một cột" source="blocks/AccordionFaq">
-        <AccordionFaq title="Câu hỏi" items={faqs} variant="v1" />
-      </BlockExample>
-      <BlockExample id="faq-v2" title="V2 · Hai cột" source="blocks/AccordionFaq">
-        <AccordionFaq title="Câu hỏi" items={faqs} variant="v2" />
-      </BlockExample>
       <BlockExample id="faq-v3" title="V3 · Tiêu đề và câu hỏi hai cột" source="blocks/SplitFaq">
         <SplitFaq id="mau-cau-hoi-hai-cot" title="Câu hỏi thường gặp" eyebrow="Giải đáp trước khi thi công" items={faqs} />
       </BlockExample>
