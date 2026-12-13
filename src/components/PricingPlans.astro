@@ -1,0 +1,57 @@
+---
+interface Plan {
+  title: string;
+  price: string;
+  unit?: string;
+  image: string;
+  items: { label: string; detail: string }[];
+  href: string;
+  featured?: boolean;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  plans: Plan[];
+}
+
+const { title = 'Giá tham khảo theo dịch vụ', description, plans } = Astro.props;
+---
+{plans.length > 0 && (
+  <section class="container pricing-plans" aria-label={title}>
+    <header>
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
+    </header>
+    <ul class="plan-grid">
+      {plans.map(plan => (
+        <li class="plan">
+          <img src={plan.image} alt="" width="112" height="112" loading="lazy" decoding="async" />
+          <h3>{plan.title}</h3>
+          <p class="plan-price"><strong>{plan.price}</strong>{plan.unit && <span> / {plan.unit}</span>}</p>
+          <dl>
+            {plan.items.map(({ label, detail }) => <div><dt>{label}</dt><dd>{detail}</dd></div>)}
+          </dl>
+          <a href={plan.href} class:list={['plan-link', { 'plan-link-featured': plan.featured }]} data-link-tone={plan.featured ? 'dark' : 'light'} aria-label={`Xem bảng giá ${plan.title}`}>Xem bảng giá</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .pricing-plans { padding-block: clamp(36px, 6vw, 80px); }
+  header { text-align: center; margin-bottom: 32px; }
+  header p { max-width: 68ch; margin-inline: auto; }
+  .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 26px; }
+  .plan { display: flex; flex-direction: column; min-width: 0; border: 2px solid var(--ui-primary); border-radius: 24px; padding: clamp(18px, 3vw, 30px); background: white; box-shadow: 0 7px 0 -1px var(--ui-primary); }
+  img { border-radius: 50%; object-fit: cover; margin-bottom: 16px; }
+  h3 { margin: 0 0 8px; }
+  .plan-price { margin: 0 0 16px; }
+  .plan-price strong { color: var(--ui-accent-ink); font-size: clamp(22px, 2.5vw, 34px); }
+  dl { margin: 0 0 24px; }
+  dl > div { padding: 8px 0; border-bottom: 1px solid var(--ui-accent-surface-hover); }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--text-muted); }
+  .plan-link { align-self: start; margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--ui-primary); border-radius: 999px; font-weight: 650; }
+  .plan-link-featured { background: var(--ui-primary); }
+</style>

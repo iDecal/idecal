@@ -2,6 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import CompanyServices from '../components/CompanyServices.astro';
 import ContactBanner from '../components/ContactBanner.astro';
+import PricingPlans from '../components/PricingPlans.astro';
+import ClientReviews from '../components/ClientReviews.astro';
+import { samplePlans, samplePricingDescription, sampleReviews, sampleReviewNote } from '../previews/sample-pricing-reviews';
 ---
 
 <Layout title="Mẫu component iDecal" noindex>
@@ -9,6 +12,8 @@ import ContactBanner from '../components/ContactBanner.astro';
     <h1>Mẫu component iDecal</h1>
   </div>
   <CompanyServices />
+  <PricingPlans plans={samplePlans} description={samplePricingDescription} />
+  <ClientReviews reviews={sampleReviews} note={sampleReviewNote} />
   <ContactBanner />
 </Layout>
 

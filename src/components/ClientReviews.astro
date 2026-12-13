@@ -1,0 +1,76 @@
+---
+interface Review {
+  quote: string;
+  name: string;
+  context?: string;
+  image: { src: string; alt: string; width: number; height: number };
+}
+
+interface Props {
+  id?: string;
+  title?: string;
+  reviews: Review[];
+  note?: string;
+}
+
+const { id = 'danh-gia-khach-hang', title = 'Đánh giá của khách hàng', reviews, note } = Astro.props;
+---
+{reviews.length > 0 && (
+  <section class="container client-reviews" id={id} aria-labelledby={`${id}-title`} data-client-reviews>
+    <h2 id={`${id}-title`}>{title}</h2>
+    {note && <p class="review-note">{note}</p>}
+    {reviews.length > 1 && (
+      <div class="review-controls" role="group" aria-label="Chọn đánh giá" hidden>
+        {reviews.map((_, index) => (
+          <button type="button" data-review-index={index} aria-label={`Đánh giá ${index + 1}`} aria-controls={`${id}-review-${index}`} aria-pressed={index === 0} />
+        ))}
+      </div>
+    )}
+    <div aria-live="polite">
+      {reviews.map(({ quote, name, context, image }, index) => (
+        <figure class="review" id={`${id}-review-${index}`} data-review>
+          <img {...image} loading="lazy" decoding="async" />
+          <figcaption>
+            <blockquote><p>{quote}</p></blockquote>
+            <p class="review-author"><strong>{name}</strong>{context && <span>{context}</span>}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+<script>
+  for (const section of document.querySelectorAll<HTMLElement>('[data-client-reviews]')) {
+    const controls = section.querySelector<HTMLElement>('.review-controls');
+    if (!controls) continue;
+
+    const buttons = Array.from(controls.querySelectorAll<HTMLButtonElement>('button'));
+    const reviews = Array.from(section.querySelectorAll<HTMLElement>('[data-review]'));
+    function select(index: number) {
+      reviews.forEach((review, i) => { review.hidden = i !== index; });
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    }
+
+    buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+    select(0);
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .client-reviews { padding-block: clamp(36px, 6vw, 80px); }
+  .review-note { margin-top: -12px; }
+  .review:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: clamp(20px, 5vw, 70px); }
+  img { width: min(100%, 440px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 8px solid var(--ui-accent-surface); }
+  figure, blockquote { margin: 0; }
+  blockquote p { margin: 0; font-size: clamp(18px, 2.4vw, 28px); line-height: 1.6; }
+  .review-author { display: grid; gap: 2px; margin: 22px 0 0; }
+  .review-author strong { color: var(--ui-accent-ink); }
+  .review-controls:not([hidden]) { display: flex; gap: 2px; margin-bottom: 12px; }
+  button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+  button::before { content: ''; width: 14px; height: 14px; background: var(--ui-accent-surface-hover); border-radius: 50%; }
+  button[aria-pressed='true']::before { background: var(--ui-primary); }
+  button:focus-visible { outline: 2px solid var(--ui-primary); }
+  @media (max-width: 767px) { .review:not([hidden]) { grid-template-columns: 1fr; } img { max-width: 230px; } }
+</style>

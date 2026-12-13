@@ -6,6 +6,9 @@ import { getCollection } from 'astro:content';
 import { products } from '../data/catalogue';
 import CompanyServices from '../components/CompanyServices.astro';
 import ContactBanner from '../components/ContactBanner.astro';
+import PricingPlans from '../components/PricingPlans.astro';
+import ClientReviews from '../components/ClientReviews.astro';
+import { samplePlans, samplePricingDescription, sampleReviews, sampleReviewNote } from './sample-pricing-reviews';
 import BlockExample from './BlockExample.astro';
 import HomeSections from '../components/homepage/HomeSections.astro';
 import ServiceHero from '../components/ServiceHero.astro';
@@ -80,7 +83,7 @@ const faqs = [
 <body>
   <header class="container library-intro">
     <h1>iDecal Block Library</h1>
-    <p>26 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
+    <p>28 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
     <nav aria-label="Danh mục component" data-link-tone="light">
       <ul>
           <li><a href="#hero">Hero</a></li>
@@ -92,6 +95,7 @@ const faqs = [
           <li><a href="#cong-trinh">Công trình</a></li>
           <li><a href="#quy-trinh">Quy trình</a></li>
           <li><a href="#faq">Câu hỏi thường gặp</a></li>
+          <li><a href="#danh-gia">Đánh giá</a></li>
           <li><a href="#cta">Kêu gọi hành động</a></li>
       </ul>
     </nav>
@@ -143,6 +147,9 @@ const faqs = [
       </BlockExample>
       <BlockExample title="V2 · Thẻ giá" source="blocks/PriceTable">
         <PriceTable title="Bảng giá" rows={prices} variant="v2" />
+      </BlockExample>
+      <BlockExample title="V3 · Thẻ giá nổi bật" source="PricingPlans">
+        <PricingPlans plans={samplePlans} description={samplePricingDescription} />
       </BlockExample>
     </section>
 
@@ -196,6 +203,13 @@ const faqs = [
       </BlockExample>
       <BlockExample title="V2 · Hai cột" source="blocks/AccordionFaq">
         <AccordionFaq title="Câu hỏi" items={faqs} variant="v2" />
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="danh-gia" aria-labelledby="danh-gia-title">
+      <h2 id="danh-gia-title">Đánh giá</h2>
+      <BlockExample title="V1 · Ảnh tròn và chuyển đánh giá" source="ClientReviews">
+        <ClientReviews reviews={sampleReviews} note={sampleReviewNote} />
       </BlockExample>
     </section>
 
