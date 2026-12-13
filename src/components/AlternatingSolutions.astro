@@ -1,0 +1,79 @@
+---
+import ProductGroupIcon from './ProductGroupIcon.astro';
+
+interface SolutionRow {
+  title: string;
+  description: string;
+  icon: string;
+  image: { src: string; alt: string; width: number; height: number };
+}
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  items?: SolutionRow[];
+}
+const {
+  id = 'giai-phap-theo-khong-gian',
+  eyebrow = 'Tư vấn và thi công',
+  title = 'Chọn giải pháp theo không gian',
+  description = 'Đối chiếu hiện trạng bề mặt và nhu cầu sử dụng để chọn vật liệu phù hợp.',
+  items = [
+    {
+      title: 'Giảm nóng cho nhà kính',
+      description: 'Đánh giá hướng nắng, loại kính và mức độ chói để chọn phim cách nhiệt có độ truyền sáng phù hợp.',
+      icon: 'phim-cach-nhiet-nha-kinh',
+      image: { src: '/images/phim-cach-nhiet/Thi-cong-dan-phim-cach-nhiet-van-phong-cong-ty.webp', alt: 'Thi công phim cách nhiệt trên kính văn phòng', width: 1702, height: 1135 },
+    },
+    {
+      title: 'Giữ riêng tư cho phòng họp',
+      description: 'Dùng decal mờ trên cửa và vách kính. Có thể phối kẻ sọc hoặc logo theo bố cục văn phòng.',
+      icon: 'decal-dan-kinh-van-phong',
+      image: { src: '/images/van-phong/office-glass-01.webp', alt: 'Vách kính phòng họp có decal mờ', width: 881, height: 768 },
+    },
+  ],
+} = Astro.props;
+---
+{items.length > 0 && (
+  <section id={id} class="alternating-solutions" aria-labelledby={`${id}-title`}>
+    <div class="alternating-inner">
+      <header>
+        <p class="alternating-eyebrow">{eyebrow}</p>
+        <h2 id={`${id}-title`} class="brand-heading">{title}</h2>
+        <p>{description}</p>
+      </header>
+      <div class="alternating-rows">
+        {items.map(item => (
+          <article class="alternating-row">
+            <div class="alternating-copy">
+              <ProductGroupIcon slug={item.icon} />
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+            <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .alternating-solutions { background:#fff; color:var(--ui-accent-ink); padding-block:clamp(32px, 6vw, 84px); }
+  .alternating-inner { width:min(1200px, calc(100% - 40px)); margin-inline:auto; }
+  header { max-width:64ch; margin:0 auto clamp(24px, 4vw, 48px); text-align:center; }
+  header h2 { margin:0 0 12px; }
+  header p, .alternating-copy p { margin:0; color:var(--ui-text-muted); }
+  header .alternating-eyebrow { margin:0 0 12px; color:var(--ui-primary); font-size:13px; font-weight:700; }
+  .alternating-eyebrow::after { content:""; display:block; width:44px; height:2px; margin:8px auto 0; background:var(--ui-primary); }
+  .alternating-rows { display:grid; gap:clamp(24px, 5vw, 56px); }
+  .alternating-row { display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 5.5fr); grid-template-areas:"copy image"; gap:clamp(16px, 4vw, 48px); align-items:center; }
+  .alternating-row:nth-child(even) { grid-template-columns:minmax(0, 5.5fr) minmax(0, 4fr); grid-template-areas:"image copy"; }
+  .alternating-copy { grid-area:copy; }
+  .alternating-copy :global(.product-group-icon) { width:58px; height:58px; border:1px solid var(--ui-primary); border-inline-start-width:4px; border-block-end-width:4px; border-radius:50%; background:var(--ui-accent-surface); color:var(--ui-primary); }
+  .alternating-copy h3 { margin:12px 0 8px; font-size:clamp(21px, 3vw, 34px); line-height:1.25; }
+  .alternating-row img { grid-area:image; display:block; width:100%; height:auto; aspect-ratio:3 / 2; object-fit:cover; border-radius:16px; background:var(--ui-accent-surface); }
+  @media (max-width:767px) {
+    .alternating-row, .alternating-row:nth-child(even) { grid-template-columns:minmax(0, 1fr); grid-template-areas:"copy" "image"; }
+  }
+</style>

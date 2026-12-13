@@ -54,6 +54,12 @@ Lưu các thiết kế component mới trong `src/components`. Chỉ gắn vào 
 
 [`SolutionMosaic.astro`](../src/components/SolutionMosaic.astro) gồm ba ô ảnh nhỏ bên trái và một ô nổi bật bên phải. Truyền `tiles` gồm ba mục và `featured` gồm ảnh, mô tả, liên kết và nhãn nút.
 
+[`SolutionOverview.astro`](../src/components/SolutionOverview.astro) hiển thị lưới giải pháp với icon tròn. Truyền `items` gồm tiêu đề, mô tả và mã icon.
+
+[`AlternatingSolutions.astro`](../src/components/AlternatingSolutions.astro) hiển thị các hàng ảnh và nội dung xen kẽ. Truyền `items` gồm tiêu đề, mô tả, mã icon và thông tin ảnh cho từng hàng.
+
+[`FeaturedPageHeader.astro`](../src/components/FeaturedPageHeader.astro) dùng làm phần đầu trang. Truyền `title`, `description`, URL ảnh đại diện qua `featuredImage` và các cấp trung gian qua `breadcrumbs`. Dùng `imagePosition` để chỉnh vùng ảnh hiển thị. Nếu trang chưa có ảnh đại diện, component dùng nền màu của website.
+
 ## Tài nguyên ảnh
 
 Hai HTML không kèm các thư mục `_files`. Ảnh có `srcset` hoặc URL trong CSS giữ nguồn gốc từ `idecal.vn`; khi nguồn đó không tải được, dùng ảnh tương ứng hiện có trong repository. Riêng ảnh `img.jpg` của phần giải pháp không còn URL gốc trong file, đang dùng ảnh iDecal sẵn có. Danh sách xử lý từng ảnh nằm ở `source-audit.json`.
