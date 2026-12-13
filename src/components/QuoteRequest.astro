@@ -4,27 +4,21 @@ import { serviceOfferings } from '../data/site-offerings';
 interface Props {
   title?: string;
   description?: string;
-  image?: { src: string; alt: string; width: number; height: number };
+  backgroundImage?: string;
 }
 
 const {
   title = 'Nhận báo giá cho công trình của bạn',
   description = 'Cho iDecal biết loại decal, kích thước và khu vực thi công để được tư vấn vật liệu và báo giá phù hợp.',
-  image = {
-    src: '/images/van-phong/office-glass-02.webp',
-    alt: 'Vách kính văn phòng dán decal mờ',
-    width: 1024,
-    height: 768,
-  },
+  backgroundImage = '/images/phim-cach-nhiet/Thi-cong-dan-phim-cach-nhiet-van-phong-cong-ty.webp',
 } = Astro.props;
 ---
 
 <section class="container">
-  <div class="quote-panel">
+  <div class="quote-panel" style={{ '--quote-background-image': `url(${JSON.stringify(backgroundImage)})` }}>
     <div class="quote-copy">
       <h2 class="brand-heading">{title}</h2>
       <p>{description}</p>
-      <img {...image} loading="lazy" decoding="async" />
     </div>
 
     <div class="quote-card">
@@ -108,7 +102,10 @@ const {
     margin-bottom: 56px;
     padding: clamp(20px, 4vw, 48px);
     border-radius: 24px;
-    background: theme('colors.secondary.DEFAULT');
+    background-color: theme('colors.secondary.DEFAULT');
+    background-image: linear-gradient(90deg, rgb(9 28 54 / 88%) 0%, rgb(9 28 54 / 80%) 52%, rgb(9 28 54 / 32%) 100%), var(--quote-background-image);
+    background-position: center, center 22%;
+    background-size: cover;
     color: white;
   }
 
@@ -116,15 +113,6 @@ const {
     --heading-surface-ink: #fff;
     --airify-muted: #fff;
     max-width: 34rem;
-  }
-
-  .quote-copy img {
-    display: block;
-    width: 100%;
-    height: clamp(100px, 15vw, 176px);
-    margin-top: 20px;
-    border-radius: 14px;
-    object-fit: cover;
   }
 
   h2 {
@@ -192,7 +180,11 @@ const {
   }
 
   @media (max-width: 767px) {
-    .quote-panel { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
+    .quote-panel {
+      grid-template-columns: minmax(0, 1fr);
+      margin-bottom: 0;
+      background-image: linear-gradient(rgb(9 28 54 / 80%), rgb(9 28 54 / 80%)), var(--quote-background-image);
+    }
     .quote-card { margin-bottom: 0; }
   }
 </style>
