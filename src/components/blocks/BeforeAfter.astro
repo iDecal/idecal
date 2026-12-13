@@ -61,6 +61,9 @@ const { title, before, after, variant = 'v1' } = Astro.props;
 <style>
   .comparison { padding-block: 32px; }
   .comparison-photos { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) {
+    .comparison-photos.v1 { width: 70%; margin-inline: auto; }
+  }
   figure { margin: 0; overflow: hidden; border-radius: 16px; background: var(--ui-accent-surface); }
   img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   figcaption { padding: 10px 16px; font-weight: 600; }
