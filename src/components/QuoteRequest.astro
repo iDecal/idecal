@@ -4,19 +4,27 @@ import { serviceOfferings } from '../data/site-offerings';
 interface Props {
   title?: string;
   description?: string;
+  image?: { src: string; alt: string; width: number; height: number };
 }
 
 const {
   title = 'Nhận báo giá cho công trình của bạn',
   description = 'Cho iDecal biết loại decal, kích thước và khu vực thi công để được tư vấn vật liệu và báo giá phù hợp.',
+  image = {
+    src: '/images/van-phong/office-glass-02.webp',
+    alt: 'Vách kính văn phòng dán decal mờ',
+    width: 1024,
+    height: 768,
+  },
 } = Astro.props;
 ---
 
 <section class="container">
   <div class="quote-panel">
-    <div class="quote-copy" data-heading-theme="dark">
+    <div class="quote-copy">
       <h2 class="brand-heading">{title}</h2>
       <p>{description}</p>
+      <img {...image} loading="lazy" decoding="async" />
     </div>
 
     <div class="quote-card">
@@ -104,7 +112,20 @@ const {
     color: white;
   }
 
-  .quote-copy { --airify-muted: #fff; }
+  .quote-copy {
+    --heading-surface-ink: #fff;
+    --airify-muted: #fff;
+    max-width: 34rem;
+  }
+
+  .quote-copy img {
+    display: block;
+    width: 100%;
+    height: clamp(100px, 15vw, 176px);
+    margin-top: 20px;
+    border-radius: 14px;
+    object-fit: cover;
+  }
 
   h2 {
     margin: 0 0 16px;
@@ -113,7 +134,7 @@ const {
     text-wrap: balance;
   }
 
-  p { max-width: 48ch; margin: 0; color: inherit; }
+  p { margin: 0; color: inherit; }
 
   .quote-card {
     margin-bottom: -88px;
@@ -143,7 +164,7 @@ const {
 
   textarea { resize: vertical; border-radius: 18px; }
 
-  .quote-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .quote-actions { --filled-action-radius: 999px; display: flex; flex-wrap: wrap; gap: 10px; }
   .quote-actions :is(button, a) {
     display: inline-flex;
     align-items: center;
