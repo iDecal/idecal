@@ -83,13 +83,6 @@
 :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) .local-photo-empty{border:0;border-radius:0;padding:4px 0 10px;background:#fff;color:#52677c;font-size:13px}
 :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) .local-photo-grid figcaption{font-size:12px;line-height:1.8;margin-top:9px;color:#52677c}
 /* Secondary information is quieter and consolidated. */
-:is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) section.local-area-faq{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:36px;padding-top:34px;padding-bottom:34px;border-top:1px solid var(--district-line)}
-:is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) .area-faq-kicker{display:none}
-:is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) .area-faq-number{display:none}
-:is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) .area-faq-list details{border-color:var(--district-line)}
-:is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) .area-faq-list details:first-child{border-top:0}
-:is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) .area-faq-list summary{padding:17px 0;font-size:14px;font-weight:450}
-:is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) .area-faq-list p{padding-left:0;font-size:14px;line-height:1.9}
 .district-page .district-contact,.q12-page .q12-contact{background:#f8fafc;border:0;border-radius:10px;padding-top:24px;padding-bottom:24px;margin-top:12px}
 .district-page .district-contact h2,.q12-page .q12-contact h2{font-size:22px}
 .district-page .district-contact nav,.q12-page .q12-contact nav{border:0;padding-top:6px;gap:12px 22px}
@@ -112,7 +105,6 @@
  .q4-page .q4-design{display:block}.q4-page .q4-design>figure{margin-top:22px}.q4-page .q4-design figure img{max-height:360px}
  .q12-page .q12-materials{gap:0}.q12-page .q12-materials>article{padding:22px 0}.q12-page .q12-steps{gap:22px}
  .tb-page .tb-layout{grid-template-columns:1fr;gap:24px;padding-top:24px}.tb-page .tb-outline{position:static;max-height:none}.tb-page .tb-company figure{max-width:100%}
- :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) section.local-area-faq{grid-template-columns:1fr;gap:20px;padding-top:28px;padding-bottom:28px}
  :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) section.local-installations{padding-top:28px;padding-bottom:28px}
  :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) .local-photo-grid{grid-template-columns:1fr}
  :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) nav.local-nearby-areas{align-items:start;flex-direction:column;gap:10px}

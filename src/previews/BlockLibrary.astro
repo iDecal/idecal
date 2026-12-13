@@ -16,7 +16,6 @@ import { sampleCollage, sampleStaggeredProcess } from './sample-company-process'
 import ImageBenefits from '../components/blocks/ImageBenefits.astro';
 import { officeBenefits } from '../data/office-glass-blocks';
 import CompanyServices from '../components/CompanyServices.astro';
-import SplitFaq from '../components/blocks/SplitFaq.astro';
 import PricingFaq from '../components/blocks/PricingFaq.astro';
 import ContactBanner from '../components/ContactBanner.astro';
 import PricingPlans from '../components/PricingPlans.astro';
@@ -79,10 +78,6 @@ const steps = [
   { title: 'Khảo sát', description: 'Đo kích thước và kiểm tra bề mặt.' },
   { title: 'Chọn vật liệu', description: 'Duyệt mẫu theo nhu cầu sử dụng.' },
   { title: 'Thi công', description: 'Dán decal và kiểm tra hoàn thiện.' },
-];
-const faqs = [
-  { question: 'Cần chuẩn bị gì để nhận báo giá?', answer: 'Gửi kích thước, ảnh bề mặt và khu vực thi công.' },
-  { question: 'Có thể xem mẫu trước khi chọn không?', answer: 'Liên hệ iDecal để được tư vấn mẫu theo bề mặt và nhu cầu.' },
 ];
 ---
 <Layout title="Thư viện component iDecal" description="Xem và tra cứu các mẫu component của iDecal theo nhóm và mã V1, V2." noindex>
@@ -253,9 +248,6 @@ const faqs = [
 
     <section class="library-group" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Câu hỏi thường gặp</h2>
-      <BlockExample id="faq-v3" title="V3 · Tiêu đề và câu hỏi hai cột" source="blocks/SplitFaq">
-        <SplitFaq id="mau-cau-hoi-hai-cot" title="Câu hỏi thường gặp" eyebrow="Giải đáp trước khi thi công" items={faqs} />
-      </BlockExample>
       <BlockExample id="faq-v4" title="V4 · FAQ bảng giá có ảnh" source="blocks/PricingFaq">
         <PricingFaq id="mau-faq-bang-gia" />
       </BlockExample>

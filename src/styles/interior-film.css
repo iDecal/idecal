@@ -83,22 +83,6 @@
 .interior-film-page .interior-film-projects .installation-upload-gallery .upload-gallery-grid img{object-fit:cover;background:#f1f5fa}
 .interior-film-projects .upload-gallery-grid figcaption{font-size:12px;line-height:1.8;margin-top:12px;color:#52677c}
 .interior-film-faq-wrap{background:#f8fafc;border-block:1px solid #e7edf3}
-.interior-film-faq-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  align-items: start;
-  gap: clamp(24px, 4vw, 56px);
-}
-main .interior-film-faq [data-service-faq-heading] {
-  grid-template-columns: minmax(0, 1fr);
-  margin-bottom: 20px;
-}
-.interior-film-questions{border-top:1px solid #cbdce9}
-.interior-film-questions details{border-bottom:1px solid #cbdce9}
-.interior-film-questions summary{display:flex;align-items:start;justify-content:space-between;gap:20px;min-height:68px;padding:20px 0;font-size:15px;line-height:1.8;font-weight:500;cursor:pointer;list-style:none}
-.interior-film-questions summary>span{font-size:22px;line-height:1.1;color:#006edc;flex-shrink:0}
-.interior-film-questions details[open] summary>span{transform:rotate(45deg)}
-.interior-film-questions .interior-film-original-copy{padding:0 0 24px}
 .interior-film-related {
   padding: clamp(16px, 2vw, 24px);
   background: #f2f6f8;
@@ -118,16 +102,13 @@ main .interior-film-faq [data-service-faq-heading] {
 }
 .interior-film-related-photo { display: block; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 8px; }
 .interior-film-related small { display: block; margin-top: 6px; color: #52677c; font-size: 12px; }
-@media (max-width: 900px) {
-  .interior-film-faq-layout { grid-template-columns: minmax(0, 1fr); }
-}
 .interior-film-contact-wrap{background:linear-gradient(115deg,#edf7ff,#f4f0ff)}
 .interior-film-contact{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:64px;padding-block:48px}
 .interior-film-contact h2{margin:0 0 18px;text-wrap:balance}
 .interior-film-contact p:not(.interior-film-eyebrow){font-size:14px;line-height:1.9;max-width:650px;color:#52677c}
 .interior-film-contact-actions{display:flex;flex-direction:column;align-items:start;gap:12px}
 .interior-film-contact-actions>.btn-primary-solid{gap:20px}
-@media(max-width:1279px){.interior-film-page{--film-header:80px}.interior-film-hero-grid{gap:36px}.interior-film-faq{gap:40px}.interior-film-applications>article{gap:30px}.interior-film-application-copy{padding-right:28px}}
+@media(max-width:1279px){.interior-film-page{--film-header:80px}.interior-film-hero-grid{gap:36px}.interior-film-applications>article{gap:30px}.interior-film-application-copy{padding-right:28px}}
 @media(max-width:1023px){.interior-film-hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px}.interior-film-hero-photo{aspect-ratio:3/4}.interior-film-pattern-copy{padding:22px}.interior-film-benefits-layout{gap:30px;align-items:start}.interior-film-benefits-layout>figure{aspect-ratio:3/4}.interior-film-application-copy{padding-block:24px}.interior-film-contact{gap:30px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
 @media(max-width:767px){
  .interior-film-hero-grid{grid-template-columns:1fr;padding-block:22px 30px;gap:28px}

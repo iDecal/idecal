@@ -446,51 +446,6 @@
   background: #fff;
 }
 
-main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  align-items: start;
-  gap: clamp(24px, 4vw, 56px);
-}
-
-.thermal-film-landing .faq-main [data-service-faq-heading] {
-  grid-template-columns: minmax(0, 1fr);
-  margin-bottom: 20px;
-}
-
-.thermal-film-landing .faq-layout[data-service-faq] > .guide {
-  margin-top: 0;
-}
-
-.thermal-film-landing .faq-item {
-  border-top: 1px solid var(--line);
-}
-
-.thermal-film-landing .faq-trigger {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  text-align: left;
-  background: none;
-  color: var(--ink);
-  padding: 20px 0;
-  font-weight: 700;
-  font-size: 16px;
-}
-
-.thermal-film-landing .faq-icon {
-  color: var(--blue);
-  font-size: 22px;
-  font-weight: 400;
-}
-
-.thermal-film-landing .faq-content {
-  color: var(--muted);
-  font-size: 13px;
-  padding: 0 30px 20px 0;
-}
-
 .thermal-film-landing .guide {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -561,9 +516,6 @@ main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
 }
 
 @media (max-width:900px) {
-  main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .thermal-film-landing .benefits {
     grid-template-columns: repeat(2,minmax(0, 1fr));
   }
@@ -643,23 +595,6 @@ main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
 
 .thermal-film-landing .gallery {
   display: block;
-}
-
-.thermal-film-landing .faq-trigger {
-  cursor: pointer;
-  list-style: none;
-}
-
-.thermal-film-landing .faq-trigger::-webkit-details-marker {
-  display: none;
-}
-
-.thermal-film-landing .faq-icon::before {
-  content: '+';
-}
-
-.thermal-film-landing .faq-item[open] .faq-icon::before {
-  content: '−';
 }
 
 .thermal-film-landing :is(.button, .text-button) {

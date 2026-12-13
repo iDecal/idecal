@@ -1,4 +1,5 @@
 ---
+import SplitFaq from './blocks/SplitFaq.astro';
 import PriceTable from './blocks/PriceTable.astro';
 import FeatureMatrix from './blocks/FeatureMatrix.astro';
 import Process from './blocks/Process.astro';
@@ -166,21 +167,9 @@ const quote = getServiceCta('phim-cach-nhiet').href;
   </section>
   <span id="cau-hoi-phim" class="legacy-anchor" aria-hidden="true"></span>
   <section class="section faq-section" id="faq">
-    <div class="container px-4 faq-layout" class:list={{ "faq-layout-with-guide": relatedPosts.length > 0 }} data-service-faq>
-      <div class="faq-main">
-        <div data-service-faq-heading>
-          <h2>{copy.faqHeading}</h2>
-        </div>
-        <div class="faq" data-service-faq-list>
-          {thermalFaqs.map(item => (
-            <details class="faq-item">
-              <summary class="faq-trigger">{item.question}<span class="faq-icon" aria-hidden="true"></span></summary>
-              <div class="faq-content">{item.answer}</div>
-            </details>
-          ))}
-        </div>
-      </div>
-      {relatedPosts.length > 0 && (
+    <SplitFaq id="faq-phim-cach-nhiet" title={copy.faqHeading} items={thermalFaqs} />
+    {relatedPosts.length > 0 && (
+      <div class="container px-4">
         <aside class="guide" aria-labelledby="thermal-related-title">
           <h3 id="thermal-related-title">Bài viết liên quan</h3>
           {relatedPosts.map(post => (
@@ -193,8 +182,8 @@ const quote = getServiceCta('phim-cach-nhiet').href;
             </a>
           ))}
         </aside>
-      )}
-    </div>
+      </div>
+    )}
   </section>
   <SplitServiceCta
     headingId="thermal-consultation-title"
