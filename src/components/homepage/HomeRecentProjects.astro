@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import ProjectPhotoCard from '../ProjectPhotoCard.astro';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
@@ -12,7 +13,7 @@ interface Props {
 const {
   projects,
   id = 'cong-trinh-gan-day',
-  title = 'Công trình gần đây',
+  title = 'Công trình hoàn thành',
   eyebrow = 'Công trình thực tế',
   imageFor,
   variant = 'featured',
@@ -34,33 +35,29 @@ const headingId = id === 'cong-trinh-gan-day' ? 'recent-projects-title' : `${id}
       )}
     </header>
     <div class="recent-projects-grid">
-      {projects.map(({ id, data }) => (
-        <article class="recent-project" data-recent-project>
-          {variant === 'cards' ? (
-            <a href={`/du-an/${id}/`} class="recent-project-card-link" data-link-tone="light">
-              <img src={imageFor?.(data.image) ?? data.image} alt="" width="960" height="540" loading="lazy" decoding="async" />
-              <div class="recent-project-caption">
-                <h3>{data.title}</h3>
-                <p>{data.category}</p>
-                <span class="recent-project-arrow" aria-hidden="true">→</span>
-              </div>
-            </a>
-          ) : (
-            <>
-              <div class="recent-project-copy">
-                <p class="recent-project-category">{data.category}</p>
-                <h3>{data.title}</h3>
-                <p>{data.cardDescription ?? data.description}</p>
-                <a href={`/du-an/${id}/`} class="recent-project-link" data-link-tone="light">Xem công trình <span aria-hidden="true">→</span></a>
-              </div>
-              <div class="recent-project-media">
-                <img src={imageFor?.(data.image) ?? data.image} alt={data.title} width="800" height="640" loading="lazy" decoding="async" />
-                <button type="button" data-recent-select aria-label={`Giới thiệu công trình ${data.title}`} hidden></button>
-              </div>
-            </>
-          )}
-        </article>
-      ))}
+      {projects.map(project => {
+        const { id, data } = project;
+        return (
+          <article class="recent-project" data-recent-project>
+            {variant === 'cards' ? (
+              <ProjectPhotoCard project={project} image={imageFor?.(data.image)} />
+            ) : (
+              <>
+                <div class="recent-project-copy">
+                  <p class="recent-project-category">{data.category}</p>
+                  <h3>{data.title}</h3>
+                  <p>{data.cardDescription ?? data.description}</p>
+                  <a href={`/cong-trinh-hoan-thanh/${id}/`} class="recent-project-link" data-link-tone="light">Xem công trình <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="recent-project-media">
+                  <img src={imageFor?.(data.image) ?? data.image} alt={data.title} width="800" height="640" loading="lazy" decoding="async" />
+                  <button type="button" data-recent-select aria-label={`Giới thiệu công trình ${data.title}`} hidden></button>
+                </div>
+              </>
+            )}
+          </article>
+        );
+      })}
     </div>
     <p class="sr-only" data-recent-status role="status"></p>
   </section>
@@ -211,47 +208,8 @@ const headingId = id === 'cong-trinh-gan-day' ? 'recent-projects-title' : `${id}
   [data-recent-variant="cards"][data-recent-enhanced] .recent-project:not([data-offset="0"], [data-offset="1"]) {
     display:none;
   }
-  .recent-project-card-link { display:block; border-radius:16px; }
-  .recent-project-card-link > img {
-    display:block;
-    width:100%;
-    height:auto;
-    aspect-ratio:16 / 9;
-    object-fit:cover;
-    border-radius:16px;
-    background:var(--ui-accent-surface);
-  }
-  .recent-project-caption {
-    position:relative;
-    width:min(76%, 420px);
-    min-height:104px;
-    margin:-44px 0 0 clamp(12px, 2vw, 28px);
-    padding:clamp(14px, 2vw, 24px) 52px clamp(14px, 2vw, 24px) clamp(14px, 2vw, 24px);
-    border-radius:16px;
-    background:white;
-    color:var(--ui-accent-ink);
-    box-shadow:0 6px 18px #102e571f;
-  }
-  .recent-project-caption h3 { margin:0 0 8px; --heading-h3-local:clamp(16px, 1.6vw, 21px); }
-  .recent-project-caption p { margin:0; font-size:14px; font-weight:600; color:var(--ui-primary-hover); }
-  .recent-project-arrow {
-    position:absolute;
-    display:grid;
-    place-items:center;
-    inset:auto 12px 12px auto;
-    width:32px;
-    height:32px;
-    border:1px solid var(--ui-primary);
-    border-radius:50%;
-    color:var(--ui-primary);
-  }
-  .recent-project-card-link:is(:hover,:focus-visible) .recent-project-arrow {
-    --component-link-ink:var(--ui-action-ink);
-    background:var(--ui-primary);
-  }
   @media (max-width:639px) {
     [data-recent-variant="cards"] .recent-projects-grid { grid-template-columns:minmax(0, 1fr); }
     [data-recent-variant="cards"][data-recent-enhanced] .recent-project:not([data-offset="0"]) { display:none; }
-    .recent-project-caption { width:calc(100% - 32px); }
   }
 </style>

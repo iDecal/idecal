@@ -51,9 +51,9 @@ export const navLinks: MenuLink[] = [
     { name: 'Dán film nội thất', href: '/bang-gia/#gia-film-noi-that' },
     { name: 'In & thi công decal quảng cáo', href: '/decal-quang-cao/#bao-gia-quang-cao' },
   ] }] },
-  { id: 'projects', name: 'Công trình', href: '/du-an/', groups: [{ items: projectMenuCategories.map(item => ({
+  { id: 'projects', name: 'Công trình hoàn thành', href: '/cong-trinh-hoan-thanh/', groups: [{ items: projectMenuCategories.map(item => ({
     name: item.name,
-    href: `/du-an/${item.slug}/`,
+    href: `/cong-trinh-hoan-thanh/${item.slug}/`,
   })) }] },
   { id: 'advice', name: 'Blog', href: '/blog/', groups: [{ items: blogCategories.map(category => ({
     name: category.name,

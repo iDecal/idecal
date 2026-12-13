@@ -25,7 +25,7 @@ for(const location of locations){
  const schemas=nodes.filter(node=>node.tagName==='script'&&attr(node,'type')==='application/ld+json').flatMap(node=>{const value=JSON.parse((node.childNodes??[]).map(child=>child.value??'').join(''));return value['@graph']??[value];});
  const isProduct=pathname.startsWith('/san-pham/')&&pathname!=='/san-pham/';
  const isBlogArticle=schemas.some(schema=>schema['@type']==='BlogPosting');
- const category=isProduct?'Sản phẩm':isBlogArticle?'Bài viết':pathname.startsWith('/du-an/')&&pathname!=='/du-an/'?'Công trình':pathname.startsWith('/dich-vu/')||schemas.some(schema=>schema['@type']==='Service')?'Dịch vụ':'Nội dung';
+ const category=isProduct?'Sản phẩm':isBlogArticle?'Bài viết':pathname.startsWith('/cong-trinh-hoan-thanh/')&&pathname!=='/cong-trinh-hoan-thanh/'?'Công trình hoàn thành':pathname.startsWith('/dich-vu/')||schemas.some(schema=>schema['@type']==='Service')?'Dịch vụ':'Nội dung';
  const product=isProduct?products.find(item=>pathname==='/san-pham/'+item.slug+'/'):undefined;
  const imageMeta=nodes.find(node=>node.tagName==='meta'&&attr(node,'property')==='og:image');
  const candidates=[attr(imageMeta,'content'),...all(main).filter(node=>node.tagName==='img').slice(0,6).map(node=>attr(node,'src'))];

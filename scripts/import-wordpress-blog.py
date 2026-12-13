@@ -94,7 +94,7 @@ def link_target(value):
  slug=unquote(parts.path).strip('/')
  if slug in slugs:return '/blog/'+slug+('?' + parts.query if parts.query else '')+('#'+parts.fragment if parts.fragment else '')
  if value.startswith('#'):return value
- if parts.path.startswith(('/blog/','/dich-vu/','/danh-muc-san-pham/','/san-pham/','/du-an/','/khu-vuc/','/lien-he-idecal')):
+ if parts.path.startswith(('/blog/','/dich-vu/','/danh-muc-san-pham/','/san-pham/','/cong-trinh-hoan-thanh/','/khu-vuc/','/lien-he-idecal')):
   # WordPress URL layouts can differ: keep unresolved legacy paths on their original host.
   return value if parts.netloc else 'https://idecal.vn'+value
  return value if parts.netloc else 'https://idecal.vn/'+value.lstrip('/')

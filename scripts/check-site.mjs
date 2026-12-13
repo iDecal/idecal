@@ -25,7 +25,7 @@ for (const adminArtifact of ['admin', 'quan-ly-noi-dung', '_routes.json']) {
 }
 const files = (await walk(root)).filter(file => file.endsWith('.html'));
 assert.ok(files.length > 0, 'Build must produce HTML pages');
-for (const [collection, route] of [['blog', 'blog'], ['projects', 'du-an']]) {
+for (const [collection, route] of [['blog', 'blog'], ['projects', 'cong-trinh-hoan-thanh']]) {
   const entries = (await walk(path.resolve('src/content', collection))).filter(file => file.endsWith('.md'));
   assert.ok(entries.length > 0, `${collection} must contain entries`);
   for (const entry of entries) {
@@ -47,11 +47,12 @@ for (const [category,sample] of blogCategorySamples) {
   assert.ok(html.includes(`href="/blog/${sample}"`), `Category ${category} must include its sample article`);
 }
 const home = await readFile(path.join(root, 'index.html'), 'utf8');
-const projectIndex = await readFile(path.join(root, 'du-an/index.html'), 'utf8');
+const projectIndex = await readFile(path.join(root, 'cong-trinh-hoan-thanh/index.html'), 'utf8');
 const projectFiles = (await walk(path.resolve('src/content/projects'))).filter(file => file.endsWith('.md'));
 const indexProjects = projectIndex.match(/class="project-card(?=[\s"])/g) ?? [];
 assert.equal(indexProjects.length, projectFiles.length, 'Project index must display every project');
-assert.ok(/href="\/du-an\/?"/.test(home), 'Home must link to the full project index');
+assert.equal((projectIndex.match(/class="project-photo-card-link(?=[\s"])/g) ?? []).length, projectFiles.length, 'Project index must use the shared photo cards');
+assert.ok(home.includes('href="/cong-trinh-hoan-thanh/"'), 'Home must link to the full project index');
 // Verify the approved homepage source.
 const sourceAudit = JSON.parse(await readFile('src/content/homepage/source-audit.json', 'utf8'));
 const sourceMain = home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
@@ -85,6 +86,14 @@ const catalogueCategories = JSON.parse(await readFile('src/data/product-categori
 assert.equal(new Set(catalogueProducts.map(product => product.slug)).size, catalogueProducts.length, 'Product slugs must be unique');
 const catalogueIndex = await readFile(path.join(root, 'san-pham/index.html'), 'utf8');
 const legacyRedirects = await readFile('public/_redirects', 'utf8');
+const completedProjectDir = path.join(root, 'cong-trinh-hoan-thanh');
+const projectSubroutes = (await readdir(completedProjectDir, { withFileTypes: true })).filter(entry => entry.isDirectory());
+for (const suffix of ['', ...projectSubroutes.map(entry => '/' + entry.name)]) {
+  const canonical = '/cong-trinh-hoan-thanh' + suffix + '/';
+  for (const oldPath of ['/du-an' + suffix, '/du-an' + suffix + '/']) {
+    assert.ok(legacyRedirects.split('\n').includes(`${oldPath} ${canonical} 301`), `Missing project redirect: ${oldPath}`);
+  }
+}
 for (const category of catalogueCategories) {
   const categoryPage = path.join(root, category.slug, 'index.html');
   assert.ok(await exists(categoryPage), `Missing product category: ${category.slug}`);

@@ -3,7 +3,7 @@ const categoryPhotos: Record<string, string> = {
   'Sản phẩm': '/images/van-phong/giai-phap-decal-mo.webp',
   'Dịch vụ': '/images/van-phong/thi-cong-vach-kinh.webp',
   'Bài viết': '/images/Banner/dich-vu-thiet-ke-decal.webp',
-  'Công trình': '/images/van-phong/office-glass-01.webp',
+  'Công trình hoàn thành': '/images/van-phong/office-glass-01.webp',
 };
 const root=document.querySelector<HTMLElement>('[data-site-search]');
 if(root){

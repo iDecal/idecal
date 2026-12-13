@@ -5,7 +5,7 @@ import { districtUrl } from '../data/districts';
 const hcmAreas=[{slug:'quan-1',name:'Quận 1 cũ'},{slug:'quan-3',name:'Quận 3 cũ'},{slug:'quan-12',name:'Quận 12 cũ'},{slug:'quan-tan-binh',name:'Tân Bình'},{slug:'thanh-pho-thu-duc',name:'Khu vực Thủ Đức'}];
 ---
 <section id="anh-thi-cong-thuc-te" class="container installation-proof">
- <div class="proof-heading"><div><p class="proof-kicker">Công trình & hình ảnh đã có tại iDecal</p><h2>Hình ảnh thi công Decal thực tế</h2></div><a class="proof-text-link" href="/du-an">Xem các công trình →</a></div>
+ <div class="proof-heading"><div><p class="proof-kicker">Công trình & hình ảnh đã có tại iDecal</p><h2>Hình ảnh thi công Decal thực tế</h2></div><a class="proof-text-link" href="/cong-trinh-hoan-thanh/">Xem công trình hoàn thành →</a></div>
  <p class="proof-intro">{content.introduction}</p>
  <div class="proof-gallery">{content.photos.map(item=><figure><a class="proof-photo" href={item.href} aria-label={`${item.linkLabel}: ${item.title}`}><img src={item.image} alt={item.alt} width="900" height="675" loading="lazy" /></a><figcaption><h3>{item.title}</h3><p>{item.description}</p><a href={item.href}>{item.linkLabel} →</a></figcaption></figure>)}</div>
 </section>

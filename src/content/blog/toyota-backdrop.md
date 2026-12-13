@@ -19,7 +19,7 @@ Decal showroom Toyota trong ảnh thuộc hồ sơ dán Decal lưới mặt ti�
 
 Hình ảnh của bài hiện gắn với hồ sơ Decal lưới mặt tiền showroom Toyota Tân Bình. Nội dung có thể xác nhận là ứng dụng hình quảng cáo trên kính; ảnh này không đủ để mô tả kết cấu, kích thước hoặc vật liệu của một backdrop độc lập.
 
-Bạn có thể xem [hồ sơ showroom Toyota](/du-an/toyota-showroom) để đối chiếu hình ảnh và phần mô tả công trình. Khi tham khảo cho showroom khác, cần đo lại ô kính, khung chia và hướng nhìn chính.
+Bạn có thể xem [hồ sơ showroom Toyota](/cong-trinh-hoan-thanh/toyota-showroom) để đối chiếu hình ảnh và phần mô tả công trình. Khi tham khảo cho showroom khác, cần đo lại ô kính, khung chia và hướng nhìn chính.
 
 ## Cách đọc bố cục quảng cáo trên mặt tiền
 

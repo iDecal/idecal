@@ -15,17 +15,17 @@ const movedProjects = new Set([
  'thi-cong-dan-decal-bang-hieu-cong-ty-hoa-dat-thu-duc',
 ]);
 const tanBinhSlug = 'dich-vu-decal-dan-kinh-quan-tan-binh';
-const projectIndex = await readFile('dist/du-an/index.html', 'utf8');
+const projectIndex = await readFile('dist/cong-trinh-hoan-thanh/index.html', 'utf8');
 const blogIndex = await readFile('dist/blog/index.html', 'utf8');
 const redirects = await readFile('public/_redirects', 'utf8');
 for(const [slug,item] of Object.entries(plan)){
  const isProject = movedProjects.has(slug);
  const isTanBinh = slug === tanBinhSlug;
- const destination = `/${isProject ? 'du-an/' : isTanBinh ? '' : 'blog/'}${slug}/`;
+ const destination = `/${isProject ? 'cong-trinh-hoan-thanh/' : isTanBinh ? '' : 'blog/'}${slug}/`;
  const html = await readFile(`dist${destination}index.html`, 'utf8');
  const source = await readFile(isTanBinh ? 'src/data/quan-tan-binh-article.md' : `src/content/${isProject ? 'projects' : 'blog'}/${slug}.md`, 'utf8');
  if (isProject) {
-  assert.match(projectIndex, new RegExp(`href="/du-an/${slug}/?"`));
+  assert.match(projectIndex, new RegExp(`href="/cong-trinh-hoan-thanh/${slug}/?"`));
  }
  if (isProject || isTanBinh) {
   assert.ok(!blogIndex.includes(`href="/blog/${slug}`));

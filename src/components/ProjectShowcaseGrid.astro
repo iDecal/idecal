@@ -7,7 +7,7 @@ interface Props {
   title?: string;
 }
 
-const { projects, id = 'project-showcase', title = 'Công trình thực tế' } = Astro.props;
+const { projects, id = 'project-showcase', title = 'Công trình hoàn thành' } = Astro.props;
 const pageSize = 7;
 const pageCount = Math.ceil(projects.length / pageSize);
 const listId = `${id}-list`;
@@ -18,7 +18,7 @@ const listId = `${id}-list`;
     <div id={listId} class="project-showcase-grid">
       {projects.map(({ id: slug, data }, index) => (
         <article class:list={['showcase-card', { 'showcase-card-wide': index % pageSize === 4 }]} data-showcase-page={Math.floor(index / pageSize) + 1}>
-          <a data-link-tone="light" href={`/du-an/${slug}/`} class="showcase-card-link">
+          <a data-link-tone="light" href={`/cong-trinh-hoan-thanh/${slug}/`} class="showcase-card-link">
             <img src={data.image} alt="" width="960" height="540" loading="lazy" decoding="async" />
             <div class="showcase-card-caption">
               <h3>{data.title}</h3>

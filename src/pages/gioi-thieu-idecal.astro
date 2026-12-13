@@ -35,7 +35,7 @@ import about from '../data/about-page.json';
     <div class="grid gap-8 md:grid-cols-3">{about.people.map(person => <article class="overflow-hidden rounded-2xl border border-border bg-white"><img src={person.image} alt={person.name} width="600" height="600" loading="lazy" class="aspect-square w-full object-cover" /><div class="p-6"><h3 class="!mb-2 text-xl font-semibold">{person.name}</h3><p class="!mb-0 text-sm">{person.role}</p></div></article>)}</div>
   </section>
   <section class="bg-surface py-14 md:py-20">
-    <div class="container"><div class="mb-10 flex flex-wrap items-end justify-between gap-5"><div><h2 class="brand-heading !mb-3">{about.galleryTitle}</h2><p class="!mb-0">{about.galleryLead}</p></div><a href="/du-an" class="btn-idecal-bold">Xem công trình thực tế →</a></div>
+    <div class="container"><div class="mb-10 flex flex-wrap items-end justify-between gap-5"><div><h2 class="brand-heading !mb-3">{about.galleryTitle}</h2><p class="!mb-0">{about.galleryLead}</p></div><a href="/cong-trinh-hoan-thanh/" class="btn-idecal-bold">Xem công trình thực tế →</a></div>
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{about.gallery.map(work => <figure class="overflow-hidden rounded-2xl border border-border bg-white"><div class="aspect-[4/3]"><ProductImage src={work.image} alt={work.caption} /></div><figcaption class="p-4 text-sm font-medium text-secondary">{work.caption}</figcaption></figure>)}</div>
     </div>
   </section>

@@ -74,4 +74,4 @@ Do thiếu thư mục tài nguyên, chưa thể khẳng định khớp tuyệt �
 
 `src/data/about-page.json` chứa toàn bộ phần giới thiệu, ba năng lực, bốn tiêu chuẩn, ba nhân sự và sáu hình ảnh thi công trích từ nội dung công khai. `src/pages/gioi-thieu-idecal.astro` thiết kế lại theo hệ màu xanh–tím và Lexend của website. Ảnh đội ngũ sử dụng các ảnh iDecal sẵn có; ảnh thư viện giữ URL nguồn và có giao diện dự phòng khi không tải được.
 
-Trang chủ hiển thị năm công trình gần đây theo ngày đăng và liên kết tới từng trang chi tiết trong `/du-an`.
+Component này có trong thư viện và dùng liên kết đến từng trang chi tiết dưới `/cong-trinh-hoan-thanh/`.
