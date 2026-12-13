@@ -4,6 +4,6 @@ type Props = HomeServiceItem;
 const { title, description, href, label, image, fallback } = Astro.props;
 ---
 <article class="home-service-card">
-  <a aria-label={label} class="home-service-cover" href={href}><img alt="" data-home-fallback={fallback} decoding="async" height="500" loading="lazy" src={image} width="800" /><div class="home-service-title"><h3>{title}</h3></div></a>
-  <div class="home-service-copy"><p>{description}</p><a class="home-service-action" href={href}>{label}</a></div>
+  <a aria-label={label} class="home-service-cover" data-link-tone="dark" href={href}><img alt="" data-home-fallback={fallback} decoding="async" height="500" loading="lazy" src={image} width="800" /><div class="home-service-title"><h3>{title}</h3></div></a>
+  <div class="home-service-copy"><p>{description}</p><a class="home-service-action" data-link-tone="light" href={href}>{label}</a></div>
 </article>

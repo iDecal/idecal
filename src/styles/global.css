@@ -1,3 +1,4 @@
+@layer component-link-tone;
 @import "./editorial-service-heroes.css";
 @import "./scrollable-tables.css";
 @import "./call-buttons.css";
@@ -279,3 +280,15 @@ body :is(.site-header, #mobile-menu, #site-footer) :not(svg, svg *) {
 
 .page-content .product-card-description { font-weight: 400 !important; }
 :where(.page-content, .homepage-original) :is(.btn-primary-solid, .btn-idecal-bold, .badge-brand) { font-size: 15px; }
+
+/* Explicit surfaces take precedence over the legacy link defaults. */
+@layer component-link-tone {
+  [data-link-tone="light"] { --component-link-ink: var(--ui-primary); }
+  [data-link-tone="dark"] { --component-link-ink: var(--ui-action-ink); }
+  :is(a, a *)[data-link-tone],
+  a[data-link-tone] :where(span, strong, h3),
+  [data-link-tone] :where(a, a span, a strong) {
+    color: var(--component-link-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+}

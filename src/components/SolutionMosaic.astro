@@ -36,7 +36,7 @@ const {
   <h2 id={`${id}-title`} class="sr-only">{title}</h2>
   <div class="solution-mosaic-grid">
     {tiles.map((tile, index) => (
-      <a class:list={['solution-tile', { 'solution-tile-wide': index === 0 }]} href={tile.href} data-heading-theme="dark">
+      <a data-link-tone="dark" class:list={['solution-tile', { 'solution-tile-wide': index === 0 }]} href={tile.href} data-heading-theme="dark">
         <img src={tile.image} alt="" width="800" height="520" loading="lazy" decoding="async" />
         <h3>{tile.title}</h3>
       </a>
@@ -46,7 +46,7 @@ const {
       <div class="solution-feature-copy">
         <h3>{featured.title}</h3>
         <p>{featured.description}</p>
-        <a class="solution-feature-link" href={featured.href}>{featured.action}</a>
+        <a data-link-tone="light" class="solution-feature-link" href={featured.href}>{featured.action}</a>
       </div>
     </article>
   </div>

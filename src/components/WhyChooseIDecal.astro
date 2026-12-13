@@ -31,7 +31,7 @@ const benefits = [
         ))}
       </slot>
     </ul>
-    <a class="home-benefits-about" href="/gioi-thieu-idecal">Về chúng tôi <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14" /></svg></a>
+    <a data-link-tone="light" class="home-benefits-about" href="/gioi-thieu-idecal">Về chúng tôi <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14" /></svg></a>
   </div>
   <div class="home-benefits-visual">
     <div class="home-benefits-photo">
@@ -40,8 +40,8 @@ const benefits = [
       </slot>
     </div>
     <div class="home-benefits-contact" data-home-benefits-contact>
-      <a href={`tel:${phone.replace(/\s/g, '')}`}><span>Gọi tư vấn</span><strong>{phone}</strong></a>
-      <a href={`mailto:${email}`}><span>Email</span><strong>{email}</strong></a>
+      <a data-link-tone="dark" href={`tel:${phone.replace(/\s/g, '')}`}><span>Gọi tư vấn</span><strong>{phone}</strong></a>
+      <a data-link-tone="light" href={`mailto:${email}`}><span>Email</span><strong>{email}</strong></a>
     </div>
   </div>
 </section>

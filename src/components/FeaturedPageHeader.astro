@@ -17,7 +17,7 @@ const {
 ---
 
 <header class="featured-page-header" aria-label={title}>
-  <div class="featured-page-cover">
+  <div class="featured-page-cover" data-heading-theme="dark">
     {featuredImage && (
       <img src={featuredImage} alt="" fetchpriority="high" style={{ objectPosition: imagePosition }} />
     )}
@@ -27,7 +27,7 @@ const {
     </div>
   </div>
   <div class="container featured-page-navigation">
-    <nav aria-label="Đường dẫn trang">
+    <nav data-link-tone="dark" aria-label="Đường dẫn trang">
       <ol>
         <li><a href="/">Trang chủ</a></li>
         {breadcrumbs.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}

@@ -41,6 +41,7 @@ Dùng mỗi khối tối đa một lần trên một trang vì các ID hiện c�
 ## Component thiết kế để dùng khi cần
 
 Lưu các thiết kế component mới trong `src/components`. Chỉ gắn vào trang khi chủ website yêu cầu và chỉ gắn vào vị trí được chỉ định.
+Đặt `data-link-tone="light"` cho liên kết trên nền sáng và `data-link-tone="dark"` cho liên kết trên nền xanh đậm hoặc ảnh phủ tối.
 
 [`WhyChooseIDecal.astro`](../src/components/WhyChooseIDecal.astro) là bản hai cột với ảnh thi công và thanh liên hệ. Component nhận `id`, `phone`, `email` và các slot `eyebrow`, `title`, `description`, `items`, `image`.
 

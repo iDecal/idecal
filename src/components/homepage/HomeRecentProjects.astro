@@ -27,7 +27,7 @@ const { projects } = Astro.props;
             <p class="recent-project-category">{data.category}</p>
             <h3>{data.title}</h3>
             <p>{data.cardDescription ?? data.description}</p>
-            <a href={`/du-an/${id}/`} class="recent-project-link">Xem công trình <span aria-hidden="true">→</span></a>
+            <a href={`/du-an/${id}/`} class="recent-project-link" data-link-tone="light">Xem công trình <span aria-hidden="true">→</span></a>
           </div>
           <div class="recent-project-media">
             <img src={data.image} alt={data.title} width="800" height="640" loading="lazy" decoding="async" />

@@ -41,15 +41,15 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long', timeZon
                 <img src={post.data.image} alt="" width="800" height="510" loading="lazy" decoding="async" />
                 <time datetime={date.toISOString()}>{dateFormat.format(date)}</time>
               </a>
-              <a class="blog-showcase-category" href={blogCategoryPath(category.slug)}>{category.name}</a>
-              <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+              <a class="blog-showcase-category" data-link-tone="light" href={blogCategoryPath(category.slug)}>{category.name}</a>
+              <h3><a data-link-tone="light" href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
               {post.data.author && <p class="blog-showcase-author">{post.data.author}</p>}
             </article>
           );
         })}
       </div>
       <div class="blog-showcase-footer">
-        <a class="btn-primary-solid" href={allHref}>Xem tất cả bài viết <span aria-hidden="true">→</span></a>
+        <a class="btn-primary-solid" data-link-tone="dark" href={allHref}>Xem tất cả bài viết <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
