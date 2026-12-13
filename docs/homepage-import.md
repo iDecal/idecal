@@ -32,6 +32,7 @@ Các component có nội dung mặc định của trang chủ. Truyền nội du
 | `HomeServiceGrid` | Prop `items`; slot `title` và `description`. Mỗi mục dùng `HomeServiceCard`. |
 | `HomeServiceProcess` | Prop `title` và slot `items`. |
 | `HomeBenefits` | Slot `eyebrow`, `title`, `description`, `items`, `image`. |
+| `HomeRecentProjects` | Prop `projects` nhận các mục từ collection công trình theo thứ tự hiển thị. |
 | `HomeConsultation` | Props `title`, `description`; slot `actions`, `image`. |
 | `HomeFAQ` | Props `firstTitle`, `secondTitle`; slot `eyebrow`, `heading`, `description`, `image`, `first`, `second`. |
 
@@ -47,4 +48,4 @@ Do thiếu thư mục tài nguyên, chưa thể khẳng định khớp tuyệt �
 
 `src/data/about-page.json` chứa toàn bộ phần giới thiệu, ba năng lực, bốn tiêu chuẩn, ba nhân sự và sáu hình ảnh thi công trích từ nội dung công khai. `src/pages/gioi-thieu-idecal.astro` thiết kế lại theo hệ màu xanh–tím và Lexend của website. Ảnh đội ngũ sử dụng các ảnh iDecal sẵn có; ảnh thư viện giữ URL nguồn và có giao diện dự phòng khi không tải được.
 
-Yêu cầu trang chủ mới thay thế bố cục trước đó, bao gồm phần ba công trình từng được thêm vào trang chủ. Trang `/du-an` và toàn bộ catalogue/khu vực vẫn được giữ và liên kết từ menu.
+Trang chủ hiển thị năm công trình gần đây theo ngày đăng và liên kết tới từng trang chi tiết trong `/du-an`.

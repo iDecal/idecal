@@ -16,8 +16,14 @@ import HomePartnerStrip from '../components/homepage/HomePartnerStrip.astro';
 import HomeServiceGrid from '../components/homepage/HomeServiceGrid.astro';
 import HomeServiceProcess from '../components/homepage/HomeServiceProcess.astro';
 import HomeBenefits from '../components/homepage/HomeBenefits.astro';
+import { getCollection } from 'astro:content';
+import HomeRecentProjects from '../components/homepage/HomeRecentProjects.astro';
 import HomeConsultation from '../components/homepage/HomeConsultation.astro';
 import HomeFAQ from '../components/homepage/HomeFAQ.astro';
+
+const recentProjects = (await getCollection('projects'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id))
+  .slice(0, 5);
 ---
 <!doctype html>
 <html lang="vi">
@@ -40,6 +46,7 @@ import HomeFAQ from '../components/homepage/HomeFAQ.astro';
       <HomeServiceGrid />
       <HomeServiceProcess />
       <HomeBenefits />
+      <HomeRecentProjects projects={recentProjects} />
       <HomeConsultation />
       <HomeFAQ />
     </HomeSections>

@@ -1,0 +1,152 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+const { projects } = Astro.props;
+---
+{projects.length > 0 && (
+  <section id="cong-trinh-gan-day" class="recent-projects" aria-labelledby="recent-projects-title" data-recent-projects>
+    <header class="recent-projects-heading">
+      <div>
+        <p class="recent-projects-eyebrow">Công trình thực tế</p>
+        <h2 id="recent-projects-title" class="brand-heading">Công trình gần đây</h2>
+      </div>
+      {projects.length > 1 && (
+        <div class="recent-projects-controls" data-recent-controls hidden>
+          <button type="button" data-recent-step="-1" aria-label="Công trình trước"><span aria-hidden="true">←</span></button>
+          <button type="button" data-recent-step="1" aria-label="Công trình tiếp theo"><span aria-hidden="true">→</span></button>
+        </div>
+      )}
+    </header>
+    <div class="recent-projects-grid">
+      {projects.map(({ id, data }) => (
+        <article class="recent-project" data-recent-project>
+          <div class="recent-project-copy">
+            <p class="recent-project-category">{data.category}</p>
+            <h3>{data.title}</h3>
+            <p>{data.cardDescription ?? data.description}</p>
+            <a href={`/du-an/${id}/`} class="recent-project-link">Xem công trình <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="recent-project-media">
+            <img src={data.image} alt={data.title} width="800" height="640" loading="lazy" decoding="async" />
+            <button type="button" data-recent-select aria-label={`Giới thiệu công trình ${data.title}`} hidden></button>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="sr-only" data-recent-status role="status"></p>
+  </section>
+)}
+
+<script>
+  for (const section of document.querySelectorAll<HTMLElement>('[data-recent-projects]')) {
+    const grid = section.querySelector<HTMLElement>('.recent-projects-grid');
+    const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-recent-project]'));
+    const controls = section.querySelector<HTMLElement>('[data-recent-controls]');
+    const status = section.querySelector<HTMLElement>('[data-recent-status]');
+    if (cards.length < 2 || !controls || !grid) continue;
+
+    let active = 0;
+
+    function showProject(index: number, announce = false) {
+      active = (index + cards.length) % cards.length;
+      cards.forEach((card, cardIndex) => {
+        const offset = (cardIndex - active + cards.length) % cards.length;
+        card.dataset.offset = String(offset);
+        const button = card.querySelector<HTMLButtonElement>('[data-recent-select]');
+        if (button) button.hidden = offset === 0;
+      });
+      grid?.append(...cards.slice(active), ...cards.slice(0, active));
+      if (announce && status) status.textContent = cards[active].querySelector('h3')?.textContent ?? '';
+    }
+
+    for (const button of controls.querySelectorAll<HTMLButtonElement>('[data-recent-step]')) {
+      button.addEventListener('click', () => showProject(active + Number(button.dataset.recentStep), true));
+    }
+    cards.forEach((card, index) => {
+      card.querySelector('[data-recent-select]')?.addEventListener('click', () => {
+        showProject(index, true);
+        card.querySelector<HTMLAnchorElement>('.recent-project-link')?.focus({ preventScroll: true });
+      });
+    });
+    showProject(active);
+    section.dataset.recentEnhanced = '';
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .recent-projects {
+    max-width: var(--home-content-width, 1280px);
+    margin-inline: auto;
+    padding-block: clamp(36px, 6vw, 88px);
+    color: var(--ui-accent-ink);
+  }
+  .recent-projects-heading {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:end;
+    justify-content:space-between;
+    gap:12px 20px;
+    margin-bottom:24px;
+  }
+  .recent-projects-heading h2 { margin:0; }
+  .recent-projects-eyebrow, .recent-project-category {
+    margin:0 0 8px;
+    color:var(--ui-primary);
+    font-size:13px;
+    font-weight:650;
+  }
+  .recent-projects-controls { display:flex; gap:8px; }
+  .recent-projects-controls button {
+    display:grid;
+    place-items:center;
+    width:48px;
+    height:48px;
+    border:1px solid var(--ui-primary);
+    border-radius:50%;
+    color:var(--ui-primary);
+    background:var(--ui-accent-surface);
+    font-size:22px;
+    cursor:pointer;
+  }
+  .recent-projects-controls button:last-child { color:var(--ui-action-ink); background:var(--ui-primary); }
+  .recent-projects [hidden] { display:none !important; }
+  .recent-projects-grid { display:grid; gap:14px; }
+  .recent-project {
+    display:grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2.25fr);
+    min-width:0;
+    overflow:hidden;
+    border:1px solid var(--ui-primary);
+    border-radius:16px;
+    background:var(--ui-accent-surface);
+  }
+  .recent-project-copy { align-self:center; padding:clamp(16px, 2.5vw, 38px); }
+  .recent-project-copy h3 { margin:0 0 10px; font-size:clamp(19px, 2vw, 29px); line-height:1.3; }
+  .recent-project-copy > p:not(.recent-project-category) { margin:0 0 8px; }
+  .recent-project-link { display:inline-flex; align-items:center; gap:8px; min-height:48px; color:var(--ui-primary); font-weight:650; }
+  .recent-project-media { position:relative; min-height:300px; border-radius:15px; overflow:hidden; }
+  .recent-project-media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .recent-project-media button { position:absolute; inset:0; width:100%; border:0; background:transparent; cursor:pointer; }
+  .recent-project-media button:focus-visible { outline-offset:-5px !important; }
+  [data-recent-enhanced] .recent-projects-grid { grid-template-columns:minmax(0, 2.5fr) repeat(2,minmax(0, 1fr)); }
+  [data-recent-enhanced] .recent-projects-grid:not(:has([data-offset="2"])) { grid-template-columns:minmax(0, 2.5fr) minmax(0, 1fr); }
+  .recent-project[data-offset]:not([data-offset="0"]) { grid-template-columns:minmax(0, 1fr); border-color:transparent; }
+  .recent-project[data-offset]:not([data-offset="0"]) .recent-project-copy,
+  .recent-project[data-offset]:not(:is([data-offset="0"],[data-offset="1"],[data-offset="2"])) { display:none; }
+
+  @media (max-width:1023px) {
+    [data-recent-enhanced] .recent-projects-grid { grid-template-columns:minmax(0, 2.5fr) minmax(0, 1fr); }
+    .recent-project[data-offset="2"] { display:none; }
+  }
+  @media (max-width:639px) {
+    [data-recent-enhanced] .recent-projects-grid,
+    [data-recent-enhanced] .recent-projects-grid:not(:has([data-offset="2"])),
+    .recent-project { grid-template-columns:minmax(0, 1fr); }
+    .recent-project:is([data-offset="1"],[data-offset="2"]) { display:none; }
+    .recent-project-media { min-height:0; aspect-ratio:4 / 3; }
+  }
+</style>
