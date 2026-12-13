@@ -8,6 +8,7 @@ export interface Product {
   subcategory: string;
   brand: string;
   price: number | null;
+  inStock?: boolean;
   code: string;
   description: string;
   paragraphs: string[];

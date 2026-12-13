@@ -78,8 +78,13 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
         <h1 class="product-detail-title brand-heading">{product.name}</h1>
         <div class="product-price-block">
           <p class="product-detail-price">{formatPrice(product.price)}</p>
-          {product.brand && <p class="product-detail-brand">Thương hiệu: <strong>{product.brand}</strong></p>}
-          <GlassMeasurementGuide productSlug={product.slug} />
+          <div class="product-meta">
+            {product.brand && <span class="product-detail-brand">Thương hiệu: <strong>{product.brand}</strong></span>}
+            <div class="product-meta-guide">
+              {product.brand && <span class="product-meta-separator" aria-hidden="true">|</span>}
+              <GlassMeasurementGuide productSlug={product.slug} />
+            </div>
+          </div>
         </div>
         <p class="product-short-description">{shortDescription}</p>
         <form class="product-order" action="/lien-he-idecal/#yeu-cau" method="get">
@@ -96,14 +101,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
               </div>
             </fieldset>
           </>}
-          <label for="product-quantity" class="product-quantity-label">Số lượng</label>
-          <div class="product-quantity-row">
-            <div class="product-quantity">
-              <button type="button" data-product-step="-1" aria-label="Giảm số lượng" hidden>−</button>
-              <input id="product-quantity" type="number" name="so-luong" min="1" max="9999" step="1" value="1" required />
-              <button type="button" data-product-step="1" aria-label="Tăng số lượng" hidden>+</button>
-            </div>
-          </div>
+          {product.inStock && <p class="product-stock">Còn hàng</p>}
           <div class="product-order-actions">
             <button type="submit" name="dich-vu" value="tu-van-san-pham" class="product-order-action product-consult-button">Tư vấn</button>
             <button type="submit" name="dich-vu" value="thi-cong-decal" class="product-order-action product-install-action">Đặt thi công</button>
@@ -168,15 +166,6 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
     });
     lightbox?.addEventListener('close', () => fullImage?.removeAttribute('src'));
 
-    const quantity = root.querySelector<HTMLInputElement>('#product-quantity');
-    root.querySelectorAll<HTMLButtonElement>('[data-product-step]').forEach(button => {
-      if (!quantity) return;
-      button.hidden = false;
-      button.addEventListener('click', () => {
-        const current = Number.isFinite(quantity.valueAsNumber) ? Math.trunc(quantity.valueAsNumber) : 1;
-        quantity.valueAsNumber = Math.max(Number(quantity.min), Math.min(Number(quantity.max), current + Number(button.dataset.productStep)));
-      });
-    });
     const selectImage = (button: HTMLButtonElement) => {
       const src = button.dataset.gallerySource;
       if (!image || !src) return;
