@@ -1,4 +1,5 @@
 ---
+import ContactBanner from './ContactBanner.astro';
 import SplitFaq from './blocks/SplitFaq.astro';
 import source from '../data/cutting-original.json';
 import {cuttingMaterials,cuttingRelatedSolutions,cuttingFaqs,cuttingServiceImages,cuttingMaterialImages} from '../data/cutting-presentation';
@@ -49,5 +50,17 @@ const serviceLinks=[source.services.items[0].actions[0].href,'/dich-vu/in-decal/
     }))}>
     <a slot="description" data-cta-text class="cut-text-link" href="/blog/cat-decal-vi-tinh-va-ung-dung/">Tìm hiểu ứng dụng cắt Decal <span aria-hidden="true">→</span></a>
   </SplitFaq>
-  <section class="cut-final-cta"><div class="container cut-final-grid"><div><h2>Cần cắt chữ hoặc logo theo mẫu?</h2><p>Gửi file AI, Corel hoặc PDF, kích thước và số lượng để iDecal kiểm tra, tư vấn và báo giá.</p></div><div class="cut-final-actions"><a class="btn-primary-solid" href={quote}>Nhận báo giá cắt <span aria-hidden="true">→</span></a><a class="cut-text-link" href="https://zalo.me/0866077040">Hotline/Zalo: 0866.077.040</a></div></div></section>
+  <ContactBanner
+    title="Cần cắt chữ hoặc logo theo mẫu?"
+    description="Gửi file AI, Corel hoặc PDF, kích thước và số lượng để iDecal kiểm tra, tư vấn và báo giá."
+    actionHref={quote}
+    actionLabel="Nhận báo giá cắt"
+    contact={{ href: 'https://zalo.me/0866077040', label: 'Hotline/Zalo: 0866.077.040' }}
+    image={{
+      src: '/images/Banner/decal-cat-chu-trang-tri-quang-cao.webp',
+      alt: 'Mẫu decal cắt chữ trang trí và quảng cáo',
+      width: 1600,
+      height: 898,
+    }}
+  />
 </div>

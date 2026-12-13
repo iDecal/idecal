@@ -16,6 +16,7 @@ import { sampleCollage, sampleStaggeredProcess } from './sample-company-process'
 import ImageBenefits from '../components/blocks/ImageBenefits.astro';
 import { officeBenefits } from '../data/office-glass-blocks';
 import CompanyServices from '../components/CompanyServices.astro';
+import SplitFaq from '../components/blocks/SplitFaq.astro';
 import ContactBanner from '../components/ContactBanner.astro';
 import PricingPlans from '../components/PricingPlans.astro';
 import ClientReviews from '../components/ClientReviews.astro';
@@ -257,6 +258,9 @@ const faqs = [
       </BlockExample>
       <BlockExample id="faq-v2" title="V2 · Hai cột" source="blocks/AccordionFaq">
         <AccordionFaq title="Câu hỏi" items={faqs} variant="v2" />
+      </BlockExample>
+      <BlockExample id="faq-v3" title="V3 · Tiêu đề và câu hỏi hai cột" source="blocks/SplitFaq">
+        <SplitFaq id="mau-cau-hoi-hai-cot" title="Câu hỏi thường gặp" eyebrow="Giải đáp trước khi thi công" items={faqs} />
       </BlockExample>
     </section>
 

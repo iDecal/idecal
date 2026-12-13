@@ -1,4 +1,5 @@
 ---
+import HomeBenefits from './homepage/HomeBenefits.astro';
 import SplitFaq from './blocks/SplitFaq.astro';
 import Process from './blocks/Process.astro';
 import source from '../data/printing-original.json';
@@ -25,7 +26,25 @@ const service=serviceOfferings.find(item=>item.slug==='in-decal')!;
 
   <section id="vat-lieu-in" class="printing-materials printing-section"><div class="container"><header class="printing-section-heading"><div><p data-heading-label>Vật liệu Decal</p><h2>Chọn chất liệu cho vị trí sử dụng</h2></div><p>Mỗi vật liệu có độ che phủ, bề mặt và ứng dụng khác nhau. Tìm hiểu trước khi chọn mẫu in.</p></header><div class="printing-material-grid">{materialContent.materials.map(material=><article><a href={`/blog/${material.articleSlug}`} class="printing-material-image" aria-label={`Tìm hiểu ${material.name}`}><img src={material.image} alt={material.imageAlt} width="600" height="450" loading="lazy" /></a><div class="printing-material-copy"><span>{material.tag}</span><h3><a href={`/blog/${material.articleSlug}`}>{material.name}</a></h3><p>{material.summary}</p><a class="printing-text-link" href={`/blog/${material.articleSlug}`}>Tìm hiểu vật liệu <span aria-hidden="true">→</span></a></div></article>)}</div></div></section>
 
-  <section id="vi-sao-chon-idecal" class="container printing-section printing-benefits"><div class="printing-benefits-visual"><figure><img src={source.benefits.image.src} alt={source.benefits.image.alt} width={source.benefits.image.width} height={source.benefits.image.height} loading="lazy" /></figure><details class="printing-source-stats"><summary>Vật liệu & mực in <span aria-hidden="true">+</span></summary><dl>{source.benefits.indicators.map(item=><div><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl></details></div><div><p data-heading-label>Chất lượng & dịch vụ</p><h2>{source.benefits.heading.title} {source.benefits.heading.subtitle}</h2><ul class="printing-checklist">{source.benefits.points.map(point=><li><span>{point}</span></li>)}</ul><a class="printing-text-link" href={source.benefits.action.href}>{source.benefits.action.label}<span aria-hidden="true">→</span></a></div></section>
+  <HomeBenefits
+    id="vi-sao-chon-idecal"
+    eyebrow="Chất lượng & dịch vụ"
+    title={`${source.benefits.heading.title} ${source.benefits.heading.subtitle}`}
+    description=""
+    image={{
+      src: source.benefits.image.src,
+      alt: source.benefits.image.alt,
+      width: source.benefits.image.width,
+      height: source.benefits.image.height,
+    }}
+    points={source.benefits.points.map(description => ({ description }))}
+    action={source.benefits.action}
+  >
+    <details slot="image-details" class="printing-source-stats">
+      <summary>Vật liệu & mực in <span aria-hidden="true">+</span></summary>
+      <dl>{source.benefits.indicators.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    </details>
+  </HomeBenefits>
 
   <div id="quy-trinh-in" class="printing-order-section">
     <Process title="Từ file thiết kế đến bản in" eyebrow="Dễ dàng đặt in"

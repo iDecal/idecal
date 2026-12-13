@@ -5,6 +5,7 @@ interface Props {
   phone?: string;
   actionHref?: string;
   actionLabel?: string;
+  contact?: { href: string; label: string };
   image?: { src: string; alt: string; width: number; height: number };
 }
 
@@ -14,6 +15,7 @@ const {
   phone = '0866 077 040',
   actionHref = '/lien-he-idecal/#yeu-cau',
   actionLabel = 'Yêu cầu báo giá',
+  contact,
   image = {
     src: '/images/Banner/Thanh-sang-nhan-vien-thi-cong-decal.webp',
     alt: 'Nhân viên thi công decal iDecal',
@@ -29,13 +31,15 @@ const {
       <h2>{title}</h2>
       <p>{description}</p>
       <div class="contact-banner-actions" data-link-tone="dark">
-        <a class="contact-banner-primary" href={actionHref}>{actionLabel}</a>
-        <a class="contact-banner-phone" href={`tel:${phone.replace(/[^+\d]/g, '')}`} aria-label={`Gọi ${phone}`}>
+        <a class="btn-primary-solid contact-banner-primary" data-cta-button href={actionHref} style={{ '--quote-fill': 'var(--ui-primary)', '--quote-ink': 'var(--ui-action-ink)' }}>{actionLabel}</a>
+        {contact ? (
+          <a class="contact-banner-channel" href={contact.href}>{contact.label}</a>
+        ) : <a class="contact-banner-phone" href={`tel:${phone.replace(/[^+\d]/g, '')}`} aria-label={`Gọi ${phone}`}>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="m7 3 3 5-2 2a15 15 0 0 0 6 6l2-2 5 3-1 4C10 22 2 14 3 4l4-1Z" />
           </svg>
           <span>{phone}</span>
-        </a>
+        </a>}
       </div>
     </div>
     <img {...image} loading="lazy" decoding="async" />
@@ -69,11 +73,16 @@ const {
   p { margin-top: 12px; }
   .contact-banner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 20px; }
   a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
-  .contact-banner-primary { padding: 8px 20px; border-radius: 999px; background: var(--ui-primary); }
-  .contact-banner-primary:hover { background: var(--ui-primary-hover); }
+  .contact-banner-primary { --filled-action-radius: 999px; }
+  .contact-banner-channel {
+    padding: 8px 16px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+  }
+  .contact-banner-channel:hover { background: rgb(255 255 255 / 12%); }
   .contact-banner-phone { gap: 8px; }
-  svg { padding: 8px; border-radius: 50%; background: var(--ui-primary); }
-  img { align-self: end; justify-self: center; width: min(100%, 330px); height: auto; margin-bottom: -22px; }
+  .contact-banner-phone svg { padding: 8px; border-radius: 50%; background: var(--ui-primary); }
+  img { align-self: end; justify-self: center; width: min(100%, 330px); height: auto; margin-bottom: -22px; border-radius: 14px; }
   @media (max-width: 767px) {
     .contact-banner-panel { grid-template-columns: 1fr; }
     .contact-banner-copy { padding: 24px 20px 0; }
