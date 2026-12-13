@@ -1,4 +1,5 @@
 ---
+import ContactHero from '../components/blocks/ContactHero.astro';
 import MaterialCardGrid from '../components/blocks/MaterialCardGrid.astro';
 import ServiceStandards from '../components/blocks/ServiceStandards.astro';
 import Layout from '../layouts/Layout.astro';
@@ -33,6 +34,7 @@ import { samplePlans, samplePricingDescription, sampleReviews, sampleReviewNote 
   <CompanyCollage {...sampleCollage} />
   <ServiceStandards />
   <MaterialCardGrid limit={3} />
+  <ContactHero heading="h2" headingId="mau-hero-lien-he" />
 </Layout>
 
 <style>

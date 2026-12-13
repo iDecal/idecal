@@ -1,4 +1,5 @@
 ---
+import ContactHero from '../components/blocks/ContactHero.astro';
 import MaterialCardGrid from '../components/blocks/MaterialCardGrid.astro';
 import ServiceStandards from '../components/blocks/ServiceStandards.astro';
 import '../styles/global.css';
@@ -90,7 +91,7 @@ const faqs = [
 <body>
   <header class="container library-intro">
     <h1>iDecal Block Library</h1>
-    <p>34 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
+    <p>35 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
     <nav aria-label="Danh mục component" data-link-tone="light">
       <ul>
           <li><a href="#hero">Hero</a></li>
@@ -118,6 +119,9 @@ const faqs = [
       </BlockExample>
       <BlockExample title="V3 · Ảnh đại diện toàn chiều rộng" source="FeaturedPageHeader">
         <FeaturedPageHeader title="Dịch vụ decal dán kính" description="Tư vấn, thiết kế và thi công decal theo nhu cầu." featuredImage={cover.src} />
+      </BlockExample>
+      <BlockExample title="V4 · Hero liên hệ có hotline" source="blocks/ContactHero">
+        <ContactHero heading="h2" headingId="mau-hero-lien-he" />
       </BlockExample>
     </section>
 

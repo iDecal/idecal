@@ -1,10 +1,6 @@
 .contact-page{--contact-line:#d8e6f4;background:#fff;color:#244766}
 .contact-page :is(div,section,header,aside,fieldset,figure){min-width:0}
 .contact-order-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:'intro media';gap:34px 64px;align-items:start}
-.contact-lead{font-size:16px;line-height:1.9;max-width:490px;margin:0 0 24px;color:#52677c}
-.contact-intro-actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;font-size:13px;font-weight:500}
-.contact-intro-actions>a{display:inline-flex;align-items:center;gap:14px;min-height:44px;color:#006edc}
-.contact-intro-actions>.contact-order-jump{padding:10px 16px;border:1px solid #bfd8f3;border-radius:9px;background:#ffffffc9}
 .contact-order-main{grid-area:form;scroll-margin-top:120px}
 .contact-form-section{background:#f5f8fb}
 .contact-form-section .contact-order-layout{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-areas:"support form";column-gap:clamp(24px,4vw,56px)}
@@ -73,11 +69,8 @@
 @media(max-width:1023px){
   .contact-order-layout{gap:26px}
   .contact-form-section .contact-order-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"form" "support"}
-  .contact-lead{max-width:680px}
 }
 @media(max-width:767px){
-  .contact-lead{font-size:14px;margin-bottom:18px}
-  .contact-intro-actions{gap:8px 16px}
   .contact-order-main,.contact-page .booking-preview{scroll-margin-top:102px}
   .contact-page .booking-form-heading{padding-bottom:18px;margin-bottom:20px}
   .contact-page .booking-form-heading h2{--heading-h2-local:24px}
