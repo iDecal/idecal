@@ -15,7 +15,7 @@ const { title, before, after, variant = 'v1' } = Astro.props;
 ---
 <section class="container comparison" aria-label={title}>
   <h2>{title}</h2>
-  <div class:list={['comparison-photos', variant]}>
+  <before-after-slider class:list={['comparison-photos', variant]}>
     <figure>
       <img {...before} loading="lazy" decoding="async" />
       <figcaption>Trước thi công</figcaption>
@@ -24,14 +24,113 @@ const { title, before, after, variant = 'v1' } = Astro.props;
       <img {...after} loading="lazy" decoding="async" />
       <figcaption>Sau thi công</figcaption>
     </figure>
-  </div>
+    {variant === 'v1' && (
+      <>
+        <input type="range" min="0" max="100" value="50" aria-label="So sánh ảnh trước và sau thi công" hidden />
+        <div class="comparison-divider" aria-hidden="true">
+          <span class="comparison-handle">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 8-4 4 4 4m6-8 4 4-4 4" />
+            </svg>
+          </span>
+        </div>
+      </>
+    )}
+  </before-after-slider>
 </section>
+<script>
+  class BeforeAfterSlider extends HTMLElement {
+    connectedCallback() {
+      const control = this.querySelector('input');
+      if (!control) return;
+
+      const update = () => {
+        this.style.setProperty('--split', `${control.value}%`);
+        control.setAttribute('aria-valuetext', `Ảnh trước thi công hiển thị ${control.value}% chiều rộng`);
+      };
+      control.oninput = update;
+      update();
+      control.hidden = false;
+      this.dataset.ready = '';
+    }
+  }
+  if (!customElements.get('before-after-slider')) {
+    customElements.define('before-after-slider', BeforeAfterSlider);
+  }
+</script>
 <style>
   .comparison { padding-block: 32px; }
   .comparison-photos { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   figure { margin: 0; overflow: hidden; border-radius: 16px; background: var(--ui-accent-surface); }
   img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   figcaption { padding: 10px 16px; font-weight: 600; }
+  .v1[data-ready] {
+    --split: 50%;
+    position: relative;
+    display: block;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+  .v1[data-ready] figure { border-radius: 0; }
+  .v1[data-ready] figure:first-child {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  }
+  .v1[data-ready] img { display: block; aspect-ratio: 16 / 9; }
+  .v1[data-ready] figcaption {
+    position: absolute;
+    inset: 12px 12px auto auto;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--ui-accent-ink);
+    color: white;
+    font-size: .8125rem;
+  }
+  .v1[data-ready] figure:first-child figcaption { inset: 12px auto auto 12px; }
+  .comparison-divider { display: none; }
+  .v1[data-ready] .comparison-divider {
+    position: absolute;
+    inset: 0 auto 0 var(--split);
+    z-index: 2;
+    display: grid;
+    align-items: center;
+    width: 2px;
+    background: white;
+    box-shadow: 0 0 5px #0008;
+    pointer-events: none;
+  }
+  .comparison-handle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    translate: calc(-50% + 1px) 0;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: var(--ui-primary);
+    color: white;
+    box-shadow: 0 2px 8px #0005;
+  }
+  .v1[data-ready] input {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    opacity: 0;
+    appearance: none;
+  }
+  .v1[data-ready] input::-webkit-slider-thumb { appearance: none; width: 1px; height: 44px; }
+  .v1[data-ready] input::-moz-range-thumb { width: 1px; height: 44px; border: 0; }
+  .v1[data-ready]:has(input:focus-visible) { outline: 3px solid var(--ui-primary); outline-offset: 3px; }
+  @media (max-width: 540px) { .v1[data-ready] img { aspect-ratio: 4 / 3; } }
   .v2 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: end; }
   .v2 figure { position: relative; }
   .v2 figcaption { position: absolute; bottom: 12px; left: 12px; border-radius: 999px; background: var(--ui-accent-ink); color: var(--ui-action-ink); }
