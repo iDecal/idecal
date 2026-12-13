@@ -6,26 +6,25 @@ interface Props {
   id?: string;
   title?: string;
   eyebrow?: string | null;
-  description?: string;
   imageFor?: (source: string) => string;
+  variant?: 'featured' | 'cards';
 }
 const {
   projects,
   id = 'cong-trinh-gan-day',
   title = 'Công trình gần đây',
   eyebrow = 'Công trình thực tế',
-  description,
   imageFor,
+  variant = 'featured',
 } = Astro.props;
 const headingId = id === 'cong-trinh-gan-day' ? 'recent-projects-title' : `${id}-title`;
 ---
 {projects.length > 0 && (
-  <section id={id} class="recent-projects" aria-labelledby={headingId} data-recent-projects>
+  <section id={id} class="recent-projects" aria-labelledby={headingId} data-recent-projects data-recent-variant={variant}>
     <header class="recent-projects-heading">
       <div>
         {eyebrow && <p class="recent-projects-eyebrow">{eyebrow}</p>}
         <h2 id={headingId} class="brand-heading">{title}</h2>
-        {description && <p class="recent-projects-description">{description}</p>}
       </div>
       {projects.length > 1 && (
         <div class="recent-projects-controls" data-recent-controls hidden>
@@ -37,16 +36,29 @@ const headingId = id === 'cong-trinh-gan-day' ? 'recent-projects-title' : `${id}
     <div class="recent-projects-grid">
       {projects.map(({ id, data }) => (
         <article class="recent-project" data-recent-project>
-          <div class="recent-project-copy">
-            <p class="recent-project-category">{data.category}</p>
-            <h3>{data.title}</h3>
-            <p>{data.cardDescription ?? data.description}</p>
-            <a href={`/du-an/${id}/`} class="recent-project-link" data-link-tone="light">Xem công trình <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="recent-project-media">
-            <img src={imageFor?.(data.image) ?? data.image} alt={data.title} width="800" height="640" loading="lazy" decoding="async" />
-            <button type="button" data-recent-select aria-label={`Giới thiệu công trình ${data.title}`} hidden></button>
-          </div>
+          {variant === 'cards' ? (
+            <a href={`/du-an/${id}/`} class="recent-project-card-link" data-link-tone="light">
+              <img src={imageFor?.(data.image) ?? data.image} alt="" width="960" height="540" loading="lazy" decoding="async" />
+              <div class="recent-project-caption">
+                <h3>{data.title}</h3>
+                <p>{data.category}</p>
+                <span class="recent-project-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          ) : (
+            <>
+              <div class="recent-project-copy">
+                <p class="recent-project-category">{data.category}</p>
+                <h3>{data.title}</h3>
+                <p>{data.cardDescription ?? data.description}</p>
+                <a href={`/du-an/${id}/`} class="recent-project-link" data-link-tone="light">Xem công trình <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="recent-project-media">
+                <img src={imageFor?.(data.image) ?? data.image} alt={data.title} width="800" height="640" loading="lazy" decoding="async" />
+                <button type="button" data-recent-select aria-label={`Giới thiệu công trình ${data.title}`} hidden></button>
+              </div>
+            </>
+          )}
         </article>
       ))}
     </div>
@@ -107,7 +119,6 @@ const headingId = id === 'cong-trinh-gan-day' ? 'recent-projects-title' : `${id}
     margin-bottom:24px;
   }
   .recent-projects-heading h2 { margin:0; }
-  .recent-projects-description { max-width:66ch; margin:8px 0 0; color:#496074; }
   .recent-projects-eyebrow, .recent-project-category {
     margin:0 0 8px;
     color:var(--ui-primary);
@@ -178,5 +189,69 @@ const headingId = id === 'cong-trinh-gan-day' ? 'recent-projects-title' : `${id}
     .recent-project { grid-template-columns:minmax(0, 1fr); }
     .recent-project:is([data-offset="1"],[data-offset="2"]) { display:none; }
     .recent-project-media { min-height:0; aspect-ratio:4 / 3; }
+  }
+
+  [data-recent-variant="cards"] .recent-projects-eyebrow::after {
+    content:"";
+    display:block;
+    width:36px;
+    margin-top:6px;
+    border-bottom:1px solid currentColor;
+  }
+  [data-recent-variant="cards"] .recent-projects-grid {
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:clamp(16px, 2.5vw, 32px);
+  }
+  [data-recent-variant="cards"] .recent-project {
+    display:block;
+    overflow:visible;
+    border:0;
+    background:none;
+  }
+  [data-recent-variant="cards"][data-recent-enhanced] .recent-project:not([data-offset="0"], [data-offset="1"]) {
+    display:none;
+  }
+  .recent-project-card-link { display:block; border-radius:16px; }
+  .recent-project-card-link > img {
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:16 / 9;
+    object-fit:cover;
+    border-radius:16px;
+    background:var(--ui-accent-surface);
+  }
+  .recent-project-caption {
+    position:relative;
+    width:min(76%, 420px);
+    min-height:104px;
+    margin:-44px 0 0 clamp(12px, 2vw, 28px);
+    padding:clamp(14px, 2vw, 24px) 52px clamp(14px, 2vw, 24px) clamp(14px, 2vw, 24px);
+    border-radius:16px;
+    background:white;
+    color:var(--ui-accent-ink);
+    box-shadow:0 6px 18px #102e571f;
+  }
+  .recent-project-caption h3 { margin:0 0 8px; --heading-h3-local:clamp(16px, 1.6vw, 21px); }
+  .recent-project-caption p { margin:0; font-size:14px; font-weight:600; color:var(--ui-primary-hover); }
+  .recent-project-arrow {
+    position:absolute;
+    display:grid;
+    place-items:center;
+    inset:auto 12px 12px auto;
+    width:32px;
+    height:32px;
+    border:1px solid var(--ui-primary);
+    border-radius:50%;
+    color:var(--ui-primary);
+  }
+  .recent-project-card-link:is(:hover,:focus-visible) .recent-project-arrow {
+    background:var(--ui-primary);
+    color:var(--ui-action-ink);
+  }
+  @media (max-width:639px) {
+    [data-recent-variant="cards"] .recent-projects-grid { grid-template-columns:minmax(0, 1fr); }
+    [data-recent-variant="cards"][data-recent-enhanced] .recent-project:not([data-offset="0"]) { display:none; }
+    .recent-project-caption { width:calc(100% - 32px); }
   }
 </style>
