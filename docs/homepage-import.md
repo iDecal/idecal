@@ -31,12 +31,18 @@ Các component có nội dung mặc định của trang chủ. Truyền nội du
 | `HomePartnerStrip` | Prop `logos` với đường dẫn, alt và kích thước từng ảnh. |
 | `HomeServiceGrid` | Prop `items`; slot `title` và `description`. Mỗi mục dùng `HomeServiceCard`. |
 | `HomeServiceProcess` | Prop `title` và slot `items`. |
-| `HomeBenefits` | Props `phone`, `email`; slot `eyebrow`, `title`, `description`, `items`, `image`. |
+| `HomeBenefits` | Slot `eyebrow`, `title`, `description`, `items`, `image`. |
 | `HomeRecentProjects` | Prop `projects` nhận các mục từ collection công trình theo thứ tự hiển thị. |
 | `HomeConsultation` | Props `title`, `description`; slot `actions`, `image`. |
 | `HomeFAQ` | Props `firstTitle`, `secondTitle`; slot `eyebrow`, `heading`, `description`, `image`, `first`, `second`. |
 
 Dùng mỗi khối tối đa một lần trên một trang vì các ID hiện có là đích của liên kết và selector bố cục. Khi dùng hero mà không có lưới dịch vụ cùng trang, cung cấp slot `actions` với đích phù hợp.
+
+## Component thiết kế để dùng khi cần
+
+Lưu các thiết kế component mới trong `src/components`. Chỉ gắn vào trang khi chủ website yêu cầu và chỉ gắn vào vị trí được chỉ định.
+
+[`WhyChooseIDecal.astro`](../src/components/WhyChooseIDecal.astro) là bản hai cột với ảnh thi công và thanh liên hệ. Component nhận `id`, `phone`, `email` và các slot `eyebrow`, `title`, `description`, `items`, `image`.
 
 ## Tài nguyên ảnh
 
