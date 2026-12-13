@@ -34,7 +34,6 @@ import HomeRecentProjects from '../components/homepage/HomeRecentProjects.astro'
 import InstallationPhotoGallery from '../components/InstallationPhotoGallery.astro';
 import Process from '../components/blocks/Process.astro';
 import AccordionFaq from '../components/blocks/AccordionFaq.astro';
-import SplitServiceCta from '../components/SplitServiceCta.astro';
 import HomeConsultation from '../components/homepage/HomeConsultation.astro';
 import QuoteRequest from '../components/QuoteRequest.astro';
 
@@ -167,9 +166,6 @@ const faqs = [
       <BlockExample id="bang-gia-v1" title="V1 · Bảng cuộn ngang" source="blocks/PriceTable">
         <PriceTable title="Bảng giá" rows={prices} variant="v1" />
       </BlockExample>
-      <BlockExample id="bang-gia-v2" title="V2 · Thẻ giá" source="blocks/PriceTable">
-        <PriceTable title="Bảng giá" rows={prices} variant="v2" />
-      </BlockExample>
       <BlockExample id="bang-gia-v3" title="V3 · Thẻ giá nổi bật" source="PricingPlans">
         <PricingPlans plans={samplePlans} description={samplePricingDescription} />
       </BlockExample>
@@ -255,11 +251,8 @@ const faqs = [
 
     <section class="library-group" id="cta" aria-labelledby="cta-title">
       <h2 id="cta-title">Kêu gọi hành động</h2>
-      <BlockExample id="cta-v1" title="V1 · Ảnh và nút liên hệ" source="SplitServiceCta">
-        <SplitServiceCta headingId="demo-split-cta" title="Tư vấn chọn decal" description="Gửi kích thước và ảnh bề mặt để iDecal tư vấn vật liệu phù hợp." image={cover} primary={{ href: "/lien-he-idecal/", label: "Liên hệ iDecal" }} />
-      </BlockExample>
       <BlockExample id="cta-v2" title="V2 · Hotline tư vấn" source="homepage/HomeConsultation">
-        <HomeSections><HomeConsultation /></HomeSections>
+        <div class="library-cta-preview"><HomeSections><HomeConsultation /></HomeSections></div>
       </BlockExample>
       <BlockExample id="cta-v3" title="V3 · Form báo giá" source="QuoteRequest">
         <QuoteRequest />
@@ -290,6 +283,7 @@ const faqs = [
   .library-photo-cards, .library-photo-cards-carousel { padding: clamp(16px, 3vw, 32px); }
   .library-photo-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .library-photo-cards-carousel > :global([data-recent-projects]) { padding-block: 0; }
+  .library-cta-preview { container-type: inline-size; }
   @media (max-width: 639px) {
     .library-photo-cards { grid-template-columns: 1fr; }
   }

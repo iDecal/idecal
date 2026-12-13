@@ -7,13 +7,13 @@ Chọn danh mục theo nội dung của trang, sau đó chọn biến thể theo
 | Hero | [Hero dịch vụ](../src/components/ServiceHero.astro) với ảnh bên cạnh | [Hero trang chủ](../src/components/homepage/HomeHero.astro) có nhóm điểm mạnh | [Header ảnh đại diện](../src/components/FeaturedPageHeader.astro) có điều hướng |
 | Lợi ích | [Tại sao chọn iDecal](../src/components/WhyChooseIDecal.astro) với ảnh và liên hệ | [Lưới giải pháp](../src/components/SolutionOverview.astro) có icon | |
 | Lưới sản phẩm | [ProductGrid](../src/components/blocks/ProductGrid.astro) dạng thẻ rộng | `ProductGrid` dạng lưới gọn | `ProductGrid` dạng dải cuộn ngang |
-| Bảng giá | [PriceTable](../src/components/blocks/PriceTable.astro) dạng bảng cuộn ngang | `PriceTable` dạng thẻ giá theo hạng mục | |
+| Bảng giá | [PriceTable](../src/components/blocks/PriceTable.astro) dạng bảng cuộn ngang | Đã gỡ mẫu khỏi thư viện | [PricingPlans](../src/components/PricingPlans.astro) dạng thẻ giá nổi bật |
 | Trước và sau | [BeforeAfter](../src/components/blocks/BeforeAfter.astro) với hai ảnh bằng nhau | `BeforeAfter` nhấn mạnh ảnh sau thi công | |
 | Thông số kỹ thuật | [TechnicalSpecs](../src/components/blocks/TechnicalSpecs.astro) dạng hàng | `TechnicalSpecs` dạng ô thông số | |
 | Công trình | [ProjectShowcaseGrid](../src/components/ProjectShowcaseGrid.astro) có phân trang | [HomeRecentProjects](../src/components/homepage/HomeRecentProjects.astro) dạng dải dự án gần đây | [InstallationPhotoGallery](../src/components/InstallationPhotoGallery.astro) có phóng ảnh |
 | Quy trình | [Process](../src/components/blocks/Process.astro) dạng danh sách dọc | `Process` dạng lưới các bước | `Process` dạng thẻ so le có icon |
 | Câu hỏi thường gặp | [AccordionFaq](../src/components/blocks/AccordionFaq.astro) một cột | `AccordionFaq` hai cột trên màn hình rộng | |
-| Kêu gọi hành động | [SplitServiceCta](../src/components/SplitServiceCta.astro) có ảnh và nút liên hệ | [HomeConsultation](../src/components/homepage/HomeConsultation.astro) có hotline | [QuoteRequest](../src/components/QuoteRequest.astro) soạn email báo giá |
+| Kêu gọi hành động | Đã gỡ mẫu khỏi thư viện | [HomeConsultation](../src/components/homepage/HomeConsultation.astro) có hotline | [QuoteRequest](../src/components/QuoteRequest.astro) soạn email báo giá |
 
 ## Xem và chỉnh sửa
 
