@@ -1,4 +1,8 @@
 ---
+import PricingPlans from '../components/PricingPlans.astro';
+import { servicePricePlans, servicePricingDescription } from '../data/service-price-plans';
+import ContactBanner from '../components/ContactBanner.astro';
+import NavigationLinks from '../components/blocks/NavigationLinks.astro';
 import DirectoryHero from '../components/DirectoryHero.astro';
 import Layout from '../layouts/Layout.astro';
 import ServicePricing from '../components/ServicePricing.astro';
@@ -62,6 +66,10 @@ const breadcrumbs = [{
       </Fragment>
     </DirectoryHero>
 
+    <PricingPlans plans={servicePricePlans} description={servicePricingDescription} />
+    <div class="container">
+      <NavigationLinks label="Nhóm bảng giá" links={pricing.groups.map(group => ({ name: group.title, href: `#gia-${group.id}` }))} />
+    </div>
     <ServicePricing standalone images={images} />
 
     <LocalAreaFaq title="Câu hỏi thường gặp về bảng giá" items={pricingFaqs}>
@@ -77,15 +85,8 @@ const breadcrumbs = [{
       />
     </LocalAreaFaq>
 
-    <div class="container pricing-contact-wrap">
-      <section class="pricing-contact" aria-labelledby="pricing-contact-title">
-        <div>
-          <h2 id="pricing-contact-title">Cần báo giá cho công trình của bạn?</h2>
-          <p>{consultation.description}</p>
-        </div>
-        <a class="btn-primary-solid" href={consultation.href}>Gửi yêu cầu tư vấn</a>
-      </section>
-    </div>
+    <ContactBanner title="Cần báo giá cho công trình của bạn?" description={consultation.description}
+      actionHref={consultation.href} actionLabel="Gửi yêu cầu tư vấn" />
   </div>
 </Layout>
 
@@ -133,18 +134,4 @@ const breadcrumbs = [{
     border-radius: 16px;
     margin-top: 16px;
   }
-  .pricing-contact-wrap { padding-block: 20px clamp(32px, 5vw, 64px); }
-  .pricing-contact {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 32px;
-    padding: clamp(18px, 3vw, 30px);
-    border: 1px solid #d6e5f4;
-    border-radius: 16px;
-    background: #edf5fd;
-  }
-  .pricing-contact h2 { margin: 0 0 10px; }
-  .pricing-contact p { max-width: 62ch; margin: 0; }
 </style>

@@ -1,10 +1,10 @@
 ---
+import CompanyCollage from '../../components/blocks/CompanyCollage.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import ContactRequestForm from '../../components/ContactRequestForm.astro';
+import QuoteRequest from '../../components/QuoteRequest.astro';
 import { getCollection } from 'astro:content';
 import about from '../../data/about-page.json';
 import { contactLocations } from '../../data/contact-locations';
-import '../../styles/booking.css';
 import '../../styles/contact.css';
 import '../../styles/services-directory.css';
 import Layout from '../../layouts/Layout.astro';
@@ -110,20 +110,17 @@ const serviceStrengths = [
       </div>
     </section>
 
-    <section class="directory-soft">
-      <div class="container directory-section directory-split">
-        <div class="directory-copy">
-          <h2>Từ ý tưởng đến phương án thi công</h2>
+    <div class="directory-soft">
+      <CompanyCollage title="Từ ý tưởng đến phương án thi công"
+        primaryImage={{ src: '/images/van-phong/thi-cong-vach-kinh.webp', alt: 'Thi công dán decal trên vách kính', width: 600, height: 560 }}
+        secondaryImage={{ src: '/images/Banner/dich-vu-thiet-ke-decal.webp', alt: 'Trao đổi mẫu màu và thiết kế decal', width: 480, height: 340 }}>
+        <Fragment slot="description">
           <p>Gửi ảnh hiện trạng, kích thước sơ bộ và mẫu bạn thích. Nếu đã có logo hoặc file thiết kế, bạn có thể gửi kèm để iDecal kiểm tra tỷ lệ, độ nét và cách chia mẫu theo từng ô kính hoặc mảng dán.</p>
           <p>Từ thông tin đó, iDecal sẽ gợi ý vật liệu và cách xử lý bề mặt, sau đó thống nhất các hạng mục cần thực hiện, chi phí và lịch thi công. Nếu chưa đo được hoặc cần tháo lớp dán cũ, đội ngũ sẽ trao đổi về phương án khảo sát.</p>
-          <a class="btn-primary-solid" href="#yeu-cau-dich-vu">Gửi nhu cầu</a>
-        </div>
-        <div class="directory-collage">
-          <img src="/images/van-phong/thi-cong-vach-kinh.webp" alt="Thi công dán decal trên vách kính" width="600" height="560" loading="lazy" />
-          <img src="/images/Banner/dich-vu-thiet-ke-decal.webp" alt="Trao đổi mẫu màu và thiết kế decal" width="480" height="340" loading="lazy" />
-        </div>
-      </div>
-    </section>
+        </Fragment>
+        <div slot="actions" class="collage-actions"><a class="btn-primary-solid" href="#yeu-cau-dich-vu">Gửi nhu cầu</a></div>
+      </CompanyCollage>
+    </div>
 
     <section class="container directory-section" aria-labelledby="directory-team-title">
       <header class="directory-section-header">
@@ -181,7 +178,7 @@ const serviceStrengths = [
             <li><strong>{mainLocation.name}</strong><span>{mainLocation.address}</span><a href="/lien-he-idecal/">Xem các địa điểm liên hệ</a></li>
           </ul>
         </div>
-        <ContactRequestForm />
+        <QuoteRequest />
       </div>
     </section>
   </div>

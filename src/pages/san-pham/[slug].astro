@@ -1,4 +1,6 @@
 ---
+import { catalogueInstallationPrices } from '../../data/catalogue-installation-prices';
+import TechnicalSpecs from '../../components/blocks/TechnicalSpecs.astro';
 import {getServicePath,getMaterialPath} from '../../data/service-routes';
 import '../../styles/catalogue.css';
 import GlassMeasurementGuide from '../../components/GlassMeasurementGuide.astro';
@@ -78,6 +80,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
         <h1 class="product-detail-title brand-heading">{product.name}</h1>
         <div class="product-price-block">
           <p class="product-detail-price">{formatPrice(product.price)}</p>
+          <p class="product-spec-note">Giá thi công: {catalogueInstallationPrices[product.category] ?? 'Liên hệ báo giá'}</p>
           <div class="product-meta">
             {product.brand && <span class="product-detail-brand">Thương hiệu: <strong>{product.brand}</strong></span>}
             <div class="product-meta-guide">
@@ -124,11 +127,14 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
       </details>
       <details class="product-information-item">
         <summary><h2>Quy cách &amp; thông tin</h2><span aria-hidden="true">+</span></summary>
-        <div class="product-information-content"><dl class="product-specs">{specs.map(spec => <div><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl><p class="product-spec-note">Quy cách và vật liệu được xác nhận theo mẫu khi tư vấn.</p></div>
+        <div class="product-information-content"><TechnicalSpecs specs={specs} /><p class="product-spec-note">Quy cách và vật liệu được xác nhận theo mẫu khi tư vấn.</p></div>
       </details>
       {filmSpecs && <details class="product-information-item" data-film-specifications>
         <summary><h2>Thông số phim cách nhiệt</h2><span aria-hidden="true">+</span></summary>
-        <div class="product-information-content"><dl class="product-specs">{filmFields.map(field => <div><dt>{field.label}</dt><dd>{filmSpecs[field.key] != null && filmSpecs[field.key] !== '' ? `${filmSpecs[field.key]} ${field.unit}` : 'Chưa cập nhật'}</dd></div>)}</dl></div>
+        <div class="product-information-content"><TechnicalSpecs specs={filmFields.map(({ label, key, unit }) => ({
+          label,
+          value: filmSpecs[key] != null && filmSpecs[key] !== '' ? `${filmSpecs[key]} ${unit}` : 'Chưa cập nhật',
+        }))} /></div>
       </details>}
     </div>
     <nav class="product-help-links" aria-label="Hỗ trợ chọn và đặt sản phẩm"><a href={getServicePath(category.service)} class="product-service-link">Xem dịch vụ thi công liên quan →</a></nav>
@@ -138,8 +144,8 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
     <img alt="Ảnh sản phẩm phóng lớn" />
   </dialog>
   </>}
-  {collectionModels.length > 0 && <section class="product-related" aria-labelledby="pov-models-title"><div class="container"><div class="product-extras-heading"><div><p data-heading-label>Catalogue POV 2025</p><h2 id="pov-models-title" class="brand-heading">23 mẫu film trang trí kính</h2></div></div><div class="product-related-grid">{collectionModels.map(model => <ProductCard product={model} />)}</div></div></section>}
-  {!interiorFilmIntro && collectionModels.length === 0 && related.length > 0 && <section class="product-related" aria-labelledby="product-related-title"><div class="container"><div class="product-extras-heading"><div><p data-heading-label>Tham khảo thêm mẫu</p><h2 id="product-related-title" class="brand-heading">Sản phẩm cùng danh mục</h2></div><a href={relatedCategoryUrl}>Xem danh mục <span aria-hidden="true">→</span></a></div><div class="product-related-grid">{related.map(other => <ProductCard product={other} />)}</div></div></section>}
+  {collectionModels.length > 0 && <section class="product-related" aria-labelledby="pov-models-title"><div class="container"><div class="product-extras-heading"><div><p data-heading-label>Catalogue POV 2025</p><h2 id="pov-models-title" class="brand-heading">23 mẫu film trang trí kính</h2></div></div><div class="product-related-grid">{collectionModels.map(model => <ProductCard product={model} compact />)}</div></div></section>}
+  {!interiorFilmIntro && collectionModels.length === 0 && related.length > 0 && <section class="product-related" aria-labelledby="product-related-title"><div class="container"><div class="product-extras-heading"><div><p data-heading-label>Tham khảo thêm mẫu</p><h2 id="product-related-title" class="brand-heading">Sản phẩm cùng danh mục</h2></div><a href={relatedCategoryUrl}>Xem danh mục <span aria-hidden="true">→</span></a></div><div class="product-related-grid">{related.map(other => <ProductCard product={other} compact />)}</div></div></section>}
 </Layout>
 <script>
   document.querySelectorAll<HTMLElement>('[data-product-detail]').forEach(root => {

@@ -1,4 +1,6 @@
 ---
+import SplitFaq from './blocks/SplitFaq.astro';
+import Process from './blocks/Process.astro';
 import service from '../data/elevator-service.json';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import '../styles/elevator-service.css';
@@ -22,14 +24,14 @@ import '../styles/elevator-service.css';
     <div class="elevator-costs">{service.quote.items.map(item=><article><h3>{item.title}</h3><ul>{item.factors.map(factor=><li>{factor}</li>)}</ul></article>)}</div>
     <div class="elevator-quote-followup"><p>{service.quote.note}</p><a data-cta-text href="/dich-vu-film-dan-noi-that/" class="btn-idecal-bold">Xem film dán nội thất →</a></div>
   </section>
-  <section id="quy-trinh-thang-may" class="container elevator-section elevator-process-section">
-    <div class="elevator-heading"><p class="elevator-eyebrow">Từ khảo sát đến bàn giao</p><h2>Quy trình thi công gọn trong 5 bước</h2><p>Thống nhất mẫu và phạm vi công việc trước khi thực hiện, kiểm tra hoàn thiện theo bản đã duyệt.</p></div>
-    <ol class="elevator-process" role="list">{service.process.map((step,index)=><li><span aria-hidden="true">{String(index+1).padStart(2,'0')}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></li>)}</ol>
-  </section>
+  <div id="quy-trinh-thang-may">
+    <Process title="Quy trình thi công gọn trong 5 bước" eyebrow="Từ khảo sát đến bàn giao" steps={service.process}>
+      <p slot="description">Thống nhất mẫu và phạm vi công việc trước khi thực hiện, kiểm tra hoàn thiện theo bản đã duyệt.</p>
+    </Process>
+  </div>
   <div class="container elevator-gallery"><InstallationPhotoGallery id="anh-dan-thang-may" heading="Hình ảnh film nội thất & decal thang máy" introduction="Tham khảo cách phối vân, màu sắc và bố trí quảng cáo trên thang máy. Bấm vào ảnh để xem lớn." photos={service.gallery} /><a href="/blog/dan-decal-thang-may-giai-phap-refresh-khong-gian/" class="btn-idecal-bold">Đọc thêm về dán decal thang máy →</a></div>
-  <section id="hoi-dap-thang-may" class="container elevator-section elevator-faq" data-service-faq>
-    <header class="elevator-heading" data-service-faq-heading><h2>Câu hỏi thường gặp</h2><a data-cta-text href="/dich-vu/in-decal/" class="btn-idecal-bold">Tìm hiểu dịch vụ in Decal →</a></header>
-    <div data-service-faq-list>{service.faqs.map(faq=><details><summary>{faq.question}<span aria-hidden="true">+</span></summary><p>{faq.answer}</p></details>)}</div>
-  </section>
+  <SplitFaq id="hoi-dap-thang-may" title="Câu hỏi thường gặp" items={service.faqs}>
+    <a slot="description" data-cta-text href="/dich-vu/in-decal/" class="btn-idecal-bold">Tìm hiểu dịch vụ in Decal →</a>
+  </SplitFaq>
   <section class="container elevator-section elevator-contact"><div><p class="elevator-eyebrow">Bắt đầu từ hiện trạng của bạn</p><h2>Chọn mẫu film hoặc trao đổi ý tưởng quảng cáo</h2><p>Chuẩn bị ảnh bề mặt, kích thước và số lượng thang máy. iDecal sẽ tư vấn phương án phù hợp với nhu cầu sử dụng.</p></div><div class="elevator-actions"><a href={service.quoteHref} class="btn-primary-solid">Nhận tư vấn dán thang máy →</a><a href={service.parent.href} class="btn-idecal-bold">Về Decal quảng cáo →</a></div></section>
 </div>

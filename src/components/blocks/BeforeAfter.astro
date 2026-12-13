@@ -43,6 +43,7 @@ const { title, eyebrow, description, before, after, variant = 'v1' } = Astro.pro
       </>
     )}
   </before-after-slider>
+  <slot />
 </section>
 <script>
   class BeforeAfterSlider extends HTMLElement {

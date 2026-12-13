@@ -1,4 +1,5 @@
 ---
+import ProjectPhotoCard from './ProjectPhotoCard.astro';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -16,16 +17,9 @@ const listId = `${id}-list`;
   <section id={id} class="project-showcase" aria-labelledby={`${id}-title`} data-project-showcase>
     <h2 id={`${id}-title`} class="brand-heading" tabindex="-1">{title}</h2>
     <div id={listId} class="project-showcase-grid">
-      {projects.map(({ id: slug, data }, index) => (
+      {projects.map((project, index) => (
         <article class:list={['showcase-card', { 'showcase-card-wide': index % pageSize === 4 }]} data-showcase-page={Math.floor(index / pageSize) + 1}>
-          <a data-link-tone="light" href={`/cong-trinh-hoan-thanh/${slug}/`} class="showcase-card-link">
-            <img src={data.image} alt="" width="960" height="540" loading="lazy" decoding="async" />
-            <div class="showcase-card-caption">
-              <h3>{data.title}</h3>
-              <span class="showcase-card-category">{data.category}</span>
-              <span class="showcase-card-arrow" aria-hidden="true">→</span>
-            </div>
-          </a>
+          <ProjectPhotoCard project={project} />
         </article>
       ))}
     </div>
@@ -95,31 +89,15 @@ const listId = `${id}-list`;
   .project-showcase-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px clamp(16px, 2vw, 28px); }
   .showcase-card { min-width:0; }
   .showcase-card-wide { grid-column:1/-1; }
-  .showcase-card-link { display:block; color:var(--ui-accent-ink); border-radius:16px; }
-  .showcase-card img { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; border-radius:16px; background:var(--ui-accent-surface); }
-  .showcase-card-wide img { aspect-ratio:12 / 5; }
-  .showcase-card-caption {
-    position:relative;
-    width:min(78%, 370px);
-    margin:-36px 0 0 clamp(8px, 2vw, 26px);
-    padding:14px 44px 14px 16px;
-    border:1px solid var(--ui-accent-surface);
-    border-radius:14px;
-    background:#fff;
-    box-shadow:0 6px 18px rgba(16, 46, 87, .12);
-    overflow-wrap:anywhere;
-  }
-  .showcase-card-caption h3 { margin:0 0 6px; font-size:clamp(16px, 1.6vw, 22px); line-height:1.35; }
-  .showcase-card-category { color:var(--ui-primary); font-size:14px; font-weight:650; }
-  .showcase-card-arrow { position:absolute; inset:auto 8px 8px auto; display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--ui-accent-surface); border-radius:50%; color:var(--ui-primary); }
-  .showcase-card-link:is(:hover, :focus-visible) .showcase-card-arrow { --component-link-ink:var(--ui-action-ink); background:var(--ui-primary); }
+  .showcase-card :global(.project-photo-card-link) { display:block; color:var(--ui-accent-ink); border-radius:16px; }
+  .showcase-card :global(img) { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; border-radius:16px; background:var(--ui-accent-surface); }
+  .showcase-card-wide :global(img) { aspect-ratio:12 / 5; }
   .showcase-pagination { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:28px; }
   .showcase-pagination button { width:48px; height:48px; border:1px solid var(--ui-accent-surface-hover); border-radius:50%; background:var(--ui-accent-surface); color:var(--ui-accent-ink); cursor:pointer; }
   .showcase-pagination button[aria-current="page"] { background:var(--ui-primary); color:var(--ui-action-ink); }
   .showcase-pagination button:disabled { opacity:.5; cursor:default; }
   @media (max-width:639px) {
     .project-showcase-grid { grid-template-columns:minmax(0, 1fr); }
-    .showcase-card-wide img { aspect-ratio:16 / 9; }
-    .showcase-card-caption { width:min(90%, 370px); }
+    .showcase-card-wide :global(img) { aspect-ratio:16 / 9; }
   }
 </style>
