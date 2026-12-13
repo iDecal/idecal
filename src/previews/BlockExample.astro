@@ -1,14 +1,18 @@
 ---
 interface Props {
+  id: string;
   title: string;
   source: string;
 }
-const { title, source } = Astro.props;
+const { id, title, source } = Astro.props;
 ---
-<article class="block-example">
+<article class="block-example" id={id} aria-labelledby={`${id}-title`}>
   <header>
-    <h3>{title}</h3>
-    <code>{source}.astro</code>
+    <div>
+      <h3 id={`${id}-title`}>{title}</h3>
+      <code>{source}.astro</code>
+    </div>
+    <a href={`#${id}`} aria-label={`Liên kết đến ${id}`}>Liên kết mẫu</a>
   </header>
   <slot />
 </article>
@@ -20,6 +24,7 @@ const { title, source } = Astro.props;
     border: 1px solid var(--ui-accent-surface-hover);
     border-radius: 18px;
     background: white;
+    scroll-margin-top: 100px;
   }
 
   header {
@@ -33,5 +38,6 @@ const { title, source } = Astro.props;
   }
 
   h3 { margin: 0; }
+  header a { font-size: .875rem; font-weight: 600; }
   code { overflow-wrap: anywhere; font-size: 0.8125rem; }
 </style>

@@ -1,6 +1,7 @@
 ---
 interface Props {
   title: string;
+  heading?: 'h1' | 'h2';
   description?: string;
   featuredImage?: string;
   imagePosition?: string;
@@ -9,6 +10,7 @@ interface Props {
 
 const {
   title,
+  heading: Heading = 'h1',
   description,
   featuredImage,
   imagePosition = 'center',
@@ -22,7 +24,7 @@ const {
       <img src={featuredImage} alt="" fetchpriority="high" style={{ objectPosition: imagePosition }} />
     )}
     <div class="container featured-page-copy">
-      <h1 class="brand-heading">{title}</h1>
+      <Heading class="brand-heading">{title}</Heading>
       {description && <p>{description}</p>}
     </div>
   </div>
@@ -68,7 +70,7 @@ const {
     padding-block: clamp(44px, 6vw, 88px) clamp(56px, 7vw, 104px);
   }
 
-  h1 {
+  :is(h1, h2) {
     margin: 0;
     color: inherit;
     font-size: clamp(2rem, 5vw, 3.75rem);

@@ -1,6 +1,7 @@
 ---
 interface Props {
   headingId: string;
+  heading?: 'h1' | 'h2';
   title: string;
   description: string;
   fact?: { value: number; label: string };
@@ -13,14 +14,14 @@ interface Props {
     linkLabel?: string;
   };
 }
-const { headingId, title, description, image, fact } = Astro.props;
+const { headingId, title, description, image, fact, heading: Heading = 'h1' } = Astro.props;
 const Media = image?.href ? 'a' : 'div';
 ---
 <section class="directory-hero" aria-labelledby={headingId}>
   <div class:list={[image ? 'directory-hero-grid' : 'container']}>
     <div class:list={['directory-hero-copy', { 'directory-hero-copy-split': image }]}>
       <slot name="breadcrumb" />
-      <h1 id={headingId} class="brand-heading">{title}</h1>
+      <Heading id={headingId} class="brand-heading">{title}</Heading>
       <p>{description}</p>
       {Astro.slots.has('actions') && <div class="directory-hero-actions"><slot name="actions" /></div>}
     </div>
@@ -83,7 +84,7 @@ const Media = image?.href ? 'a' : 'div';
     .directory-hero-copy-split { padding-inline: 20px; }
     .directory-hero-photo { aspect-ratio: 16 / 10; clip-path: none; }
   }
-  h1 { margin: 0 0 16px; text-wrap: balance; }
+  :is(h1, h2) { margin: 0 0 16px; text-wrap: balance; }
   p { max-width: 55ch; margin: 0; color: var(--text-muted); }
   .directory-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 22px; }
 </style>

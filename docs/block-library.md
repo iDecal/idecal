@@ -17,7 +17,7 @@ Chọn danh mục theo nội dung của trang, sau đó chọn biến thể theo
 
 ## Xem và chỉnh sửa
 
-Chạy `npm run dev` rồi mở đường dẫn `/thu-vien-component/` trên máy chủ Astro. Trang này nạp trực tiếp 35 biến thể và ghi tên tệp nguồn trên mỗi mẫu. Route chỉ có trong chế độ phát triển.
+Mở `/component/` để xem các mẫu theo nhóm. Gọi mẫu theo tên nhóm và mã, chẳng hạn **Công trình V4**, hoặc dùng liên kết `/component/#cong-trinh-v4`. Trang ghi tên tệp nguồn ngay trên từng mẫu.
 
 Sửa component trong `src/components` khi muốn áp dụng cho mọi trang đang import component đó. Sửa dữ liệu trong [BlockLibrary.astro](../src/previews/BlockLibrary.astro) khi muốn đổi ví dụ của thư viện. Astro cập nhật bản xem trước khi lưu. Website tĩnh nhận thay đổi sau lần build và xuất bản tiếp theo.
 
@@ -62,3 +62,5 @@ Các mẫu bổ sung như bài viết gần đây, lưới ảnh giải pháp v�
 [MaterialCardGrid](../src/components/blocks/MaterialCardGrid.astro) là V4 của nhóm Lưới sản phẩm, dành cho mẫu vật liệu có mô tả, ứng dụng và liên kết chọn mẫu. Trang mẫu hiển thị ba thẻ qua `limit`; trang dịch vụ hiển thị đủ sáu thẻ.
 
 [ContactHero](../src/components/blocks/ContactHero.astro) là V4 của nhóm Hero, gồm hai nút điều hướng, ảnh và thẻ hotline có thể gọi. Truyền `heading="h2"` khi dùng bên dưới H1 của trang.
+
+[DirectoryHero](../src/components/DirectoryHero.astro) là Hero V5. [ProjectPhotoCard](../src/components/ProjectPhotoCard.astro) là Công trình V4. Công trình V5 dùng `HomeRecentProjects` với `variant="cards"`. [GlassMeasurementGuide](../src/components/GlassMeasurementGuide.astro) là Đo kính V1.

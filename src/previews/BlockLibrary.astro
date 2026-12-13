@@ -2,9 +2,10 @@
 import ContactHero from '../components/blocks/ContactHero.astro';
 import MaterialCardGrid from '../components/blocks/MaterialCardGrid.astro';
 import ServiceStandards from '../components/blocks/ServiceStandards.astro';
-import '../styles/global.css';
-import '@fontsource-variable/lexend';
-import '@fontsource-variable/inter';
+import Layout from '../layouts/Layout.astro';
+import DirectoryHero from '../components/DirectoryHero.astro';
+import ProjectPhotoCard from '../components/ProjectPhotoCard.astro';
+import GlassMeasurementGuide from '../components/GlassMeasurementGuide.astro';
 import { getCollection } from 'astro:content';
 import { products } from '../data/catalogue';
 import CompanyCollage from '../components/blocks/CompanyCollage.astro';
@@ -80,18 +81,10 @@ const faqs = [
   { question: 'Có thể xem mẫu trước khi chọn không?', answer: 'Liên hệ iDecal để được tư vấn mẫu theo bề mặt và nhu cầu.' },
 ];
 ---
-<!doctype html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>iDecal Block Library</title>
-</head>
-<body>
+<Layout title="Thư viện component iDecal" description="Xem và tra cứu các mẫu component của iDecal theo nhóm và mã V1, V2." noindex>
   <header class="container library-intro">
-    <h1>iDecal Block Library</h1>
-    <p>35 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
+    <h1>Thư viện component iDecal</h1>
+    <p>Gọi mẫu theo tên nhóm và mã, ví dụ <strong>Công trình V4</strong>, hoặc gửi liên kết của mẫu.</p>
     <nav aria-label="Danh mục component" data-link-tone="light">
       <ul>
           <li><a href="#hero">Hero</a></li>
@@ -105,134 +98,148 @@ const faqs = [
           <li><a href="#faq">Câu hỏi thường gặp</a></li>
           <li><a href="#danh-gia">Đánh giá</a></li>
           <li><a href="#cta">Kêu gọi hành động</a></li>
+          <li><a href="#do-kinh">Đo kính</a></li>
       </ul>
     </nav>
   </header>
-  <main class="container library">
+  <div class="container library">
     <section class="library-group" id="hero" aria-labelledby="hero-title">
       <h2 id="hero-title">Hero</h2>
-      <BlockExample title="V1 · Ảnh bên cạnh" source="ServiceHero">
-        <ServiceHero title="Dịch vụ decal dán kính" eyebrow="iDecal" image={cover.src} imageAlt={cover.alt}><p slot="description">Tư vấn và thi công cho nhà ở, văn phòng và cửa hàng.</p></ServiceHero>
+      <BlockExample id="hero-v1" title="V1 · Ảnh bên cạnh" source="ServiceHero">
+        <ServiceHero heading="h2" title="Dịch vụ decal dán kính" eyebrow="iDecal" image={cover.src} imageAlt={cover.alt}><p slot="description">Tư vấn và thi công cho nhà ở, văn phòng và cửa hàng.</p></ServiceHero>
       </BlockExample>
-      <BlockExample title="V2 · Hero trang chủ" source="homepage/HomeHero">
-        <HomeSections><HomeHero /></HomeSections>
+      <BlockExample id="hero-v2" title="V2 · Hero trang chủ" source="homepage/HomeHero">
+        <HomeSections><HomeHero heading="h2"><a slot="actions" href="/dich-vu/" class="btn-primary-solid">Khám phá dịch vụ</a></HomeHero></HomeSections>
       </BlockExample>
-      <BlockExample title="V3 · Ảnh đại diện toàn chiều rộng" source="FeaturedPageHeader">
-        <FeaturedPageHeader title="Dịch vụ decal dán kính" description="Tư vấn, thiết kế và thi công decal theo nhu cầu." featuredImage={cover.src} />
+      <BlockExample id="hero-v3" title="V3 · Ảnh đại diện toàn chiều rộng" source="FeaturedPageHeader">
+        <FeaturedPageHeader heading="h2" title="Dịch vụ decal dán kính" description="Tư vấn, thiết kế và thi công decal theo nhu cầu." featuredImage={cover.src} />
       </BlockExample>
-      <BlockExample title="V4 · Hero liên hệ có hotline" source="blocks/ContactHero">
+      <BlockExample id="hero-v4" title="V4 · Hero liên hệ có hotline" source="blocks/ContactHero">
         <ContactHero heading="h2" headingId="mau-hero-lien-he" />
+      </BlockExample>
+      <BlockExample id="hero-v5" title="V5 · Hero danh mục công trình" source="DirectoryHero">
+        <DirectoryHero heading="h2" headingId="mau-hero-cong-trinh" title="Công trình hoàn thành" description="Xem các công trình iDecal đã thi công." image={cover} />
       </BlockExample>
     </section>
 
     <section class="library-group" id="loi-ich" aria-labelledby="loi-ich-title">
       <h2 id="loi-ich-title">Lợi ích</h2>
-      <BlockExample title="V1 · Ảnh và thông tin liên hệ" source="WhyChooseIDecal">
+      <BlockExample id="loi-ich-v1" title="V1 · Ảnh và thông tin liên hệ" source="WhyChooseIDecal">
         <WhyChooseIDecal />
       </BlockExample>
-      <BlockExample title="V2 · Lưới giải pháp" source="SolutionOverview">
+      <BlockExample id="loi-ich-v2" title="V2 · Lưới giải pháp" source="SolutionOverview">
         <SolutionOverview />
       </BlockExample>
-      <BlockExample title="V3 · Năng lực và thẻ dịch vụ" source="CompanyServices">
+      <BlockExample id="loi-ich-v3" title="V3 · Năng lực và thẻ dịch vụ" source="CompanyServices">
         <CompanyServices />
       </BlockExample>
-      <BlockExample title="V4 · Ảnh và lưới lợi ích" source="blocks/ImageBenefits">
+      <BlockExample id="loi-ich-v4" title="V4 · Ảnh và lưới lợi ích" source="blocks/ImageBenefits">
         <ImageBenefits id="mau-loi-ich-van-phong" title={officeBenefits.title} image={officeBenefits.image} items={officeBenefits.items}>
           <Fragment slot="description" set:html={officeBenefits.descriptionHtml} />
         </ImageBenefits>
       </BlockExample>
-      <BlockExample title="V5 · Giới thiệu và ảnh xếp lớp" source="blocks/CompanyCollage">
+      <BlockExample id="loi-ich-v5" title="V5 · Giới thiệu và ảnh xếp lớp" source="blocks/CompanyCollage">
         <CompanyCollage {...sampleCollage} />
       </BlockExample>
-      <BlockExample title="V6 · Tiêu chuẩn dịch vụ" source="blocks/ServiceStandards">
+      <BlockExample id="loi-ich-v6" title="V6 · Tiêu chuẩn dịch vụ" source="blocks/ServiceStandards">
         <ServiceStandards />
       </BlockExample>
     </section>
 
     <section class="library-group" id="san-pham" aria-labelledby="san-pham-title">
       <h2 id="san-pham-title">Lưới sản phẩm</h2>
-      <BlockExample title="V1 · Thẻ rộng" source="blocks/ProductGrid">
+      <BlockExample id="san-pham-v1" title="V1 · Thẻ rộng" source="blocks/ProductGrid">
         <ProductGrid title="Sản phẩm" products={products.slice(0,4)} variant="v1" />
       </BlockExample>
-      <BlockExample title="V2 · Lưới gọn" source="blocks/ProductGrid">
+      <BlockExample id="san-pham-v2" title="V2 · Lưới gọn" source="blocks/ProductGrid">
         <ProductGrid title="Sản phẩm" products={products.slice(0,4)} variant="v2" />
       </BlockExample>
-      <BlockExample title="V3 · Cuộn ngang" source="blocks/ProductGrid">
+      <BlockExample id="san-pham-v3" title="V3 · Cuộn ngang" source="blocks/ProductGrid">
         <ProductGrid title="Sản phẩm" products={products.slice(0,4)} variant="v3" />
       </BlockExample>
-      <BlockExample title="V4 · Thẻ vật liệu và ứng dụng" source="blocks/MaterialCardGrid">
+      <BlockExample id="san-pham-v4" title="V4 · Thẻ vật liệu và ứng dụng" source="blocks/MaterialCardGrid">
         <MaterialCardGrid limit={3} />
       </BlockExample>
     </section>
 
     <section class="library-group" id="bang-gia" aria-labelledby="bang-gia-title">
       <h2 id="bang-gia-title">Bảng giá</h2>
-      <BlockExample title="V1 · Bảng cuộn ngang" source="blocks/PriceTable">
+      <BlockExample id="bang-gia-v1" title="V1 · Bảng cuộn ngang" source="blocks/PriceTable">
         <PriceTable title="Bảng giá" rows={prices} variant="v1" />
       </BlockExample>
-      <BlockExample title="V2 · Thẻ giá" source="blocks/PriceTable">
+      <BlockExample id="bang-gia-v2" title="V2 · Thẻ giá" source="blocks/PriceTable">
         <PriceTable title="Bảng giá" rows={prices} variant="v2" />
       </BlockExample>
-      <BlockExample title="V3 · Thẻ giá nổi bật" source="PricingPlans">
+      <BlockExample id="bang-gia-v3" title="V3 · Thẻ giá nổi bật" source="PricingPlans">
         <PricingPlans plans={samplePlans} description={samplePricingDescription} />
       </BlockExample>
     </section>
 
     <section class="library-group" id="truoc-sau" aria-labelledby="truoc-sau-title">
       <h2 id="truoc-sau-title">Trước và sau</h2>
-      <BlockExample title="V1 · Hai ảnh cân đối" source="blocks/BeforeAfter">
+      <BlockExample id="truoc-sau-v1" title="V1 · Hai ảnh cân đối" source="blocks/BeforeAfter">
         <BeforeAfter title="Minh họa bố cục trước và sau" before={before} after={after} variant="v1" />
       </BlockExample>
-      <BlockExample title="V2 · Ảnh sau nổi bật" source="blocks/BeforeAfter">
+      <BlockExample id="truoc-sau-v2" title="V2 · Ảnh sau nổi bật" source="blocks/BeforeAfter">
         <BeforeAfter title="Minh họa bố cục trước và sau" before={before} after={after} variant="v2" />
       </BlockExample>
     </section>
 
     <section class="library-group" id="thong-so" aria-labelledby="thong-so-title">
       <h2 id="thong-so-title">Thông số kỹ thuật</h2>
-      <BlockExample title="V1 · Danh sách theo hàng" source="blocks/TechnicalSpecs">
+      <BlockExample id="thong-so-v1" title="V1 · Danh sách theo hàng" source="blocks/TechnicalSpecs">
         <TechnicalSpecs title="Thông số" specs={specs} variant="v1" />
       </BlockExample>
-      <BlockExample title="V2 · Lưới thông số" source="blocks/TechnicalSpecs">
+      <BlockExample id="thong-so-v2" title="V2 · Lưới thông số" source="blocks/TechnicalSpecs">
         <TechnicalSpecs title="Thông số" specs={specs} variant="v2" />
       </BlockExample>
     </section>
 
     <section class="library-group" id="cong-trinh" aria-labelledby="cong-trinh-title">
       <h2 id="cong-trinh-title">Công trình</h2>
-      <BlockExample title="V1 · Lưới phân trang" source="ProjectShowcaseGrid">
+      <BlockExample id="cong-trinh-v1" title="V1 · Lưới phân trang" source="ProjectShowcaseGrid">
         <div class="container"><ProjectShowcaseGrid projects={projects} /></div>
       </BlockExample>
-      <BlockExample title="V2 · Công trình hoàn thành" source="homepage/HomeRecentProjects">
+      <BlockExample id="cong-trinh-v2" title="V2 · Công trình hoàn thành" source="homepage/HomeRecentProjects">
         <HomeRecentProjects projects={projects.slice(0,5)} />
       </BlockExample>
-      <BlockExample title="V3 · Thư viện phóng ảnh" source="InstallationPhotoGallery">
+      <BlockExample id="cong-trinh-v3" title="V3 · Thư viện phóng ảnh" source="InstallationPhotoGallery">
         <div class="container"><InstallationPhotoGallery photos={photos} /></div>
+      </BlockExample>
+      <BlockExample id="cong-trinh-v4" title="V4 · Thẻ ảnh với tiêu đề nổi" source="ProjectPhotoCard">
+        <div class="library-photo-cards">
+          {projects.slice(0, 2).map(project => <ProjectPhotoCard project={project} />)}
+        </div>
+      </BlockExample>
+      <BlockExample id="cong-trinh-v5" title="V5 · Dải công trình liên quan hai thẻ" source="homepage/HomeRecentProjects">
+        <div class="library-photo-cards-carousel">
+          <HomeRecentProjects id="mau-cong-trinh-lien-quan" title="Công trình liên quan" variant="cards" projects={projects.slice(0, 3)} />
+        </div>
       </BlockExample>
     </section>
 
     <section class="library-group" id="quy-trinh" aria-labelledby="quy-trinh-title">
       <h2 id="quy-trinh-title">Quy trình</h2>
-      <BlockExample title="V1 · Danh sách dọc" source="blocks/Process">
+      <BlockExample id="quy-trinh-v1" title="V1 · Danh sách dọc" source="blocks/Process">
         <Process title="Quy trình" steps={steps} variant="v1" />
       </BlockExample>
-      <BlockExample title="V2 · Lưới các bước" source="blocks/Process">
+      <BlockExample id="quy-trinh-v2" title="V2 · Lưới các bước" source="blocks/Process">
         <Process title="Quy trình" steps={steps} variant="v2" />
       </BlockExample>
-      <BlockExample title="V3 · Ba bước so le" source="blocks/Process">
+      <BlockExample id="quy-trinh-v3" title="V3 · Ba bước so le" source="blocks/Process">
         <Process {...sampleStaggeredProcess} />
       </BlockExample>
     </section>
 
     <section class="library-group" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Câu hỏi thường gặp</h2>
-      <BlockExample title="V1 · Một cột" source="blocks/AccordionFaq">
+      <BlockExample id="faq-v1" title="V1 · Một cột" source="blocks/AccordionFaq">
         <AccordionFaq title="Câu hỏi" items={faqs} variant="v1" />
       </BlockExample>
-      <BlockExample title="V2 · Hai cột" source="blocks/AccordionFaq">
+      <BlockExample id="faq-v2" title="V2 · Hai cột" source="blocks/AccordionFaq">
         <AccordionFaq title="Câu hỏi" items={faqs} variant="v2" />
       </BlockExample>
-      <BlockExample title="V3 · Giới thiệu và danh sách câu hỏi" source="blocks/SplitFaq">
+      <BlockExample id="faq-v3" title="V3 · Giới thiệu và danh sách câu hỏi" source="blocks/SplitFaq">
         <SplitFaq id="mau-faq-van-phong" title={officeFaq.title} eyebrow={officeFaq.eyebrow} items={officeFaq.items}>
           <Fragment slot="description" set:html={officeFaq.descriptionHtml} />
         </SplitFaq>
@@ -241,29 +248,35 @@ const faqs = [
 
     <section class="library-group" id="danh-gia" aria-labelledby="danh-gia-title">
       <h2 id="danh-gia-title">Đánh giá</h2>
-      <BlockExample title="V1 · Ảnh tròn và chuyển đánh giá" source="ClientReviews">
+      <BlockExample id="danh-gia-v1" title="V1 · Ảnh tròn và chuyển đánh giá" source="ClientReviews">
         <ClientReviews reviews={sampleReviews} note={sampleReviewNote} />
       </BlockExample>
     </section>
 
     <section class="library-group" id="cta" aria-labelledby="cta-title">
       <h2 id="cta-title">Kêu gọi hành động</h2>
-      <BlockExample title="V1 · Ảnh và nút liên hệ" source="SplitServiceCta">
+      <BlockExample id="cta-v1" title="V1 · Ảnh và nút liên hệ" source="SplitServiceCta">
         <SplitServiceCta headingId="demo-split-cta" title="Tư vấn chọn decal" description="Gửi kích thước và ảnh bề mặt để iDecal tư vấn vật liệu phù hợp." image={cover} primary={{ href: "/lien-he-idecal/", label: "Liên hệ iDecal" }} />
       </BlockExample>
-      <BlockExample title="V2 · Hotline tư vấn" source="homepage/HomeConsultation">
+      <BlockExample id="cta-v2" title="V2 · Hotline tư vấn" source="homepage/HomeConsultation">
         <HomeSections><HomeConsultation /></HomeSections>
       </BlockExample>
-      <BlockExample title="V3 · Form báo giá" source="QuoteRequest">
+      <BlockExample id="cta-v3" title="V3 · Form báo giá" source="QuoteRequest">
         <QuoteRequest />
       </BlockExample>
-      <BlockExample title="V4 · Banner liên hệ với ảnh nhân viên" source="ContactBanner">
+      <BlockExample id="cta-v4" title="V4 · Banner liên hệ với ảnh nhân viên" source="ContactBanner">
         <ContactBanner />
       </BlockExample>
     </section>
-  </main>
-</body>
-</html>
+
+    <section class="library-group" id="do-kinh" aria-labelledby="do-kinh-title">
+      <h2 id="do-kinh-title">Đo kính</h2>
+      <BlockExample id="do-kinh-v1" title="V1 · Hướng dẫn đo kính" source="GlassMeasurementGuide">
+        <div class="container"><GlassMeasurementGuide productSlug="phim-cach-nhiet-rs20" /></div>
+      </BlockExample>
+    </section>
+  </div>
+</Layout>
 
 <style>
   .library-intro { padding-block: 32px; }
@@ -272,6 +285,12 @@ const faqs = [
   nav a { display: block; padding: 9px 14px; border-radius: 999px; background: var(--ui-accent-surface); }
   nav a:hover { background: var(--ui-accent-surface-hover); }
   .library { padding-bottom: 48px; }
-  .library-group { margin-top: 28px; scroll-margin-top: 20px; }
+  .library-group { margin-top: 28px; scroll-margin-top: 100px; }
   .library-group > h2 { margin-bottom: 12px; }
+  .library-photo-cards, .library-photo-cards-carousel { padding: clamp(16px, 3vw, 32px); }
+  .library-photo-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .library-photo-cards-carousel > :global([data-recent-projects]) { padding-block: 0; }
+  @media (max-width: 639px) {
+    .library-photo-cards { grid-template-columns: 1fr; }
+  }
 </style>
