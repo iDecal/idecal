@@ -1,4 +1,7 @@
 ---
+import FeatureMatrix from '../components/blocks/FeatureMatrix.astro';
+import NavigationLinks from '../components/blocks/NavigationLinks.astro';
+import thermalFilms from '../data/thermal-landing-films.json';
 import ContactHero from '../components/blocks/ContactHero.astro';
 import MaterialCardGrid from '../components/blocks/MaterialCardGrid.astro';
 import ServiceStandards from '../components/blocks/ServiceStandards.astro';
@@ -53,6 +56,21 @@ const prices = [
   { title: 'Decal mờ văn phòng', installationPrice: 'Theo diện tích và hiện trạng' },
   { title: 'Film trang trí kính', installationPrice: 'Theo mẫu và quy cách' },
 ];
+const comparisonFilms = thermalFilms.filter(film => [
+  'phim-cach-nhiet-xanh-duong-phan-guong',
+  'phim-cach-nhiet-icetouch',
+  'phim-cach-nhiet-xanh-nhat',
+].includes(film.productSlug));
+const comparisonModels = comparisonFilms.map(film => ({
+  name: film.name,
+  href: `/san-pham/${film.productSlug}/`,
+}));
+const comparisonRows = [
+  { label: 'Độ truyền sáng (VLT)', values: comparisonFilms.map(film => film.vlt) },
+  { label: 'Cản tia UV', values: comparisonFilms.map(film => film.uv.replace('.', ',')) },
+  { label: 'Cản tia hồng ngoại (IR)', values: comparisonFilms.map(film => film.ir) },
+  { label: 'Đặc điểm', values: comparisonFilms.map(film => film.description) },
+];
 const specs = [
   { label: 'Vật liệu', value: 'Film trang trí kính' },
   { label: 'Bề mặt ứng dụng', value: 'Cửa kính và vách kính' },
@@ -74,11 +92,13 @@ const faqs = [
     <p>Gọi mẫu theo tên nhóm và mã, ví dụ <strong>Công trình V4</strong>, hoặc gửi liên kết của mẫu.</p>
     <nav aria-label="Danh mục component" data-link-tone="light">
       <ul>
+          <li><a href="#dieu-huong">Header, Navigation và Footer</a></li>
           <li><a href="#hero">Hero</a></li>
           <li><a href="#loi-ich">Lợi ích</a></li>
           <li><a href="#san-pham">Lưới sản phẩm</a></li>
           <li><a href="#bang-gia">Bảng giá</a></li>
           <li><a href="#truoc-sau">Trước và sau</a></li>
+          <li><a href="#so-sanh">So sánh tính năng</a></li>
           <li><a href="#thong-so">Thông số kỹ thuật</a></li>
           <li><a href="#cong-trinh">Công trình</a></li>
           <li><a href="#quy-trinh">Quy trình</a></li>
@@ -90,6 +110,19 @@ const faqs = [
     </nav>
   </header>
   <div class="container library">
+    <section class="library-group" id="dieu-huong" aria-labelledby="dieu-huong-title">
+      <h2 id="dieu-huong-title">Header, Navigation và Footer</h2>
+      <BlockExample id="header-v1" title="V1 · Header iDecal" source="Header">
+        <iframe class="chrome-preview header-preview" src="/component/mau/header/" title="Header tương tác iDecal" loading="lazy"></iframe>
+      </BlockExample>
+      <BlockExample id="navigation-v1" title="V1 · Thanh điều hướng" source="blocks/NavigationLinks">
+        <NavigationLinks />
+      </BlockExample>
+      <BlockExample id="footer-v1" title="V1 · Footer iDecal" source="Footer">
+        <iframe class="chrome-preview footer-preview" src="/component/mau/footer/" title="Footer tương tác iDecal" loading="lazy"></iframe>
+      </BlockExample>
+    </section>
+
     <section class="library-group" id="hero" aria-labelledby="hero-title">
       <h2 id="hero-title">Hero</h2>
       <BlockExample id="hero-v2" title="V2 · Hero trang chủ" source="homepage/HomeHero">
@@ -160,6 +193,15 @@ const faqs = [
       <h2 id="truoc-sau-title">Trước và sau</h2>
       <BlockExample id="truoc-sau-v1" title="V1 · Hai ảnh cân đối" source="blocks/BeforeAfter">
         <BeforeAfter title="Minh họa bố cục trước và sau" before={before} after={after} variant="v1" />
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="so-sanh" aria-labelledby="so-sanh-title">
+      <h2 id="so-sanh-title">So sánh tính năng</h2>
+      <BlockExample id="so-sanh-v1" title="V1 · Bảng đối chiếu các mẫu phim" source="blocks/FeatureMatrix">
+        <FeatureMatrix id="so-sanh-phim" title="So sánh phim cách nhiệt"
+          description="Đối chiếu thông số tham khảo của từng mẫu theo danh mục phim iDecal."
+          models={comparisonModels} rows={comparisonRows} />
       </BlockExample>
     </section>
 
@@ -249,4 +291,11 @@ const faqs = [
   .library-photo-cards-carousel { padding: clamp(16px, 3vw, 32px); }
   .library-photo-cards-carousel > :global([data-recent-projects]) { padding-block: 0; }
   .library-cta-preview { container-type: inline-size; }
+  .chrome-preview { display: block; width: 100%; border: 0; background: white; }
+  .header-preview { height: 290px; }
+  .footer-preview { height: 400px; }
+  @media (max-width: 767px) {
+    .header-preview { height: 460px; }
+    .footer-preview { height: 540px; }
+  }
 </style>

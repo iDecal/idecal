@@ -1,0 +1,27 @@
+---
+import { contactHref, navLinks } from '../../data/header-navigation';
+
+interface Props {
+  label?: string;
+  links?: { name: string; href: string }[];
+}
+const {
+  label = 'Điều hướng iDecal',
+  links = [{ name: 'Trang chủ', href: '/' }, ...navLinks, { name: 'Liên hệ', href: contactHref }],
+} = Astro.props;
+const cleanPath = (value: string) => value.replace(/\/$/, '');
+const current = cleanPath(Astro.url.pathname);
+---
+<nav class="navigation-links" aria-label={label} data-link-tone="light">
+  <ul>
+    {links.map(({ name, href }) => (
+      <li><a href={href} aria-current={current === cleanPath(href) ? 'page' : undefined}>{name}</a></li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .navigation-links { padding: clamp(12px, 3vw, 24px); }
+  ul { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  a { display: flex; min-height: 44px; align-items: center; padding: 6px 12px; border-radius: 8px; font-weight: 600; }
+  a:is(:hover, [aria-current='page']) { background: var(--ui-accent-surface); }
+</style>

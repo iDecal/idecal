@@ -64,3 +64,7 @@ Các mẫu bổ sung như bài viết gần đây, lưới ảnh giải pháp v�
 [ContactHero](../src/components/blocks/ContactHero.astro) là V4 của nhóm Hero, gồm hai nút điều hướng, ảnh và thẻ hotline có thể gọi. Truyền `heading="h2"` khi dùng bên dưới H1 của trang.
 
 [DirectoryHero](../src/components/DirectoryHero.astro) là Hero V5. Mẫu Công trình V4 đã được gỡ khỏi thư viện. Công trình V5 dùng `HomeRecentProjects` với `variant="cards"`. [GlassMeasurementGuide](../src/components/GlassMeasurementGuide.astro) là Đo kính V1.
+
+[FeatureMatrix](../src/components/blocks/FeatureMatrix.astro) là mẫu So sánh tính năng V1, nhận `models` và các `rows` theo thứ tự cột. Mẫu phim lấy VLT, UV và IR từ dữ liệu có sẵn của iDecal.
+
+Nhóm Header, Navigation và Footer trong `/component/` dùng Header và Footer đang chạy, cùng [NavigationLinks](../src/components/blocks/NavigationLinks.astro) lấy liên kết từ dữ liệu menu chính.
