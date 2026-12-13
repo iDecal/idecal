@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import ProductCatalog from '../../components/ProductCatalog.astro';
 import { products } from '../../data/catalogue';
 import { catalogueGroups } from '../../data/catalogue-groups';
+import { catalogueCategoryPath } from '../../data/navigation-paths';
 ---
 <Layout
   title="Sản phẩm decal dán kính, phim cách nhiệt & film nội thất | iDecal"
@@ -13,7 +14,7 @@ import { catalogueGroups } from '../../data/catalogue-groups';
       <nav class="shop-breadcrumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a><span aria-hidden="true"> / </span><span aria-current="page">Sản phẩm</span></nav>
       <h1>Decal dán kính, phim cách nhiệt &amp; film nội thất</h1>
       <nav class="shop-group-links" aria-label="Nhóm sản phẩm">
-        {catalogueGroups.map(group => <a href={`/${group.slug}`}>{group.name}</a>)}
+        {catalogueGroups.map(group => <a href={'catalogueOnly' in group && group.catalogueOnly ? catalogueCategoryPath(group.slug) : `/${group.slug}`}>{group.name}</a>)}
       </nav>
     </div>
   </header>

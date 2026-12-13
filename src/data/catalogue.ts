@@ -22,6 +22,7 @@ export interface Product {
 }
 export interface ProductCategory {
   editorCreated?: boolean;
+  catalogueOnly?: boolean;
   slug: string;
   name: string;
   headline: string;

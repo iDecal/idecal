@@ -1,4 +1,5 @@
 ---
+import { catalogueCategoryPath } from '../data/navigation-paths';
 import Layout from '../layouts/Layout.astro';
 import SiteSearchForm from '../components/SiteSearchForm.astro';
 import RecoveryLinks from '../components/RecoveryLinks.astro';
@@ -17,7 +18,7 @@ import '../styles/recovery-404.css';
           <div class="search-suggestions"><span>Gợi ý:</span><a href="/tim-kiem/?q=decal+mo">Decal mờ</a><a href="/tim-kiem/?q=phim+cach+nhiet">Phim cách nhiệt</a><a href="/tim-kiem/?q=thang+may">Dán decal thang máy</a><a href="/dich-vu-film-dan-noi-that/">Film nội thất</a></div>
           <div class="recovery-actions"><a href="/" class="btn-idecal-bold">← Về trang chủ</a><a href="/lien-he-idecal/" class="btn-idecal-bold">Liên hệ iDecal →</a></div>
         </div>
-        <a class="recovery-photo recovery-photo-primary" data-hero-media href="/film-trang-tri-kinh/" aria-label="Khám phá decal và film trang trí kính">
+        <a class="recovery-photo recovery-photo-primary" data-hero-media href={catalogueCategoryPath('film-trang-tri-kinh')} aria-label="Khám phá decal và film trang trí kính">
           <img src="/images/decal-song-3d/Decal-van-song-3D-mau-tra-song-to.webp" alt="Decal vân sóng 3D màu trà trang trí kính" width="768" height="768" fetchpriority="high" decoding="async" />
           <span data-hero-caption>Decal trang trí kính</span>
         </a>

@@ -22,6 +22,14 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-catalog]')) {
   }));
   let limit = batch;
 
+  function updateCategoryUrl() {
+    if (!category) return;
+    const url = new URL(location.href);
+    if (category.value) url.searchParams.set('danh-muc', category.value);
+    else url.searchParams.delete('danh-muc');
+    history.replaceState(history.state, '', url);
+  }
+
   function update() {
     const words = normalizeSearch(search?.value ?? '').split(' ').filter(Boolean);
     const matches = cards.filter(card => {
@@ -53,11 +61,17 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-catalog]')) {
   }
 
   if (filters) {
+    const requestedCategory = new URLSearchParams(location.search).get('danh-muc');
+    if (category && Array.from(category.options).some(option => option.value === requestedCategory)) {
+      category.value = requestedCategory ?? '';
+    }
+    category?.addEventListener('change', updateCategoryUrl);
     filters.addEventListener('input', resetLimit);
     filters.querySelector('[data-catalog-reset]')?.addEventListener('click', () => {
       for (const control of filters.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select')) {
         control.value = '';
       }
+      updateCategoryUrl();
       resetLimit();
       search?.focus();
     });

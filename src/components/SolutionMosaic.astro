@@ -1,4 +1,5 @@
 ---
+import { catalogueCategoryPath } from '../data/navigation-paths';
 interface Tile {
   title: string;
   href: string;
@@ -21,7 +22,7 @@ const {
   tiles = [
     { title: 'Phim cách nhiệt nhà kính', href: '/phim-cach-nhiet-nha-kinh/', image: '/images/van-phong/giai-phap-cach-nhiet.webp' },
     { title: 'Decal mờ văn phòng', href: '/decal-dan-kinh-van-phong/', image: '/images/van-phong/giai-phap-decal-mo.webp' },
-    { title: 'Film trang trí kính', href: '/film-trang-tri-kinh/', image: '/images/van-phong/giai-phap-film-van-song.webp' },
+    { title: 'Film trang trí kính', href: catalogueCategoryPath('film-trang-tri-kinh'), image: '/images/van-phong/giai-phap-film-van-song.webp' },
   ],
   featured = {
     title: 'Giải pháp decal cho từng không gian',

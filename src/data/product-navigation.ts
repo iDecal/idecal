@@ -1,3 +1,5 @@
+import { catalogueCategoryPath } from './navigation-paths';
+
 export const productMenu = [
   { slug: 'phim-cach-nhiet', title: 'Phim cách nhiệt', description: 'Chọn phim theo không gian, hướng nắng và yêu cầu bảo vệ kính. Xem các dòng phim 3M, LLumar và các mẫu phù hợp với từng bề mặt.', items: [
     { slug: 'van-phong', name: 'Phim cách nhiệt văn phòng', description: 'Phim dán kính cho phòng họp, khu làm việc và mặt dựng. Chọn độ truyền sáng theo hướng nắng và mức chói trên màn hình.', guide: '/phim-cach-nhiet-nha-kinh/#ung-dung', links: [{ name: 'Phim cách nhiệt 3M', href: '/thuong-hieu/3m/' }, { name: 'Phim cách nhiệt LLumar', href: '/thuong-hieu/llumar/' }] },
@@ -7,7 +9,7 @@ export const productMenu = [
   { slug: 'decal-dan-kinh', title: 'Decal & Film dán kính', description: 'Các nhóm decal và film dành cho vách kính, cửa kính và mặt tiền. Chọn theo nhu cầu che tầm nhìn, giữ sáng hoặc trang trí.', items: [
     { slug: 'decal-mo-van-phong', name: 'Decal mờ dán kính văn phòng', description: 'Decal mờ tạo riêng tư cho phòng họp và vách ngăn. Có thể phối mờ trơn, kẻ chỉ hoặc cắt logo theo kích thước ô kính.', guide: '/decal-dan-kinh-van-phong/' },
     { slug: 'decal-3d-van-song', name: 'Decal dán kính 3D vân sóng', description: 'Bề mặt vân sóng tạo hiệu ứng chiều sâu trên cửa và vách kính. Xem mẫu dưới ánh sáng thực tế để chọn chiều vân và độ che phù hợp.', guide: '/decal-dan-kinh-3d-van-song/' },
-    { slug: 'film-trang-tri', name: 'Film trang trí kính (hoa văn/màu)', description: 'Film hoa văn và màu dùng để tạo điểm nhấn trên kính. Cân nhắc kích thước họa tiết, ánh sáng và vị trí nối giữa các ô kính.', guide: '/film-trang-tri-kinh/' },
+    { slug: 'film-trang-tri', name: 'Film trang trí kính (hoa văn/màu)', description: 'Film hoa văn và màu dùng để tạo điểm nhấn trên kính. Cân nhắc kích thước họa tiết, ánh sáng và vị trí nối giữa các ô kính.', guide: catalogueCategoryPath('film-trang-tri-kinh') },
   ] },
   { slug: 'film-dan-noi-that', title: 'Film dán nội thất', description: 'Film hoàn thiện bề mặt tủ, bàn, cửa và vách theo màu sắc hoặc vân chất liệu.', items: [
     { slug: 'van-go', name: 'Film vân gỗ', description: 'Film vân gỗ cho tủ bếp, cánh cửa và vách. Đối chiếu màu mẫu và thống nhất chiều vân giữa các tấm trước khi dán.', guide: '/dich-vu-film-dan-noi-that/#film-van-go' },

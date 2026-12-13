@@ -29,7 +29,7 @@
   {
     "slug": "decal-mo-hoa-tiet-rem-trang",
     "name": "Decal mờ họa tiết rèm trắng",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ họa tiết Octki",
     "brand": "Octki",
     "price": 120000,
@@ -64,7 +64,7 @@
   {
     "slug": "decal-mo-o-vuong",
     "name": "Decal mờ ô vuông",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ họa tiết Octki",
     "brand": "Octki",
     "price": 72000,
@@ -104,7 +104,7 @@
   {
     "slug": "decal-mo-hoa-bo-cong-anh",
     "name": "Decal mờ hoa bồ công anh",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ họa tiết Octki",
     "brand": "Octki",
     "price": 120000,
@@ -141,7 +141,7 @@
   {
     "slug": "decal-mo-hoa-tiet-la-phong-dan-kinh",
     "name": "Decal mờ họa tiết lá phong dán kính",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ họa tiết Octki",
     "brand": "Octki",
     "price": null,
@@ -177,7 +177,7 @@
   {
     "slug": "decal-mo-hoa-tiet-la-truc-octki",
     "name": "Decal mờ họa tiết lá trúc Octki",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ họa tiết Octki",
     "brand": "Octki",
     "price": 85000,
@@ -216,7 +216,7 @@
   {
     "slug": "decal-mo-cat-luon-song",
     "name": "Decal mờ cắt lượn sóng",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal dán kính văn phòng",
     "brand": "iDecal",
     "price": 200000,
@@ -242,7 +242,7 @@
   {
     "slug": "decal-mo-cat",
     "name": "Decal mờ cát",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ họa tiết Octki",
     "brand": "Shinglung",
     "price": 65000,
@@ -473,7 +473,7 @@
   {
     "slug": "decal-mo-3d-van-song",
     "name": "Decal mờ 3D vân sóng hiệu ứng",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ họa tiết Octki",
     "brand": "Octki",
     "price": 260000,
@@ -511,7 +511,7 @@
   {
     "slug": "decal-mo-soc-trang",
     "name": "Decal mờ sọc trắng",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ họa tiết Octki",
     "brand": "Octki",
     "price": 85000,
@@ -659,7 +659,7 @@
   {
     "slug": "decal-dan-kinh-la-thu",
     "name": "Decal dán kính lá thu",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ họa tiết Octki",
     "brand": "Octki",
     "price": 120000,
@@ -696,7 +696,7 @@
   {
     "slug": "decal-mo-hoa-tiet-tam-giac-triangle",
     "name": "Decal mờ họa tiết tam giác Triangle",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal dán kính văn phòng",
     "brand": "iDecal",
     "price": 280000,
@@ -840,7 +840,7 @@
   {
     "slug": "decal-dan-kinh-mau-tra-hoa-tiet-song-3d",
     "name": "Decal dán kính màu trà họa tiết sóng",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal dán kính sóng 3D",
     "brand": "GYMEK",
     "price": 280000,
@@ -883,7 +883,7 @@
     "slug": "decal-trong-suot-song-3d-dan-kinh",
     "name": "Decal Dán Kính 3D Trong Suốt Vân Sóng",
     "inStock": true,
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal dán kính sóng 3D",
     "brand": "GYMEK",
     "price": 280000,
@@ -923,7 +923,7 @@
   {
     "slug": "decal-dan-kinh-soc-3d-trong-suot-mau-xam",
     "name": "Decal dán kính sọc 3D trong suốt màu xám",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal dán kính sóng 3D",
     "brand": "GYMEK",
     "price": 280000,
@@ -1316,7 +1316,7 @@
   {
     "slug": "decal-mo-hoa-tiet-hoa-trang-octki",
     "name": "Decal mờ họa tiết hoa trắng Octki",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ họa tiết Octki",
     "brand": "Octki",
     "price": null,
@@ -1352,7 +1352,7 @@
   {
     "slug": "decal-mo-hoa-tiet-day-leo-octki",
     "name": "Decal mờ họa tiết dây leo Octki",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ họa tiết Octki",
     "brand": "Octki",
     "price": null,
@@ -1390,7 +1390,7 @@
   {
     "slug": "decal-mo-hoa-tiet-ca-hinh-hoc",
     "name": "Decal mờ họa tiết cá hình học",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ họa tiết Octki",
     "brand": "Octki",
     "price": 120000,
@@ -1701,7 +1701,7 @@
   {
     "slug": "decal-mo-dan-kinh-vach-ngan-nhom",
     "name": "Decal mờ dán kính vách ngăn nhôm",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal dán kính văn phòng",
     "brand": "Shinglung",
     "price": 130000,
@@ -1780,7 +1780,7 @@
   {
     "slug": "decal-dan-kinh-la-thu-trong-suot",
     "name": "Decal dán kính lá Thu trong suốt",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal mờ in tranh/Màu Sắc",
     "brand": "",
     "price": null,
@@ -2045,7 +2045,7 @@
   {
     "slug": "decal-mo-dan-kinh-cua-lua-hoa-tiet-soc-ngang-style-hien-dai",
     "name": "Decal Mờ Dán Kính Cửa Lùa - Họa Tiết Sọc Ngang  (Style Hiện Đại)",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal dán kính văn phòng",
     "brand": "iDecal",
     "price": null,
@@ -2070,7 +2070,7 @@
   {
     "slug": "decal-mo-cham-bi-polka-dot",
     "name": "Decal Mờ Vân Gỗ",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal dán kính văn phòng",
     "brand": "iDecal",
     "price": null,
@@ -2103,7 +2103,7 @@
   {
     "slug": "decal-mo-zizac",
     "name": "Decal mờ dán kính họa tiết tam giác Ziczac",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal dán kính văn phòng",
     "brand": "iDecal",
     "price": null,
@@ -2131,7 +2131,7 @@
   {
     "slug": "decal-mo-cat-soc-ngang-dan-deu",
     "name": "Decal mờ cắt sọc - Sọc kép hiện đại",
-    "category": "decal-mo-dan-kinh",
+    "category": "decal-dan-kinh-octki",
     "subcategory": "Decal dán kính văn phòng",
     "brand": "iDecal",
     "price": 240000,

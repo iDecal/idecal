@@ -97,13 +97,17 @@ for (const suffix of ['', ...projectSubroutes.map(entry => '/' + entry.name)]) {
 }
 for (const category of catalogueCategories) {
   const categoryPage = path.join(root, category.slug, 'index.html');
+  const expected = catalogueProducts.filter(product => product.category === category.slug).length;
+  if (category.catalogueOnly) {
+    assert.ok(!(await exists(categoryPage)), `Catalogue-only category must not have a landing page: ${category.slug}`);
+    assert.ok(catalogueIndex.includes(`href="/san-pham/?danh-muc=${category.slug}#danh-muc"`), `Missing catalogue link: ${category.slug}`);
+    assert.equal((catalogueIndex.match(new RegExp(`data-category="${category.slug}"`, 'g')) ?? []).length, expected);
+    continue;
+  }
   assert.ok(await exists(categoryPage), `Missing product category: ${category.slug}`);
   const html = await readFile(categoryPage, 'utf8');
-  const expected = catalogueProducts.filter(product => product.category === category.slug).length;
   if (category.slug === 'phim-cach-nhiet') {
     assert.ok(html.includes('href="/phim-cach-nhiet/nha-kinh/"'), 'Thermal category must link to its new residential subcategory');
-  } else if (category.slug === 'film-trang-tri-kinh') {
-    assert.equal((html.match(/data-category="film-trang-tri-kinh"/g) ?? []).length, expected, 'Decorative film category must include every assigned product');
   } else if (!['decal-mo-dan-kinh', 'decal-pvc', 'phim-bao-ve'].includes(category.slug)) assert.equal((html.match(/class="catalogue-card\b/g) ?? []).length, expected, `Legacy category count mismatch: ${category.slug}`);
 }
 // New navigation groups may overlap by application while preserving original product URLs.
@@ -114,7 +118,6 @@ const landingSamples = [
   ['film-dan-noi-that', 'film-dan-noi-that-van-go'],
   ['decal-dan-kinh-van-phong', 'decal-mo-cat-logo-thuong-hieu'],
   ['film-bao-ve-noi-that', 'phim-ppf-tph'],
-  ['film-trang-tri-kinh', 'decal-mo-3d-van-song'],
   ['decal-quang-cao', 'decal-trong-dan-kinh-quang-cao'],
 ];
 for (const [slug, sample] of landingSamples) {
@@ -133,7 +136,7 @@ for (const [slug, sample] of landingSamples) {
   if (slug === 'film-bao-ve-noi-that') assert.ok(html.includes('data-protection-film="phim-bao-ve-kinh-safety-4ml"'), 'Protection landing must include glass safety film alongside PPF');
 }
 // Flat material URLs must retain permanent redirects from both legacy URL variants.
-for (const slug of new Set([...catalogueCategories.map(category => category.slug), ...landingSamples.map(([slug]) => slug)])) {
+for (const slug of new Set([...catalogueCategories.filter(category => !category.catalogueOnly).map(category => category.slug), ...landingSamples.map(([slug]) => slug)])) {
   for (const suffix of ['', '/']) {
     const destination=slug==='phim-cach-nhiet'?'phim-cach-nhiet-nha-kinh':slug==='phim-bao-ve'?'film-bao-ve-noi-that':slug;
     assert.ok(legacyRedirects.split('\n').includes(`/danh-muc-san-pham/${slug}${suffix} /${destination}/ 301`), `Missing material URL redirect: ${slug}${suffix}`);

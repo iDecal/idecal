@@ -1,3 +1,5 @@
+import { catalogueCategoryPath } from '../../data/navigation-paths';
+
 export interface HomeServiceItem {
   title: string;
   description: string;
@@ -11,7 +13,7 @@ export const homeServiceItems: HomeServiceItem[] = [
   {
     "title": "Decal mờ 3D",
     "description": "Thiết kế vân nổi sống động. Tạo chiều sâu, nét độc đáo sang trọng cho kính.",
-    "href": "/film-trang-tri-kinh",
+    "href": catalogueCategoryPath('decal-dan-kinh-octki'),
     "label": "Xem Decal mờ 3D",
     "image": "/images/decal-song-3d/Decal-dan-kinh-song-trong-suot-co-nho-3D.webp"
   },

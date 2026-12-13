@@ -58,6 +58,6 @@ for(const link of source.linkMap){
 const redirects=await readFile('public/_redirects','utf8');
 assert.ok(redirects.includes('/dich-vu/decal-mo-3d-van-song/ /decal-dan-kinh-3d-van-song/ 301'));
 assert.ok(redirects.includes('/decal-mo-3d-van-song /san-pham/decal-mo-3d-van-song/ 301'),'Keep the separate product route');
-assert.ok((await readFile('dist/film-trang-tri-kinh/index.html','utf8')).includes('href="/decal-dan-kinh-3d-van-song/"'));
+assert.match(await readFile('dist/san-pham/index.html','utf8'), /data-product-id="decal-mo-3d-van-song"[^>]*data-category="decal-dan-kinh-octki"/);
 assert.ok((await readFile('dist/sitemap.xml','utf8')).includes('<loc>'+proof.sourceCanonical+'</loc>'));
 console.log('Wave glass passed: '+proof.sourceTextNodes.length+' original text nodes, 3 models/prices, retained product images and 6 installation photos, 5 closed FAQs, canonical, sitemap and working internal links.');

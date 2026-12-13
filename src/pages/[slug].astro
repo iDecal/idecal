@@ -17,7 +17,7 @@ import Layout from '../layouts/Layout.astro';
 import ProductCatalog from '../components/ProductCatalog.astro';
 import { productCategories, productsInCategory } from '../data/catalogue';
 export function getStaticPaths() {
-  const slugs = [...new Set(['decal-dan-kinh', 'phim-cach-nhiet', ...productCategories.map(category => category.slug), ...productLandings.map(landing => landing.slug)])];
+  const slugs = [...new Set(['decal-dan-kinh', 'phim-cach-nhiet', ...productCategories.filter(category => !category.catalogueOnly).map(category => category.slug), ...productLandings.map(landing => landing.slug)])];
   return slugs.map(slug => ({ params: { slug } }));
 }
 const landing = productLandings.find(item => item.slug === (Astro.params.slug === 'phim-bao-ve' ? 'film-bao-ve-noi-that' : Astro.params.slug));

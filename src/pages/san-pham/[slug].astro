@@ -110,7 +110,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
             <button type="submit" name="dich-vu" value="thi-cong-decal" class="product-order-action product-install-action">Đặt thi công</button>
           </div>
         </form>
-        {product.catalogue && <div class="pov-source"><p>Ảnh mẫu từ catalogue POV 2025 · Đối chiếu mẫu thật trước khi đặt.</p><a href={`${product.catalogue.pdf}#page=${product.catalogue.page}`} target="_blank" rel="noopener">Xem catalogue gốc · trang {product.catalogue.page} →</a>{product.catalogue.collection && <a href={products.some(item => item.slug === product.catalogue?.collection) ? `/san-pham/${product.catalogue.collection}` : `/${product.category}`}>Xem danh mục mẫu POV →</a>}</div>}
+        {product.catalogue && <div class="pov-source"><p>Ảnh mẫu từ catalogue POV 2025 · Đối chiếu mẫu thật trước khi đặt.</p><a href={`${product.catalogue.pdf}#page=${product.catalogue.page}`} target="_blank" rel="noopener">Xem catalogue gốc · trang {product.catalogue.page} →</a>{product.catalogue.collection && <a href={products.some(item => item.slug === product.catalogue?.collection) ? `/san-pham/${product.catalogue.collection}` : relatedCategoryUrl}>Xem danh mục mẫu POV →</a>}</div>}
       </div>
     </div>
     </div>

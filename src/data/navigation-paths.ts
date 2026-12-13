@@ -18,3 +18,4 @@ export const serviceMenu = [
 
 export const regionPath = (slug: string) => `/khu-vuc/${slug === 'tp-hcm' ? 'tp-ho-chi-minh' : slug}/`;
 export const blogCategoryPath = (slug: string) => `/blog/${slug}/`;
+export const catalogueCategoryPath = (slug: string) => `/san-pham/?danh-muc=${encodeURIComponent(slug)}#danh-muc`;
