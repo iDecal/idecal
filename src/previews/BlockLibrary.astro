@@ -9,7 +9,6 @@ import ContactHero from '../components/blocks/ContactHero.astro';
 import MaterialCardGrid from '../components/blocks/MaterialCardGrid.astro';
 import ServiceStandards from '../components/blocks/ServiceStandards.astro';
 import Layout from '../layouts/Layout.astro';
-import DirectoryHero from '../components/DirectoryHero.astro';
 import GlassMeasurementGuide from '../components/GlassMeasurementGuide.astro';
 import { getCollection } from 'astro:content';
 import { products } from '../data/catalogue';
@@ -148,9 +147,6 @@ const faqs = [
       <BlockExample id="hero-v4" title="V4 · Hero liên hệ có hotline" source="blocks/ContactHero">
         <ContactHero heading="h2" headingId="mau-hero-lien-he" />
       </BlockExample>
-      <BlockExample id="hero-v5" title="V5 · Hero danh mục công trình" source="DirectoryHero">
-        <DirectoryHero heading="h2" headingId="mau-hero-cong-trinh" title="Công trình hoàn thành" description="Xem các công trình iDecal đã thi công." image={cover} />
-      </BlockExample>
     </section>
 
     <section class="library-group" id="loi-ich" aria-labelledby="loi-ich-title">
@@ -179,9 +175,6 @@ const faqs = [
 
     <section class="library-group" id="san-pham" aria-labelledby="san-pham-title">
       <h2 id="san-pham-title">Lưới sản phẩm</h2>
-      <BlockExample id="san-pham-v1" title="V1 · Thẻ rộng" source="blocks/ProductGrid">
-        <ProductGrid title="Sản phẩm" products={products.slice(0,4)} variant="v1" />
-      </BlockExample>
       <BlockExample id="san-pham-v2" title="V2 · Lưới gọn" source="blocks/ProductGrid">
         <ProductGrid title="Sản phẩm" products={products.slice(0,4)} variant="v2" />
       </BlockExample>
