@@ -39,7 +39,7 @@
 .office-service-arrow { display:block; color:#0d6b96; font-size:13px; padding-top:18px; margin-top:auto; }
 .office-section { padding-top:56px; padding-bottom:56px; }
 .office-section-heading { max-width:none; margin-bottom:30px; }
-.office-section-heading h2,.office-faq h2 { margin:0 0 16px; }
+.office-section-heading h2 { margin:0 0 16px; }
 .office-solutions { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:24px; }
 .office-solution { grid-column:span 2; display:flex; flex-direction:column; overflow:hidden; border:1px solid #dfe8ef; border-radius:16px; min-width:0; }
 .office-solution:nth-last-child(-n+2) { grid-column:span 3; }
@@ -74,12 +74,6 @@
 .office-why-proof ul>li::before { left:25px; top:32px; }
 .office-why-proof strong { display:block; padding-left:24px; font-size:18px; margin-bottom:12px; }
 .office-context-note { font-size:12px!important; margin-top:16px; }
-.office-benefits-grid { display:grid; grid-template-columns:.75fr 1.25fr; gap:40px; align-items:center; }
-.office-benefits-grid>figure img { aspect-ratio:1.1; }
-.office-benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
-.office-benefits article { padding-top:16px; border-top:1px solid #e1eaf4; }
-.office-benefits h3 { font-size:17px; margin-bottom:8px; }
-.office-benefits p { font-size:13px; margin:0; }
 .office-pricing { background:#f3f6f9; padding:56px 0; }
 .office-price-layout { display:flex; flex-direction:column; gap:24px; }
 .office-price-layout>div { width:100%; }
@@ -99,24 +93,6 @@
 .office-price-notes summary { display:flex; justify-content:space-between; align-items:center; cursor:pointer; min-height:56px; gap:16px; font-size:14px; color:#315574; list-style:none; }
 .office-price-notes summary::-webkit-details-marker { display:none; }
 .office-price-notes>.office-original-copy { padding-bottom:16px; }
-main .office-faq[data-service-faq][data-service-faq] {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: start;
-  gap: clamp(24px, 4vw, 64px);
-}
-main .office-faq[data-service-faq] > [data-service-faq-heading] {
-  margin: 0;
-  padding: clamp(18px, 2.5vw, 32px);
-  border-radius: 16px;
-  background: #edf5ff;
-}
-.office-faq [data-service-faq-heading] p:last-child { margin-bottom: 0; }
-@media (max-width: 767px) {
-  main .office-faq[data-service-faq][data-service-faq] { grid-template-columns: minmax(0, 1fr); }
-}
-.office-faq details>.office-original-copy { padding:0 40px 22px 0; }
-.office-faq .office-original-copy p { font-size:14px; }
 .office-gallery { padding-top:40px; background:#f7f9fc; }
 .office-gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
 .office-gallery-grid img { aspect-ratio:1.4; }
@@ -162,18 +138,16 @@ main .office-faq[data-service-faq] > [data-service-faq-heading] {
 .office-glass-page .brand-dark .office-eyebrow { color:var(--office-accent)!important; }
 .office-glass-page .brand-dark .office-original-copy a,.office-glass-page .brand-dark .office-gallery-links a { color:#fff; }
 .office-glass-page .brand-dark li::before { border-color:var(--office-accent); }
-.office-price-layout>*,.office-hero-grid>*,.office-solution>*,.office-why-grid>*,.office-benefits-grid>*,.office-faq>*,.office-final-grid>* { min-width:0; }
+.office-price-layout>*,.office-hero-grid>*,.office-solution>*,.office-why-grid>*,.office-final-grid>* { min-width:0; }
 @media(max-width:1100px) {
  .office-services-grid { grid-template-columns:1fr 1fr; }
  .office-solutions { grid-template-columns:1fr 1fr; }
  .office-solution,.office-solution:nth-last-child(-n+2) { grid-column:auto; }
  .office-solution:last-child { grid-column:1/-1; }
  .office-solution:last-child img { aspect-ratio:2.8; }
- .office-benefits { grid-template-columns:1fr 1fr; }
- .office-benefits-grid { grid-template-columns:.85fr 1.15fr; gap:28px; }
 }
 @media(max-width:767px) {
- .office-hero-grid,.office-why-grid,.office-benefits-grid,.office-final-grid { grid-template-columns:1fr; gap:28px; }
+ .office-hero-grid,.office-why-grid,.office-final-grid { grid-template-columns:1fr; gap:28px; }
  .office-hero figure img { aspect-ratio:1.5; }
  .office-trust>.container { grid-template-columns:1fr 1fr; gap:20px; }
  .office-trust strong { font-size:18px; }
@@ -194,8 +168,6 @@ main .office-faq[data-service-faq] > [data-service-faq-heading] {
  .office-audience-grid h3 { font-size:16px; }
  .office-why,.office-pricing { padding:38px 0; }
  .office-why-proof ul { grid-template-columns:1fr; gap:14px; }
- .office-benefits { gap:22px; }
- .office-benefits-grid>figure img { aspect-ratio:1.7; }
  .office-price-table :is(th,td) { padding:16px; }
  .office-price-factors { grid-template-columns:1fr; gap:14px; }
  .office-price-cta { flex-wrap:wrap; padding:22px; }

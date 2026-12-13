@@ -1,0 +1,48 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  eyebrow?: string;
+  items: { question: string; answerHtml: string }[];
+}
+
+const { id, title, eyebrow, items } = Astro.props;
+const headingId = `${id}-title`;
+---
+{items.length > 0 && (
+  <section class="container split-faq" id={id} data-service-faq aria-labelledby={headingId}>
+    <header data-service-faq-heading>
+      {eyebrow && <p data-heading-label>{eyebrow}</p>}
+      <h2 id={headingId}>{title}</h2>
+      {Astro.slots.has('description') && <div class="split-faq-description"><slot name="description" /></div>}
+    </header>
+    <div data-service-faq-list>
+      {items.map(({ question, answerHtml }) => (
+        <details>
+          <summary>{question}</summary>
+          <div class="split-faq-answer" set:html={answerHtml} />
+        </details>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .split-faq[data-service-faq][data-service-faq] {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 64px);
+    padding-block: clamp(34px, 5vw, 56px);
+  }
+  header {
+    padding: clamp(18px, 2.5vw, 32px);
+    border-radius: 16px;
+    background: var(--ui-accent-surface);
+  }
+  .split-faq-description :global(p:last-child) { margin-bottom: 0; }
+  .split-faq-answer { padding: 0 32px 18px 0; }
+  .split-faq-answer :global(p:last-child) { margin-bottom: 0; }
+  @media (max-width: 767px) {
+    .split-faq[data-service-faq][data-service-faq] { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+</style>

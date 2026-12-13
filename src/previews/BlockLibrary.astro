@@ -4,6 +4,9 @@ import '@fontsource-variable/lexend';
 import '@fontsource-variable/inter';
 import { getCollection } from 'astro:content';
 import { products } from '../data/catalogue';
+import ImageBenefits from '../components/blocks/ImageBenefits.astro';
+import SplitFaq from '../components/blocks/SplitFaq.astro';
+import { officeBenefits, officeFaq } from '../data/office-glass-blocks';
 import CompanyServices from '../components/CompanyServices.astro';
 import ContactBanner from '../components/ContactBanner.astro';
 import PricingPlans from '../components/PricingPlans.astro';
@@ -83,7 +86,7 @@ const faqs = [
 <body>
   <header class="container library-intro">
     <h1>iDecal Block Library</h1>
-    <p>28 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
+    <p>30 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
     <nav aria-label="Danh mục component" data-link-tone="light">
       <ul>
           <li><a href="#hero">Hero</a></li>
@@ -124,6 +127,11 @@ const faqs = [
       </BlockExample>
       <BlockExample title="V3 · Năng lực và thẻ dịch vụ" source="CompanyServices">
         <CompanyServices />
+      </BlockExample>
+      <BlockExample title="V4 · Ảnh và lưới lợi ích" source="blocks/ImageBenefits">
+        <ImageBenefits id="mau-loi-ich-van-phong" title={officeBenefits.title} image={officeBenefits.image} items={officeBenefits.items}>
+          <Fragment slot="description" set:html={officeBenefits.descriptionHtml} />
+        </ImageBenefits>
       </BlockExample>
     </section>
 
@@ -203,6 +211,11 @@ const faqs = [
       </BlockExample>
       <BlockExample title="V2 · Hai cột" source="blocks/AccordionFaq">
         <AccordionFaq title="Câu hỏi" items={faqs} variant="v2" />
+      </BlockExample>
+      <BlockExample title="V3 · Giới thiệu và danh sách câu hỏi" source="blocks/SplitFaq">
+        <SplitFaq id="mau-faq-van-phong" title={officeFaq.title} eyebrow={officeFaq.eyebrow} items={officeFaq.items}>
+          <Fragment slot="description" set:html={officeFaq.descriptionHtml} />
+        </SplitFaq>
       </BlockExample>
     </section>
 

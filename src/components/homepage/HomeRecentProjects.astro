@@ -99,20 +99,35 @@ const { projects } = Astro.props;
     font-size:13px;
     font-weight:650;
   }
-  .recent-projects-controls { display:flex; gap:8px; }
+  .recent-projects-controls { display:flex; gap:2px; }
   .recent-projects-controls button {
     display:grid;
     place-items:center;
-    width:48px;
-    height:48px;
+    width:44px;
+    height:44px;
+    padding:0;
+    background:none;
+    cursor:pointer;
+  }
+  .recent-projects-controls button span {
+    display:grid;
+    place-items:center;
+    width:32px;
+    height:32px;
     border:1px solid var(--ui-primary);
     border-radius:50%;
     color:var(--ui-primary);
     background:var(--ui-accent-surface);
-    font-size:22px;
-    cursor:pointer;
+    font-size:17px;
+    line-height:1;
   }
-  .recent-projects-controls button:last-child { color:var(--ui-action-ink); background:var(--ui-primary); }
+  .recent-projects-controls button:last-child span {
+    color:var(--ui-action-ink);
+    background:var(--ui-primary);
+  }
+  .recent-projects-controls button:hover span { border-color:var(--ui-primary-hover); }
+  .recent-projects-controls button:last-child:hover span { background:var(--ui-primary-hover); }
+  .recent-projects-controls button:focus-visible { outline:2px solid var(--ui-primary); outline-offset:2px; }
   .recent-projects [hidden] { display:none !important; }
   .recent-projects-grid { display:grid; gap:14px; }
   .recent-project {

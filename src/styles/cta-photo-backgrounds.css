@@ -1,10 +1,5 @@
 /* Photo treatment trial: local images only; preserve copy and action targets. */
 @layer cta-photo-backgrounds {
- body .homepage-original .home-consult .consult-phone,
- body .homepage-original .home-consult .consult-phone span {
-  color:#fff!important;
-  -webkit-text-fill-color:currentColor!important;
- }
  body .homepage-original .home-consult .consult-quote {
   background:var(--ui-action-gradient)!important;
   color:var(--ui-action-ink)!important;

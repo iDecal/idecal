@@ -17,7 +17,7 @@ Chọn danh mục theo nội dung của trang, sau đó chọn biến thể theo
 
 ## Xem và chỉnh sửa
 
-Chạy `npm run dev` rồi mở đường dẫn `/thu-vien-component/` trên máy chủ Astro. Trang này nạp trực tiếp 28 biến thể và ghi tên tệp nguồn trên mỗi mẫu. Route chỉ có trong chế độ phát triển.
+Chạy `npm run dev` rồi mở đường dẫn `/thu-vien-component/` trên máy chủ Astro. Trang này nạp trực tiếp 30 biến thể và ghi tên tệp nguồn trên mỗi mẫu. Route chỉ có trong chế độ phát triển.
 
 Sửa component trong `src/components` khi muốn áp dụng cho mọi trang đang import component đó. Sửa dữ liệu trong [BlockLibrary.astro](../src/previews/BlockLibrary.astro) khi muốn đổi ví dụ của thư viện. Astro cập nhật bản xem trước khi lưu. Website tĩnh nhận thay đổi sau lần build và xuất bản tiếp theo.
 
@@ -52,3 +52,5 @@ Các mẫu bổ sung như bài viết gần đây, lưới ảnh giải pháp v�
 [CompanyServices](../src/components/CompanyServices.astro) bổ sung V3 cho nhóm Lợi ích. [ContactBanner](../src/components/ContactBanner.astro) bổ sung V4 cho nhóm Kêu gọi hành động. Cả hai có trên trang mẫu `/mau-component/`.
 
 [PricingPlans](../src/components/PricingPlans.astro) là V3 của nhóm Bảng giá. [ClientReviews](../src/components/ClientReviews.astro) hiển thị đánh giá với ảnh tròn và nút chuyển. Trang mẫu dùng bảng giá hiện có và ghi rõ nội dung đánh giá minh họa.
+
+[ImageBenefits](../src/components/blocks/ImageBenefits.astro) là V4 của nhóm Lợi ích, có ảnh bên trái và lưới nội dung bên phải. [SplitFaq](../src/components/blocks/SplitFaq.astro) là V3 của nhóm FAQ, có phần giới thiệu riêng và danh sách đóng mở. Các prop HTML lấy từ nội dung biên tập trong kho mã.
