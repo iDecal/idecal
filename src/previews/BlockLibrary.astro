@@ -13,8 +13,6 @@ import { getCollection } from 'astro:content';
 import { products } from '../data/catalogue';
 import CompanyCollage from '../components/blocks/CompanyCollage.astro';
 import { sampleCollage, sampleStaggeredProcess } from './sample-company-process';
-import ImageBenefits from '../components/blocks/ImageBenefits.astro';
-import { officeBenefits } from '../data/office-glass-blocks';
 import CompanyServices from '../components/CompanyServices.astro';
 import PricingFaq from '../components/blocks/PricingFaq.astro';
 import ContactBanner from '../components/ContactBanner.astro';
@@ -142,11 +140,6 @@ const steps = [
       </BlockExample>
       <BlockExample id="loi-ich-v3" title="V3 · Năng lực và thẻ dịch vụ" source="CompanyServices">
         <CompanyServices />
-      </BlockExample>
-      <BlockExample id="loi-ich-v4" title="V4 · Ảnh và lưới lợi ích" source="blocks/ImageBenefits">
-        <ImageBenefits id="mau-loi-ich-van-phong" title={officeBenefits.title} image={officeBenefits.image} items={officeBenefits.items}>
-          <Fragment slot="description" set:html={officeBenefits.descriptionHtml} />
-        </ImageBenefits>
       </BlockExample>
       <BlockExample id="loi-ich-v5" title="V5 · Giới thiệu và ảnh xếp lớp" source="blocks/CompanyCollage">
         <CompanyCollage {...sampleCollage} />

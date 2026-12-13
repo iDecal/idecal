@@ -32,7 +32,11 @@ for(const item of presentation){
 }
 assert.ok(!text(main).includes('👉'),'Remove hand emoji from public content');
 for(const image of source.images)assert.ok(fs.existsSync('public'+image.src),'Keep original image archive');
-for(const image of [...visuals.solutions,...[source.images[0],source.images[6],source.images[7]]]){assert.ok(nodes.some(n=>n.tagName==='img'&&attr(n,'src')===image.src),`Missing selected image: ${image.src}`);assert.ok(fs.existsSync('public'+image.src));}
+for(const image of [...visuals.solutions,source.images[0],source.images[6]]){assert.ok(nodes.some(n=>n.tagName==='img'&&attr(n,'src')===image.src),`Missing selected image: ${image.src}`);assert.ok(fs.existsSync('public'+image.src));}
+const benefitGrid = nodes.find(node => attr(node, 'id') === 'loi-ich-van-phong');
+assert.ok(benefitGrid && attr(benefitGrid, 'class')?.split(' ').includes('solution-overview'), 'Office benefits use the V2 solutions grid');
+const benefitList = benefitGrid.childNodes.find(node => node.tagName === 'ul');
+assert.equal(benefitList?.childNodes.filter(node => node.tagName === 'li').length, 6);
 for(const name of ['consultation','design','print-cut','installation'])assert.ok(nodes.some(n=>attr(n,'data-service-icon')===name&&n.childNodes.some(c=>c.tagName==='svg')),`Missing service icon: ${name}`);
 const cardDetails=nodes.filter(n=>n.tagName==='details'&&(attr(n,'class')??'').split(' ').includes('office-card-details'));assert.equal(cardDetails.length,5);for(const item of cardDetails)assert.equal(attr(item,'open'),undefined);
 assert.ok(!nodes.some(n=>n.tagName==='img'&&(attr(n,'class')??'').includes('office-service-photo')),'Service cards use vectors instead of photos');

@@ -53,7 +53,7 @@ Các mẫu bổ sung như bài viết gần đây, lưới ảnh giải pháp v�
 
 [PricingPlans](../src/components/PricingPlans.astro) là V3 của nhóm Bảng giá. [ClientReviews](../src/components/ClientReviews.astro) hiển thị đánh giá với ảnh tròn và nút chuyển. Trang mẫu dùng bảng giá hiện có và ghi rõ nội dung đánh giá minh họa.
 
-[ImageBenefits](../src/components/blocks/ImageBenefits.astro) là V4 của nhóm Lợi ích, có ảnh bên trái và lưới nội dung bên phải. Các prop HTML lấy từ nội dung biên tập trong kho mã.
+[SolutionOverview](../src/components/SolutionOverview.astro) là V2 của nhóm Lợi ích và được dùng trên trang Decal dán kính văn phòng. Mẫu hỗ trợ nội dung giới thiệu và mô tả có liên kết.
 
 [CompanyCollage](../src/components/blocks/CompanyCollage.astro) là V5 của nhóm Lợi ích, có hai ảnh xếp lớp và ô số liệu. Truyền `primaryImage`, `secondaryImage`, `stat` và `attribution`; slot `signature` dùng khi có chữ ký đã duyệt.
 
