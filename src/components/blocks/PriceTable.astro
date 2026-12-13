@@ -1,0 +1,66 @@
+---
+interface PriceRow {
+  title: string;
+  salePrice?: string;
+  installationPrice?: string;
+  note?: string;
+}
+
+interface Props {
+  title: string;
+  rows: PriceRow[];
+  note?: string;
+  variant?: 'v1' | 'v2';
+}
+
+const { title, rows, note, variant = 'v1' } = Astro.props;
+---
+{rows.length > 0 && (
+  <section class="container price-block" aria-label={title}>
+    <h2>{title}</h2>
+    {variant === 'v1' ? (
+      <div class="table-scroll" role="region" aria-label={title} tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Hạng mục</th><th scope="col">Giá bán</th><th scope="col">Giá thi công</th></tr></thead>
+          <tbody>
+            {rows.map(row => (
+              <tr>
+                <th scope="row">{row.title}{row.note && <small>{row.note}</small>}</th>
+                <td>{row.salePrice ?? 'Liên hệ'}</td>
+                <td>{row.installationPrice ?? 'Liên hệ'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ) : (
+      <ul class="price-cards">
+        {rows.map(row => (
+          <li>
+            <h3>{row.title}</h3>
+            <dl>
+              <div><dt>Giá bán</dt><dd>{row.salePrice ?? 'Liên hệ'}</dd></div>
+              <div><dt>Giá thi công</dt><dd>{row.installationPrice ?? 'Liên hệ'}</dd></div>
+            </dl>
+            {row.note && <p>{row.note}</p>}
+          </li>
+        ))}
+      </ul>
+    )}
+    {note && <p class="price-note">{note}</p>}
+  </section>
+)}
+<style>
+  .price-block { padding-block: 32px; }
+  .table-scroll { overflow-x: auto; border-radius: 16px; border: 1px solid var(--ui-accent-surface-hover); }
+  table { width: 100%; min-width: 560px; text-align: start; }
+  th, td { padding: 14px 18px; text-align: start; }
+  thead { background: var(--ui-accent-ink); color: var(--ui-action-ink); }
+  tbody tr:nth-child(even) { background: var(--ui-accent-surface); }
+  small { display: block; margin-top: 4px; font-weight: 400; }
+  .price-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+  .price-cards li { border-radius: 16px; padding: 20px; background: var(--ui-accent-surface); }
+  dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; padding-block: 8px; }
+  dd { color: var(--ui-primary-hover); font-weight: 650; }
+  .price-cards p, .price-note { margin: 12px 0 0; }
+</style>

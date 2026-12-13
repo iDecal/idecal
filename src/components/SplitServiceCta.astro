@@ -17,7 +17,7 @@ const { id, headingId, title, description, image, primary, secondary } = Astro.p
   <div class="split-service-cta-copy">
     <h2 id={headingId}>{title}</h2>
     <p>{description}</p>
-    <div class="split-service-cta-actions">
+    <div class="split-service-cta-actions" data-link-tone="dark">
       <a href={primary.href} class="split-service-cta-primary">{primary.label} <span aria-hidden="true">↗</span></a>
       {secondary && <a href={secondary.href} class="split-service-cta-secondary">{secondary.label} <span aria-hidden="true">→</span></a>}
     </div>

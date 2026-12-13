@@ -1,0 +1,40 @@
+---
+import ProductCard from '../ProductCard.astro';
+import type { Product } from '../../data/catalogue';
+
+interface Props {
+  title: string;
+  products: Product[];
+  variant?: 'v1' | 'v2' | 'v3';
+}
+
+const { title, products, variant = 'v1' } = Astro.props;
+---
+{products.length > 0 && (
+  <section class="container block-products" data-link-tone="light" aria-label={title}>
+    <h2>{title}</h2>
+    <ul class:list={['product-grid', variant]} tabindex={variant === 'v3' ? 0 : undefined} aria-label={title}>
+      {products.map(product => <li><ProductCard product={product} /></li>)}
+    </ul>
+  </section>
+)}
+<style>
+  .block-products { padding-block: 32px; }
+  .product-grid { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .product-grid.v2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .product-grid.v3 {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(210px, 28%, 320px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 4px 14px;
+  }
+  .v3 > li { scroll-snap-align: start; }
+  @media (max-width: 900px) {
+    .product-grid:not(.v3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 500px) {
+    .product-grid.v1 { grid-template-columns: 1fr; }
+  }
+</style>

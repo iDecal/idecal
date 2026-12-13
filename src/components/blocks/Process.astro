@@ -1,0 +1,31 @@
+---
+interface Props {
+  title: string;
+  steps: { title: string; description: string }[];
+  variant?: 'v1' | 'v2';
+}
+const { title, steps, variant = 'v1' } = Astro.props;
+---
+{steps.length > 0 && (
+  <section class="container process-block" aria-label={title}>
+    <h2>{title}</h2>
+    <ol class:list={['steps', variant]} role="list">
+      {steps.map((step, index) => (
+        <li>
+          <span aria-hidden="true">{index + 1}</span>
+          <div><h3>{step.title}</h3><p>{step.description}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+<style>
+  .process-block { padding-block: 32px; }
+  .steps { display: grid; gap: 14px; }
+  .steps.v2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  li { display: flex; gap: 16px; align-items: start; padding: 18px; border-radius: 16px; background: var(--ui-accent-surface); }
+  .v2 li { flex-direction: column; }
+  span { display: grid; place-items: center; min-width: 36px; height: 36px; border-radius: 50%; background: var(--ui-primary); color: var(--ui-action-ink); font-weight: 650; }
+  h3, p { margin: 0; }
+  p { margin-top: 6px; }
+</style>

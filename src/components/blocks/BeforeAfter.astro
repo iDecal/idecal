@@ -1,0 +1,39 @@
+---
+interface Photo {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+interface Props {
+  title: string;
+  before: Photo;
+  after: Photo;
+  variant?: 'v1' | 'v2';
+}
+const { title, before, after, variant = 'v1' } = Astro.props;
+---
+<section class="container comparison" aria-label={title}>
+  <h2>{title}</h2>
+  <div class:list={['comparison-photos', variant]}>
+    <figure>
+      <img {...before} loading="lazy" decoding="async" />
+      <figcaption>Trước thi công</figcaption>
+    </figure>
+    <figure>
+      <img {...after} loading="lazy" decoding="async" />
+      <figcaption>Sau thi công</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .comparison { padding-block: 32px; }
+  .comparison-photos { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  figure { margin: 0; overflow: hidden; border-radius: 16px; background: var(--ui-accent-surface); }
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  figcaption { padding: 10px 16px; font-weight: 600; }
+  .v2 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: end; }
+  .v2 figure { position: relative; }
+  .v2 figcaption { position: absolute; bottom: 12px; left: 12px; border-radius: 999px; background: var(--ui-accent-ink); color: var(--ui-action-ink); }
+  @media (max-width: 540px) { .comparison-photos { grid-template-columns: 1fr; } }
+</style>

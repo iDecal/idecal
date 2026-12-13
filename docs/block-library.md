@@ -1,0 +1,44 @@
+# iDecal Block Library
+
+Chọn danh mục theo nội dung của trang, sau đó chọn biến thể theo bố cục. Mỗi biến thể là một component Astro hoặc một giá trị `variant` của component dùng chung. Các mẫu dùng CSS và font toàn cục của website.
+
+| Danh mục | V1 | V2 | V3 |
+| --- | --- | --- | --- |
+| Hero | [Hero dịch vụ](../src/components/ServiceHero.astro) với ảnh bên cạnh | [Hero trang chủ](../src/components/homepage/HomeHero.astro) có nhóm điểm mạnh | [Header ảnh đại diện](../src/components/FeaturedPageHeader.astro) có điều hướng |
+| Lợi ích | [Tại sao chọn iDecal](../src/components/WhyChooseIDecal.astro) với ảnh và liên hệ | [Lưới giải pháp](../src/components/SolutionOverview.astro) có icon | |
+| Lưới sản phẩm | [ProductGrid](../src/components/blocks/ProductGrid.astro) dạng thẻ rộng | `ProductGrid` dạng lưới gọn | `ProductGrid` dạng dải cuộn ngang |
+| Bảng giá | [PriceTable](../src/components/blocks/PriceTable.astro) dạng bảng cuộn ngang | `PriceTable` dạng thẻ giá theo hạng mục | |
+| Trước và sau | [BeforeAfter](../src/components/blocks/BeforeAfter.astro) với hai ảnh bằng nhau | `BeforeAfter` nhấn mạnh ảnh sau thi công | |
+| Thông số kỹ thuật | [TechnicalSpecs](../src/components/blocks/TechnicalSpecs.astro) dạng hàng | `TechnicalSpecs` dạng ô thông số | |
+| Công trình | [ProjectShowcaseGrid](../src/components/ProjectShowcaseGrid.astro) có phân trang | [HomeRecentProjects](../src/components/homepage/HomeRecentProjects.astro) dạng dải dự án gần đây | [InstallationPhotoGallery](../src/components/InstallationPhotoGallery.astro) có phóng ảnh |
+| Quy trình | [Process](../src/components/blocks/Process.astro) dạng danh sách dọc | `Process` dạng lưới các bước | |
+| Câu hỏi thường gặp | [AccordionFaq](../src/components/blocks/AccordionFaq.astro) một cột | `AccordionFaq` hai cột trên màn hình rộng | |
+| Kêu gọi hành động | [SplitServiceCta](../src/components/SplitServiceCta.astro) có ảnh và nút liên hệ | [HomeConsultation](../src/components/homepage/HomeConsultation.astro) có hotline | [QuoteRequest](../src/components/QuoteRequest.astro) soạn email báo giá |
+
+## Gắn vào một trang Astro
+
+Import component cần dùng trong phần frontmatter của trang. Với component nhận `variant`, truyền chữ thường `v1`, `v2` hoặc `v3` như bảng trên. Bỏ prop này để dùng V1.
+
+```astro
+---
+import AccordionFaq from '../components/blocks/AccordionFaq.astro';
+
+const faqs = [
+  {
+    question: 'Cần chuẩn bị gì để nhận báo giá?',
+    answer: 'Gửi kích thước, ảnh bề mặt và khu vực thi công để iDecal tư vấn.',
+  },
+];
+---
+
+<AccordionFaq title="Câu hỏi trước khi thi công" items={faqs} variant="v2" />
+```
+
+- `ProductGrid` nhận `products` đã chọn từ [catalogue](../src/data/catalogue.ts). Thẻ dùng cùng giá bán và giá thi công với danh mục hiện tại.
+- `PriceTable` nhận `rows` có `title`, `salePrice`, `installationPrice`, `note`. Chỉ truyền các mức giá đã duyệt cho trang đó.
+- `BeforeAfter` nhận `before` và `after`. Mỗi ảnh có `src`, `alt`, `width`, `height`. Dùng hai ảnh của cùng công trình.
+- `TechnicalSpecs` nhận `specs` gồm `label` và `value`. `Process` nhận `steps` gồm `title` và `description`.
+- Với `HomeHero` và `HomeConsultation`, bọc trong [HomeSections](../src/components/homepage/HomeSections.astro) để nạp CSS trang chủ. Khi dùng `HomeHero` tại trang khác, truyền slot `actions` trỏ tới đích có trên trang. Chỉ đặt một bản của từng khối này trên mỗi trang vì chúng dùng ID cố định.
+- Dùng một hero có H1 trên mỗi trang. Những khối nội dung còn lại dùng H2. Đặt liên kết xanh trên nền sáng và chữ trắng trên nền xanh đậm hoặc ảnh phủ tối qua `data-link-tone="light"` hoặc `data-link-tone="dark"`.
+
+Các mẫu bổ sung như bài viết gần đây, lưới ảnh giải pháp và khối ảnh xen kẽ nằm trong [danh sách component đã lưu](homepage-import.md#component-thiết-kế-để-dùng-khi-cần).
