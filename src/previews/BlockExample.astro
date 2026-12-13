@@ -1,0 +1,37 @@
+---
+interface Props {
+  title: string;
+  source: string;
+}
+const { title, source } = Astro.props;
+---
+<article class="block-example">
+  <header>
+    <h3>{title}</h3>
+    <code>{source}.astro</code>
+  </header>
+  <slot />
+</article>
+<style>
+  .block-example {
+    margin-block: 18px 28px;
+    padding-bottom: 22px;
+    overflow: clip;
+    border: 1px solid var(--ui-accent-surface-hover);
+    border-radius: 18px;
+    background: white;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding: 12px clamp(12px, 3vw, 24px);
+    background: var(--ui-accent-surface);
+  }
+
+  h3 { margin: 0; }
+  code { overflow-wrap: anywhere; font-size: 0.8125rem; }
+</style>

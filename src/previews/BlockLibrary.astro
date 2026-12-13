@@ -1,0 +1,222 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/lexend';
+import '@fontsource-variable/inter';
+import { getCollection } from 'astro:content';
+import { products } from '../data/catalogue';
+import BlockExample from './BlockExample.astro';
+import HomeSections from '../components/homepage/HomeSections.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import HomeHero from '../components/homepage/HomeHero.astro';
+import FeaturedPageHeader from '../components/FeaturedPageHeader.astro';
+import WhyChooseIDecal from '../components/WhyChooseIDecal.astro';
+import SolutionOverview from '../components/SolutionOverview.astro';
+import ProductGrid from '../components/blocks/ProductGrid.astro';
+import PriceTable from '../components/blocks/PriceTable.astro';
+import BeforeAfter from '../components/blocks/BeforeAfter.astro';
+import TechnicalSpecs from '../components/blocks/TechnicalSpecs.astro';
+import ProjectShowcaseGrid from '../components/ProjectShowcaseGrid.astro';
+import HomeRecentProjects from '../components/homepage/HomeRecentProjects.astro';
+import InstallationPhotoGallery from '../components/InstallationPhotoGallery.astro';
+import Process from '../components/blocks/Process.astro';
+import AccordionFaq from '../components/blocks/AccordionFaq.astro';
+import SplitServiceCta from '../components/SplitServiceCta.astro';
+import HomeConsultation from '../components/homepage/HomeConsultation.astro';
+import QuoteRequest from '../components/QuoteRequest.astro';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => +b.data.pubDate - +a.data.pubDate)
+  .slice(0, 8);
+const cover = {
+  src: '/images/Banner/Dich-vu-decal-dan-kinh-cach-nhiet.webp',
+  alt: 'Vách kính văn phòng',
+  width: 1100,
+  height: 733,
+};
+const before = { ...cover, alt: 'Ảnh minh họa kính trong' };
+const after = {
+  src: '/images/van-phong/office-glass-01.webp',
+  alt: 'Ảnh minh họa kính dán decal mờ',
+  width: 881,
+  height: 768,
+};
+const photos = projects.slice(0, 3).map(({ data }) => ({
+  src: data.image,
+  alt: data.title,
+  title: data.title,
+  caption: data.title,
+  width: 960,
+  height: 540,
+}));
+const prices = [
+  { title: 'Decal mờ văn phòng', installationPrice: 'Theo diện tích và hiện trạng' },
+  { title: 'Film trang trí kính', installationPrice: 'Theo mẫu và quy cách' },
+];
+const specs = [
+  { label: 'Vật liệu', value: 'Film trang trí kính' },
+  { label: 'Bề mặt ứng dụng', value: 'Cửa kính và vách kính' },
+  { label: 'Hoàn thiện', value: 'Chọn theo mẫu' },
+];
+const steps = [
+  { title: 'Khảo sát', description: 'Đo kích thước và kiểm tra bề mặt.' },
+  { title: 'Chọn vật liệu', description: 'Duyệt mẫu theo nhu cầu sử dụng.' },
+  { title: 'Thi công', description: 'Dán decal và kiểm tra hoàn thiện.' },
+];
+const faqs = [
+  { question: 'Cần chuẩn bị gì để nhận báo giá?', answer: 'Gửi kích thước, ảnh bề mặt và khu vực thi công.' },
+  { question: 'Có thể xem mẫu trước khi chọn không?', answer: 'Liên hệ iDecal để được tư vấn mẫu theo bề mặt và nhu cầu.' },
+];
+---
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>iDecal Block Library</title>
+</head>
+<body>
+  <header class="container library-intro">
+    <h1>iDecal Block Library</h1>
+    <p>24 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
+    <nav aria-label="Danh mục component" data-link-tone="light">
+      <ul>
+          <li><a href="#hero">Hero</a></li>
+          <li><a href="#loi-ich">Lợi ích</a></li>
+          <li><a href="#san-pham">Lưới sản phẩm</a></li>
+          <li><a href="#bang-gia">Bảng giá</a></li>
+          <li><a href="#truoc-sau">Trước và sau</a></li>
+          <li><a href="#thong-so">Thông số kỹ thuật</a></li>
+          <li><a href="#cong-trinh">Công trình</a></li>
+          <li><a href="#quy-trinh">Quy trình</a></li>
+          <li><a href="#faq">Câu hỏi thường gặp</a></li>
+          <li><a href="#cta">Kêu gọi hành động</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container library">
+    <section class="library-group" id="hero" aria-labelledby="hero-title">
+      <h2 id="hero-title">Hero</h2>
+      <BlockExample title="V1 · Ảnh bên cạnh" source="ServiceHero">
+        <ServiceHero title="Dịch vụ decal dán kính" eyebrow="iDecal" image={cover.src} imageAlt={cover.alt}><p slot="description">Tư vấn và thi công cho nhà ở, văn phòng và cửa hàng.</p></ServiceHero>
+      </BlockExample>
+      <BlockExample title="V2 · Hero trang chủ" source="homepage/HomeHero">
+        <HomeSections><HomeHero /></HomeSections>
+      </BlockExample>
+      <BlockExample title="V3 · Ảnh đại diện toàn chiều rộng" source="FeaturedPageHeader">
+        <FeaturedPageHeader title="Dịch vụ decal dán kính" description="Tư vấn, thiết kế và thi công decal theo nhu cầu." featuredImage={cover.src} />
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="loi-ich" aria-labelledby="loi-ich-title">
+      <h2 id="loi-ich-title">Lợi ích</h2>
+      <BlockExample title="V1 · Ảnh và thông tin liên hệ" source="WhyChooseIDecal">
+        <WhyChooseIDecal />
+      </BlockExample>
+      <BlockExample title="V2 · Lưới giải pháp" source="SolutionOverview">
+        <SolutionOverview />
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="san-pham" aria-labelledby="san-pham-title">
+      <h2 id="san-pham-title">Lưới sản phẩm</h2>
+      <BlockExample title="V1 · Thẻ rộng" source="blocks/ProductGrid">
+        <ProductGrid title="Sản phẩm" products={products.slice(0,4)} variant="v1" />
+      </BlockExample>
+      <BlockExample title="V2 · Lưới gọn" source="blocks/ProductGrid">
+        <ProductGrid title="Sản phẩm" products={products.slice(0,4)} variant="v2" />
+      </BlockExample>
+      <BlockExample title="V3 · Cuộn ngang" source="blocks/ProductGrid">
+        <ProductGrid title="Sản phẩm" products={products.slice(0,4)} variant="v3" />
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="bang-gia" aria-labelledby="bang-gia-title">
+      <h2 id="bang-gia-title">Bảng giá</h2>
+      <BlockExample title="V1 · Bảng cuộn ngang" source="blocks/PriceTable">
+        <PriceTable title="Bảng giá" rows={prices} variant="v1" />
+      </BlockExample>
+      <BlockExample title="V2 · Thẻ giá" source="blocks/PriceTable">
+        <PriceTable title="Bảng giá" rows={prices} variant="v2" />
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="truoc-sau" aria-labelledby="truoc-sau-title">
+      <h2 id="truoc-sau-title">Trước và sau</h2>
+      <BlockExample title="V1 · Hai ảnh cân đối" source="blocks/BeforeAfter">
+        <BeforeAfter title="Minh họa bố cục trước và sau" before={before} after={after} variant="v1" />
+      </BlockExample>
+      <BlockExample title="V2 · Ảnh sau nổi bật" source="blocks/BeforeAfter">
+        <BeforeAfter title="Minh họa bố cục trước và sau" before={before} after={after} variant="v2" />
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="thong-so" aria-labelledby="thong-so-title">
+      <h2 id="thong-so-title">Thông số kỹ thuật</h2>
+      <BlockExample title="V1 · Danh sách theo hàng" source="blocks/TechnicalSpecs">
+        <TechnicalSpecs title="Thông số" specs={specs} variant="v1" />
+      </BlockExample>
+      <BlockExample title="V2 · Lưới thông số" source="blocks/TechnicalSpecs">
+        <TechnicalSpecs title="Thông số" specs={specs} variant="v2" />
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="cong-trinh" aria-labelledby="cong-trinh-title">
+      <h2 id="cong-trinh-title">Công trình</h2>
+      <BlockExample title="V1 · Lưới phân trang" source="ProjectShowcaseGrid">
+        <div class="container"><ProjectShowcaseGrid projects={projects} /></div>
+      </BlockExample>
+      <BlockExample title="V2 · Dự án gần đây" source="homepage/HomeRecentProjects">
+        <HomeRecentProjects projects={projects.slice(0,5)} />
+      </BlockExample>
+      <BlockExample title="V3 · Thư viện phóng ảnh" source="InstallationPhotoGallery">
+        <div class="container"><InstallationPhotoGallery photos={photos} /></div>
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="quy-trinh" aria-labelledby="quy-trinh-title">
+      <h2 id="quy-trinh-title">Quy trình</h2>
+      <BlockExample title="V1 · Danh sách dọc" source="blocks/Process">
+        <Process title="Quy trình" steps={steps} variant="v1" />
+      </BlockExample>
+      <BlockExample title="V2 · Lưới các bước" source="blocks/Process">
+        <Process title="Quy trình" steps={steps} variant="v2" />
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Câu hỏi thường gặp</h2>
+      <BlockExample title="V1 · Một cột" source="blocks/AccordionFaq">
+        <AccordionFaq title="Câu hỏi" items={faqs} variant="v1" />
+      </BlockExample>
+      <BlockExample title="V2 · Hai cột" source="blocks/AccordionFaq">
+        <AccordionFaq title="Câu hỏi" items={faqs} variant="v2" />
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Kêu gọi hành động</h2>
+      <BlockExample title="V1 · Ảnh và nút liên hệ" source="SplitServiceCta">
+        <SplitServiceCta headingId="demo-split-cta" title="Tư vấn chọn decal" description="Gửi kích thước và ảnh bề mặt để iDecal tư vấn vật liệu phù hợp." image={cover} primary={{ href: "/lien-he-idecal/", label: "Liên hệ iDecal" }} />
+      </BlockExample>
+      <BlockExample title="V2 · Hotline tư vấn" source="homepage/HomeConsultation">
+        <HomeSections><HomeConsultation /></HomeSections>
+      </BlockExample>
+      <BlockExample title="V3 · Form báo giá" source="QuoteRequest">
+        <QuoteRequest />
+      </BlockExample>
+    </section>
+  </main>
+</body>
+</html>
+
+<style>
+  .library-intro { padding-block: 32px; }
+  .library-intro h1 { margin-bottom: 8px; }
+  nav ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a { display: block; padding: 9px 14px; border-radius: 999px; background: var(--ui-accent-surface); }
+  nav a:hover { background: var(--ui-accent-surface-hover); }
+  .library { padding-bottom: 48px; }
+  .library-group { margin-top: 28px; scroll-margin-top: 20px; }
+  .library-group > h2 { margin-bottom: 12px; }
+</style>

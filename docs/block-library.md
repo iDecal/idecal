@@ -15,6 +15,12 @@ Chọn danh mục theo nội dung của trang, sau đó chọn biến thể theo
 | Câu hỏi thường gặp | [AccordionFaq](../src/components/blocks/AccordionFaq.astro) một cột | `AccordionFaq` hai cột trên màn hình rộng | |
 | Kêu gọi hành động | [SplitServiceCta](../src/components/SplitServiceCta.astro) có ảnh và nút liên hệ | [HomeConsultation](../src/components/homepage/HomeConsultation.astro) có hotline | [QuoteRequest](../src/components/QuoteRequest.astro) soạn email báo giá |
 
+## Xem và chỉnh sửa
+
+Chạy `npm run dev` rồi mở đường dẫn `/thu-vien-component/` trên máy chủ Astro. Trang này nạp trực tiếp 24 biến thể và ghi tên tệp nguồn trên mỗi mẫu. Route chỉ có trong chế độ phát triển.
+
+Sửa component trong `src/components` khi muốn áp dụng cho mọi trang đang import component đó. Sửa dữ liệu trong [BlockLibrary.astro](../src/previews/BlockLibrary.astro) khi muốn đổi ví dụ của thư viện. Astro cập nhật bản xem trước khi lưu. Website tĩnh nhận thay đổi sau lần build và xuất bản tiếp theo.
+
 ## Gắn vào một trang Astro
 
 Import component cần dùng trong phần frontmatter của trang. Với component nhận `variant`, truyền chữ thường `v1`, `v2` hoặc `v3` như bảng trên. Bỏ prop này để dùng V1.
