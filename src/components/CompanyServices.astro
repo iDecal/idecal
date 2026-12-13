@@ -50,8 +50,8 @@ const {
         <li>
           <div class="company-service-photo">
             <img src={image} alt="" width="640" height="400" loading="lazy" decoding="async" />
-            <h3>{serviceTitle}</h3>
           </div>
+          <h3>{serviceTitle}</h3>
           <p>{summary}</p>
           <a href={href} data-link-tone="light" aria-label={`Tìm hiểu ${serviceTitle}`}>
             <span class="service-plus" aria-hidden="true">+</span> Tìm hiểu thêm
@@ -65,20 +65,10 @@ const {
 <style>
   .company-services { padding-bottom: clamp(36px, 6vw, 80px); background: white; }
   .company-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
-  .company-service-photo { display: grid; position: relative; overflow: hidden; border-radius: 18px; background: var(--ui-accent-ink); }
-  .company-service-photo > * { grid-area: 1 / 1; }
-  img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
-  .company-service-photo h3 {
-    align-self: start;
-    justify-self: start;
-    max-width: calc(100% - 16px);
-    z-index: 1;
-    margin: 8px;
-    padding: 8px 14px;
-    border-radius: 10px;
-    background: rgb(244 249 255 / 94%);
-  }
-  p { margin: 14px 0 5px; }
+  .company-service-photo { overflow: hidden; border-radius: 18px; background: var(--ui-accent-ink); }
+  img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
+  h3 { margin: 12px 0 4px; }
+  p { margin: 0 0 5px; }
   a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 650; }
   .service-plus { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid currentColor; border-radius: 50%; }
   @media (max-width: 767px) { .company-service-grid { grid-template-columns: 1fr; } }
