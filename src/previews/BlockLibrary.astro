@@ -33,6 +33,7 @@ import PriceTable from '../components/blocks/PriceTable.astro';
 import BeforeAfter from '../components/blocks/BeforeAfter.astro';
 import TechnicalSpecs from '../components/blocks/TechnicalSpecs.astro';
 import ProjectShowcaseGrid from '../components/ProjectShowcaseGrid.astro';
+import BlogPostShowcase from '../components/BlogPostShowcase.astro';
 import HomeRecentProjects from '../components/homepage/HomeRecentProjects.astro';
 import Process from '../components/blocks/Process.astro';
 import HomeConsultation from '../components/homepage/HomeConsultation.astro';
@@ -95,6 +96,7 @@ const steps = [
           <li><a href="#so-sanh">So sánh tính năng</a></li>
           <li><a href="#thong-so">Thông số kỹ thuật</a></li>
           <li><a href="#cong-trinh">Công trình</a></li>
+          <li><a href="#bai-viet">Bài viết</a></li>
           <li><a href="#quy-trinh">Quy trình</a></li>
           <li><a href="#faq">Câu hỏi thường gặp</a></li>
           <li><a href="#danh-gia">Đánh giá</a></li>
@@ -233,6 +235,13 @@ const steps = [
         <div class="library-photo-cards-carousel">
           <HomeRecentProjects id="mau-cong-trinh-lien-quan" title="Công trình liên quan" variant="cards" projects={projects.slice(0, 3)} />
         </div>
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="bai-viet" aria-labelledby="bai-viet-title">
+      <h2 id="bai-viet-title">Bài viết</h2>
+      <BlockExample id="bai-viet-v1" title="V1 · Bài viết mới" source="BlogPostShowcase">
+        <BlogPostShowcase id="mau-bai-viet-moi" title="Bài viết mới" />
       </BlockExample>
     </section>
 
