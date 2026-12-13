@@ -1,0 +1,83 @@
+---
+import CompanyHighlights from './CompanyHighlights.astro';
+
+interface Service {
+  title: string;
+  description: string;
+  image: string;
+  href: string;
+}
+
+interface Props {
+  id?: string;
+  title?: string;
+  description?: string;
+  services?: Service[];
+}
+
+const {
+  id = 'nang-luc-va-dich-vu',
+  title = 'Giải pháp decal dán kính và chống nóng',
+  description = 'iDecal tư vấn vật liệu, thiết kế và thi công decal cho nhà ở, văn phòng và cửa hàng.',
+  services = [
+    {
+      title: 'Phim cách nhiệt nhà kính',
+      description: 'Chọn phim theo hướng nắng và độ xuyên sáng phù hợp với từng vị trí kính.',
+      image: '/images/van-phong/giai-phap-cach-nhiet.webp',
+      href: '/phim-cach-nhiet-nha-kinh/',
+    },
+    {
+      title: 'Decal mờ văn phòng',
+      description: 'Tạo riêng tư cho phòng họp, cửa kính và vách ngăn, đồng thời giữ ánh sáng tự nhiên.',
+      image: '/images/van-phong/giai-phap-decal-mo.webp',
+      href: '/decal-dan-kinh-van-phong/',
+    },
+    {
+      title: 'Decal quảng cáo',
+      description: 'Thiết kế và thi công decal in cho kính cửa hàng, showroom và mặt tiền.',
+      image: '/images/van-phong/giai-phap-in-quang-cao.webp',
+      href: '/decal-quang-cao/',
+    },
+  ],
+} = Astro.props;
+---
+
+<div class="company-services" id={id}>
+  <CompanyHighlights id={`${id}-gioi-thieu`} title={title} description={description} />
+  {services.length > 0 && (
+    <ul class="container company-service-grid" aria-label="Dịch vụ iDecal">
+      {services.map(({ title: serviceTitle, description: summary, image, href }) => (
+        <li>
+          <div class="company-service-photo" data-heading-theme="dark">
+            <img src={image} alt="" width="640" height="400" loading="lazy" decoding="async" />
+            <h3>{serviceTitle}</h3>
+          </div>
+          <p>{summary}</p>
+          <a href={href} data-link-tone="light" aria-label={`Tìm hiểu ${serviceTitle}`}>
+            <span class="service-plus" aria-hidden="true">+</span> Tìm hiểu thêm
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
+
+<style>
+  .company-services { padding-bottom: clamp(36px, 6vw, 80px); background: white; }
+  .company-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+  .company-service-photo { display: grid; position: relative; overflow: hidden; border-radius: 18px; background: var(--ui-accent-ink); }
+  .company-service-photo > * { grid-area: 1 / 1; }
+  img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
+  .company-service-photo h3 {
+    align-self: start;
+    z-index: 1;
+    margin: 8px;
+    padding: 8px 14px;
+    border-radius: 24px;
+    background: var(--ui-primary);
+  }
+  p { margin: 14px 0 5px; }
+  a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 650; }
+  .service-plus { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid currentColor; border-radius: 50%; }
+  @media (max-width: 767px) { .company-service-grid { grid-template-columns: 1fr; } }
+</style>

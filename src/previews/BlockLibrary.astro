@@ -4,6 +4,8 @@ import '@fontsource-variable/lexend';
 import '@fontsource-variable/inter';
 import { getCollection } from 'astro:content';
 import { products } from '../data/catalogue';
+import CompanyServices from '../components/CompanyServices.astro';
+import ContactBanner from '../components/ContactBanner.astro';
 import BlockExample from './BlockExample.astro';
 import HomeSections from '../components/homepage/HomeSections.astro';
 import ServiceHero from '../components/ServiceHero.astro';
@@ -78,7 +80,7 @@ const faqs = [
 <body>
   <header class="container library-intro">
     <h1>iDecal Block Library</h1>
-    <p>24 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
+    <p>26 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
     <nav aria-label="Danh mục component" data-link-tone="light">
       <ul>
           <li><a href="#hero">Hero</a></li>
@@ -115,6 +117,9 @@ const faqs = [
       </BlockExample>
       <BlockExample title="V2 · Lưới giải pháp" source="SolutionOverview">
         <SolutionOverview />
+      </BlockExample>
+      <BlockExample title="V3 · Năng lực và thẻ dịch vụ" source="CompanyServices">
+        <CompanyServices />
       </BlockExample>
     </section>
 
@@ -204,6 +209,9 @@ const faqs = [
       </BlockExample>
       <BlockExample title="V3 · Form báo giá" source="QuoteRequest">
         <QuoteRequest />
+      </BlockExample>
+      <BlockExample title="V4 · Banner liên hệ với ảnh nhân viên" source="ContactBanner">
+        <ContactBanner />
       </BlockExample>
     </section>
   </main>
