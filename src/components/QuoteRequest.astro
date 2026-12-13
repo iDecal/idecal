@@ -1,33 +1,37 @@
 ---
+import { serviceOfferings } from '../data/site-offerings';
+
 interface Props {
   title?: string;
   description?: string;
-  email?: string;
 }
 
 const {
   title = 'Nhận báo giá cho công trình của bạn',
   description = 'Cho iDecal biết loại decal, kích thước và khu vực thi công để được tư vấn vật liệu và báo giá phù hợp.',
-  email = 'hi@idecal.vn',
 } = Astro.props;
 ---
 
 <section class="container">
   <div class="quote-panel">
-    <div class="quote-copy">
+    <div class="quote-copy" data-heading-theme="dark">
       <h2 class="brand-heading">{title}</h2>
       <p>{description}</p>
     </div>
 
     <div class="quote-card">
-      <form data-quote-form data-email={email} hidden>
+      <form data-quote-form hidden>
         <label>
           <span>Họ và tên</span>
           <input name="name" autocomplete="name" required maxlength="80" />
         </label>
         <label>
-          <span>Email <small>(không bắt buộc)</small></span>
-          <input name="email" type="email" autocomplete="email" maxlength="254" />
+          <span>Dịch vụ</span>
+          <select name="service" required>
+            <option value="">Chọn dịch vụ</option>
+            {serviceOfferings.map(({ name }) => <option>{name}</option>)}
+            <option>Khác / Cần tư vấn</option>
+          </select>
         </label>
         <label>
           <span>Số điện thoại</span>
@@ -37,27 +41,51 @@ const {
           <span>Nhu cầu báo giá</span>
           <textarea name="message" rows="3" required maxlength="1000"></textarea>
         </label>
-        <button type="submit">Soạn email báo giá</button>
+        <div class="quote-actions">
+          <button type="submit" data-cta-custom>Sao chép nội dung</button>
+          <a href="https://zalo.me/0866077040" target="_blank" rel="noopener noreferrer" data-link-tone="light">Zalo</a>
+        </div>
+        <div data-quote-fallback hidden>
+          <label>
+            <span>Nội dung để sao chép</span>
+            <textarea rows="5" readonly></textarea>
+          </label>
+        </div>
+        <p data-quote-status role="status"></p>
       </form>
-      <noscript><a data-link-tone="light" href={`mailto:${email}`}>Gửi yêu cầu qua email</a></noscript>
+      <noscript><a data-link-tone="light" href="https://zalo.me/0866077040">Nhắn Zalo iDecal</a></noscript>
     </div>
   </div>
 </section>
 
 <script>
   for (const form of document.querySelectorAll<HTMLFormElement>('[data-quote-form]')) {
-    form.addEventListener('submit', (event) => {
+    const status = form.querySelector<HTMLElement>('[data-quote-status]')!;
+    const fallback = form.querySelector<HTMLElement>('[data-quote-fallback]')!;
+    const message = fallback.querySelector('textarea')!;
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const fields = new FormData(form);
       const body = [
+        'Yêu cầu báo giá iDecal',
         `Họ và tên: ${fields.get('name')}`,
-        `Email: ${fields.get('email') || 'Không cung cấp'}`,
+        `Dịch vụ: ${fields.get('service')}`,
         `Số điện thoại: ${fields.get('phone')}`,
-        '',
         `Nhu cầu báo giá: ${fields.get('message')}`,
-      ].join('\r\n');
+      ].join('\n');
 
-      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Yêu cầu báo giá iDecal')}&body=${encodeURIComponent(body)}`;
+      try {
+        await navigator.clipboard.writeText(body);
+        fallback.hidden = true;
+        status.textContent = 'Đã sao chép. Mở Zalo và dán nội dung để gửi cho iDecal.';
+      } catch {
+        message.value = body;
+        fallback.hidden = false;
+        message.focus();
+        message.select();
+        status.textContent = 'Hãy sao chép nội dung đang được chọn rồi dán vào Zalo.';
+      }
     });
     form.hidden = false;
   }
@@ -75,6 +103,8 @@ const {
     background: theme('colors.secondary.DEFAULT');
     color: white;
   }
+
+  .quote-copy { --airify-muted: #fff; }
 
   h2 {
     margin: 0 0 16px;
@@ -95,9 +125,9 @@ const {
 
   form:not([hidden]) { display: grid; gap: 12px; }
   label { display: grid; gap: 4px; font-size: 0.875rem; font-weight: 600; }
-  small { display: inline; font-weight: 400; }
 
   input,
+  select,
   textarea {
     width: 100%;
     min-height: 44px;
@@ -113,8 +143,11 @@ const {
 
   textarea { resize: vertical; border-radius: 18px; }
 
-  button {
-    justify-self: start;
+  .quote-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .quote-actions :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 44px;
     padding: 10px 20px;
     border-radius: 999px;
@@ -123,7 +156,16 @@ const {
     font-weight: 600;
   }
 
-  :is(input, textarea, button, a):focus-visible {
+  .quote-actions a {
+    border: 1px solid var(--ui-primary);
+    background: white;
+    color: var(--ui-primary);
+  }
+  .quote-actions button:hover { background: var(--ui-primary-hover); }
+  .quote-actions a:hover { background: var(--ui-accent-surface); }
+  [data-quote-status]:empty { margin-block-start: -12px; }
+
+  :is(input, select, textarea, button, a):focus-visible {
     outline: 2px solid var(--ui-primary);
     outline-offset: 3px;
   }
