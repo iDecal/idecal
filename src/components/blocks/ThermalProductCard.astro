@@ -1,0 +1,133 @@
+---
+import ProductImage from '../ProductImage.astro';
+import type { catalogueFilms } from '../../data/thermal-catalogue';
+
+interface Props {
+  film: (typeof catalogueFilms)[number];
+  illustrative?: boolean;
+}
+const { film, illustrative = false } = Astro.props;
+---
+<article class="product" data-film-product>
+  <a class="film-product-photo group" href={film.href} aria-label={`Xem ${film.name}`}>
+    <ProductImage src={film.image} alt={film.alt} productSlug={illustrative ? undefined : film.productSlug} />
+    {illustrative && <span class="sample-image-note">Ảnh minh họa</span>}
+  </a>
+  <div class="product-body">
+    <h3><a href={film.href}>{film.name}</a></h3>
+    <div class="stats">
+      <div><small>VLT</small><b>{film.vlt}</b></div>
+      <div><small>UV</small><b>{film.uv}</b></div>
+      <div><small>IR</small><b>{film.ir}</b></div>
+    </div>
+    <p>{film.description}</p>
+    <div class="product-foot">
+      <div class="price"><small>Đơn giá tham khảo</small>{film.price}</div>
+      <a class="text-button" data-link-tone="light" href={film.href}>Xem sản phẩm <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>
+<style>
+.product {
+  border: 1px solid var(--line, #d6e3e9);
+  background: #fff;
+  overflow: hidden;
+  border-radius: 15px;
+  transition: .2s;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow, 0 12px 30px #102e5714);
+  border-color: #b5dcea;
+}
+
+.film-product-photo {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--paper, #f3f7f8);
+}
+
+.sample-image-note { position: absolute; inset: auto 8px 8px auto; padding: 4px 8px; border-radius: 6px; background: white; color: #102e57; font-size: 11px; }
+
+.product-body {
+  padding: 16px;
+}
+
+.product h3 {
+  font-size: 16px;
+  letter-spacing: -.035em;
+  min-height: 43px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 5px;
+  margin: 15px 0;
+}
+
+.stats div {
+  padding: 7px 3px;
+  background: var(--paper, #f3f7f8);
+  border-radius: 7px;
+  text-align: center;
+}
+
+.stats small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted, #486174);
+}
+
+.stats b {
+  font-size: 12px;
+}
+
+.product p {
+  font-size: 12px;
+  color: var(--muted, #486174);
+  margin: 0;
+  min-height: 38px;
+}
+
+.product-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line, #d6e3e9);
+  margin-top: 16px;
+  padding-top: 13px;
+}
+
+.price {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.price small {
+  display: block;
+  color: var(--muted, #486174);
+  font-weight: 400;
+  font-size: 10px;
+}
+
+.text-button {
+  color: var(--ui-primary);
+  font-size: 11px;
+  font-weight: 700;
+  background: none;
+  padding: 0;
+}
+
+  .product { display: flex; flex-direction: column; }
+  .product-body { display: flex; flex: 1; flex-direction: column; }
+  .product-foot { gap: 8px 12px; flex-wrap: wrap; margin-top: auto; }
+  .product p { margin-bottom: 16px; }
+  @media (prefers-reduced-motion: reduce) {
+    .product { transition: none; }
+    .product:hover { transform: none; }
+  }
+</style>

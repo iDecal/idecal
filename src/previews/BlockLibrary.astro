@@ -1,4 +1,7 @@
 ---
+import ThermalProductCard from '../components/blocks/ThermalProductCard.astro';
+import { catalogueFilms } from '../data/thermal-catalogue';
+import '../styles/thermal-service.css';
 import FeatureMatrix from '../components/blocks/FeatureMatrix.astro';
 import NavigationLinks from '../components/blocks/NavigationLinks.astro';
 import thermalFilms from '../data/thermal-landing-films.json';
@@ -56,6 +59,17 @@ const prices = [
   { title: 'Decal mờ văn phòng', installationPrice: 'Theo diện tích và hiện trạng' },
   { title: 'Film trang trí kính', installationPrice: 'Theo mẫu và quy cách' },
 ];
+// The older source photos for these two models are hosted externally.
+const thermalSamplePhotos: Record<string, { image: string; alt: string }> = {
+  'phim-cach-nhiet-mau-khoi-trung-tinh': {
+    image: '/images/cong-trinh-thuc-te/15-film-cua-kinh-ban-cong.webp',
+    alt: 'Minh họa phim cách nhiệt trên kính ban công',
+  },
+  'phim-cach-nhiet-mau-khoi-sang-p-k18': {
+    image: '/images/uploads/film-phan-guong-xanh-xam.webp',
+    alt: 'Minh họa phim cách nhiệt tông xám',
+  },
+};
 const comparisonFilms = thermalFilms.filter(film => [
   'phim-cach-nhiet-xanh-duong-phan-guong',
   'phim-cach-nhiet-icetouch',
@@ -176,6 +190,14 @@ const faqs = [
       </BlockExample>
       <BlockExample id="san-pham-v4" title="V4 · Thẻ vật liệu và ứng dụng" source="blocks/MaterialCardGrid">
         <MaterialCardGrid limit={3} />
+      </BlockExample>
+      <BlockExample id="san-pham-v5" title="V5 · Thẻ phim cách nhiệt" source="blocks/ThermalProductCard">
+        <div class="thermal-film-landing thermal-card-sample">
+          <div class="products">{catalogueFilms.slice(0, 4).map(film => {
+            const illustration = thermalSamplePhotos[film.productSlug];
+            return <ThermalProductCard film={{ ...film, ...illustration }} illustrative={Boolean(illustration)} />;
+          })}</div>
+        </div>
       </BlockExample>
     </section>
 
@@ -298,4 +320,5 @@ const faqs = [
     .header-preview { height: 460px; }
     .footer-preview { height: 540px; }
   }
+  .thermal-card-sample { padding: clamp(14px, 3vw, 30px); background: var(--paper); }
 </style>

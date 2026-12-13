@@ -2,12 +2,11 @@
 import SplitServiceCta from './SplitServiceCta.astro';
 import { getEntry } from 'astro:content';
 import ThermalIcon from './ThermalIcon.astro';
-import ProductImage from './ProductImage.astro';
-import { products } from '../data/catalogue';
+import ThermalProductCard from './blocks/ThermalProductCard.astro';
+import { catalogueFilms } from '../data/thermal-catalogue';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import { getServiceCta } from '../data/service-cta';
 import { thermalCopy as copy, thermalFaqs, thermalPhotos, thermalTitle } from '../data/thermal-service';
-import films from '../data/thermal-landing-films.json';
 import '../styles/thermal-service.css';
 
 const benefitIcons = ['heat', 'sun', 'eye', 'shield'] as const;
@@ -23,14 +22,6 @@ const applicationPhotos = [
   { src: '/images/cong-trinh/Thi công Decal lưới dán kính showroom GEELY tại Bình Dương.webp', alt: 'Mặt tiền kính showroom GEELY tại Bình Dương' },
 ];
 const quote = getServiceCta('phim-cach-nhiet').href;
-const catalogueBySlug = new Map(products.map(product => [product.slug, product]));
-const catalogueFilms = films.flatMap(film => {
-  const product = catalogueBySlug.get(film.productSlug);
-  if (!product) return [];
-  const image = product.images.find(src => src.startsWith('/images/')) ?? product.images[0];
-  const alt = product.imageMetadata?.find(item => item.src === image)?.alt ?? product.name;
-  return [{ ...film, image, alt, href: `/san-pham/${product.slug}` }];
-});
 ---
 <div class="thermal-film-landing" data-thermal-service>
   <section class="hero" data-heading-theme="light">
@@ -119,26 +110,7 @@ const catalogueFilms = films.flatMap(film => {
         </div>
       </div>
       <div class="products" id="products" data-film-products="">
-        {catalogueFilms.map(film => (
-          <article class="product" data-film-product>
-            <a class="film-product-photo group" href={film.href} aria-label={`Xem ${film.name}`}>
-              <ProductImage src={film.image} alt={film.alt} productSlug={film.productSlug} />
-            </a>
-            <div class="product-body">
-              <h3><a href={film.href}>{film.name}</a></h3>
-              <div class="stats">
-                <div><small>VLT</small><b>{film.vlt}</b></div>
-                <div><small>UV</small><b>{film.uv}</b></div>
-                <div><small>IR</small><b>{film.ir}</b></div>
-              </div>
-              <p>{film.description}</p>
-              <div class="product-foot">
-                <div class="price"><small>Đơn giá tham khảo</small>{film.price}</div>
-                <a class="text-button" href={film.href}>Xem sản phẩm <span aria-hidden="true">→</span></a>
-              </div>
-            </div>
-          </article>
-        ))}
+        {catalogueFilms.map(film => <ThermalProductCard film={film} />)}
       </div>
     </div>
   </section>

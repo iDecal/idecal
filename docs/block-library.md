@@ -68,3 +68,5 @@ Các mẫu bổ sung như bài viết gần đây, lưới ảnh giải pháp v�
 [FeatureMatrix](../src/components/blocks/FeatureMatrix.astro) là mẫu So sánh tính năng V1, nhận `models` và các `rows` theo thứ tự cột. Mẫu phim lấy VLT, UV và IR từ dữ liệu có sẵn của iDecal.
 
 Nhóm Header, Navigation và Footer trong `/component/` dùng Header và Footer đang chạy, cùng [NavigationLinks](../src/components/blocks/NavigationLinks.astro) lấy liên kết từ dữ liệu menu chính.
+
+[ThermalProductCard](../src/components/blocks/ThermalProductCard.astro) là V5 của nhóm Lưới sản phẩm, dùng chung với trang dịch vụ phim cách nhiệt. Truyền một mục `film` đã có ảnh, VLT, UV, IR, giá tham khảo và đường dẫn sản phẩm.
