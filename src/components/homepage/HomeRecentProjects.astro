@@ -3,15 +3,29 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
+  id?: string;
+  title?: string;
+  eyebrow?: string | null;
+  description?: string;
+  imageFor?: (source: string) => string;
 }
-const { projects } = Astro.props;
+const {
+  projects,
+  id = 'cong-trinh-gan-day',
+  title = 'Công trình gần đây',
+  eyebrow = 'Công trình thực tế',
+  description,
+  imageFor,
+} = Astro.props;
+const headingId = id === 'cong-trinh-gan-day' ? 'recent-projects-title' : `${id}-title`;
 ---
 {projects.length > 0 && (
-  <section id="cong-trinh-gan-day" class="recent-projects" aria-labelledby="recent-projects-title" data-recent-projects>
+  <section id={id} class="recent-projects" aria-labelledby={headingId} data-recent-projects>
     <header class="recent-projects-heading">
       <div>
-        <p class="recent-projects-eyebrow">Công trình thực tế</p>
-        <h2 id="recent-projects-title" class="brand-heading">Công trình gần đây</h2>
+        {eyebrow && <p class="recent-projects-eyebrow">{eyebrow}</p>}
+        <h2 id={headingId} class="brand-heading">{title}</h2>
+        {description && <p class="recent-projects-description">{description}</p>}
       </div>
       {projects.length > 1 && (
         <div class="recent-projects-controls" data-recent-controls hidden>
@@ -30,7 +44,7 @@ const { projects } = Astro.props;
             <a href={`/du-an/${id}/`} class="recent-project-link" data-link-tone="light">Xem công trình <span aria-hidden="true">→</span></a>
           </div>
           <div class="recent-project-media">
-            <img src={data.image} alt={data.title} width="800" height="640" loading="lazy" decoding="async" />
+            <img src={imageFor?.(data.image) ?? data.image} alt={data.title} width="800" height="640" loading="lazy" decoding="async" />
             <button type="button" data-recent-select aria-label={`Giới thiệu công trình ${data.title}`} hidden></button>
           </div>
         </article>
@@ -93,6 +107,7 @@ const { projects } = Astro.props;
     margin-bottom:24px;
   }
   .recent-projects-heading h2 { margin:0; }
+  .recent-projects-description { max-width:66ch; margin:8px 0 0; color:#496074; }
   .recent-projects-eyebrow, .recent-project-category {
     margin:0 0 8px;
     color:var(--ui-primary);

@@ -1,5 +1,5 @@
 ---
-import ProjectCard from '../../components/ProjectCard.astro';
+import HomeRecentProjects from '../../components/homepage/HomeRecentProjects.astro';
 import Layout from '../../layouts/Layout.astro';
 import materialData from '../../data/project-materials.json';
 import { getCollection } from 'astro:content';
@@ -86,13 +86,14 @@ const comparisonImages = comparison ? [
         </a>
       </nav>
 
-      {related.length > 0 && <section class="case-related" aria-labelledby="case-related-title">
-        <h2 id="case-related-title">Dự án liên quan</h2>
-        <p class="case-related-intro">Xem thêm các công trình thực tế để tham khảo cách chọn vật liệu và thi công cho không gian của bạn.</p>
-        <div class="case-related-grid">
-          {related.map(project => <ProjectCard project={project} image={displayImage(project.data.image)} />)}
-        </div>
-      </section>}
+      <HomeRecentProjects
+        id="case-related"
+        title="Dự án liên quan"
+        eyebrow={null}
+        description="Xem thêm các công trình thực tế để tham khảo cách chọn vật liệu và thi công cho không gian của bạn."
+        projects={related}
+        imageFor={displayImage}
+      />
     </div>
 
     <dialog class="case-viewer" aria-label="Thư viện ảnh công trình">
