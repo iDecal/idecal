@@ -14,7 +14,7 @@ const { title, products, variant = 'v1' } = Astro.props;
   <section class="container block-products" data-link-tone="light" aria-label={title}>
     <h2>{title}</h2>
     <ul class:list={['product-grid', variant]} tabindex={variant === 'v3' ? 0 : undefined} aria-label={title}>
-      {products.map(product => <li><ProductCard product={product} /></li>)}
+      {products.map(product => <li><ProductCard product={product} compact /></li>)}
     </ul>
   </section>
 )}
