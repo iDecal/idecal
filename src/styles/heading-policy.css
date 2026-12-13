@@ -8,6 +8,7 @@
   --heading-h1:clamp(34px,3.5vw,38px);
   --heading-h2:clamp(24px,2.5vw,34px);
   --heading-h3:19px;
+  --heading-h3-weight:500;
   --heading-h4:17px;
   --heading-h5:17px;
   --heading-h6:17px;
@@ -43,7 +44,12 @@
     color:var(--heading-surface-ink,var(--heading-ink))!important;
     -webkit-text-fill-color:currentColor!important;
   }
-  body h3 {font-size:var(--heading-h3)!important;}
+  body h3 {
+    --content-link-weight:var(--heading-h3-weight);
+    font-size:var(--heading-h3)!important;
+    font-weight:var(--heading-h3-weight)!important;
+  }
+  body h3 * {font-weight:inherit!important;}
   body h4 {font-size:var(--heading-h4)!important;}
   body h5 {font-size:var(--heading-h5)!important;}
   body h6 {font-size:var(--heading-h6)!important;}
