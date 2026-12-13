@@ -1,0 +1,79 @@
+---
+interface Photo {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  description: string;
+  primaryImage: Photo;
+  secondaryImage: Photo;
+  stat?: { value: string; label: string };
+  attribution?: { name: string; role: string };
+}
+
+const { title, eyebrow, description, primaryImage, secondaryImage, stat, attribution } = Astro.props;
+---
+<section class="container company-collage" aria-label={title}>
+  <div class="collage-copy">
+    {eyebrow && <p data-heading-label>{eyebrow}</p>}
+    <h2>{title}</h2>
+    <p>{description}</p>
+    {attribution && (
+      <div class="collage-attribution">
+        <slot name="signature" />
+        <strong>{attribution.name}</strong>
+        <span>{attribution.role}</span>
+      </div>
+    )}
+  </div>
+  <div class:list={['collage-media', { 'collage-media-stat': stat }]}>
+    <img class="collage-main" {...primaryImage} loading="lazy" decoding="async" />
+    <img class="collage-detail" {...secondaryImage} loading="lazy" decoding="async" />
+    {stat && (
+      <dl class="collage-stat">
+        <dt>{stat.label}</dt>
+        <dd>{stat.value}</dd>
+      </dl>
+    )}
+  </div>
+</section>
+<style>
+  .company-collage {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 64px);
+    padding-block: clamp(36px, 6vw, 76px);
+  }
+  h2 { margin: 0 0 12px; text-wrap: balance; }
+  p { margin: 0; }
+  .collage-attribution { display: grid; gap: 3px; margin-top: 22px; color: var(--text-muted); }
+  .collage-attribution strong { color: var(--ui-accent-ink); }
+  .collage-media { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr)); aspect-ratio: 6 / 5; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; background: var(--ui-accent-surface); }
+  .collage-main { grid-area: 1 / 4 / 8 / 13; }
+  .collage-detail { grid-area: 4 / 1 / 10 / 7; z-index: 1; border: 4px solid white; }
+  .collage-media-stat .collage-main { grid-row-end: 7; }
+  .collage-stat {
+    grid-area: 7 / 7 / 10 / 13;
+    align-self: end;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    min-height: 72px;
+    margin: 8px 0 0 10px;
+    padding: 10px clamp(10px, 2vw, 24px);
+    border-radius: 16px;
+    background: var(--ui-primary);
+    color: var(--ui-action-ink);
+  }
+  dt { font-size: .875rem; line-height: 1.35; }
+  dd { margin: 0 0 4px; font-weight: 650; font-size: clamp(18px, 2vw, 26px); line-height: 1.15; }
+  @media (max-width: 767px) { .company-collage { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .collage-media-stat { aspect-ratio: 1; } }
+</style>

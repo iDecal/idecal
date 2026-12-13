@@ -1,19 +1,32 @@
 ---
+import ServiceIcon from '../ServiceIcon.astro';
+
+interface Step {
+  title: string;
+  description: string;
+  icon?: 'consultation' | 'design' | 'print-cut' | 'installation';
+}
+
 interface Props {
   title: string;
-  steps: { title: string; description: string }[];
-  variant?: 'v1' | 'v2';
+  steps: Step[];
+  eyebrow?: string;
+  variant?: 'v1' | 'v2' | 'v3';
 }
-const { title, steps, variant = 'v1' } = Astro.props;
+const { title, steps, eyebrow, variant = 'v1' } = Astro.props;
 ---
 {steps.length > 0 && (
-  <section class="container process-block" aria-label={title}>
-    <h2>{title}</h2>
+  <section class:list={['container process-block', { 'process-staggered': variant === 'v3' }]} aria-label={title}>
+    <header>
+      {eyebrow && <p data-heading-label>{eyebrow}</p>}
+      <h2>{title}</h2>
+    </header>
     <ol class:list={['steps', variant]} role="list">
       {steps.map((step, index) => (
         <li>
           <span aria-hidden="true">{index + 1}</span>
           <div><h3>{step.title}</h3><p>{step.description}</p></div>
+          {variant === 'v3' && step.icon && <ServiceIcon name={step.icon} size={40} />}
         </li>
       ))}
     </ol>
@@ -25,7 +38,33 @@ const { title, steps, variant = 'v1' } = Astro.props;
   .steps.v2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
   li { display: flex; gap: 16px; align-items: start; padding: 18px; border-radius: 16px; background: var(--ui-accent-surface); }
   .v2 li { flex-direction: column; }
-  span { display: grid; place-items: center; min-width: 36px; height: 36px; border-radius: 50%; background: var(--ui-primary); color: var(--ui-action-ink); font-weight: 650; }
+  .steps li > span:first-child { display: grid; place-items: center; min-width: 36px; height: 36px; border-radius: 50%; background: var(--ui-primary); color: var(--ui-action-ink); font-weight: 650; }
+  .process-staggered header { margin-bottom: 26px; text-align: center; }
+  .process-staggered header [data-heading-label] { margin-inline: auto !important; }
+  .process-staggered h2 { margin: 0 auto; max-width: 26ch; text-wrap: balance; }
+  .v3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: clamp(16px, 3vw, 32px); }
+  .v3 li {
+    position: relative;
+    flex-direction: column;
+    gap: 20px;
+    padding: clamp(16px, 2.5vw, 28px);
+    border: 1px solid var(--ui-accent-surface-hover);
+    background: white;
+  }
+  .v3 li > span:first-child {
+    position: absolute;
+    inset-block-start: 18px;
+    inset-inline-end: clamp(16px, 2.5vw, 28px);
+    min-width: 32px;
+    height: 44px;
+    border-radius: 999px;
+  }
+  .v3 h3 { min-height: 44px; padding-inline-end: 42px; }
+  .v3 li > :global([data-service-icon]) { margin-top: auto; }
+  @media (min-width: 850px) {
+    .v3:has(li:nth-child(3):last-child) { padding-top: 18px; }
+    .v3 li:nth-child(2):nth-last-child(2) { transform: translateY(-18px); }
+  }
   h3, p { margin: 0; }
   p { margin-top: 6px; }
 </style>

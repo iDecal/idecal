@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Process from '../components/blocks/Process.astro';
+import CompanyCollage from '../components/blocks/CompanyCollage.astro';
+import { sampleCollage, sampleStaggeredProcess } from '../previews/sample-company-process';
 import ImageBenefits from '../components/blocks/ImageBenefits.astro';
 import SplitFaq from '../components/blocks/SplitFaq.astro';
 import { officeBenefits, officeFaq } from '../data/office-glass-blocks';
@@ -24,6 +27,8 @@ import { samplePlans, samplePricingDescription, sampleReviews, sampleReviewNote 
   <SplitFaq id="mau-faq-van-phong" title={officeFaq.title} eyebrow={officeFaq.eyebrow} items={officeFaq.items}>
   <Fragment slot="description" set:html={officeFaq.descriptionHtml} />
 </SplitFaq>
+  <Process {...sampleStaggeredProcess} />
+  <CompanyCollage {...sampleCollage} />
 </Layout>
 
 <style>

@@ -11,13 +11,13 @@ Chọn danh mục theo nội dung của trang, sau đó chọn biến thể theo
 | Trước và sau | [BeforeAfter](../src/components/blocks/BeforeAfter.astro) với hai ảnh bằng nhau | `BeforeAfter` nhấn mạnh ảnh sau thi công | |
 | Thông số kỹ thuật | [TechnicalSpecs](../src/components/blocks/TechnicalSpecs.astro) dạng hàng | `TechnicalSpecs` dạng ô thông số | |
 | Công trình | [ProjectShowcaseGrid](../src/components/ProjectShowcaseGrid.astro) có phân trang | [HomeRecentProjects](../src/components/homepage/HomeRecentProjects.astro) dạng dải dự án gần đây | [InstallationPhotoGallery](../src/components/InstallationPhotoGallery.astro) có phóng ảnh |
-| Quy trình | [Process](../src/components/blocks/Process.astro) dạng danh sách dọc | `Process` dạng lưới các bước | |
+| Quy trình | [Process](../src/components/blocks/Process.astro) dạng danh sách dọc | `Process` dạng lưới các bước | `Process` dạng thẻ so le có icon |
 | Câu hỏi thường gặp | [AccordionFaq](../src/components/blocks/AccordionFaq.astro) một cột | `AccordionFaq` hai cột trên màn hình rộng | |
 | Kêu gọi hành động | [SplitServiceCta](../src/components/SplitServiceCta.astro) có ảnh và nút liên hệ | [HomeConsultation](../src/components/homepage/HomeConsultation.astro) có hotline | [QuoteRequest](../src/components/QuoteRequest.astro) soạn email báo giá |
 
 ## Xem và chỉnh sửa
 
-Chạy `npm run dev` rồi mở đường dẫn `/thu-vien-component/` trên máy chủ Astro. Trang này nạp trực tiếp 30 biến thể và ghi tên tệp nguồn trên mỗi mẫu. Route chỉ có trong chế độ phát triển.
+Chạy `npm run dev` rồi mở đường dẫn `/thu-vien-component/` trên máy chủ Astro. Trang này nạp trực tiếp 32 biến thể và ghi tên tệp nguồn trên mỗi mẫu. Route chỉ có trong chế độ phát triển.
 
 Sửa component trong `src/components` khi muốn áp dụng cho mọi trang đang import component đó. Sửa dữ liệu trong [BlockLibrary.astro](../src/previews/BlockLibrary.astro) khi muốn đổi ví dụ của thư viện. Astro cập nhật bản xem trước khi lưu. Website tĩnh nhận thay đổi sau lần build và xuất bản tiếp theo.
 
@@ -54,3 +54,5 @@ Các mẫu bổ sung như bài viết gần đây, lưới ảnh giải pháp v�
 [PricingPlans](../src/components/PricingPlans.astro) là V3 của nhóm Bảng giá. [ClientReviews](../src/components/ClientReviews.astro) hiển thị đánh giá với ảnh tròn và nút chuyển. Trang mẫu dùng bảng giá hiện có và ghi rõ nội dung đánh giá minh họa.
 
 [ImageBenefits](../src/components/blocks/ImageBenefits.astro) là V4 của nhóm Lợi ích, có ảnh bên trái và lưới nội dung bên phải. [SplitFaq](../src/components/blocks/SplitFaq.astro) là V3 của nhóm FAQ, có phần giới thiệu riêng và danh sách đóng mở. Các prop HTML lấy từ nội dung biên tập trong kho mã.
+
+[CompanyCollage](../src/components/blocks/CompanyCollage.astro) là V5 của nhóm Lợi ích, có hai ảnh xếp lớp và ô số liệu. Truyền `primaryImage`, `secondaryImage`, `stat` và `attribution`; slot `signature` dùng khi có chữ ký đã duyệt.

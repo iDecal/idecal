@@ -4,6 +4,8 @@ import '@fontsource-variable/lexend';
 import '@fontsource-variable/inter';
 import { getCollection } from 'astro:content';
 import { products } from '../data/catalogue';
+import CompanyCollage from '../components/blocks/CompanyCollage.astro';
+import { sampleCollage, sampleStaggeredProcess } from './sample-company-process';
 import ImageBenefits from '../components/blocks/ImageBenefits.astro';
 import SplitFaq from '../components/blocks/SplitFaq.astro';
 import { officeBenefits, officeFaq } from '../data/office-glass-blocks';
@@ -86,7 +88,7 @@ const faqs = [
 <body>
   <header class="container library-intro">
     <h1>iDecal Block Library</h1>
-    <p>30 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
+    <p>32 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
     <nav aria-label="Danh mục component" data-link-tone="light">
       <ul>
           <li><a href="#hero">Hero</a></li>
@@ -132,6 +134,9 @@ const faqs = [
         <ImageBenefits id="mau-loi-ich-van-phong" title={officeBenefits.title} image={officeBenefits.image} items={officeBenefits.items}>
           <Fragment slot="description" set:html={officeBenefits.descriptionHtml} />
         </ImageBenefits>
+      </BlockExample>
+      <BlockExample title="V5 · Giới thiệu và ảnh xếp lớp" source="blocks/CompanyCollage">
+        <CompanyCollage {...sampleCollage} />
       </BlockExample>
     </section>
 
@@ -201,6 +206,9 @@ const faqs = [
       </BlockExample>
       <BlockExample title="V2 · Lưới các bước" source="blocks/Process">
         <Process title="Quy trình" steps={steps} variant="v2" />
+      </BlockExample>
+      <BlockExample title="V3 · Ba bước so le" source="blocks/Process">
+        <Process {...sampleStaggeredProcess} />
       </BlockExample>
     </section>
 
