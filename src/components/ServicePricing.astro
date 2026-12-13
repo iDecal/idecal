@@ -1,5 +1,4 @@
 ---
-import PriceTable from './blocks/PriceTable.astro';
 import {getServicePath} from '../data/service-routes';
 import pricing from '../data/service-pricing.json';
 
@@ -37,7 +36,15 @@ const factorIcons: Record<string, string> = {
               {photo && <figure class="service-price-image"><img {...photo} loading="lazy" decoding="async" /></figure>}
               <div class="service-price-data">
                 <p class="service-price-description">{group.description}</p>
-                <PriceTable table={{ label: `Bảng giá ${group.title}`, columns: group.columns, rows: group.rows }} />
+                <div class:list={['service-price-scroll', {'service-price-wide': group.columns.length === 3}]} tabindex="0" role="region" aria-label={`Bảng giá ${group.title}`}>
+                  <table>
+                    <caption class="sr-only">Bảng giá tham khảo {group.title}</caption>
+                    <thead><tr>{group.columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
+                    <tbody>{group.rows.map(row => <tr>{row.map((value, cell) => cell === 0
+                      ? <th scope="row">{value}</th>
+                      : <td class:list={{'price-not-updated': value === 'Chưa cập nhật'}}>{value}</td>)}</tr>)}</tbody>
+                  </table>
+                </div>
                 <ul class="service-price-notes">{group.notes.map(note => <li>{note}</li>)}</ul>
                 <a href={getServicePath(group.service)} class="service-price-related">{group.linkText}<span aria-hidden="true">→</span></a>
               </div>
@@ -91,8 +98,18 @@ const factorIcons: Record<string, string> = {
 .service-pricing-group[open] .service-price-chevron { transform: rotate(180deg); }
 .service-price-content { padding: 22px 24px 24px; }
 .service-price-description { font-size: 15px; margin: 0 0 18px; color: #44566b; }
+.service-price-scroll { overflow-x: auto; border: 1px solid #dbe3ef; border-radius: 10px; }
+.service-price-scroll table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; }
+.service-price-wide table { min-width: 620px; }
+.service-price-scroll thead { background: #183960; color: #fff; }
+.service-price-scroll th, .service-price-scroll td { padding: 15px 18px; border-bottom: 1px solid #e0e8f3; vertical-align: top; }
+.service-price-scroll th { font-weight: 500; }
+.service-price-scroll td { color: #173a61; }
+.service-price-scroll tr:nth-child(even) { background: #f5f8fd; }
+.service-price-scroll thead tr { background: #183960; }
+.service-price-scroll tbody tr:last-child > * { border-bottom: 0; }
+.service-price-scroll td.price-not-updated { color: #68778c; font-size: 13px; }
 .service-price-notes { margin: 18px 0; padding-left: 18px; display: grid; gap: 6px; color: #52657c; font-size: 13px; line-height: 1.7; }
-.service-pricing-section summary:focus-visible { outline: 2px solid #006edc; outline-offset: -3px; }
 .service-price-related { display: inline-flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 500; padding: 6px 0; }
 .service-price-factors { margin-top: 24px; padding: 0 20px; border: 1px solid #d6e1ef; border-radius: 12px; background: #fff9; }
 .service-price-factors > summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; font-size: 15px; font-weight: 500; list-style: none; }
@@ -101,6 +118,7 @@ const factorIcons: Record<string, string> = {
 .service-price-factors ul { list-style: none; margin: 0; padding: 0 0 20px; display: grid; gap: 18px; grid-template-columns: repeat(2,minmax(0,1fr)); }
 .service-price-factors strong { font-size: 14px; color: #173a61; font-weight: 600; }
 .service-price-factors p { margin: 5px 0 0; font-size: 14px; color: #52657c; }
+.service-pricing-section summary:focus-visible, .service-price-scroll:focus-visible { outline: 2px solid #006edc; outline-offset: -3px; }
 .pricing-factors {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -137,6 +155,10 @@ const factorIcons: Record<string, string> = {
 .pricing-illustrated .service-price-title h2 { --heading-h2-local: clamp(18px, 1.8vw, 23px); }
 .pricing-illustrated .service-price-title > span { font-size: 14px; }
 .pricing-illustrated .service-price-content { padding: clamp(14px, 2vw, 22px); }
+.pricing-illustrated .service-price-scroll table { font-variant-numeric: tabular-nums; }
+.pricing-illustrated .service-price-scroll :is(thead, thead tr) { background: #e6f0fb; color: var(--text-main); }
+.pricing-illustrated .service-price-scroll :is(th, td) { padding: 10px 12px; }
+.pricing-illustrated .service-price-scroll td:not(.price-not-updated) { font-weight: 650; }
 .pricing-illustrated .service-price-description { margin-bottom: 12px; }
 .pricing-illustrated .service-price-notes {
   margin-block: 12px;
@@ -161,9 +183,13 @@ const factorIcons: Record<string, string> = {
  .service-price-title :is(h2,h3) { --heading-h2-local: 16px; font-size: 16px; }
  .service-price-content { padding: 18px 16px 20px; }
  .service-price-description { font-size: 14px; }
+ .service-price-scroll table { font-size: 14px; }
+ .service-price-scroll th, .service-price-scroll td { padding: 12px; }
  .service-price-factors { padding: 0 16px; }
  .service-price-factors ul { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
+ .pricing-illustrated .service-price-scroll table { min-width: 360px; }
+ .pricing-illustrated .service-price-wide table { min-width: 520px; }
 }
 </style>

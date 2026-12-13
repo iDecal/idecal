@@ -7,34 +7,27 @@ interface PriceRow {
 }
 
 interface Props {
-  title?: string;
-  rows?: PriceRow[];
-  table?: { label: string; columns: string[]; rows: string[][]; class?: string };
+  title: string;
+  rows: PriceRow[];
   note?: string;
   variant?: 'v1' | 'v2';
 }
 
-const { title, rows = [], table, note, variant = 'v1' } = Astro.props;
-const columns = table?.columns ?? ['Hạng mục', 'Giá bán', 'Giá thi công'];
-const tableRows = table
-  ? table.rows.map(([title, ...values]) => ({ title, values }))
-  : rows.map(({ title, salePrice, installationPrice, note }) => ({
-    title, note, values: [salePrice ?? 'Liên hệ', installationPrice ?? 'Liên hệ'],
-  }));
-const Wrapper = title ? 'section' : 'div';
+const { title, rows, note, variant = 'v1' } = Astro.props;
 ---
-{(tableRows.length > 0) && (
-  <Wrapper class:list={{ 'container price-block': title }} aria-label={title}>
-    {title && <h2>{title}</h2>}
-    {(table || variant === 'v1') ? (
-      <div class="table-scroll" data-table-scroll={columns.length} role="region" aria-label={table?.label ?? title} tabindex="0">
-        <table class={table?.class}>
-          <thead><tr>{columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
+{rows.length > 0 && (
+  <section class="container price-block" aria-label={title}>
+    <h2>{title}</h2>
+    {variant === 'v1' ? (
+      <div class="table-scroll" role="region" aria-label={title} tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Hạng mục</th><th scope="col">Giá bán</th><th scope="col">Giá thi công</th></tr></thead>
           <tbody>
-            {tableRows.map(row => (
+            {rows.map(row => (
               <tr>
-                <th scope="row">{row.title}{'note' in row && row.note && <small>{row.note}</small>}</th>
-                {row.values.map(value => <td>{value}</td>)}
+                <th scope="row">{row.title}{row.note && <small>{row.note}</small>}</th>
+                <td>{row.salePrice ?? 'Liên hệ'}</td>
+                <td>{row.installationPrice ?? 'Liên hệ'}</td>
               </tr>
             ))}
           </tbody>
@@ -55,7 +48,7 @@ const Wrapper = title ? 'section' : 'div';
       </ul>
     )}
     {note && <p class="price-note">{note}</p>}
-  </Wrapper>
+  </section>
 )}
 <style>
   .price-block { padding-block: 32px; }

@@ -14,7 +14,7 @@ const {
 } = Astro.props;
 ---
 
-<section class="container quote-request">
+<section class="container">
   <div class="quote-panel" style={{ '--quote-background-image': `url(${JSON.stringify(backgroundImage)})` }}>
     <div class="quote-copy">
       <h2 class="brand-heading">{title}</h2>
@@ -94,7 +94,6 @@ const {
 </script>
 
 <style>
-  .quote-request { container-type: inline-size; }
   .quote-panel {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -180,7 +179,7 @@ const {
     outline-offset: 3px;
   }
 
-  @container (max-width: 700px) {
+  @media (max-width: 767px) {
     .quote-panel {
       grid-template-columns: minmax(0, 1fr);
       margin-bottom: 0;

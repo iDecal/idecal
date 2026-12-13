@@ -3,9 +3,8 @@ interface Props {
   id?: string;
   phone?: string;
   email?: string;
-  showContact?: boolean;
 }
-const { id = 'tai-sao-chon-idecal', phone = '0866 077 040', email = 'hi@idecal.vn', showContact = true } = Astro.props;
+const { id = 'tai-sao-chon-idecal', phone = '0866 077 040', email = 'hi@idecal.vn' } = Astro.props;
 const headingId = `${id}-title`;
 
 const benefits = [
@@ -40,10 +39,10 @@ const benefits = [
         <img src="/images/phim-cach-nhiet/Thi-cong-dan-phim-cach-nhiet-van-phong-cong-ty.webp" alt="Thi công phim cách nhiệt trên kính văn phòng" width="1702" height="1135" loading="lazy" decoding="async" />
       </slot>
     </div>
-    {showContact && <div class="home-benefits-contact" data-home-benefits-contact>
+    <div class="home-benefits-contact" data-home-benefits-contact>
       <a data-link-tone="dark" href={`tel:${phone.replace(/\s/g, '')}`}><span>Gọi tư vấn</span><strong>{phone}</strong></a>
       <a data-link-tone="light" href={`mailto:${email}`}><span>Email</span><strong>{email}</strong></a>
-    </div>}
+    </div>
   </div>
 </section>
 

@@ -1,19 +1,18 @@
 ---
 interface Props {
-  title?: string;
+  title: string;
   specs: { label: string; value: string }[];
   variant?: 'v1' | 'v2';
 }
 const { title, specs, variant = 'v1' } = Astro.props;
-const Wrapper = title ? 'section' : 'div';
 ---
 {specs.length > 0 && (
-  <Wrapper class:list={{ 'container specs-panel': title }} aria-label={title}>
-    {title && <h2>{title}</h2>}
+  <section class="container specs-panel" aria-label={title}>
+    <h2>{title}</h2>
     <dl class:list={['specs', variant]}>
       {specs.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>
-  </Wrapper>
+  </section>
 )}
 <style>
   .specs-panel { padding-block: 32px; }

@@ -9,7 +9,7 @@ interface Photo {
 interface Props {
   title: string;
   eyebrow?: string;
-  description?: string;
+  description: string;
   primaryImage: Photo;
   secondaryImage: Photo;
   stat?: { value: string; label: string };
@@ -22,10 +22,7 @@ const { title, eyebrow, description, primaryImage, secondaryImage, stat, attribu
   <div class="collage-copy">
     {eyebrow && <p data-heading-label>{eyebrow}</p>}
     <h2>{title}</h2>
-    <div class="collage-description">
-      <slot name="description">{description && <p>{description}</p>}</slot>
-    </div>
-    <slot name="actions" />
+    <p>{description}</p>
     {attribution && (
       <div class="collage-attribution">
         <slot name="signature" />
@@ -54,8 +51,7 @@ const { title, eyebrow, description, primaryImage, secondaryImage, stat, attribu
     padding-block: clamp(36px, 6vw, 76px);
   }
   h2 { margin: 0 0 12px; text-wrap: balance; }
-  .collage-description :global(p:last-child) { margin-bottom: 0; }
-  .collage-copy :global(.collage-actions) { margin-top: 20px; }
+  p { margin: 0; }
   .collage-attribution { display: grid; gap: 3px; margin-top: 22px; color: var(--text-muted); }
   .collage-attribution strong { color: var(--ui-accent-ink); }
   .collage-media { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr)); aspect-ratio: 6 / 5; }

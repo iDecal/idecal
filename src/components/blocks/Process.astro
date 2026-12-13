@@ -20,7 +20,6 @@ const { title, steps, eyebrow, variant = 'v1' } = Astro.props;
     <header>
       {eyebrow && <p data-heading-label>{eyebrow}</p>}
       <h2>{title}</h2>
-      <slot name="description" />
     </header>
     <ol class:list={['steps', variant]} role="list">
       {steps.map((step, index) => (

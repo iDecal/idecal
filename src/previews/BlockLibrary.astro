@@ -1,9 +1,10 @@
 ---
 import ThermalProductCard from '../components/blocks/ThermalProductCard.astro';
-import { catalogueFilms, thermalComparison } from '../data/thermal-catalogue';
+import { catalogueFilms } from '../data/thermal-catalogue';
 import '../styles/thermal-service.css';
 import FeatureMatrix from '../components/blocks/FeatureMatrix.astro';
 import NavigationLinks from '../components/blocks/NavigationLinks.astro';
+import thermalFilms from '../data/thermal-landing-films.json';
 import ContactHero from '../components/blocks/ContactHero.astro';
 import MaterialCardGrid from '../components/blocks/MaterialCardGrid.astro';
 import ServiceStandards from '../components/blocks/ServiceStandards.astro';
@@ -68,6 +69,21 @@ const thermalSamplePhotos: Record<string, { image: string; alt: string }> = {
     alt: 'Minh họa phim cách nhiệt tông xám',
   },
 };
+const comparisonFilms = thermalFilms.filter(film => [
+  'phim-cach-nhiet-xanh-duong-phan-guong',
+  'phim-cach-nhiet-icetouch',
+  'phim-cach-nhiet-xanh-nhat',
+].includes(film.productSlug));
+const comparisonModels = comparisonFilms.map(film => ({
+  name: film.name,
+  href: `/san-pham/${film.productSlug}/`,
+}));
+const comparisonRows = [
+  { label: 'Độ truyền sáng (VLT)', values: comparisonFilms.map(film => film.vlt) },
+  { label: 'Cản tia UV', values: comparisonFilms.map(film => film.uv.replace('.', ',')) },
+  { label: 'Cản tia hồng ngoại (IR)', values: comparisonFilms.map(film => film.ir) },
+  { label: 'Đặc điểm', values: comparisonFilms.map(film => film.description) },
+];
 const specs = [
   { label: 'Vật liệu', value: 'Film trang trí kính' },
   { label: 'Bề mặt ứng dụng', value: 'Cửa kính và vách kính' },
@@ -207,7 +223,7 @@ const faqs = [
       <BlockExample id="so-sanh-v1" title="V1 · Bảng đối chiếu các mẫu phim" source="blocks/FeatureMatrix">
         <FeatureMatrix id="so-sanh-phim" title="So sánh phim cách nhiệt"
           description="Đối chiếu thông số tham khảo của từng mẫu theo danh mục phim iDecal."
-          {...thermalComparison} />
+          models={comparisonModels} rows={comparisonRows} />
       </BlockExample>
     </section>
 
