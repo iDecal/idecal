@@ -55,7 +55,7 @@ const contacts = [
       </label>
       <label>Nội dung <textarea name="message" rows="4" required maxlength="1000" placeholder="Mô tả nhu cầu của bạn"></textarea></label>
       <button type="submit" data-cta-custom>Soạn email gửi iDecal</button>
-      <div data-contact-draft-result role="status"><a hidden>Mở lại bản nháp email</a></div>
+      <div data-contact-draft-result role="status"><a hidden>Mở bản nháp trong ứng dụng email</a></div>
     </form>
     <noscript><a class="contact-fallback" href={`mailto:${email}`}>Gửi email cho iDecal</a></noscript>
   </div>
@@ -77,7 +77,6 @@ const contacts = [
       ].join('\r\n');
       draftLink.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       draftLink.hidden = false;
-      window.location.href = draftLink.href;
     });
     form.hidden = false;
   }
