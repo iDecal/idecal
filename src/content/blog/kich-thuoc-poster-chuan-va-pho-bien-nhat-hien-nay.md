@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Góc chia sẽ"]
 pubDate: "2023-12-16T20:39:18+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/c7fa5df0d4c5f66b3c3d.png"
+image: "/images/blog-wordpress/c7fa5df0d4c5f66b3c3d.webp"
 wordpressId: 17929
 originalUrl: "https://idecal.vn/kich-thuoc-poster-chuan-va-pho-bien-nhat-hien-nay/"
 focusKeyword: "Kích thước poster chuẩn"
@@ -21,7 +21,7 @@ xmlPreserved: true
 
 ## Poster là gì?
 
-<img src="/images/blog-wordpress/acece84ae3e1e7c791f8.png" alt="Kích thước poster chuẩn khi tiết kế Poster treo tường" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/acece84ae3e1e7c791f8.webp" alt="Kích thước poster chuẩn khi tiết kế Poster treo tường" loading="lazy" decoding="async" />
 
 Cũng giống như banner, poster là một loại hình quảng cáo khá phổ biến trong marketinh và kinh doanh, hoặc dùng vào các mục đích khác như tuyên truyền, thông báo... một cách trực quan, dễ tác động đến thị giác và hành vi của người dùng.
 
@@ -39,7 +39,7 @@ Việc thiết kế ra được một poster truyền tải đúng nội dung v�
 
 Đây là dạng poster phổ biến nhất hiện nay khi chỉ cần nhìn xung quanh bạn cũng có thể thấy, đặc biệt là tại các cửa hàng kinh doanh, các trung tâm mua sắm hay được treo bên đường . Đặc điểm của chúng đó là sử dụng hình ảnh, câu từ hấp dẫn, bắt mắt và ấn tượng nhanh chóng để thu hút người xem, bởi người xem chỉ chịu dành ra cho bạn 1 - 3 giây lướt qua poster quảng cáo đó, do vậy cần làm sao để poster vừa ấn tượng vừa quảng cáo thu hút người xem tới cửa hàng và mua chúng.
 
-<img src="/images/blog-wordpress/c6712454425e55648990.jpg" alt="kích thước poster 2" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/c6712454425e55648990.webp" alt="kích thước poster 2" loading="lazy" decoding="async" />
 
 **Poster quảng cáo của Vfresh**
 
@@ -53,7 +53,7 @@ Loại poster này được các doanh nghiệp lựa chọn nhiều hơn so v�
 
 ### *3. Poster tuyên truyền, cổ động*
 
-<img src="/images/blog-wordpress/bb2e908dea8716269637.jpg" alt="kích thước poster Giao tiếp" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/bb2e908dea8716269637.webp" alt="kích thước poster Giao tiếp" loading="lazy" decoding="async" />
 
 Loại hình poster này bạn sẽ thấy rất nhiều ở ngoài đường tại các cột điện lớn. Với kích cỡ poster lớn, thiết kế đơn giản nhưng hiệu quả, truyền tải đầy đủ ý nghĩa của thông điệp sẽ nhanh chóng tác động đến người đi đường, mục đích thu hút người xem và laai dài là tác động đến suy nghĩ, hành vi của con người. Bạn có thể thấy nhiều nhất trong các popster tuyên truyền kế hoạch hóa gia đình, an toàn giao thông,...
 
@@ -94,7 +94,7 @@ Kích thước chuẩn cho poster trung bình đó là **18” x 24” (45.72 x
 
 ### Đối với kích thước cho dạng poster lớn
 
-<img src="/images/blog-wordpress/5894abbc45129e5985db.jpg" alt="kích thước poster 4" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/5894abbc45129e5985db.webp" alt="kích thước poster 4" loading="lazy" decoding="async" />
 
 *Poster lớn thường được trưng bày tại các điểm xe bus*
 

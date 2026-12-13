@@ -7,7 +7,7 @@ const data=JSON.parse(await readFile('src/data/image-seo.json','utf8'));
 const metadata=new Map(data.map(image=>[imageKey(image.src),image]));
 assert.equal(metadata.size,data.length);
 for(const image of data){assert.ok(image.alt.trim());assert.ok(image.title.trim());assert.ok(!/<[^>]+>/.test(image.alt));}
-const original='<p>Nội dung gốc &amp; liên kết</p><script>const sample=\'<img src="/test.jpg" alt="Script text">\';</script><img src="/images/idecal-logo.png" alt="Logo cũ"><img src="/decor.svg" alt="" role="presentation">';
+const original='<p>Nội dung gốc &amp; liên kết</p><script>const sample=\'<img src="/test.jpg" alt="Script text">\';</script><img src="/images/idecal-logo.webp" alt="Logo cũ"><img src="/decor.svg" alt="" role="presentation">';
 const updated=applyImageSeo(original);
 assert.ok(updated.includes('<p>Nội dung gốc &amp; liên kết</p>'));
 assert.ok(updated.includes('<script>const sample=\'<img src="/test.jpg" alt="Script text">\';</script>'));

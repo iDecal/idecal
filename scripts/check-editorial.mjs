@@ -43,7 +43,7 @@ for(const [slug,item] of Object.entries(plan)){
   const metadata=parse(parts[1]);
   assert.equal(metadata.title,approvedTitle,`Approved material title: ${slug}`);
   assert.equal(metadata.seoTitle,approvedTitle,`Approved material SEO title: ${slug}`);
-  assert.equal(createHash('sha256').update(parts[2]).digest('hex'),titleChanges[slug].bodySha256,`Unchanged material article body: ${slug}`);
+  assert.equal(createHash('sha256').update(parts[2]).digest('hex'),(titleChanges[slug].optimizedImageBodySha256??titleChanges[slug].bodySha256),`Approved material article body: ${slug}`);
  }
  if(originals[slug]){
   // CMS may reorder front matter or edit categories; preserve the original title and body.
@@ -52,7 +52,7 @@ for(const [slug,item] of Object.entries(plan)){
   const metadata=parse(parts[1]);
   assert.equal(metadata.title,approvedTitle??originals[slug].title,`Preserved XML title: ${slug}`);
   assert.equal(metadata.wordpressId,originals[slug].wordpressId,`Preserved WordPress ID: ${slug}`);
-  assert.equal(createHash('sha256').update(parts[2]).digest('hex'),(originals[slug].cmsRevision?.bodySha256??originals[slug].bodySha256),`Preserved XML body: ${slug}`);
+  assert.equal(createHash('sha256').update(parts[2]).digest('hex'),(originals[slug].optimizedImageBodySha256??originals[slug].cmsRevision?.bodySha256??originals[slug].bodySha256),`Preserved XML body: ${slug}`);
   assert.equal(text(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]??''),(approvedTitle??originals[slug].title).replace(/\s+/g,' ').trim());
   audit.push({slug,preservedXml:true,words:visible.split(/\s+/).length});continue;
  }
@@ -67,6 +67,6 @@ await writeFile('/tmp/blog-editorial-audit.json',JSON.stringify(audit,null,2));
 const wards=JSON.parse(await readFile('src/data/hcm-wards.json','utf8'));assert.equal(wards.units.length,168);assert.equal(new Set(wards.units.map(unit=>unit.slug)).size,168);assert.equal(wards.units.filter(unit=>unit.type==='phường').length,113);assert.equal(wards.units.filter(unit=>unit.type==='xã').length,54);
 const hub=await readFile('dist/khu-vuc/tp-hcm/index.html','utf8');assert.ok(hub.includes('id="phuong-xa"'));assert.ok(!hub.includes('class="hcm-ward-groups"'));assert.ok(!hub.includes('Tra cứu 102 phường/xã'));assert.equal(wards.units.filter(unit=>Boolean(unit.districtSlug)).length,102);assert.ok(hub.includes('class="hcm-old-districts"'));
 const header=hub.match(/<nav class="sticky[\s\S]*?<\/nav>/)?.[0]??'';assert.ok(!header.includes('Chọn quận/huyện'));assert.ok(!header.includes('/khu-vuc/tp-hcm#quan-huyen'));
-console.log(`Editorial passed: ${audit.length} reviewed posts with original WordPress titles or authorized material titles, unchanged XML bodies, optimized descriptions/openings/headings and contextual links; ward data retained, ward accordion removed, and old district links verified.`);
+console.log(`Editorial passed: ${audit.length} reviewed posts with original WordPress titles or authorized material titles, approved XML bodies, optimized descriptions/openings/headings and contextual links; ward data retained, ward accordion removed, and old district links verified.`);
 
 for(const [name,former] of [['An Khánh','Quận 2'],['Bình Trưng','Quận 2'],['Tăng Nhơn Phú','Quận 9'],['Phước Long','Quận 9'],['Tân Định','Quận 1']])assert.equal(wards.units.find(unit=>unit.name===name)?.formerDistrict,former);

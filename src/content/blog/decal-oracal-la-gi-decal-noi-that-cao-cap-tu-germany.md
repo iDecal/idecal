@@ -6,7 +6,7 @@ categorySlug: "so-sanh-vat-lieu"
 categories: ["Góc chia sẽ", "Vật liệu Decal in ấn"]
 pubDate: "2024-04-23T17:31:54+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/396c0ea2195d65d7fdca.jpg"
+image: "/images/blog-wordpress/396c0ea2195d65d7fdca.webp"
 wordpressId: 2157
 originalUrl: "https://idecal.vn/decal-oracal-la-gi-decal-noi-that-cao-cap-tu-germany/"
 focusKeyword: "decal oracal"
@@ -52,7 +52,7 @@ Màu decal mờ như sơn nước, không bị phản xạ ánh sáng và không
 
 Không dán được trên bề mặt nhám, bột, gồ ghề, một số giấy dán tường có chất chống dính.
 
-<img src="/images/blog-wordpress/b01b8d11953b211d7f50.jpg" alt="Bảng màu Decal Oracal 651" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/b01b8d11953b211d7f50.webp" alt="Bảng màu Decal Oracal 651" loading="lazy" decoding="async" />
 
 <span id="ung-dung-decal-oracal-trong-linh-vuc-trang-tri-noi-that-va-quang-cao"></span>
 
@@ -96,7 +96,7 @@ Nhờ vào độ bền cao và khả năng chống thời tiết tốt, **Oracal
 - Màu sắc bền đẹp, không bong tróc trong điều kiện sử dụng tiêu chuẩn.
 - Thi công nhanh, hiệu quả – dễ thay đổi khi có chương trình mới.
 
-<img src="/images/blog-wordpress/c01257b561c24825ca37.jpg" alt="Decal Oracal là gì? Decal nội thất cao cấp từ Germany" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/c01257b561c24825ca37.webp" alt="Decal Oracal là gì? Decal nội thất cao cấp từ Germany" loading="lazy" decoding="async" />
 
 <span id="vi-sao-nen-chon-decal-oracal-651-1"></span>
 

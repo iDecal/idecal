@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Decal quảng cáo"]
 pubDate: "2024-05-14T16:37:59+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/bdb4f17a4638117c019f.jpg"
+image: "/images/blog-wordpress/bdb4f17a4638117c019f.webp"
 wordpressId: 21078
 originalUrl: "https://idecal.vn/thi-cong-mo-hinh-quang-cao-posm-pp-can-formex/"
 focusKeyword: "Thi công POsm"
@@ -29,7 +29,7 @@ Các mô hình POSM không chỉ được thiết kế để phù hợp với th
 
 Thi công POSM mô hình quảng cáo bằng chất liệu [PP cán formex](/blog/thi-cong-dan-pp-kho-lon-chuyen-nghiep) tại iDecal là giải pháp tiết kiệm, bền đẹp và phù hợp cả trong nhà lẫn ngoài trời. Chất liệu bền màu, chịu thời tiết tốt, thiết kế sống động giúp thu hút khách hàng. iDecal còn hỗ trợ tư vấn thiết kế để tối ưu hiệu quả quảng cáo.
 
-<img src="/images/blog-wordpress/bdb4f17a4638117c019f.jpg" alt="Thi công  POSM Mô hình quảng cáo bằng chất liệu PP cán formex giá rẻ tại TPHCM và Bình Dương" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/bdb4f17a4638117c019f.webp" alt="Thi công  POSM Mô hình quảng cáo bằng chất liệu PP cán formex giá rẻ tại TPHCM và Bình Dương" loading="lazy" decoding="async" />
 
 <span id="dac-diem-noi-bat-cua-chat-lieu-pp-can-formex"></span>
 

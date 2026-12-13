@@ -5,7 +5,7 @@ import { projectTypes } from './data/project-types';
 import { contentTopics } from './data/content-topics';
 import { blogCategorySlugs } from './data/blog-categories';
 
-const fallbackImage = '/images/idecal-logo.png';
+const fallbackImage = '/images/idecal-logo.webp';
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),

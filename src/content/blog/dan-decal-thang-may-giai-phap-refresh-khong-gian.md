@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Decal quảng cáo"]
 pubDate: "2025-04-21T23:51:16+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/dd5df887a7c23883100d.jpg"
+image: "/images/blog-wordpress/dd5df887a7c23883100d.webp"
 wordpressId: 26885
 originalUrl: "https://idecal.vn/dan-decal-thang-may-giai-phap-refresh-khong-gian/"
 focusKeyword: "dán Decal thang máy"
@@ -29,11 +29,11 @@ Thang máy là khu vực được sử dụng thường xuyên tại các tòa n
 - Làm mới không gian theo phong cách mong muốn
 - Tăng độ nhận diện thương hiệu hoặc tính đồng bộ nội thất
 
-<img src="/images/blog-wordpress/4d5fe254a5aa077c53e1.jpg" alt="dán Deal thang máy vân gỗ giúp không gian tòa nhà thân thiện hơn" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/4d5fe254a5aa077c53e1.webp" alt="dán Deal thang máy vân gỗ giúp không gian tòa nhà thân thiện hơn" loading="lazy" decoding="async" />
 
 dán Deal thang máy vân gỗ
 
-<img src="/images/blog-wordpress/a2f9f181cefe59b99fd7.jpg" alt="Công trình dán Decal thang máy quảng cáo dịch vụ giao hàng LALAMOVE" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/a2f9f181cefe59b99fd7.webp" alt="Công trình dán Decal thang máy quảng cáo dịch vụ giao hàng LALAMOVE" loading="lazy" decoding="async" />
 
 Công trình dán Decal thang máy quảng cáo dịch vụ giao hàng LALAMOVE
 
@@ -71,7 +71,7 @@ Các loại Decal thường dùng cho thang máy phổ biến
 4. **Cắt decal đúng kích thước – dán và xử lý kỹ các mép**
 5. **Nghiệm thu và hướng dẫn vệ sinh, bảo quản**
 
-<img src="/images/blog-wordpress/fa43a98d26d2f06afa08.jpg" alt="dán Decal thang máy - Giải pháp &#x27;refresh&#x27; không gian" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/fa43a98d26d2f06afa08.webp" alt="dán Decal thang máy - Giải pháp &#x27;refresh&#x27; không gian" loading="lazy" decoding="async" />
 
 ⏱ **Thời gian thi công:** 2–4 giờ  
 🧼 **Không bụi, không mùi, không gây tiếng ồn**
@@ -108,7 +108,7 @@ Các loại Decal thường dùng cho thang máy phổ biến
 - Hỗ trợ thiết kế theo phong cách riêng
 - Giao hàng – thi công tận nơi tại TP.HCM & Bình Dương
 
-<img src="/images/blog-wordpress/9dda0d44bac993d75b30.jpg" alt="thi công dán film nội thất thang máy với màu vân gỗ cổ điển" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/9dda0d44bac993d75b30.webp" alt="thi công dán film nội thất thang máy với màu vân gỗ cổ điển" loading="lazy" decoding="async" />
 
 <span id="ket-luan"></span>
 

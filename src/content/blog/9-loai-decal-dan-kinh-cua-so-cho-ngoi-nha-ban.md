@@ -6,7 +6,7 @@ categorySlug: "mau-thiet-ke"
 categories: ["Ý tưởng trang trí Decal"]
 pubDate: "2025-04-09T16:15:18+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/d7c75d283559f69999ce.jpg"
+image: "/images/blog-wordpress/d7c75d283559f69999ce.webp"
 wordpressId: 25623
 originalUrl: "https://idecal.vn/9-loai-decal-dan-kinh-cua-so-cho-ngoi-nha-ban/"
 focusKeyword: "Decal dán kính cửa sổ"
@@ -39,7 +39,6 @@ Cửa sổ đóng vai trò quan trọng trong việc mang ánh sáng tự nhiên
 
 1. **Decal hoa văn:** Loại phim này có nhiều kiểu hoa văn đa dạng, giúp tạo điểm nhấn cho cửa sổ và mang lại vẻ đẹp độc đáo cho ngôi nhà.
 
-<img src="/images/blog-wordpress/a075bb725d741e12076d.jpg" alt="9+ loại Decal dán kính cửa sổ cho ngôi nhà bạn" loading="lazy" decoding="async" />
 
 1. **Decal in màu sắc:** Loại phim này có nhiều màu sắc đa dạng, giúp bạn dễ dàng phối hợp với nội thất của ngôi nhà.
 2. **Phim kính cát:** Loại phim này tạo hiệu ứng kính cát mờ ảo, giúp tăng tính thẩm mỹ cho cửa sổ.
@@ -59,7 +58,7 @@ Khi lựa chọn Decal dán kính cho cửa sổ, bạn cần cân nhắc các y
 - **Phong cách nội thất:** Bạn nên lựa chọn loại Decal trang trí có kiểu dáng và màu sắc phù hợp với phong cách nội thất của ngôi nhà.
 - **Ngân sách:** Decal dán kính có nhiều mức giá khác nhau, bạn nên lựa chọn loại Decal phù hợp với ngân sách của mình.
 
-<img src="/images/blog-wordpress/90739e01dc829e2cf50a.jpg" alt="Ứng dụng Decal dán kính trong trang trí cửa sổ" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/90739e01dc829e2cf50a.webp" alt="Ứng dụng Decal dán kính trong trang trí cửa sổ" loading="lazy" decoding="async" />
 
 <span id="lap-dat-decal-dan-kinh-cua-so"></span>
 
@@ -72,7 +71,7 @@ Bạn có thể tự lắp đặt Decal trang trí hoặc thuê dịch vụ thi 
 3. **Dán phim:** Dán phim lên cửa sổ, đảm bảo không có bong bóng khí.
 4. **Cắt bỏ phần phim thừa:** Cắt bỏ phần phim thừa xung quanh cửa sổ.
 
-<img src="/images/blog-wordpress/0613c3f642810cceb725.jpg" alt="Hướng dẫn thi công Decal dán kính cửa sổ trang trí cho ngôi nhà bạn" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/0613c3f642810cceb725.webp" alt="Hướng dẫn thi công Decal dán kính cửa sổ trang trí cho ngôi nhà bạn" loading="lazy" decoding="async" />
 
 Hướng dẫn thi công Decal dán kính cửa sổ trang trí cho ngôi nhà bạn
 

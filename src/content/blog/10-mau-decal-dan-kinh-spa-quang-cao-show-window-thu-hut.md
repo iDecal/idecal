@@ -6,7 +6,7 @@ categorySlug: "mau-thiet-ke"
 categories: ["Mẫu thiết kế", "Ý tưởng trang trí Decal"]
 pubDate: "2024-03-23T10:14:48+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/b2e3d4c497a603414a4c.jpg"
+image: "/images/blog-wordpress/b2e3d4c497a603414a4c.webp"
 wordpressId: 19211
 originalUrl: "https://idecal.vn/10-mau-decal-dan-kinh-spa-quang-cao-show-window-thu-hut/"
 focusKeyword: "Decal dán kính spa, mẫu tranh Spa đẹp, tranh trang trí spa"
@@ -84,7 +84,7 @@ Màu nude, pastel, xanh mint hoặc trắng hồng – tạo tổng thể đồn
 
 Giúp khách hàng dễ hình dung và kích thích nhu cầu trải nghiệm dịch vụ.
 
-<img src="/images/blog-wordpress/8323ae6b053c676cdd29.jpg" alt="Decal in hình liệu trình nổi bật là loại decal được in hình ảnh các dịch vụ/ liệu trình spa (facial, massage, trị liệu…) với màu sắc rõ nét, nhằm thu hút sự chú ý và quảng bá trực tiếp dịch vụ đến khách hàng." loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/8323ae6b053c676cdd29.webp" alt="Decal in hình liệu trình nổi bật là loại decal được in hình ảnh các dịch vụ/ liệu trình spa (facial, massage, trị liệu…) với màu sắc rõ nét, nhằm thu hút sự chú ý và quảng bá trực tiếp dịch vụ đến khách hàng." loading="lazy" decoding="async" />
 
 <span id="7-decal-o-vuong-phong-cach-toi-gian-nhat-ban"></span>
 
@@ -140,7 +140,7 @@ Tại **iDecal**, chúng tôi cung cấp trọn gói dịch vụ:
 - Cắt decal vi tính logo, slogan chuyên nghiệp
 - Thi công tận nơi tại TP.HCM & Bình Dương – nhanh – sạch – đúng chuẩn
 
-[<img src="/images/blog-wordpress/f77fd1e4a72cf19febd0.jpg" alt="10+ Mẫu Decal dán kính Spa quảng cáo show window thu hút" loading="lazy" decoding="async" />](https://www.instagram.com/p/DIn_YVlvKqE/)
+[<img src="/images/blog-wordpress/f77fd1e4a72cf19febd0.webp" alt="10+ Mẫu Decal dán kính Spa quảng cáo show window thu hút" loading="lazy" decoding="async" />](https://www.instagram.com/p/DIn_YVlvKqE/)
 
 ---
 

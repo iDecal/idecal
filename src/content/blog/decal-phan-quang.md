@@ -5,7 +5,7 @@ category: "Vật liệu Decal"
 categorySlug: "so-sanh-vat-lieu"
 pubDate: "2026-11-04"
 author: "iDecal"
-image: "/images/Banner/decal-cat-chu-trang-tri-quang-cao.jpg"
+image: "/images/Banner/decal-cat-chu-trang-tri-quang-cao.webp"
 seoTitle: "Decal phản quang là gì? Đặc điểm và ứng dụng làm biển chỉ dẫn"
 focusKeyword: "Decal phản quang"
 contentTopics: ["printing"]

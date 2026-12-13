@@ -5,7 +5,7 @@ category: "Báo giá"
 categorySlug: "bao-gia"
 pubDate: "2026-11-03"
 author: "iDecal"
-image: "/images/decal-quang-cao/gioi-thieu-idecal.jpeg"
+image: "/images/decal-quang-cao/gioi-thieu-idecal.webp"
 seoTitle: "Đọc báo giá Decal: tách vật liệu và công việc"
 focusKeyword: "Đọc báo giá Decal"
 contentTopics: ["pricing"]

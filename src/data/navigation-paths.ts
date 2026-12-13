@@ -6,7 +6,7 @@ export const installationMenu = [
   { slug: 'phim-cach-nhiet', name: 'Thi công phim cách nhiệt', href: thermalPath,
     image: '/images/Banner/Dich-vu-decal-dan-kinh-cach-nhiet.webp', description: 'Khảo sát loại kính và hướng nắng, tư vấn mẫu phim và thi công theo hiện trạng.' },
   { slug: 'film-noi-that', name: 'Dán film nội thất', href: '/dich-vu-film-dan-noi-that/',
-    image: '/images/film-noi-that/dan-film-noi-that-mat-ban.jpg', description: 'Dán film vân gỗ, vân đá hoặc màu trơn để làm mới tủ, cửa, quầy và các bề mặt nội thất phù hợp.' },
+    image: '/images/film-noi-that/dan-film-noi-that-mat-ban.webp', description: 'Dán film vân gỗ, vân đá hoặc màu trơn để làm mới tủ, cửa, quầy và các bề mặt nội thất phù hợp.' },
 ];
 
 export const serviceMenu = [

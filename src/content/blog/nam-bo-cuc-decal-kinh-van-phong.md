@@ -5,7 +5,7 @@ category: "Mẫu thiết kế"
 categorySlug: "mau-thiet-ke"
 pubDate: "2026-11-03"
 author: "iDecal"
-image: "/images/catalogue/decal-mo-ke-soc-ngang.jpg"
+image: "/images/catalogue/decal-mo-ke-soc-ngang.webp"
 seoTitle: "Bố cục Decal văn phòng: năm cách sắp xếp dễ ứng dụng"
 focusKeyword: "Bố cục Decal văn phòng"
 contentTopics: ["design"]

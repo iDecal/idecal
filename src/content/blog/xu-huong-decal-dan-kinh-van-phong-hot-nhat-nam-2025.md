@@ -22,7 +22,7 @@ Hướng đến năm 2026, lĩnh vực thiết kế văn phòng tiếp tục ch�
 
 Xu hướng tối giản vẫn giữ vững vị thế là một trong những lựa chọn hàng đầu cho không gian văn phòng hiện đại. Decal dán kính theo phong cách này tập trung vào sự đơn giản trong đường nét, ưu tiên các hình học cơ bản, mảng màu trung tính như trắng, xám, và be.
 
-<img src="/images/blog-wordpress/5963a657f21e374c136a.jpg" alt="Decal mờ dán kính văn phòng sọc đơn giản theo xu hướng thiết kế 2026" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/5963a657f21e374c136a.webp" alt="Decal mờ dán kính văn phòng sọc đơn giản theo xu hướng thiết kế 2026" loading="lazy" decoding="async" />
 
 - **Đặc điểm nổi bật:** Tạo cảm giác không gian rộng rãi, thoáng đãng, đề cao sự tập trung và chuyên nghiệp. Sự tinh tế trong từng chi tiết nhỏ mang đến một vẻ đẹp thanh lịch và vượt thời gian.
 - **Ứng dụng:** Đặc biệt phù hợp với các văn phòng làm việc trong lĩnh vực công nghệ, tài chính, hoặc những doanh nghiệp đề cao sự hiệu quả và trật tự.
@@ -48,7 +48,7 @@ Năm 2026 đánh dấu sự trỗi dậy mạnh mẽ của xu hướng cá nhân
 - **Ứng dụng:** Phù hợp với mọi loại hình doanh nghiệp muốn xây dựng hình ảnh chuyên nghiệp và khác biệt.
 - **Ví dụ cụ thể:** Decal in logo và slogan công ty với font chữ và màu sắc đặc trưng, decal thể hiện các giá trị cốt lõi của doanh nghiệp thông qua hình ảnh hoặc biểu tượng, hoặc thậm chí là những thiết kế decal được tạo ra từ ý tưởng sáng tạo của chính nhân viên.
 
-<img src="/images/blog-wordpress/49207e7faf5994529652.jpg" alt="Decal mờ cắt sọc trang trí đơn giản theo phong cách Minimal" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/49207e7faf5994529652.webp" alt="Decal mờ cắt sọc trang trí đơn giản theo phong cách Minimal" loading="lazy" decoding="async" />
 
 <span id="4-hieu-ung-thi-giac-doc-dao-visual-effects-wow-factor-cho-van-phong"></span>
 
@@ -60,7 +60,7 @@ Năm 2026 đánh dấu sự trỗi dậy mạnh mẽ của xu hướng cá nhân
 - **Ứng dụng:** Đặc biệt phù hợp với các văn phòng hoạt động trong lĩnh vực sáng tạo, công nghệ, hoặc những doanh nghiệp muốn tạo ra một môi trường làm việc trẻ trung và hiện đại.
 - **Ví dụ cụ thể:** Decal 3D tạo hiệu ứng chiều sâu hoặc các hình khối nổi bật, [decal với hiệu ứng chuyển màu gradient](https://idecal.vn/decal-dan-kinh-gradient/) tinh tế, hoặc thậm chí là những họa tiết **optical art** tạo ra những ảo ảnh thị giác độc đáo.
 
-[<img src="/images/blog-wordpress/d7c4279d31534f51a3b9.jpg" alt="Decal dán kính ăn phòng chuyển sắc Gradient" loading="lazy" decoding="async" />](https://idecal.vn/decal-dan-kinh-gradient/)
+[<img src="/images/blog-wordpress/d7c4279d31534f51a3b9.webp" alt="Decal dán kính ăn phòng chuyển sắc Gradient" loading="lazy" decoding="async" />](https://idecal.vn/decal-dan-kinh-gradient/)
 
 <span id="5-tinh-nang-thong-minh-smart-features-vuot-ra-ngoai-trang-tri"></span>
 
@@ -95,7 +95,7 @@ Decal dán kính có thể được ứng dụng một cách linh hoạt trong n
 - **Lựa chọn chất liệu decal phù hợp:** Có nhiều loại decal với độ bền, độ bám dính và hiệu ứng khác nhau. Hãy chọn loại phù hợp với nhu cầu và ngân sách của bạn.
 - **Tìm đến các đơn vị cung cấp uy tín:** Để đảm bảo chất lượng sản phẩm và dịch vụ thi công chuyên nghiệp, hãy lựa chọn các đơn vị có kinh nghiệm và uy tín trên thị trường như iDecal.
 
-<img src="/images/blog-wordpress/8310f13fc7ddebc0c8d3.jpg" alt="Đơn vi thi công dán Decal uy tín" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/8310f13fc7ddebc0c8d3.webp" alt="Đơn vi thi công dán Decal uy tín" loading="lazy" decoding="async" />
 
 <span id="idecal-bien-hoa-khong-gian-van-phong-cua-ban"></span>
 

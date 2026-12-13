@@ -6,7 +6,7 @@ categorySlug: "mau-thiet-ke"
 categories: ["Decal kính văn phòng", "Mẫu thiết kế"]
 pubDate: "2026-01-13T23:41:00+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/f7903ab799f8d43f7f6d.png"
+image: "/images/blog-wordpress/f7903ab799f8d43f7f6d.webp"
 wordpressId: 34610
 originalUrl: "https://idecal.vn/mau-decal-mo-dan-kinh-van-phong-hr/"
 focusKeyword: "Decal mờ dán kính văn phòng HR"
@@ -37,7 +37,7 @@ Việc **[thiết kế decal kính văn phòng](https://idecal.vn/thiet-ke-decal
 
 Đừng chỉ dán mờ đơn thuần! Hãy kết hợp cắt die-cut những từ khóa truyền động lực như: *Talent, Career, Success, Potential*. Đây là cách tuyệt vời để ứng viên cảm thấy tự tin và hào hứng hơn khi đến phỏng vấn.
 
-<img src="/images/blog-wordpress/91ae47fb01a56a2e822e.png" alt="Mẫu decal mờ dán kính văn phòng nhân sự cắt chữ nghệ thuật với các từ khóa Career, Talent, Success giúp tạo động lực cho ứng viên." loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/91ae47fb01a56a2e822e.webp" alt="Mẫu decal mờ dán kính văn phòng nhân sự cắt chữ nghệ thuật với các từ khóa Career, Talent, Success giúp tạo động lực cho ứng viên." loading="lazy" decoding="async" />
 
 Đây là xu hướng thịnh hành nhất hiện nay. Thay vì dán một mảng mờ đặc, chúng tôi thực hiện cắt tỉa các chữ cái nghệ thuật như *“Potential”, “Integrity”, “Growth”*. Khi ứng viên ngồi đợi phỏng vấn, những thông điệp này sẽ ngầm truyền tải văn hóa doanh nghiệp.
 
@@ -47,7 +47,7 @@ Việc **[thiết kế decal kính văn phòng](https://idecal.vn/thiet-ke-decal
 
 Ngành nhân sự là ngành của sự kết nối. Các [họa tiết đường kẻ](https://idecal.vn/decal-mo-ke-chi-ke-line/) (line art) đan xen trên nền decal mờ tạo cảm giác hiện đại, công nghệ và tính hệ thống cao.
 
-<img src="/images/blog-wordpress/102337cee1d26530cd9f.png" alt="Decal dán kính mờ với họa tiết đường kẻ mạng lưới hiện đại, tạo không gian làm việc chuyên nghiệp và kết nối cho bộ phận HR" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/102337cee1d26530cd9f.webp" alt="Decal dán kính mờ với họa tiết đường kẻ mạng lưới hiện đại, tạo không gian làm việc chuyên nghiệp và kết nối cho bộ phận HR" loading="lazy" decoding="async" />
 
 Sử dụng các họa tiết đường kẻ line mảnh đan xen hoặc hình khối geometric. Mẫu này cực kỳ phù hợp với các công ty HR Tech (tuyển dụng công nghệ) vì nó tạo cảm giác hiện đại, logic và sự kết nối không giới hạn.
 
@@ -57,7 +57,7 @@ Sử dụng các họa tiết đường kẻ line mảnh đan xen hoặc hình k
 
 Sử dụng một dải decal mờ chạy ngang tầm mắt, chính giữa là logo công ty in màu nổi bật. Đây là lựa chọn an toàn nhưng luôn mang lại vẻ ngoài cực kỳ chuyên nghiệp và sang trọng.
 
-<img src="/images/blog-wordpress/d23820a5869e93413158.png" alt="Thiết kế dải decal mờ ngang tầm mắt kết hợp in logo màu sắc thương hiệu, tạo sự sang trọng và nhận diện thương hiệu cho phòng phỏng vấn" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/d23820a5869e93413158.webp" alt="Thiết kế dải decal mờ ngang tầm mắt kết hợp in logo màu sắc thương hiệu, tạo sự sang trọng và nhận diện thương hiệu cho phòng phỏng vấn" loading="lazy" decoding="async" />
 
 Phù hợp cho các văn phòng có diện tích nhỏ. Chỉ cần một dải decal mờ ngang kính cao khoảng 80cm, kết hợp **[in logo công ty lên decal mờ](https://idecal.vn/decal-mo-in-logo-thuong-hieu/)** tại vị trí trung tâm. Sự đơn giản này tạo ra cái nhìn thanh lịch và vô cùng sang trọng.
 
@@ -79,4 +79,4 @@ Nếu bạn đang tìm kiếm giải pháp **thiết kế [decal mờ dán kính
 - 🌐 Website: idecal.vn
 - 📍 Địa chỉ: 606/20 Quốc lộ 13, Hiệp Bình Phước, Thủ Đức, TPHCM
 
-<img src="/images/blog-wordpress/0cb88e0d7fbd6900b49b.jpg" alt="Nâng Tầm Thương Hiệu Với 3 Mẫu Decal Mờ Dán Kính Văn Phòng HR" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/0cb88e0d7fbd6900b49b.webp" alt="Nâng Tầm Thương Hiệu Với 3 Mẫu Decal Mờ Dán Kính Văn Phòng HR" loading="lazy" decoding="async" />

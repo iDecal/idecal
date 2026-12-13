@@ -38,7 +38,7 @@ Decal quảng cáo là một trong những hình thức marketing trực quan ph
 - Tạo hình ảnh chuyên nghiệp cho cửa hàng, showroom, văn phòng
 - Tăng khả năng nhận diện thương hiệu trên các phương tiện (xe, bảng hiệu…)
 
-<img src="/images/blog-wordpress/2acb04f1463ebd16e33e.jpg" alt="Dịch vụ in Decal quảng cáo khổ lớn tại TPHCM và Bình Dương" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/2acb04f1463ebd16e33e.webp" alt="Dịch vụ in Decal quảng cáo khổ lớn tại TPHCM và Bình Dương" loading="lazy" decoding="async" />
 
 <span id="idecal-dich-vu-in-decal-quang-cao-gia-re-nhung-chat-luong"></span>
 
@@ -88,7 +88,7 @@ Bạn chỉ cần:
 2. Nhận tư vấn chất liệu và báo giá
 3. Duyệt file – In – Giao tận nơi – Thi công (nếu cần)
 
-<img src="/images/blog-wordpress/3bd40ec6f4c17e45f37d.png" alt="3 bước đặt in decal quảng cáo nhanh chóng tại iDecal" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/3bd40ec6f4c17e45f37d.webp" alt="3 bước đặt in decal quảng cáo nhanh chóng tại iDecal" loading="lazy" decoding="async" />
 
 <span id="lien-he-idecal"></span>
 

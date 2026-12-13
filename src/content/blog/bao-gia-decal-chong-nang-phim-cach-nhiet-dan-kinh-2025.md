@@ -6,7 +6,7 @@ categorySlug: "bao-gia"
 categories: ["Phim cách nhiệt dán kính"]
 pubDate: "2025-11-03T22:35:24+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/5c5b0efbffd7d87c8ab4.png"
+image: "/images/blog-wordpress/5c5b0efbffd7d87c8ab4.webp"
 wordpressId: 33603
 originalUrl: "https://idecal.vn/bao-gia-decal-chong-nang-phim-cach-nhiet-dan-kinh-2025/"
 xmlPreserved: true
@@ -61,7 +61,7 @@ Chúng tôi phân loại theo chất lượng, hiệu quả cách nhiệt và th
   - Màu sắc có thể hơi tối, ảnh hưởng đến ánh sáng tự nhiên.
 - **Ứng dụng:** Thích hợp cho các vị trí ít người qua lại vào buổi tối, ban công, nhà kho, cửa sổ phụ.
 
-<img src="/images/blog-wordpress/7f687dbde6d6d3429a48.jpg" alt="Báo giá phim cách nhiệt dán kính màu khói" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/7f687dbde6d6d3429a48.webp" alt="Báo giá phim cách nhiệt dán kính màu khói" loading="lazy" decoding="async" />
 
 <span id="2-phim-cach-nhiet-tieu-chuan-hybrid-metalized"></span>
 
@@ -109,7 +109,7 @@ Ngoài giá vật tư, một số yếu tố khác cũng có thể ảnh hưởn
 5. **Thương hiệu phim:** Các thương hiệu nổi tiếng thế giới như 3M, Llumar, Classis... thường có giá cao hơn nhưng đi kèm chất lượng và chế độ bảo hành vượt trội.
 6. **Địa điểm thi công:** Chi phí vận chuyển và công tác có thể phát sinh nếu dự án ở xa trung tâm.
 
-<img src="/images/blog-wordpress/0312f1d1b78a66f0390b.png" alt="Các yếu tố ảnh hưởng đến chi phí thi công phim cách nhiệt" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/0312f1d1b78a66f0390b.webp" alt="Các yếu tố ảnh hưởng đến chi phí thi công phim cách nhiệt" loading="lazy" decoding="async" />
 
 <span id="quy-trinh-tu-van-thi-cong-phim-cach-nhiet-chuyen-nghiep"></span>
 

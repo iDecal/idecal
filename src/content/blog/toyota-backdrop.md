@@ -4,7 +4,7 @@ description: "Decal showroom Toyota trong ảnh thuộc hồ sơ dán Decal lư�
 pubDate: "2026-04-20"
 category: "Mẫu thiết kế"
 categorySlug: "mau-thiet-ke"
-image: "/images/cong-trinh/thi-cong-dan-decal-luoi-mat-tien-toyota-tan-binh.jpg"
+image: "/images/cong-trinh/thi-cong-dan-decal-luoi-mat-tien-toyota-tan-binh.webp"
 seoTitle: "Decal showroom Toyota: hình ảnh và hồ sơ tham khảo"
 focusKeyword: "Decal showroom Toyota"
 contentTopics: ["advertising"]

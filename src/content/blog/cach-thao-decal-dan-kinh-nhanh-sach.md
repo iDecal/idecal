@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Góc chia sẽ"]
 pubDate: "2026-03-27T21:44:16+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/2b601067ffbfa9bfc6a3.jpg"
+image: "/images/blog-wordpress/2b601067ffbfa9bfc6a3.webp"
 wordpressId: 35594
 originalUrl: "https://idecal.vn/cach-thao-decal-dan-kinh-nhanh-sach/"
 focusKeyword: "cách tháo decal dán kính"
@@ -50,7 +50,7 @@ Lớp keo vốn bám chặt trên **bề mặt kính**, nhưng khi được gia 
 
 Khi đó, bạn có thể cảm nhận rõ lớp Decal mềm ra, như một tấm màng nhẹ nhàng chuẩn bị rời khỏi kính.
 
-<img src="/images/blog-wordpress/8643ee328752b3c18921.jpg" alt="Cách tháo Decal dán kính Nhanh – Sạch" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/8643ee328752b3c18921.webp" alt="Cách tháo Decal dán kính Nhanh – Sạch" loading="lazy" decoding="async" />
 
 Hướng dẫn tháo Decal dán kính khỏi ô tô không làm hư kính
 
@@ -92,7 +92,6 @@ Sau vài lần, bạn sẽ thấy lớp keo biến mất, trả lại **bề m�
 
 Đây là bước giúp hoàn thiện quá trình **làm sạch**, đảm bảo kính không còn hóa chất.
 
-<img src="/images/blog-wordpress/e8c51151ef9c5164137e.jpg" alt="Cách tháo Decal dán kính Nhanh – Sạch" loading="lazy" decoding="async" />
 
 ## 5. Lưu Ý Quan Trọng Khi Gỡ Decal
 
@@ -135,6 +134,6 @@ Giữ cho **bề mặt kính** luôn tinh khôi chính là cách giữ lại án
 
 **Cách tháo gỡ decal dán kính** – khi thực hiện đúng, sẽ không còn là nỗi lo, mà trở thành một trải nghiệm gọn gàng, tinh tế và đầy kiểm soát.
 
-<img src="/images/blog-wordpress/0a8c79284cee93ddd3d2.jpg" alt="Cách tháo Decal dán kính Nhanh – Sạch" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/0a8c79284cee93ddd3d2.webp" alt="Cách tháo Decal dán kính Nhanh – Sạch" loading="lazy" decoding="async" />
 
 Hướng dẫn gỡ Decal dán kính đúng chuẩn thợ

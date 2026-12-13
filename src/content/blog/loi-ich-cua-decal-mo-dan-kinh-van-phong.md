@@ -24,7 +24,7 @@ Một trong những lợi ích quan trọng nhất của **[decal mờ dán kín
 
 Việc dán decal mờ giúp **giảm thiểu tối đa tác động của ánh nắng gay gắt**, bảo vệ nhân viên khỏi ảnh hưởng tiêu cực của tia UV mà vẫn đảm bảo đủ ánh sáng tự nhiên. Nhờ đó, môi trường làm việc trở nên **an toàn, dễ chịu và thân thiện hơn**, đặc biệt là trong các văn phòng có tường kính lớn hoặc cửa sổ hướng Tây.
 
-<img src="/images/blog-wordpress/7a0b621ba5d22342ddef.png" alt="Decal mờ có thể Ngăn Tia UV – Bảo Vệ Sức Khỏe Và Nội Thất Văn Phòng" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/7a0b621ba5d22342ddef.webp" alt="Decal mờ có thể Ngăn Tia UV – Bảo Vệ Sức Khỏe Và Nội Thất Văn Phòng" loading="lazy" decoding="async" />
 
 ---
 
@@ -38,7 +38,7 @@ Nhờ đặc tính bán trong suốt, decal mờ giúp **phân tán ánh sáng �
 
 Một văn phòng tràn ngập ánh sáng tự nhiên không chỉ giúp **tăng hiệu suất làm việc** mà còn mang đến **nguồn năng lượng tích cực** cho nhân viên – yếu tố quan trọng tạo nên văn hóa làm việc năng động, sáng tạo.
 
-<img src="/images/blog-wordpress/9a47d5ae53fb7a391b29.png" alt="Decal mờ giúp Giữ Ánh Sáng Tự Nhiên – Tận Dụng Nguồn Sáng Hiệu Quả" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/9a47d5ae53fb7a391b29.webp" alt="Decal mờ giúp Giữ Ánh Sáng Tự Nhiên – Tận Dụng Nguồn Sáng Hiệu Quả" loading="lazy" decoding="async" />
 
 ---
 

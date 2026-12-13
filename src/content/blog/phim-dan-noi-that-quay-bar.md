@@ -31,7 +31,7 @@ Bạn yêu thích sự tinh tế, sang trọng hoặc tối giản trong thiết
 - **Thi công nhanh, chi phí thấp hơn so với thay nội thất mới**
 - **Dễ thay đổi – linh hoạt khi decor theo mùa, chủ đề**
 
-<img src="/images/blog-wordpress/88a32f8d2069e05b4424.jpg" alt="Thay áo mới cho quầy bar với Phim dán nội thất – Sang trọng và hiện đại" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/88a32f8d2069e05b4424.webp" alt="Thay áo mới cho quầy bar với Phim dán nội thất – Sang trọng và hiện đại" loading="lazy" decoding="async" />
 
 ---
 

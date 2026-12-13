@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Hướng dẫn và Mẹo sử dụng Decal"]
 pubDate: "2024-04-18T07:57:08+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/787a236365a0a416b384.jpg"
+image: "/images/blog-wordpress/787a236365a0a416b384.webp"
 wordpressId: 948
 originalUrl: "https://idecal.vn/4-buoc-dan-decal-van-go-vua-nhanh-va-dep/"
 focusKeyword: "dán decal vân gỗ"
@@ -88,6 +88,6 @@ iDecal nhận thi công nhiều loại công trình dán decal vân gỗ cho đ�
 - Thi công theo yêu cầu của khách hàng, chiều cao tối đa lên tới 5m
 - Giá thành hợp lý, dịch vụ đảm bảo chất lượng
 
-<img src="/images/blog-wordpress/787a236365a0a416b384.jpg" alt="Hướng dẫn dá Decal vân gỗ đúng cách" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/787a236365a0a416b384.webp" alt="Hướng dẫn dá Decal vân gỗ đúng cách" loading="lazy" decoding="async" />
 
 Công ty iDecal chuyên cung cấp các loại decal dán lên gỗ uy tín, chất lượng

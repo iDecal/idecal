@@ -6,7 +6,7 @@ categorySlug: "mau-thiet-ke"
 categories: ["Mẫu thiết kế", "Ý tưởng trang trí Decal"]
 pubDate: "2025-11-12T23:39:40+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/bcf6bd4e4185b3990f8b.jpg"
+image: "/images/blog-wordpress/bcf6bd4e4185b3990f8b.webp"
 wordpressId: 33822
 originalUrl: "https://idecal.vn/199-mau-decal-dan-kinh-trang-tri-quan-cafe-dep/"
 focusKeyword: "decal dán kính trang trí quán cafe, decal dán cửa kính quán cafe"

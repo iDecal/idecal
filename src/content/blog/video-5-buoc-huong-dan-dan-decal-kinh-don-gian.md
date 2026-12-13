@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Hướng dẫn và Mẹo sử dụng Decal"]
 pubDate: "2024-03-21T18:18:09+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/889e0f2aa0237500c415.png"
+image: "/images/blog-wordpress/889e0f2aa0237500c415.webp"
 wordpressId: 19047
 originalUrl: "https://idecal.vn/video-5-buoc-huong-dan-dan-decal-kinh-don-gian/"
 focusKeyword: "hướng dẫn dán Decal kính"
@@ -28,7 +28,7 @@ Trước khi bắt đầu quá trình dán [decal kính](https://idecal.vn/decal
 4. **Bình xịt chứa nước:** nước lau kính hoặc pha loãng nước và nước rửa chén hoặc dầu gội đầu.
 5. **Gạt decal:** Dùng để miết decal sau khi dán lên kính
 
-<img src="/images/blog-wordpress/c3e6d0389f894b239028.jpg" alt="Dụng cụ dán Decal kính chuyên nghiệp" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/c3e6d0389f894b239028.webp" alt="Dụng cụ dán Decal kính chuyên nghiệp" loading="lazy" decoding="async" />
 
 Dung cụ cần thiết để dán decal kính
 
@@ -42,7 +42,7 @@ Dung cụ cần thiết để dán decal kính
 
 - **Vệ sinh kính:** Lau sạch bề mặt kính để đảm bảo decal bám dính tốt nhất.
 
-<img src="/images/blog-wordpress/790379990d0b74dd7926.jpg" alt="Video 5 bước hướng dẫn dán Decal kính đơn giản" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/790379990d0b74dd7926.webp" alt="Video 5 bước hướng dẫn dán Decal kính đơn giản" loading="lazy" decoding="async" />
 
 <span id="2-cat-decal"></span>
 
@@ -51,7 +51,7 @@ Dung cụ cần thiết để dán decal kính
 - **Đo kích thước:** Sử dụng thước đo để xác định kích thước khu vực cần dán decal.
 - **Cắt decal:** Cắt decal theo kích thước đã đo, đảm bảo đường cắt phẳng mịn.
 
-<img src="/images/blog-wordpress/7520db8aa29a926a739e.jpg" alt="Do và cắt Decal phù hợp với kích thước cửa kính cần dán" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/7520db8aa29a926a739e.webp" alt="Do và cắt Decal phù hợp với kích thước cửa kính cần dán" loading="lazy" decoding="async" />
 
 <span id="3-boc-keo-dan"></span>
 
@@ -59,7 +59,7 @@ Dung cụ cần thiết để dán decal kính
 
 - **Bóc lớp keo:** Bóc lớp keo dán decal một cách cẩn thận, tránh để dính bụi bẩn.
 
-<img src="/images/blog-wordpress/371ce141ada7d5371900.jpg" alt="Bóc lớp nilon ra khỏi Decal chuẩn bị dán lên kính" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/371ce141ada7d5371900.webp" alt="Bóc lớp nilon ra khỏi Decal chuẩn bị dán lên kính" loading="lazy" decoding="async" />
 
 <span id="4-dan-decal"></span>
 
@@ -69,7 +69,7 @@ Dung cụ cần thiết để dán decal kính
 - **Dán decal:** Dán decal lên kính, căn chỉnh vị trí chính xác.
 - **Gạt decal:** Dùng gạt decal miết nhẹ từ từ để loại bỏ bong bóng khí.
 
-<img src="/images/blog-wordpress/069411d2855a43d7aafd.jpg" alt="Đặt Decal vào bị trí kính cần dán" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/069411d2855a43d7aafd.webp" alt="Đặt Decal vào bị trí kính cần dán" loading="lazy" decoding="async" />
 
 <span id="5-hoan-thien"></span>
 
@@ -78,7 +78,7 @@ Dung cụ cần thiết để dán decal kính
 - **Lau decal:** Lau sạch bề mặt decal để loại bỏ nước và bụi bẩn.
 - **Cắt bỏ phần thừa:** Cắt bỏ phần decal thừa xung quanh.
 
-<img src="/images/blog-wordpress/fd23b2279315447f892c.jpg" alt="Công đoạn cắt tỉa Decal thừa trên kính" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/fd23b2279315447f892c.webp" alt="Công đoạn cắt tỉa Decal thừa trên kính" loading="lazy" decoding="async" />
 
 **Chỉ với 5 bước đơn giản, bạn đã có thể tự tay trang trí không gian của mình thêm đẹp mắt và ấn tượng với decal kính. Hãy thử áp dụng ngay hôm nay!**
 

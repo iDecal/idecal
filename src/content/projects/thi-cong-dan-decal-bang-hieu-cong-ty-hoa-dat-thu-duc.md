@@ -5,14 +5,14 @@ cardDescription: "iDecal thi công decal bảng hiệu mặt tiền văn phòng 
 category: "Văn phòng"
 pubDate: "2025-05-04T10:14:41+07:00"
 completedDate: "2024-07-20"
-image: "/images/blog-wordpress/17f435b41346c68e0bfa.jpg"
+image: "/images/blog-wordpress/17f435b41346c68e0bfa.webp"
 wordpressId: 27384
 originalUrl: "https://idecal.vn/thi-cong-dan-decal-bang-hieu-cong-ty-hoa-dat-thu-duc/"
 xmlPreserved: true
 client: "Công ty TNHH Hoa Đạt"
 location: "Chi nhánh Thủ Đức, TP.HCM"
 service: "Thi công dán decal bảng hiệu mặt tiền văn phòng"
-gallery: ["/images/blog-wordpress/722ef49ef6b82e8c00a0.jpg"]
+gallery: ["/images/blog-wordpress/722ef49ef6b82e8c00a0.webp"]
 ---
 
 **Khách hàng:** Công ty TNHH Hoa Đạt  
@@ -63,7 +63,7 @@ Sau khi hoàn thiện, bảng hiệu decal mới đã mang lại diện mạo ch
 
 ### 4. Hình ảnh thực tế dự án
 
-<img src="/images/blog-wordpress/722ef49ef6b82e8c00a0.jpg" alt="Thi công dán Decal bảng hiệu công ty Hoa Đạt -CN Thủ Đức" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/722ef49ef6b82e8c00a0.webp" alt="Thi công dán Decal bảng hiệu công ty Hoa Đạt -CN Thủ Đức" loading="lazy" decoding="async" />
 
 ---
 

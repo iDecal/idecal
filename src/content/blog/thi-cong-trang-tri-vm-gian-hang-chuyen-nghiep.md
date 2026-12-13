@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Dịch vụ trang trí"]
 pubDate: "2024-05-16T17:35:12+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/32f115fb5f2db4da55cc.jpg"
+image: "/images/blog-wordpress/32f115fb5f2db4da55cc.webp"
 wordpressId: 21142
 originalUrl: "https://idecal.vn/thi-cong-trang-tri-vm-gian-hang-chuyen-nghiep/"
 focusKeyword: "trang trí VM,thi công VM"
@@ -27,7 +27,7 @@ iDecal là công ty có hơn 8 năm kinh nghiệm Thi công trang trí VM gian h
 
 Chúng tôi sản xuất và lắp đặt bục trang trí theo kích cỡ và chất liệu ( gỗ, Mica, Formex,..) mà khách hàng yêu cầu cho VM của gian hàng.
 
-<img src="/images/blog-wordpress/32f115fb5f2db4da55cc.jpg" alt="Sản xuất bục trang trí VM cho nhãn hàng Asics" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/32f115fb5f2db4da55cc.webp" alt="Sản xuất bục trang trí VM cho nhãn hàng Asics" loading="lazy" decoding="async" />
 
 Sản xuất bục trang trí VM cho nhãn hàng Asics
 

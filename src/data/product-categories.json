@@ -57,7 +57,7 @@
       }
     ],
     "service": "decal-dan-kinh-van-phong",
-    "image": "/images/catalogue/decal-mo-chuyen-mau-gradient.jpg",
+    "image": "/images/catalogue/decal-mo-chuyen-mau-gradient.webp",
     "needs": [
       {
         "label": "Riêng tư văn phòng",
@@ -238,7 +238,7 @@
       }
     ],
     "service": "film-noi-that",
-    "image": "/images/film-noi-that/Phim-dan-noi-that-cao-cap.jpg",
+    "image": "/images/film-noi-that/Phim-dan-noi-that-cao-cap.webp",
     "needs": [
       {
         "label": "Làm mới tủ, cửa gỗ",
@@ -334,7 +334,7 @@
       }
     ],
     "service": "cat-decal",
-    "image": "/images/Banner/decal-cat-chu-trang-tri-quang-cao.jpg",
+    "image": "/images/Banner/decal-cat-chu-trang-tri-quang-cao.webp",
     "needs": []
   },
   {
@@ -459,7 +459,7 @@
     "prices": [],
     "faqs": [],
     "service": "cat-decal",
-    "image": "/images/catalogue/decal-pvc-xam.jpg",
+    "image": "/images/catalogue/decal-pvc-xam.webp",
     "needs": []
   },
   {
@@ -488,7 +488,7 @@
     "prices": [],
     "faqs": [],
     "service": "decal-dan-kinh-van-phong",
-    "image": "/images/catalogue/decal-mo-chuyen-mau-gradient.jpg",
+    "image": "/images/catalogue/decal-mo-chuyen-mau-gradient.webp",
     "needs": [],
     "editorCreated": true
   },
@@ -503,7 +503,7 @@
     "prices": [],
     "faqs": [],
     "service": "decal-dan-kinh-van-phong",
-    "image": "/images/catalogue/decal-mo-chuyen-mau-gradient.jpg",
+    "image": "/images/catalogue/decal-mo-chuyen-mau-gradient.webp",
     "needs": [],
     "editorCreated": true
   },

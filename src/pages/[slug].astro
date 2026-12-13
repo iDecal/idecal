@@ -27,7 +27,7 @@ const isOffice = Astro.params.slug === 'decal-dan-kinh-van-phong';
 const isThermal = Astro.params.slug === 'phim-cach-nhiet-nha-kinh';
 const newGroup = productMenu.find(group => group.slug === Astro.params.slug && ['phim-cach-nhiet', 'decal-dan-kinh'].includes(group.slug));
 const isAdvertising = Astro.params.slug==='decal-quang-cao';
-const bannerImage = category.image.startsWith('/') ? category.image : '/images/Banner/decal-cat-chu-trang-tri-quang-cao.jpg';
+const bannerImage = category.image.startsWith('/') ? category.image : '/images/Banner/decal-cat-chu-trang-tri-quang-cao.webp';
 ---
 <Layout title={newGroup?.title ?? (isThermal ? thermalSeoTitle : isOffice ? officeGlassCopy.seoTitle : `${landing?.name ?? category.name} | Mẫu sản phẩm iDecal`)} description={newGroup?.description ?? (isThermal ? thermalDescription : isOffice ? officeGlassCopy.description : landing?.description ?? category.description)} canonicalURL={isThermal?thermalCanonical:undefined} image={isThermal?thermalCategory.image:isAdvertising?advertisingLanding.image:undefined} structuredData={isThermal?thermalStructuredData:isAdvertising?advertisingStructuredData:undefined}>
 {newGroup ? <><header class="container pt-12 md:pt-20"><h1>{newGroup.title}</h1><p class="max-w-3xl">{newGroup.description}</p></header><ProductTopicLinks slug={newGroup.slug} heading={false} /></> : <>

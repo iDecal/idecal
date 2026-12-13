@@ -5,7 +5,7 @@ category: "Vật liệu Decal"
 categorySlug: "so-sanh-vat-lieu"
 pubDate: "2026-11-04"
 author: "iDecal"
-image: "/images/cong-trinh/thi-cong-dan-decal-luoi-mat-tien-toyota-tan-binh.jpg"
+image: "/images/cong-trinh/thi-cong-dan-decal-luoi-mat-tien-toyota-tan-binh.webp"
 seoTitle: "Decal lưới dán kính mặt tiền: đặc điểm và cách chọn mẫu in"
 focusKeyword: "In Decal lưới mặt tiền"
 contentTopics: ["printing"]

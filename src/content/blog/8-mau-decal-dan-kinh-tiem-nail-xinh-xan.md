@@ -6,7 +6,7 @@ categorySlug: "mau-thiet-ke"
 categories: ["Mẫu thiết kế", "Ý tưởng trang trí Decal"]
 pubDate: "2024-04-22T17:02:24+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/4d4e2f70cfd97f32375a.jpg"
+image: "/images/blog-wordpress/4d4e2f70cfd97f32375a.webp"
 wordpressId: 2122
 originalUrl: "https://idecal.vn/8-mau-decal-dan-kinh-tiem-nail-xinh-xan/"
 focusKeyword: "mẫu decal dán kính tiệm Nail, trang trí kính tiệm nail, tranh dán kính tiệm Nail"
@@ -33,7 +33,7 @@ Kính mặt tiền chính là “bộ mặt” đầu tiên của một tiệm n
 
 Mẫu decal với họa tiết hoa, lá mềm mại mang lại cảm giác nữ tính, thanh lịch – cực kỳ phù hợp với các tiệm nail có phong cách nhẹ nhàng, spa-like. Màu sắc thường là trắng sữa, vàng nhạt hoặc pastel, giúp không gian thêm sáng và thoáng.
 
-<img src="/images/blog-wordpress/4d4e2f70cfd97f32375a.jpg" alt="Decal hoa văn nghệ thuật mềm mại cho tiệm nail là dạng decal trang trí với họa tiết uốn lượn, hoa lá tinh tế, tạo cảm giác nhẹ nhàng và sang trọng." loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/4d4e2f70cfd97f32375a.webp" alt="Decal hoa văn nghệ thuật mềm mại cho tiệm nail là dạng decal trang trí với họa tiết uốn lượn, hoa lá tinh tế, tạo cảm giác nhẹ nhàng và sang trọng." loading="lazy" decoding="async" />
 
 <span id="3-decal-kinh-mo-logo-tiem-nail"></span>
 
@@ -65,7 +65,7 @@ Một vài câu quote như “Beauty begins at your nails” hay “Love your na
 
 **[Gợi ý bạn các câu Quotes về ngành Nails](https://www.myglamm.com/glammstudio/nail-art-quotes-for-manicure-pedicure-enthusiast)**
 
-<img src="/images/blog-wordpress/07b9f773164505ef3105.png" alt="Mẫu Decal dán kính tiệm Nail cắt chữ" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/07b9f773164505ef3105.webp" alt="Mẫu Decal dán kính tiệm Nail cắt chữ" loading="lazy" decoding="async" />
 
 <span id="6-decal-dang-khung-vien-trang-tri-kinh"></span>
 
@@ -73,7 +73,7 @@ Một vài câu quote như “Beauty begins at your nails” hay “Love your na
 
 Đây là kiểu decal tạo hiệu ứng như một khung tranh bao quanh cửa kính – giúp mặt tiền trở nên ấn tượng mà không quá rối mắt. Có thể chọn dạng viền hoa lá, khung cổ điển hoặc đường kẻ đơn giản.
 
-<img src="/images/blog-wordpress/872cc97cb108460eb905.jpg" alt="Trang trí kính với decal dán kính cho Tiệm Nail đơn giản nhưng cuốn hút" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/872cc97cb108460eb905.webp" alt="Trang trí kính với decal dán kính cho Tiệm Nail đơn giản nhưng cuốn hút" loading="lazy" decoding="async" />
 
 Trang trí kính tiệm Nail đơn giản
 
@@ -95,7 +95,7 @@ Thiết kế Decal mô tả dịch vụ tiệm Nail giúp khách hàng nhận bi
 
 Tết – Valentine – Noel – Trung thu... mỗi dịp đều là cơ hội để “làm mới” mặt tiền bằng decal theo chủ đề. Vừa tạo không khí vui tươi, vừa giúp tiệm luôn “fresh” trong mắt khách hàng thân quen.
 
-<img src="/images/blog-wordpress/5c3a0e9d4ab6e583580e.jpg" alt="Mẫu Decal dán kính tiệm Nail sinh động trang trí cho mùa SALE" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/5c3a0e9d4ab6e583580e.webp" alt="Mẫu Decal dán kính tiệm Nail sinh động trang trí cho mùa SALE" loading="lazy" decoding="async" />
 
 Lời khuyên nhỏ khi chọn decal dán kính tiệm Nail:
 

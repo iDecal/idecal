@@ -6,7 +6,7 @@ categorySlug: "mau-thiet-ke"
 categories: ["Chưa phân loại"]
 pubDate: "2025-10-09T00:12:55+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/218d6282235d9b155057.jpg"
+image: "/images/blog-wordpress/218d6282235d9b155057.webp"
 wordpressId: 32250
 originalUrl: "https://idecal.vn/top-4-mau-decal-3d-dan-kinh-cao-cap/"
 seoTitle: "Top 4 mẫu Decal 3D dán kính cao cấp: Nâng cầm đẳng cấp cho mọi Không Gian %sep% %sitename%"
@@ -104,11 +104,11 @@ Decal màu trà là phiên bản nâng cấp hoàn hảo của Decal vân sóng 
 - **Vách ngăn Kính Văn phòng:** Vừa dán logo thương hiệu ở vùng mờ, vừa giữ được sự giao tiếp bằng mắt ở vùng trong suốt.
 - **Cửa ra vào Showroom:** Tạo hiệu ứng "mở" và "đóng" tinh tế, làm nổi bật sản phẩm trưng bày.
 
-<img src="/images/blog-wordpress/218d6282235d9b155057.jpg" alt="Top 4 mẫu Decal 3D dán kính cao cấp cho không gian sang trọng" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/218d6282235d9b155057.webp" alt="Top 4 mẫu Decal 3D dán kính cao cấp cho không gian sang trọng" loading="lazy" decoding="async" />
 
 Xu hướng trang trí kính văn phòng với Decal mờ dán kính Gradient
 
-<img src="/images/blog-wordpress/d3842a48a3a83612c2a1.jpg" alt="Top 4 mẫu Decal 3D dán kính cao cấp cho không gian sang trọng" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/d3842a48a3a83612c2a1.webp" alt="Top 4 mẫu Decal 3D dán kính cao cấp cho không gian sang trọng" loading="lazy" decoding="async" />
 
 ---
 

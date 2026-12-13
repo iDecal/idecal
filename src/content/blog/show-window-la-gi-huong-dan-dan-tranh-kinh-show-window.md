@@ -6,7 +6,7 @@ categorySlug: "so-sanh-vat-lieu"
 categories: ["Chưa phân loại"]
 pubDate: "2024-04-22T16:48:18+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/53fe9e529d54b9b0f20f.jpg"
+image: "/images/blog-wordpress/53fe9e529d54b9b0f20f.webp"
 wordpressId: 2115
 originalUrl: "https://idecal.vn/show-window-la-gi-huong-dan-dan-tranh-kinh-show-window/"
 focusKeyword: "show window,show window là gì"
@@ -36,4 +36,4 @@ Là tất cả các biển báo trong cửa hàng bao gồm biển chỉ dẫn, 
 
 Là bố cục là sơ đồ của một cửa hàng hay nói cách khác là cách bạn đặt các kệ hàng, các trang thiết bị trong cửa hàng.
 
-<img src="/images/blog-wordpress/7be106c66bb3cd80fd95.jpg" alt="Show window là gì? Hướng dẫn dán tranh kính Show window" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/7be106c66bb3cd80fd95.webp" alt="Show window là gì? Hướng dẫn dán tranh kính Show window" loading="lazy" decoding="async" />

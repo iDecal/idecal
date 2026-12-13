@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Dịch vụ trang trí", "Góc chia sẽ"]
 pubDate: "2025-06-06T23:36:49+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/45a28955dc11efabae92.jpg"
+image: "/images/blog-wordpress/45a28955dc11efabae92.webp"
 wordpressId: 28973
 originalUrl: "https://idecal.vn/tan-trang-quay-bar-voi-decal-gach-bong/"
 seoTitle: "Dán decal gạch bông quầy bar – Làm mới không gian dễ dàng %sep% %sitename%"
@@ -20,7 +20,7 @@ xmlPreserved: true
 
 Decal gạch bông chính là “vũ khí bí mật” giúp bạn **biến tấu không gian đơn điệu thành điểm nhấn đầy nghệ thuật** mà không cần đục phá hay thi công phức tạp.
 
-<img src="/images/blog-wordpress/47a00215235f2713708a.jpg" alt="Tân trang quầy bar với Decal gạch bông – Đẹp, tiết kiệm, dễ thi công" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/47a00215235f2713708a.webp" alt="Tân trang quầy bar với Decal gạch bông – Đẹp, tiết kiệm, dễ thi công" loading="lazy" decoding="async" />
 
 <span id="vi-sao-nen-chon-decal-gach-bong-cho-quay-bar"></span>
 
@@ -31,7 +31,7 @@ Decal gạch bông chính là “vũ khí bí mật” giúp bạn **biến tấ
 - **Đa dạng mẫu mã**: Từ họa tiết cổ điển đến hình học hiện đại, phù hợp mọi phong cách.
 - **Chống nước – dễ lau chùi**: Rất lý tưởng cho khu vực pha chế thường xuyên ẩm ướt.
 
-<img src="/images/blog-wordpress/f7ca6f0f043e714ccdad.jpg" alt="Tân trang quầy bar với Decal gạch bông – Đẹp, tiết kiệm, dễ thi công" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/f7ca6f0f043e714ccdad.webp" alt="Tân trang quầy bar với Decal gạch bông – Đẹp, tiết kiệm, dễ thi công" loading="lazy" decoding="async" />
 
 **Gợi ý ứng dụng:**
 

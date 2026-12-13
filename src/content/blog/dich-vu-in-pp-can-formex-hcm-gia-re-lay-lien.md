@@ -37,7 +37,7 @@ Với giá thành rẻ, sử dụng lâu dài nên in cán formex được sử 
 - **Gian hàng triển lãm:** Booth, pop-up,...
 - **Mô hình sản phẩm**: Mô hình quảng cáo
 
-<img src="/images/blog-wordpress/86453a151f8f5434a5d0.jpg" alt="in PP cán formex làm Standee quảng cáo" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/86453a151f8f5434a5d0.webp" alt="in PP cán formex làm Standee quảng cáo" loading="lazy" decoding="async" />
 
 <span id="2-dich-vu-in-pp-can-formex-tphcm-da-dang-kich-thuoc-tai-idecal"></span>
 
@@ -104,4 +104,4 @@ Chọn iDecal cho công trình thi công PP dán formex của bạn là 1 quyế
 - In ấn đa dạng các khổ: A0, A1, A2, A3, A4,.. và khổ lớn.
 - **[Thi công dán PP chuyên nghiệp:](/blog/thi-cong-dan-pp-kho-lon-chuyen-nghiep)** dịch vụ này thực hiện dán PP trực tiếp lên tường mà không cần tấm formex, với điều kiện tường phẳng và yêu cầu không quá cao cho thành phẩm hoàn thành.
 
-<img src="/images/blog-wordpress/2221f3a2b69e7ee54038.jpg" alt="Thi công dán PP chuyên nghiệp" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/2221f3a2b69e7ee54038.webp" alt="Thi công dán PP chuyên nghiệp" loading="lazy" decoding="async" />

@@ -36,8 +36,8 @@
     {
       "name": "idecal-seeklogo-01-e1757692744912.png",
       "original": "./Dịch vụ Decal dán kính cách nhiệt & Decal mờ trang trí _ iDecal©_files/idecal-seeklogo-01-e1757692744912.png",
-      "resolved": "/images/idecal-logo.png",
-      "fallback": "/images/idecal-logo.png",
+      "resolved": "/images/idecal-logo.webp",
+      "fallback": "/images/idecal-logo.webp",
       "status": "local"
     },
     {
@@ -51,21 +51,21 @@
       "name": "Avery_Dennison_Logo_2021.png",
       "original": "./Dịch vụ Decal dán kính cách nhiệt & Decal mờ trang trí _ iDecal©_files/Avery_Dennison_Logo_2021.png",
       "resolved": "https://idecal.vn/wp-content/uploads/2026/03/Avery_Dennison_Logo_2021.png",
-      "fallback": "/images/logo-hang/LOGO - Decal Avery.png",
+      "fallback": "/images/logo-hang/LOGO - Decal Avery.webp",
       "status": "source-url"
     },
     {
       "name": "Layer-3.png",
       "original": "./Dịch vụ Decal dán kính cách nhiệt & Decal mờ trang trí _ iDecal©_files/Layer-3.png",
       "resolved": "https://idecal.vn/wp-content/uploads/2026/01/Layer-3.png",
-      "fallback": "/images/logo-hang/LOGO-Llumar.png",
+      "fallback": "/images/logo-hang/LOGO-Llumar.webp",
       "status": "source-url"
     },
     {
       "name": "Trifecta_3M_001_Lockup_CMYK_Pos__1__image__1_-removebg-preview.png",
       "original": "./Dịch vụ Decal dán kính cách nhiệt & Decal mờ trang trí _ iDecal©_files/Trifecta_3M_001_Lockup_CMYK_Pos__1__image__1_-removebg-preview.png",
       "resolved": "https://idecal.vn/wp-content/uploads/2026/03/Trifecta_3M_001_Lockup_CMYK_Pos__1__image__1_-removebg-preview.png",
-      "fallback": "/images/logo-hang/LOGO-3M.png",
+      "fallback": "/images/logo-hang/LOGO-3M.webp",
       "status": "source-url"
     },
     {
@@ -91,8 +91,8 @@
     {
       "name": "idecal-seeklogo-01-e1757692744912.png",
       "original": "./Dịch vụ Decal dán kính cách nhiệt & Decal mờ trang trí _ iDecal©_files/idecal-seeklogo-01-e1757692744912.png",
-      "resolved": "/images/idecal-logo.png",
-      "fallback": "/images/idecal-logo.png",
+      "resolved": "/images/idecal-logo.webp",
+      "fallback": "/images/idecal-logo.webp",
       "status": "local"
     }
   ],

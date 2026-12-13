@@ -6,7 +6,7 @@ categorySlug: "so-sanh-vat-lieu"
 categories: ["Review sản phẩm"]
 pubDate: "2024-04-19T13:40:08+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/f671bba1b65d1c394f01.png"
+image: "/images/blog-wordpress/f671bba1b65d1c394f01.webp"
 wordpressId: 1205
 originalUrl: "https://idecal.vn/decal-gia-gach-mosaic-tuong-cu-nhung-lai-moi/"
 xmlPreserved: true
@@ -21,7 +21,7 @@ Gạch bông – còn có tên khác là gạch hoa văn mỹ thuật. Khác v�
 
 Mosaic là tên gọi chung cho các tác phẩm nghệ thuật tập hợp các viên màu/ vật liệu (gạch, gỗ, kính, đá) lại với nhau; để tạo thành các mảng tranh lớn.
 
-<img src="/images/blog-wordpress/f671bba1b65d1c394f01.png" alt="Decal Giả Gạch Mosaic – Tưởng cũ nhưng lại mới" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/f671bba1b65d1c394f01.webp" alt="Decal Giả Gạch Mosaic – Tưởng cũ nhưng lại mới" loading="lazy" decoding="async" />
 
 Gạch mosaic cũng cùng một ý nghĩa. Tuy nhiên, gạch mosaic là tên gọi chung cho các loại gạch ghép viên. Tùy theo loại vật liệu, ta có gạch mosaic kính, gạch mosaic gỗ, gạch mosaic đá…
 

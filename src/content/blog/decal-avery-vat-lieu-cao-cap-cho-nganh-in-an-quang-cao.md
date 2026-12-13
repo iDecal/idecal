@@ -6,7 +6,7 @@ categorySlug: "so-sanh-vat-lieu"
 categories: ["Góc chia sẽ", "Vật liệu Decal in ấn"]
 pubDate: "2025-06-12T14:11:02+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/e2439d04f899fa85b59c.jpg"
+image: "/images/blog-wordpress/e2439d04f899fa85b59c.webp"
 wordpressId: 29048
 originalUrl: "https://idecal.vn/decal-avery-vat-lieu-cao-cap-cho-nganh-in-an-quang-cao/"
 seoDescription: "Tìm hiểu về decal Avery – thương hiệu vật liệu in ấn hàng đầu thế giới với đầy đủ CO, CQ. Ứng dụng đa dạng trong quảng cáo, dán kính, wrap xe. Mua hàng chính hãng tại iDecal."
@@ -58,7 +58,7 @@ Decal Avery là chất liệu lý tưởng trong nhiều hạng mục thi công:
 - **Thi công bảng hiệu, backdrop, standee, hộp đèn xuyên sáng**
 - **Thiết kế nội thất, tạo điểm nhấn cho không gian sống và kinh doanh**
 
-<img src="/images/blog-wordpress/fee4e715ecb267bd3fb3.png" alt="Decal Avery – Giải pháp vật liệu cao cấp cho ngành in ấn quảng cáo" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/fee4e715ecb267bd3fb3.webp" alt="Decal Avery – Giải pháp vật liệu cao cấp cho ngành in ấn quảng cáo" loading="lazy" decoding="async" />
 
 ---
 
@@ -70,7 +70,7 @@ Avery Dennison là tập đoàn toàn cầu có trụ sở tại Mỹ, hoạt đ
 
 Các sản phẩm Avery đều đạt chứng nhận quốc tế: **REACH, RoHS, ISO 9001, ISO 14001**, cam kết an toàn và thân thiện với môi trường. Với hơn 80 năm kinh nghiệm, Avery luôn dẫn đầu trong việc đổi mới công nghệ keo dán, độ bền màu và khả năng ứng dụng linh hoạt.
 
-<img src="/images/blog-wordpress/b495026061b615fa7418.jpg" alt="Ứng dụng decal Avery trong ngành quảng cáo ngoài trời cho thương hiệu Cafe Starbucks" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/b495026061b615fa7418.webp" alt="Ứng dụng decal Avery trong ngành quảng cáo ngoài trời cho thương hiệu Cafe Starbucks" loading="lazy" decoding="async" />
 
 <span id="mua-decal-avery-chinh-hang-tai-idecal"></span>
 
@@ -88,7 +88,7 @@ Là đơn vị chuyên thi công và phân phối vật liệu decal, **iDecal**
 - Giá cả cạnh tranh – ưu đãi cho đại lý và công trình số lượng lớn
 - Có sẵn nhiều mã sản phẩm – giao hàng nhanh toàn quốc
 
-<img src="/images/blog-wordpress/3e3cce214f51bf09e48d.jpg" alt="Decal Avery – Giải pháp vật liệu cao cấp cho ngành in ấn quảng cáo" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/3e3cce214f51bf09e48d.webp" alt="Decal Avery – Giải pháp vật liệu cao cấp cho ngành in ấn quảng cáo" loading="lazy" decoding="async" />
 
 ---
 

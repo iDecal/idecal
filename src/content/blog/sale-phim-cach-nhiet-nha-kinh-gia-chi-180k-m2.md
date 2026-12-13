@@ -6,7 +6,7 @@ categorySlug: "tin-khuyen-mai"
 categories: ["Tin khuyến mãi"]
 pubDate: "2025-06-01T13:59:36+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/802c78b29b7d450f1d61.jpg"
+image: "/images/blog-wordpress/802c78b29b7d450f1d61.webp"
 wordpressId: 28852
 originalUrl: "https://idecal.vn/sale-phim-cach-nhiet-nha-kinh-gia-chi-180k-m2/"
 xmlPreserved: true

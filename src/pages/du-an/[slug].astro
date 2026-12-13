@@ -16,7 +16,7 @@ const projects = (await getCollection('projects'))
 const related = projects.filter(project => project.id !== entry.id)
   .sort((a, b) => Number(b.data.category === entry.data.category) - Number(a.data.category === entry.data.category))
   .slice(0, 3);
-const optimizedImages:Record<string,string>={'/images/cong-trinh/Trang-tri-kinh-phong-kham-FDcare.png':'/images/thi-cong-thuc-te/fdcare-quan-9.webp','/images/cong-trinh/thi-cong-dan-decal-luoi-mat-tien-toyota-tan-binh.jpg':'/images/thi-cong-thuc-te/toyota-ly-thuong-kiet.webp'};
+const optimizedImages:Record<string,string>={'/images/cong-trinh/Trang-tri-kinh-phong-kham-FDcare.webp':'/images/thi-cong-thuc-te/fdcare-quan-9.webp','/images/cong-trinh/thi-cong-dan-decal-luoi-mat-tien-toyota-tan-binh.webp':'/images/thi-cong-thuc-te/toyota-ly-thuong-kiet.webp'};
 const displayImage=(source:string)=>optimizedImages[source]??source;
 const orderedGallery=entry.id==='film-van-song-vach-kinh-van-phong'&&gallery.length>2?[gallery[2],...gallery.filter((_,index)=>index!==2)]:gallery;
 const comparison=entry.data.beforeAfter;

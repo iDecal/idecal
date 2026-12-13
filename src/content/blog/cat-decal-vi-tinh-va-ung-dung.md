@@ -6,7 +6,7 @@ categorySlug: "so-sanh-vat-lieu"
 categories: ["Góc chia sẽ"]
 pubDate: "2025-10-13T11:06:22+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/77ed2733d3a5c01dae1e.jpg"
+image: "/images/blog-wordpress/77ed2733d3a5c01dae1e.webp"
 wordpressId: 32479
 originalUrl: "https://idecal.vn/cat-decal-vi-tinh-va-ung-dung/"
 focusKeyword: "cắt decal vi tính"
@@ -41,7 +41,7 @@ Công nghệ Cắt Decal vi tính được ứng dụng rộng rãi trong hầu 
 - **Tem nhãn sản phẩm:** Cắt bế tem logo, mã vạch, nhãn phụ dán chai lọ, bao bì.
 - **Quảng cáo dán xe:** [Cắt logo](/blog/decal-mo-in-logo-cat-logo-gia-re-tai-tp-hcm), thông tin doanh nghiệp dán lên xe tải, xe bus, ô tô cá nhân.
 
-<img src="/images/blog-wordpress/0fe3ff86597a8f670cef.avif" alt="Dịch vụ cắt decal vi tính dán kính trang trí theo yêu cầu" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/0fe3ff86597a8f670cef.webp" alt="Dịch vụ cắt decal vi tính dán kính trang trí theo yêu cầu" loading="lazy" decoding="async" />
 
 <span id="2-trang-tri-noi-ngoai-that"></span>
 
@@ -95,4 +95,4 @@ Nếu bạn đang tìm kiếm giải pháp:
 
 Fanpage: [Cắt Decal theo yêu cầu](https://www.facebook.com/p/C%E1%BA%AFt-Decal-theo-y%C3%AAu-c%E1%BA%A7u-61559292036556/)
 
-<img src="/images/blog-wordpress/0fe725f5ba0ea45e58ce.png" alt="Dịch vu cắt Decal theo yêu cầu tại iDecal" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/0fe725f5ba0ea45e58ce.webp" alt="Dịch vu cắt Decal theo yêu cầu tại iDecal" loading="lazy" decoding="async" />

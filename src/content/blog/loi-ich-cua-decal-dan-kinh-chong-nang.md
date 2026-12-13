@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Chưa phân loại"]
 pubDate: "2025-10-08T00:13:59+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/f4e5641a33ef86dc58fd.jpg"
+image: "/images/blog-wordpress/f4e5641a33ef86dc58fd.webp"
 wordpressId: 32210
 originalUrl: "https://idecal.vn/loi-ich-cua-decal-dan-kinh-chong-nang/"
 xmlPreserved: true

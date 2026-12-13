@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Phim dán nội thất"]
 pubDate: "2025-06-12T12:33:08+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/3cc00e3972dd98423480.jpg"
+image: "/images/blog-wordpress/3cc00e3972dd98423480.webp"
 wordpressId: 29041
 originalUrl: "https://idecal.vn/gioi-thieu-phim-trang-tri-kinh-cao-cap-pov-tu-han-quoc/"
 seoDescription: "Khám phá phim trang trí kính cao cấp POV Hàn Quốc – giải pháp thẩm mỹ và bảo vệ toàn diện cho không gian sống, văn phòng, showroom. Đa dạng mẫu mã, chất lượng vượt trội, giá thi công hợp lý."
@@ -28,7 +28,7 @@ Phim trang trí kính **POV** – thương hiệu đến từ **Hàn Quốc**, l
 - 💧 **Chống trầy, bám bụi, dễ vệ sinh** – Bền đẹp trong nhiều năm sử dụng.
 - 🛠️ **Thi công nhanh, không ảnh hưởng kính gốc** – Có thể bóc ra, thay đổi linh hoạt.
 
-<img src="/images/blog-wordpress/a64619d5e01e2e4392a8.jpg" alt="Phim trang trí kính POV thương hiệu Infeel Hàn Quốc" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/a64619d5e01e2e4392a8.webp" alt="Phim trang trí kính POV thương hiệu Infeel Hàn Quốc" loading="lazy" decoding="async" />
 
 ---
 
@@ -64,11 +64,11 @@ Phim trang trí kính **POV** – thương hiệu đến từ **Hàn Quốc**, l
 - POV 601: Vân vải linen – riêng tư nhưng vẫn tràn ánh sáng.
 - POV 613: Hoa văn khắc tinh xảo – đậm chất sang trọng, quý phái.
 
-<img src="/images/blog-wordpress/d2eef4dbf907f34daea7.jpg" alt="Giới thiệu Phim trang trí kính cao cấp POV từ Hàn Quốc" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/d2eef4dbf907f34daea7.webp" alt="Giới thiệu Phim trang trí kính cao cấp POV từ Hàn Quốc" loading="lazy" decoding="async" />
 
-<img src="/images/blog-wordpress/d297cfeb8b6fb9ec4919.jpg" alt="Phim trang trí kính Hàn Quóc POV" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/d297cfeb8b6fb9ec4919.webp" alt="Phim trang trí kính Hàn Quóc POV" loading="lazy" decoding="async" />
 
-<img src="/images/blog-wordpress/8bc68a96838f021db108.jpg" alt="Phim trang trí kính POV chuyển động mờ dần" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/8bc68a96838f021db108.webp" alt="Phim trang trí kính POV chuyển động mờ dần" loading="lazy" decoding="async" />
 
 ---
 

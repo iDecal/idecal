@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Dịch vụ in Decal"]
 pubDate: "2024-05-10T14:12:13+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/3806b7f8fae9b46630b7.jpg"
+image: "/images/blog-wordpress/3806b7f8fae9b46630b7.webp"
 wordpressId: 20606
 originalUrl: "https://idecal.vn/in-an-thi-cong-backlit-film-tron-goi/"
 focusKeyword: "in backlit film"
@@ -19,7 +19,7 @@ xmlPreserved: true
 
 Backlit film là vật liệu tương tự Decal in trong nghành in kỹ thuật số. Chúng được dùng chủ yếu để làm hộp đèn siêu mỏng. Chất liệu backlit có 1 không 2 trong lĩnh vực in ấn. Bề mặt film có thể in ngược hoặc in xuôi đều được. Backlit có khả năng bám mực cao và thể hiện hình ảnh rõ nét. Vì vậy, hộp đèn sẽ trông ấn tượng khi làm với loại vật liệu này.
 
-<img src="/images/blog-wordpress/3806b7f8fae9b46630b7.jpg" alt="In Backlit Film: Chất Lượng Hình Ảnh Hoàn Hảo Trong Hộp Đèn Siêu Mỏng" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/3806b7f8fae9b46630b7.webp" alt="In Backlit Film: Chất Lượng Hình Ảnh Hoàn Hảo Trong Hộp Đèn Siêu Mỏng" loading="lazy" decoding="async" />
 
 Giống với các vật liệu khác, pp có thể in bằng nhiều loại mực khác nhau. Ba loại mực phổ biến nhất là: mực nước, mực dầu và mực uv. Bề mặt backlit film có khả năng xuyên sáng tốt nên có thể lắp đèn ở trong.
 
@@ -55,7 +55,7 @@ Tất nhiên, chúng ta không thể nói backlit film hoàn toàn vượt trộ
 - Có thể in backlit film khổ lớn trang trí ngoài trời.
 - Khả năng xuyên đèn ấn tượng
 
-<img src="/images/blog-wordpress/7a69ae0a0ef89c36cd3d.jpg" alt="In Backlit Film: Chất Lượng Hình Ảnh Hoàn Hảo Trong Hộp Đèn Siêu Mỏng" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/7a69ae0a0ef89c36cd3d.webp" alt="In Backlit Film: Chất Lượng Hình Ảnh Hoàn Hảo Trong Hộp Đèn Siêu Mỏng" loading="lazy" decoding="async" />
 
 <span id="6c91"></span>
 
@@ -76,7 +76,7 @@ do in bằng mực nước nên sẽ bị bay màu khi trang trí ngoài trời.
 
 Hiện nay, backlit film ngoài trong nhà và ngoài trời còn phân biệt bằng cách khác dựa trên lớp keo. Bao gồm: backlit film có keo và không keo. Cách dán backlit film dễ dàng như [in pp](/blog/dich-vu-in-pp-gia-re-lay-gap) và decal.
 
-<img src="/images/blog-wordpress/e3d325e6a5b1b482e493.jpg" alt="In Backlit Film: Chất Lượng Hình Ảnh Hoàn Hảo Trong Hộp Đèn Siêu Mỏng" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/e3d325e6a5b1b482e493.webp" alt="In Backlit Film: Chất Lượng Hình Ảnh Hoàn Hảo Trong Hộp Đèn Siêu Mỏng" loading="lazy" decoding="async" />
 
 <span id="718f"></span>
 

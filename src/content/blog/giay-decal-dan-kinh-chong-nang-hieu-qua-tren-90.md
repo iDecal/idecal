@@ -7,7 +7,7 @@ categorySlug: "huong-dan"
 categories:
   - "ácâcscsac"
 author: "iDecal"
-image: "/images/blog-wordpress/f47dea5dd928bea1e81d.jpg"
+image: "/images/blog-wordpress/f47dea5dd928bea1e81d.webp"
 seoDescription: "Mùa hè đến, nắng oi ả. Hãy thử sử dụng 2 loại giấy Decal dán kính cản sáng sau đây để nhà cửa, văn phòng lúc nào cũng thoáng đãng, mát mẻ khi hè tới nhé."
 focusKeyword: "Decal dán kính chống nắng"
 originalUrl: "https://idecal.vn/giay-decal-dan-kinh-chong-nang-hieu-qua-tren-90/"
@@ -59,7 +59,7 @@ Giấy dán kính trang trí với hoa văn rất tinh tế
 
 Nếu gợi ý trên vẫn chưa đáp ứng được yêu cầu của bạn thì phim dán kính màu đen sẽ là một gợi ý tuyệt vời. Đây là sản phẩm thường thấy ở các cửa hàng quảng cáo hoặc dùng để dán xe được in phun màu đen tuyền.
 
-<img src="/images/blog-wordpress/3604c06899961d0583d0.jpg" alt="Thi công dán phim cách nhiệt màu đen giảm ánh sáng cho căn hộ tại Quận 2" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/3604c06899961d0583d0.webp" alt="Thi công dán phim cách nhiệt màu đen giảm ánh sáng cho căn hộ tại Quận 2" loading="lazy" decoding="async" />
 
 Giấy dán kính chống ánh sáng là giải pháp thông minh và hiệu quả cho mọi công trình
 
@@ -75,7 +75,7 @@ Khả năng chống ánh sáng của phim dán kính màu đen là không thể 
 
 ### Một số mẫu Decal dán kính chống nắng màu đen cho cửa kính
 
-<img src="/images/blog-wordpress/ad0c86f192e97227d40f.jpg" alt="Phim decal dán kính chống nắng tối màu phủ lên cho tòa nhà một màu đen sang trọng" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/ad0c86f192e97227d40f.webp" alt="Phim decal dán kính chống nắng tối màu phủ lên cho tòa nhà một màu đen sang trọng" loading="lazy" decoding="async" />
 
 Phim dán kính tối màu phủ lên cho tòa nhà một màu đen sang trọng
 

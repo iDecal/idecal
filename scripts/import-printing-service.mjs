@@ -51,7 +51,7 @@ function image(n){
  const original=attr(n,'src');const basename=original.split('/').pop();
  const known={
   'Dich-vu-in-Decal.webp':{src:'/images/in-decal/dich-vu-in-decal.webp',url:'https://idecal.vn/wp-content/uploads/2025/10/Dich-vu-in-Decal.webp',alt:'In tem nhãn Decal trên máy in kỹ thuật số'},
-  'in-decal-pp-25-2-e1750218700544.jpg':{src:'/images/in-decal/in-decal-pp.jpg',url:'https://idecal.vn/wp-content/uploads/2025/06/in-decal-pp-25-2-e1750218700544.jpg',alt:'Gia công bản in PP và Decal'}
+  'in-decal-pp-25-2-e1750218700544.jpg':{src:'/images/in-decal/in-decal-pp.webp',url:'https://idecal.vn/wp-content/uploads/2025/06/in-decal-pp-25-2-e1750218700544.jpg',alt:'Gia công bản in PP và Decal'}
  };
  const remote=(attr(n,'srcset')??'').split(',')[0]?.trim().split(/\s+/)[0];
  const source=known[basename]??{src:importedAssets[remote],url:remote,alt:attr(n,'alt')??''};

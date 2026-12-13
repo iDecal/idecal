@@ -6,7 +6,7 @@ categorySlug: "tin-khuyen-mai"
 categories: ["Decal kính văn phòng", "Tin khuyến mãi"]
 pubDate: "2025-05-14T22:21:34+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/f42ec3bd61de37b0411f.jpg"
+image: "/images/blog-wordpress/f42ec3bd61de37b0411f.webp"
 wordpressId: 28306
 originalUrl: "https://idecal.vn/mien-phi-thiet-ke-decal-mo-dan-kinh-van-phong/"
 xmlPreserved: true

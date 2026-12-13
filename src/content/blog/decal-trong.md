@@ -5,7 +5,7 @@ category: "Vật liệu Decal"
 categorySlug: "so-sanh-vat-lieu"
 pubDate: "2026-11-04"
 author: "iDecal"
-image: "/images/print-materials/decal-trong.jpg"
+image: "/images/print-materials/decal-trong.webp"
 seoTitle: "Decal trong là gì? Đặc điểm và ứng dụng dán kính"
 focusKeyword: "In Decal trong"
 contentTopics: ["printing"]

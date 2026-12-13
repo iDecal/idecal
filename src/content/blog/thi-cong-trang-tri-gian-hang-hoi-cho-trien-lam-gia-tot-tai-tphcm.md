@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Dịch vụ trang trí"]
 pubDate: "2024-03-23T07:42:36+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/d19c3a97acd27741145a.jpg"
+image: "/images/blog-wordpress/d19c3a97acd27741145a.webp"
 wordpressId: 19190
 originalUrl: "https://idecal.vn/thi-cong-trang-tri-gian-hang-hoi-cho-trien-lam-gia-tot-tai-tphcm/"
 xmlPreserved: true
@@ -14,7 +14,7 @@ xmlPreserved: true
 
 Dịch vụ trang trí gian hàng không chỉ là một yếu tố quan trọng trong việc thu hút sự chú ý của khách hàng mà còn mang lại một không gian sống động và chuyên nghiệp cho các sự kiện, hội chợ và triển lãm. Nếu bạn đang tìm kiếm một dịch vụ trang trí gian hàng chuyên nghiệp, uy tín và giá tốt tại TPHCM, hãy để chúng tôi giới thiệu đến bạn iDecal - đơn vị hàng đầu trong lĩnh vực thi công trang trí gian hàng.
 
-<img src="/images/blog-wordpress/d19c3a97acd27741145a.jpg" alt="Thi công trang trí gian hàng, hội chợ, triễn lãm giá tốt tại TPHCM" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/d19c3a97acd27741145a.webp" alt="Thi công trang trí gian hàng, hội chợ, triễn lãm giá tốt tại TPHCM" loading="lazy" decoding="async" />
 
 ## Giới thiệu về dịch vụ trang trí gian hàng hội chợ
 

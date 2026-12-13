@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Decal quảng cáo"]
 pubDate: "2025-11-05T13:07:27+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/04a5bbbd8fd06c53a96d.jpg"
+image: "/images/blog-wordpress/04a5bbbd8fd06c53a96d.webp"
 wordpressId: 33722
 originalUrl: "https://idecal.vn/dich-vu-decal-show-window-bien-cua-hang-thanh-tam-diem-hut-khach/"
 xmlPreserved: true

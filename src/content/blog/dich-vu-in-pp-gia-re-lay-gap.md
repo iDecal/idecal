@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Dịch vụ in Decal"]
 pubDate: "2024-03-19T20:00:06+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/3806b7f8fae9b46630b7.jpg"
+image: "/images/blog-wordpress/3806b7f8fae9b46630b7.webp"
 wordpressId: 18866
 originalUrl: "https://idecal.vn/dich-vu-in-pp-gia-re-lay-gap/"
 focusKeyword: "in PP giá rẻ,in PP chủ nhật,in PP gấp"
@@ -35,7 +35,7 @@ Tùy theo nhu cầu, khách hàng có thể chọn:
 - **PP cán mờ** – sang trọng, không chói sáng
 - **PP keo dán** – dễ thi công, bám tốt trên nhiều bề mặt
 
-<img src="/images/blog-wordpress/6cdf14c941be9f2cbea4.jpg" alt="Dịch vụ in PP gấp, hỗ trợ giao trong 4H tại Thành Phố Hồ Chí Minh và Bình Dương" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/6cdf14c941be9f2cbea4.webp" alt="Dịch vụ in PP gấp, hỗ trợ giao trong 4H tại Thành Phố Hồ Chí Minh và Bình Dương" loading="lazy" decoding="async" />
 
 ---
 

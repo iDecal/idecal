@@ -5,7 +5,7 @@ category: "Vật liệu Decal"
 categorySlug: "so-sanh-vat-lieu"
 pubDate: "2026-11-03"
 author: "iDecal"
-image: "/images/print-materials/decal-trong.jpg"
+image: "/images/print-materials/decal-trong.webp"
 seoTitle: "Decal sữa, trong và lưới: đặc điểm và cách chọn cho kính"
 focusKeyword: "So sánh Decal sữa, trong và lưới"
 contentTopics: ["materials"]

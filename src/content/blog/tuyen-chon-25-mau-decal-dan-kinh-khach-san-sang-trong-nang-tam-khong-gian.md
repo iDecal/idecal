@@ -6,7 +6,7 @@ categorySlug: "mau-thiet-ke"
 categories: ["Mẫu thiết kế"]
 pubDate: "2025-12-02T22:49:13+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/baed1f8bc3dc8a2c1607.jpg"
+image: "/images/blog-wordpress/baed1f8bc3dc8a2c1607.webp"
 wordpressId: 34308
 originalUrl: "https://idecal.vn/tuyen-chon-25-mau-decal-dan-kinh-khach-san-sang-trong-nang-tam-khong-gian/"
 seoTitle: "[Tuyển Chọn] 25+ Mẫu Decal dán kính Khách sạn sang trọng, nâng tầm không gian.%sep% %sitename%"
@@ -33,9 +33,9 @@ Khu vực sảnh là nơi đầu tiên khách hàng tiếp xúc, decal dán kín
 - **Decal Hoa văn Đối xứng Tinh xảo:**
   - Các hoa văn mang phong cách cổ điển (tân cổ điển, Baroque) được in hoặc cắt trên decal mờ, tạo điểm nhấn nghệ thuật ở các vách kính lớn.
 
-<img src="/images/blog-wordpress/3b228ae70caab33b1f38.jpg" alt="25+ Mẫu Decal dán kính Khách sạn sang trọng, nâng tầm không gian." loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/3b228ae70caab33b1f38.webp" alt="25+ Mẫu Decal dán kính Khách sạn sang trọng, nâng tầm không gian." loading="lazy" decoding="async" />
 
-<img src="/images/blog-wordpress/eea3929be457eabd9750.jpg" alt="25+ Mẫu Decal dán kính Khách sạn sang trọng, nâng tầm không gian." loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/eea3929be457eabd9750.webp" alt="25+ Mẫu Decal dán kính Khách sạn sang trọng, nâng tầm không gian." loading="lazy" decoding="async" />
 
 <span id="ii-decal-dan-kinh-cho-phong-hop-van-phong-khach-san-dam-bao-rieng-tu"></span>
 
@@ -50,7 +50,7 @@ Decal dán kính giúp phân chia không gian hiệu quả, đảm bảo tính r
 - **Decal Chữ Trích dẫn/Quy tắc:**
   - Dán các câu trích dẫn hoặc các quy tắc phòng họp lên kính bằng decal cắt chữ, vừa trang trí vừa truyền tải thông điệp.
 
-<img src="/images/blog-wordpress/c6e37462b5fd5a881565.jpg" alt="25+ Mẫu Decal dán kính Khách sạn sang trọng, nâng tầm không gian." loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/c6e37462b5fd5a881565.webp" alt="25+ Mẫu Decal dán kính Khách sạn sang trọng, nâng tầm không gian." loading="lazy" decoding="async" />
 
 <span id="iii-decal-dan-kinh-cho-khu-vuc-nha-hang-bar-spa-tang-tinh-thu-gian"></span>
 

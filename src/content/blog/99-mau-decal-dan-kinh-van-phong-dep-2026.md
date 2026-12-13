@@ -6,7 +6,7 @@ categorySlug: "mau-thiet-ke"
 categories: ["Mẫu thiết kế"]
 pubDate: "2025-03-29T22:14:59+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/6faed6dc34ae28e2bbd0.jpg"
+image: "/images/blog-wordpress/6faed6dc34ae28e2bbd0.webp"
 wordpressId: 25139
 originalUrl: "https://idecal.vn/99-mau-decal-dan-kinh-van-phong-dep-2026/"
 focusKeyword: "mẫu Decal dán kính văn phòng,decal dán kính văn phòng đẹp"
@@ -65,7 +65,7 @@ Decal dán kính mờ sọc dọc
 
 Những Mẫu Decal mờ cắt CNC họa tiết chấm bi nhỏ mang lại cảm giác nhẹ nhàng, phù hợp cho các phòng họp, khu vực nghỉ ngơi hoặc các văn phòng sáng tạo.
 
-<img src="/images/blog-wordpress/07184e019c1cad099c7b.jpg" alt="Dịch vụ cung cấp và thi công decal mờ họa tiết chấm bi cao cấp. Thiết kế tinh tế, đảm bảo riêng tư và tối ưu ánh sáng cho văn phòng" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/07184e019c1cad099c7b.webp" alt="Dịch vụ cung cấp và thi công decal mờ họa tiết chấm bi cao cấp. Thiết kế tinh tế, đảm bảo riêng tư và tối ưu ánh sáng cho văn phòng" loading="lazy" decoding="async" />
 
 Decal mờ hoạ tiết chấm bi giúp vách kính không còn đơn điệu
 
@@ -197,7 +197,6 @@ Decal dán kính chuyển sắc nhiều màu
 
 **Decal dán kính chuyển sắc màu xanh** (Blue Gradient/Dichroic Film) là dòng vật liệu trang trí đặc biệt với phần dưới chân kính có màu xanh đậm và mờ dần lên phía trên (hoặc ngược lại), tạo cảm giác thông thoáng mà vẫn đảm bảo sự kín đáo ở những vị trí cần thiết.
 
-<img src="/images/blog-wordpress/1f3e36a4caf2f34afe31.webp" alt="99+ Mẫu Decal dán kính văn phòng đẹp 2026" loading="lazy" decoding="async" />
 
 ### Decal dán kính thông tin công ty
 
@@ -221,7 +220,7 @@ Decal dán kính khắc tên công ty
 
 Khác với phương pháp cắt âm bản (cắt rỗng), **Decal mờ in Logo** là kỹ thuật sử dụng mực in trực tiếp lên bề mặt decal mờ. Đây là giải pháp hoàn hảo nếu logo công ty bạn có **nhiều màu sắc, hiệu ứng đổ bóng hoặc các chi tiết quá nhỏ** mà máy cắt không thể xử lý được.
 
-<img src="/images/blog-wordpress/270e4d5ae2da29cc4815.png" alt="Decal mờ in logo công ty" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/270e4d5ae2da29cc4815.webp" alt="Decal mờ in logo công ty" loading="lazy" decoding="async" />
 
 Decal mờ in logo công ty
 
@@ -252,7 +251,7 @@ Mẫu Decal dán kính văn phòng họa tiết hoa lá sống động
 
 **Công nghệ in sắc nét:** Hình ảnh được in kỹ thuật số hoặc in UV trên nền decal trong hoặc decal mờ, đảm bảo màu sắc tươi tắn, sống động như thật.
 
-<img src="/images/blog-wordpress/0f6f3132a2cec34974e0.jpg" alt="Decal dán kính hoạ tiết lá cây tươi mát" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/0f6f3132a2cec34974e0.webp" alt="Decal dán kính hoạ tiết lá cây tươi mát" loading="lazy" decoding="async" />
 
 Decal dán kính hoạ tiết lá cây
 
@@ -288,7 +287,7 @@ Tam giác, lục giác, zigzag,... tạo nên phong cách độc đáo, hiện �
 
 Các mẫu Decal dán kính văn phòng họa tiết hình học thường được áp dụng cho vách kính văn phòng các công ty về kiến trúc, Nghệ thuật, IT,...
 
-<img src="/images/blog-wordpress/c2be31c51b653fecbce2.jpg" alt="Mẫu decal mờ dán kính văn phòng cắt họa tiết lục giác" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/c2be31c51b653fecbce2.webp" alt="Mẫu decal mờ dán kính văn phòng cắt họa tiết lục giác" loading="lazy" decoding="async" />
 
 <span id="3-mau-decal-mo-ket-hop-su-pha-tron-day-tinh-te"></span>
 <span id="gspb_heading-id-gsbp-401093f"></span>
@@ -297,7 +296,7 @@ Các mẫu Decal dán kính văn phòng họa tiết hình học thường đư�
 
 Giữ được sự riêng tư mà vẫn nổi bật thương hiệu, mẫu decal này rất được ưa chuộng ở quầy lễ tân, phòng họp.
 
-<img src="/images/blog-wordpress/6ab4a6c869bae20394ff.jpg" alt="Decal dán kính mờ văn phòng cắt LOGO âm bản" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/6ab4a6c869bae20394ff.webp" alt="Decal dán kính mờ văn phòng cắt LOGO âm bản" loading="lazy" decoding="async" />
 
 <span id="3-2-mau-ke-soc-ket-hop-hoa-tiet"></span>
 
@@ -313,7 +312,6 @@ Vừa cá tính vừa giữ được sự trang nhã, đây là lựa chọn ho�
 
 Decal dán kính có thể kết hợp các [dải màu pastel](https://designerviet.com/threads/30-bang-mau-pastel-nhe-nhang-tuyet-voi-cho-thiet-ke.8503/) nhẹ nhàng để tăng tính thẩm mỹ, kết hợp với phong cách thiết kế văn phòng công ty xây dựng hoặc kiến trúc nội thất.
 
-<img src="/images/blog-wordpress/4d545a696b34d863b499.jpg" alt="Decal trong in chuyển sắc trang trí văn phòng công ty" loading="lazy" decoding="async" />
 
 <span id="3-4-mau-in-hinh-theo-yeu-cau"></span>
 
@@ -321,7 +319,7 @@ Decal dán kính có thể kết hợp các [dải màu pastel](https://designer
 
 Tùy chỉnh hoàn toàn theo ý tưởng cá nhân hoặc đặc thù doanh nghiệp – lựa chọn linh hoạt cho những ai cần sự khác biệt.decal mờ dán kính văn phòng
 
-<img src="/images/blog-wordpress/d4d716e2f7928db7697e.jpg" alt="99+ Mẫu Decal dán kính văn phòng đẹp 2026" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/d4d716e2f7928db7697e.webp" alt="99+ Mẫu Decal dán kính văn phòng đẹp 2026" loading="lazy" decoding="async" />
 
 <span id="12a-30-mẫu-decal-dán-kính-văn-phòng-sáng-tạo---phong-cách"></span>
 <span id="gspb_heading-id-gsbp-86c187d"></span>
@@ -332,7 +330,7 @@ Tùy chỉnh hoàn toàn theo ý tưởng cá nhân hoặc đặc thù doanh ngh
 
 ### Mẫu Decal dán kính in họa tiết Japanese
 
-<img src="/images/blog-wordpress/7bc7a1bc31c60c0dbe2b.jpg" alt="Mẫu Decal dán kính in họa tiết phong cảnh Papanese phù hợp các công ty du học Nhật Bản" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/7bc7a1bc31c60c0dbe2b.webp" alt="Mẫu Decal dán kính in họa tiết phong cảnh Papanese phù hợp các công ty du học Nhật Bản" loading="lazy" decoding="async" />
 
 <span id="uu-diem-vuot-troi-cua-decal-mo-dan-kinh-van-phong"></span>
 
@@ -357,7 +355,7 @@ Vẫn phân vân giữa decal mờ trơn hay cắt line trang trí? **Đăng ký
 
 iDecal hỗ trợ đo đạc và tư vấn chọn Mẫu Decal dán kính văn phòng trực tiếp tại văn phòng của bạn ở TP.HCM và các khu vực lân cận. **[Đặt lịch hẹn ngay!](https://idecal.vn/lien-he-idecal/)**
 
-<img src="/images/blog-wordpress/38a1f217addf11a15d94.png" alt="99+ Mẫu Decal dán kính văn phòng đẹp 2026" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/38a1f217addf11a15d94.webp" alt="99+ Mẫu Decal dán kính văn phòng đẹp 2026" loading="lazy" decoding="async" />
 
 <span id="ket-luan"></span>
 

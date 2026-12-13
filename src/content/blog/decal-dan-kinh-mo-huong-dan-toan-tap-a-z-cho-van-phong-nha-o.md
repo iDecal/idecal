@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: []
 pubDate: "2025-11-19T12:00:00+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/90a26a27a6cf934d0826.jpg"
+image: "/images/blog-wordpress/90a26a27a6cf934d0826.webp"
 wordpressId: 34194
 originalUrl: "https://idecal.vn/decal-dan-kinh-mo-huong-dan-toan-tap-a-z-cho-van-phong-nha-o/"
 xmlPreserved: true

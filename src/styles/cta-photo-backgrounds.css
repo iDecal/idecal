@@ -47,9 +47,9 @@
   background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
   border-color:transparent!important;color:#fff!important;
  }
- body .interior-film-contact-wrap {--cta-photo:url('/images/film-noi-that/cong-trinh/tran-va-vach-phoi-van-go.jpg');}
+ body .interior-film-contact-wrap {--cta-photo:url('/images/film-noi-that/cong-trinh/tran-va-vach-phoi-van-go.webp');}
  body .printing-cta {--cta-photo:url('/images/van-phong/in-decal-kho-lon.webp');}
- body .cut-final-cta {--cta-photo:url('/images/Banner/decal-cat-chu-trang-tri-quang-cao.jpg');}
+ body .cut-final-cta {--cta-photo:url('/images/Banner/decal-cat-chu-trang-tri-quang-cao.webp');}
  body :is(.interior-film-contact-wrap,.printing-cta,.cut-final-cta,.sign-contact,.elevator-contact,.advertising-contact,.regional-contact,.projects-contact) :is(h2,h3,p:not([data-heading-label]):not([class*='eyebrow']):not([class*='kicker'])) {color:#edf4ff!important;}
  body :is(.interior-film-contact-wrap,.printing-cta,.cut-final-cta,.sign-contact,.elevator-contact,.advertising-contact,.regional-contact,.projects-contact) :is(h2,h3) {-webkit-text-fill-color:#fff!important;color:#fff!important;}
  body :is(.interior-film-contact-wrap,.printing-cta,.cut-final-cta,.sign-contact,.elevator-contact,.advertising-contact,.regional-contact,.projects-contact) a:not([class*='btn-']):not([data-site-cta]):not([class*='button']):not(.btn-primary-solid+a,.consult-phone) {color:#a9dfff!important;}

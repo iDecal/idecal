@@ -2,7 +2,7 @@
   "services": [
     {"src":"/images/van-phong/tu-van-mau-decal.webp","source":"/images/Banner/dich-vu-thiet-ke-decal.webp","alt":"Minh họa tư vấn chọn màu và mẫu Decal văn phòng"},
     {"src":"/images/van-phong/thiet-ke-logo-van-phong.webp","source":"/images/cong-trinh-thuc-te/22-decal-mo-logo-protraco-logistics.webp","alt":"Decal mờ và logo trên kính văn phòng PROTRACO Logistics"},
-    {"src":"/images/van-phong/in-decal-kho-lon.webp","source":"/images/uploads/may-in-quang-cao-kho-lon.png","alt":"Máy in Decal khổ lớn cho hình ảnh quảng cáo"},
+    {"src":"/images/van-phong/in-decal-kho-lon.webp","source":"/images/uploads/may-in-quang-cao-kho-lon.webp","alt":"Máy in Decal khổ lớn cho hình ảnh quảng cáo"},
     {"src":"/images/van-phong/thi-cong-vach-kinh.webp","source":"/images/cong-trinh-thuc-te/34-thi-cong-phim-vach-kinh.webp","alt":"Thi công phim trên vách kính cao của văn phòng"}
   ],
   "solutions": [

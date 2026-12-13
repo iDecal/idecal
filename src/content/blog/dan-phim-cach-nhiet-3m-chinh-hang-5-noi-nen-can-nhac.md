@@ -5,7 +5,7 @@ pubDate: "2026-11-14"
 author: "iDecal"
 category: "Hướng dẫn"
 categorySlug: "huong-dan"
-image: "/images/Banner/iDecal-don-vi-dan-phim-cach-nhiet-nha-kinh-tphcm.jpeg"
+image: "/images/Banner/iDecal-don-vi-dan-phim-cach-nhiet-nha-kinh-tphcm.webp"
 seoTitle: "Dán phim cách nhiệt 3M chính hãng: 5 nơi nên cân nhắc"
 seoDescription: "5 lựa chọn nơi mua và dán phim cách nhiệt 3M cho nhà kính, văn phòng và ô tô; tiêu chí kiểm tra nguồn gốc, báo giá và bảo hành."
 contentTopics: ["thermal", "installation", "pricing"]

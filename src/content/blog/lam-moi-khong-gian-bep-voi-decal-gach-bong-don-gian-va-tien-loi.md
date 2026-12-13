@@ -6,7 +6,7 @@ categorySlug: "mau-thiet-ke"
 categories: ["Ý tưởng trang trí Decal"]
 pubDate: "2023-12-06T18:09:44+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/78c14dbf752f5cb0fe3a.jpg"
+image: "/images/blog-wordpress/78c14dbf752f5cb0fe3a.webp"
 wordpressId: 17547
 originalUrl: "https://idecal.vn/lam-moi-khong-gian-bep-voi-decal-gach-bong-don-gian-va-tien-loi/"
 xmlPreserved: true
@@ -14,7 +14,7 @@ xmlPreserved: true
 
 Bếp là nơi đóng vai trò quan trọng trong căn nhà của bạn. Nó không chỉ là nơi để nấu ăn mà còn là nơi để tạo ra những trải nghiệm gia đình và thực phẩm ngon miệng. Vì vậy, không gian bếp của bạn nên luôn được giữ gìn và tạo ra cảm giác mới mẻ để thêm độ hứng khởi cho việc nấu nướng. [Decal gạch bông](https://idecal.vn/decal-gach-bong/) có thể là một lựa chọn tuyệt vời để làm mới không gian bếp của bạn với những lợi ích đơn giản và tiện lợi.
 
-<img src="/images/blog-wordpress/cc30724c811d860fee74.jpg" alt="Trang trí bếp với Decal gạch bông" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/cc30724c811d860fee74.webp" alt="Trang trí bếp với Decal gạch bông" loading="lazy" decoding="async" />
 
 1. **Tính năng của Decal gạch bông**
 

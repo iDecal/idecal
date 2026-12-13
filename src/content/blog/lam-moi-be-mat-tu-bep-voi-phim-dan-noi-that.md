@@ -18,7 +18,7 @@ xmlPreserved: true
 
 [**Phim dán nội thất**](https://idecal.vn/dich-vu-film-dan-noi-that/) (Interior Film) là loại vật liệu dạng decal hoặc PVC tự dính, được thiết kế chuyên dụng để dán lên các bề mặt như gỗ, nhựa, kim loại, kính… mà không cần tháo lắp đồ nội thất. Sản phẩm có nhiều mẫu mã đa dạng từ **vân gỗ, giả đá, giả kim loại đến màu trơn hiện đại**, phù hợp với nhiều phong cách trang trí.
 
-<img src="/images/blog-wordpress/8b8186f03cb8b5c77b51.jpg" alt="Phim dán nội thất Bodaq" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/8b8186f03cb8b5c77b51.webp" alt="Phim dán nội thất Bodaq" loading="lazy" decoding="async" />
 
 <span id="tai-sao-nen-dan-phim-noi-that-cho-tu-bep"></span>
 
@@ -54,7 +54,7 @@ Chỉ cần vệ sinh sạch bề mặt và dán trực tiếp. Thi công trong 
 
 Nếu sau này bạn muốn đổi phong cách, hoàn toàn có thể bóc phim ra và dán mẫu khác mà không làm hỏng bề mặt gốc.
 
-<img src="/images/blog-wordpress/a5469e65d437f4af2054.png" alt="Phim dán nội thất TODA là lựa chọn thông minh cho bề mặt tủ bếp ngôi nhà bạn" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/a5469e65d437f4af2054.webp" alt="Phim dán nội thất TODA là lựa chọn thông minh cho bề mặt tủ bếp ngôi nhà bạn" loading="lazy" decoding="async" />
 
 Phim dán nội thất TODA là lựa chọn thông minh cho bề mặt tủ bếp ngôi nhà bạn
 
@@ -69,7 +69,7 @@ Phim dán nội thất TODA là lựa chọn thông minh cho bề mặt tủ b�
 
 > 🎨 *Gợi ý:* Bạn có thể kết hợp 2 loại phim – ví dụ: cánh tủ trên màu trắng trơn, cánh dưới vân gỗ – để tạo sự tương phản hiện đại.
 
-<img src="/images/blog-wordpress/66bcefb73f9c99930fc5.jpg" alt="Bảng màu phim dán nội thất vân gỗ cho tủ bếp" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/66bcefb73f9c99930fc5.webp" alt="Bảng màu phim dán nội thất vân gỗ cho tủ bếp" loading="lazy" decoding="async" />
 
 Bảng màu phim dán nội thất vân gỗ cho tủ bếp
 

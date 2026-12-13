@@ -4,7 +4,7 @@
   "images": [
     {
       "id": "tran-vach-thi-cong",
-      "src": "/images/film-noi-that/cong-trinh/thi-cong-tran-va-vach-van-go.jpg",
+      "src": "/images/film-noi-that/cong-trinh/thi-cong-tran-va-vach-van-go.webp",
       "alt": "Trần và vách vân gỗ trong quá trình hoàn thiện",
       "title": "Hoàn thiện trần và vách vân gỗ",
       "caption": "Hoàn thiện trần và vách vân gỗ",
@@ -12,11 +12,12 @@
       "height": 1085,
       "fit": "cover",
       "sourceFilename": "1794387927697_545209507844748192_155907385314004761_a6cc880945c9a565ff0b71e7b93add69.jpg",
-      "sha256": "72dbaca16d335ba777dde9056a1ff7512072a693d78f346c58382307ef730a0b"
+      "sha256": "72dbaca16d335ba777dde9056a1ff7512072a693d78f346c58382307ef730a0b",
+      "webpSha256": "1b9527e7febc8976cb152ca2d988072598bb43e21c0ccdd6669f1fc648e77d67"
     },
     {
       "id": "tran-van-go",
-      "src": "/images/film-noi-that/cong-trinh/tran-va-vach-phoi-van-go.jpg",
+      "src": "/images/film-noi-that/cong-trinh/tran-va-vach-phoi-van-go.webp",
       "alt": "Ứng dụng vân gỗ trên trần và vách nội thất",
       "title": "Trần và vách phối film vân gỗ",
       "caption": "Trần và vách phối film vân gỗ",
@@ -24,11 +25,12 @@
       "height": 1280,
       "fit": "cover",
       "sourceFilename": "1794387927764_545209507844748192_155907385314004761_a2bf324cd7f695a02d6bba6890b922ab.jpg",
-      "sha256": "c78b6b436c34bbea1340ae1f4d6cbdd66e576b0dc5e5bed7726524acdfaf4838"
+      "sha256": "c78b6b436c34bbea1340ae1f4d6cbdd66e576b0dc5e5bed7726524acdfaf4838",
+      "webpSha256": "ecba79054f47e116195b9941c653b4b7743f8ea1be9262125bc321c90691e620"
     },
     {
       "id": "vach-thi-cong",
-      "src": "/images/film-noi-that/cong-trinh/vach-noi-that-dang-hoan-thien.jpg",
+      "src": "/images/film-noi-that/cong-trinh/vach-noi-that-dang-hoan-thien.webp",
       "alt": "Vách nội thất đang hoàn thiện cùng hệ tủ vân gỗ",
       "title": "Vách nội thất trong quá trình hoàn thiện",
       "caption": "Vách nội thất trong quá trình hoàn thiện",
@@ -36,11 +38,12 @@
       "height": 987,
       "fit": "cover",
       "sourceFilename": "1794387927824_545209507844748192_155907385314004761_bfd42d19f309d56b3808cd261652ddb9.jpg",
-      "sha256": "a28ee08d39ffe1eacc0affd5ef65c0f64d31083236044554aa127c583a2dab41"
+      "sha256": "a28ee08d39ffe1eacc0affd5ef65c0f64d31083236044554aa127c583a2dab41",
+      "webpSha256": "3f9d00a97ba563b3d21523da4dab48f255dbd25ae7ec2da11fdb7390fbe3cc1e"
     },
     {
       "id": "hanh-lang",
-      "src": "/images/film-noi-that/cong-trinh/hanh-lang-phoi-van-go.jpg",
+      "src": "/images/film-noi-that/cong-trinh/hanh-lang-phoi-van-go.webp",
       "alt": "Hành lang với bề mặt cửa và vách vân gỗ",
       "title": "Hành lang phối vân gỗ",
       "caption": "Hành lang phối vân gỗ",
@@ -48,11 +51,12 @@
       "height": 1280,
       "fit": "cover",
       "sourceFilename": "1794387927889_545209507844748192_155907385314004761_c3ab118ecd08d2d69c8c47014fcd711d.jpg",
-      "sha256": "0e83a222a403805cc85eca247a9105eee28554104f9c723de3335b932cf1c0e2"
+      "sha256": "0e83a222a403805cc85eca247a9105eee28554104f9c723de3335b932cf1c0e2",
+      "webpSha256": "f42d8e693e076ad6dbe714a8477f282528a93629c7687a0cac5abe75eb0d7f33"
     },
     {
       "id": "sanh-van-go",
-      "src": "/images/film-noi-that/cong-trinh/sanh-noi-that-van-go.jpg",
+      "src": "/images/film-noi-that/cong-trinh/sanh-noi-that-van-go.webp",
       "alt": "Sảnh nội thất phối vân gỗ và đèn vòng",
       "title": "Sảnh nội thất với vách vân gỗ",
       "caption": "Sảnh nội thất với vách vân gỗ",
@@ -60,11 +64,12 @@
       "height": 1280,
       "fit": "cover",
       "sourceFilename": "1794387927960_545209507844748192_155907385314004761_3bfae0b9bb4520b53e8a72b04a519a70.jpg",
-      "sha256": "7631b6b243d2ce6ee3612c41769052d738de3f2509c4408697017cece0b989d1"
+      "sha256": "7631b6b243d2ce6ee3612c41769052d738de3f2509c4408697017cece0b989d1",
+      "webpSha256": "8452dcced540de9f06665e23e30ce7d703bb1b0a2ead76c32166412db19fa267"
     },
     {
       "id": "quay-sau-thi-cong",
-      "src": "/images/film-noi-that/cong-trinh/quay-van-go-sau-thi-cong.jpg",
+      "src": "/images/film-noi-that/cong-trinh/quay-van-go-sau-thi-cong.webp",
       "alt": "Quầy nội thất phủ film vân gỗ sau thi công",
       "title": "Quầy vân gỗ sau thi công",
       "caption": "Quầy vân gỗ sau thi công",
@@ -72,11 +77,12 @@
       "height": 1280,
       "fit": "contain",
       "sourceFilename": "1794387928037_545209507844748192_155907385314004761_193247e87a4f5a47cd63be357633c8ca.jpg",
-      "sha256": "4c3ac2694f157a070a8fc965a4e0ca3d64a154b5dd70c9455a9bcedc21d785c8"
+      "sha256": "4c3ac2694f157a070a8fc965a4e0ca3d64a154b5dd70c9455a9bcedc21d785c8",
+      "webpSha256": "6ccd5e520fcb14989d98ec039e2a07ded5746794b1b9c21825e31ffc24cbab99"
     },
     {
       "id": "vach-cau-thang",
-      "src": "/images/film-noi-that/cong-trinh/vach-van-go-khu-vuc-cau-thang.jpg",
+      "src": "/images/film-noi-that/cong-trinh/vach-van-go-khu-vuc-cau-thang.webp",
       "alt": "Ứng dụng vân gỗ trên vách khu vực cầu thang",
       "title": "Vách vân gỗ khu vực cầu thang",
       "caption": "Vách vân gỗ khu vực cầu thang",
@@ -84,11 +90,12 @@
       "height": 720,
       "fit": "cover",
       "sourceFilename": "1794387928100_545209507844748192_155907385314004761_87521d54605bf90b8ee7092470160079.jpg",
-      "sha256": "77c3ead0a6089761b5da2b6802c2fca7b2cefe344c73e0826ef6048163e0d0e3"
+      "sha256": "77c3ead0a6089761b5da2b6802c2fca7b2cefe344c73e0826ef6048163e0d0e3",
+      "webpSha256": "7116a4bd500dcfb289108e94905f1df60e32487ca5d527a81d029b9460c5d6a3"
     },
     {
       "id": "quay-vach-cong",
-      "src": "/images/film-noi-that/cong-trinh/quay-va-vach-cong-van-go.jpg",
+      "src": "/images/film-noi-that/cong-trinh/quay-va-vach-cong-van-go.webp",
       "alt": "Quầy và vách cong hoàn thiện với bề mặt vân gỗ",
       "title": "Quầy và vách cong phối vân gỗ",
       "caption": "Quầy và vách cong phối vân gỗ",
@@ -96,11 +103,12 @@
       "height": 720,
       "fit": "cover",
       "sourceFilename": "1794387928166_545209507844748192_155907385314004761_27ac6455e9f89fc7a7b4b2d94f6b54eb.jpg",
-      "sha256": "17051919cfb7a9ab446ec147abea0e21a15722f346c72414a3cd404f9705caa5"
+      "sha256": "17051919cfb7a9ab446ec147abea0e21a15722f346c72414a3cd404f9705caa5",
+      "webpSha256": "f2bf05d4217394fbcbd2d513b09b06a71075195cd8747fbfaf2a836431c556f9"
     },
     {
       "id": "cua-van-go",
-      "src": "/images/film-noi-that/cong-trinh/cua-van-go-truoc-va-sau.jpg",
+      "src": "/images/film-noi-that/cong-trinh/cua-van-go-truoc-va-sau.webp",
       "alt": "So sánh bề mặt cửa vân gỗ trước và sau thi công",
       "title": "Cải tạo cửa vân gỗ trước và sau",
       "caption": "Cải tạo cửa vân gỗ trước và sau",
@@ -108,11 +116,12 @@
       "height": 1169,
       "fit": "contain",
       "sourceFilename": "1794387928231_545209507844748192_155907385314004761_5cebd484965ac33ca90d03061504782c.jpg",
-      "sha256": "024bcfcc92ccebb85392e3d16fefcf2f318ac82ba15d446154f9f0106143629f"
+      "sha256": "024bcfcc92ccebb85392e3d16fefcf2f318ac82ba15d446154f9f0106143629f",
+      "webpSha256": "ced8408e2917a086dea7cc72110aafb164c099695f95e9fa1a5313217df4655a"
     },
     {
       "id": "cua-don-sac",
-      "src": "/images/film-noi-that/cong-trinh/cua-don-sac-truoc-va-sau.jpg",
+      "src": "/images/film-noi-that/cong-trinh/cua-don-sac-truoc-va-sau.webp",
       "alt": "So sánh cửa trước và sau khi đổi sang màu đơn sắc",
       "title": "Cải tạo cửa đơn sắc trước và sau",
       "caption": "Cải tạo cửa đơn sắc trước và sau",
@@ -120,11 +129,12 @@
       "height": 1280,
       "fit": "contain",
       "sourceFilename": "1794387928297_545209507844748192_155907385314004761_4bb47d22e1d5c9ca518e4cb894c880ba.jpg",
-      "sha256": "89b832c0fa305848e77234c47615cdacb1837c0dfcf0b0d85aa30dcc3f1519b7"
+      "sha256": "89b832c0fa305848e77234c47615cdacb1837c0dfcf0b0d85aa30dcc3f1519b7",
+      "webpSha256": "24e77364b9f10077f15e66cd04306a939a51ac01cde4516206f15e64f806fb87"
     },
     {
       "id": "mau-van-da",
-      "src": "/images/film-noi-that/cong-trinh/mau-film-van-da.jpg",
+      "src": "/images/film-noi-that/cong-trinh/mau-film-van-da.webp",
       "alt": "Mẫu film vân đá được đối chiếu tại khu vực trưng bày vật liệu",
       "title": "Mẫu film vân đá",
       "caption": "Mẫu film vân đá",
@@ -132,11 +142,12 @@
       "height": 1280,
       "fit": "cover",
       "sourceFilename": "1794387928357_545209507844748192_155907385314004761_b22454c73d7b8bbba046f58eb774d983.jpg",
-      "sha256": "64c528ef8eae80e9ad0f90883649162e1c4b4fc3dc11013f8f6b5c7fd51cae62"
+      "sha256": "64c528ef8eae80e9ad0f90883649162e1c4b4fc3dc11013f8f6b5c7fd51cae62",
+      "webpSha256": "6c715b16f6f81f8788c4a00ee79e565557c28df9bf4b6a8005ac3ec5979d0768"
     },
     {
       "id": "vach-tivi",
-      "src": "/images/film-noi-that/cong-trinh/vach-tivi-va-tu-noi-that.jpg",
+      "src": "/images/film-noi-that/cong-trinh/vach-tivi-va-tu-noi-that.webp",
       "alt": "Ứng dụng phối bề mặt cho vách tivi và tủ trang trí",
       "title": "Vách tivi và tủ trang trí nội thất",
       "caption": "Vách tivi và tủ trang trí nội thất",
@@ -144,7 +155,8 @@
       "height": 1280,
       "fit": "cover",
       "sourceFilename": "1794387928413_545209507844748192_155907385314004761_ee0f95d5d8b0089ba0a70f74982d22cf.jpg",
-      "sha256": "885ce965e6cd2fa2eb3b010a1a602c35d2748edb892afc77923060ceffc50df0"
+      "sha256": "885ce965e6cd2fa2eb3b010a1a602c35d2748edb892afc77923060ceffc50df0",
+      "webpSha256": "dd3e040ae276303e99e9bc14827d167a6c58c9e97f089e81a44bf2df6dbdffaf"
     }
   ],
   "replacements": {

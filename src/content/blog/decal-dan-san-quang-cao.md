@@ -6,7 +6,7 @@ categorySlug: "mau-thiet-ke"
 categories: ["Decal quảng cáo", "Ý tưởng trang trí Decal"]
 pubDate: "2026-01-14T00:28:56+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/dc6d8abf64b33fe8f4bd.jpg"
+image: "/images/blog-wordpress/dc6d8abf64b33fe8f4bd.webp"
 wordpressId: 34640
 originalUrl: "https://idecal.vn/decal-dan-san-quang-cao/"
 seoTitle: "Decal dán sàn Quảng Cáo - Giải pháp Marketing 3D Ấn tượng & Giá rẻ %sep% %sitename%"
@@ -23,7 +23,7 @@ Trong thời đại quảng cáo kỹ thuật số bùng nổ, các vị trí tr
 
 Decal dán sàn là loại nhãn dán chuyên dụng được in hình ảnh, logo hoặc thông điệp quảng cáo để dán trực tiếp lên nền nhà, lối đi. Khác với decal thông thường, loại này được cấu tạo từ vật liệu PVC chịu lực cao, bề mặt cán một lớp màng chống trơn trượt (Anti-slip) để đảm bảo an toàn cho người đi lại và bảo vệ mực in khỏi ma sát.
 
-<img src="/images/blog-wordpress/694dd195e2e9ed307dde.jpg" alt="Decal dán sàn Quảng Cáo - Giải pháp Marketing 3D Ấn tượng &amp; Giá rẻ" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/694dd195e2e9ed307dde.webp" alt="Decal dán sàn Quảng Cáo - Giải pháp Marketing 3D Ấn tượng &amp; Giá rẻ" loading="lazy" decoding="async" />
 
 <span id="2-tai-sao-doanh-nghiep-nen-dau-tu-vao-decal-dan-san"></span>
 
@@ -47,7 +47,7 @@ Trong các siêu thị hoặc trung tâm thương mại, decal dán sàn đóng 
 
 Thay vì bỏ trống sàn nhà, bạn có thể biến nó thành một "biển quảng cáo" khổng lồ. Điều này đặc biệt hữu ích cho các cửa hàng có diện tích nhỏ, nơi các vị trí tường hoặc trần nhà đã được tận dụng tối đa.
 
-<img src="/images/blog-wordpress/42173962ecf827b03223.jpg" alt="Mẫu Decal dán sàn hướng dẫ khách lối đi lên thang" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/42173962ecf827b03223.webp" alt="Mẫu Decal dán sàn hướng dẫ khách lối đi lên thang" loading="lazy" decoding="async" />
 
 <span id="3-dac-diem-kỹ-thuat-can-co-cua-decal-dan-san-chat-luong"></span>
 
@@ -70,7 +70,7 @@ Gợi ý cho bạn dùng **[Decal Avery](/blog/decal-avery-vat-lieu-cao-cap-cho-
 - **Tại sự kiện & Triển lãm:** Tạo đường dẫn đưa khách tham quan vào khu vực trung tâm hoặc gian hàng chính.
 - **Tại rạp chiếu phim:** In hình ảnh nhân vật phim 3D để khách hàng chụp ảnh check-in, tăng tính tương tác trên mạng xã hội.
 
-<img src="/images/blog-wordpress/833ac0a08d7a6e78dee9.png" alt="Decal dán sàn Quảng Cáo - Giải pháp Marketing 3D Ấn tượng &amp; Giá rẻ" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/833ac0a08d7a6e78dee9.webp" alt="Decal dán sàn Quảng Cáo - Giải pháp Marketing 3D Ấn tượng &amp; Giá rẻ" loading="lazy" decoding="async" />
 
 <span id="5-bi-quyet-thiet-ke-decal-dan-san-gay-nghien"></span>
 

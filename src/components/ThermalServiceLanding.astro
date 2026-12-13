@@ -19,8 +19,8 @@ const relatedPosts = (await Promise.all([
 const applicationPhotos = [
   { src: '/images/cong-trinh-thuc-te/15-film-cua-kinh-ban-cong.webp', alt: 'Tầm nhìn qua kính ban công căn hộ' },
   { src: '/images/cong-trinh-thuc-te/34-thi-cong-phim-vach-kinh.webp', alt: 'Kỹ thuật viên thi công phim trên vách kính văn phòng' },
-  { src: '/images/blog-wordpress/711e052da151ae36a5f4.jpg', alt: 'Thi công dán phim cách nhiệt giếng trời tại Quận Tân Bình' },
-  { src: '/images/cong-trinh/Thi công Decal lưới dán kính showroom GEELY tại Bình Dương.jpg', alt: 'Mặt tiền kính showroom GEELY tại Bình Dương' },
+  { src: '/images/blog-wordpress/711e052da151ae36a5f4.webp', alt: 'Thi công dán phim cách nhiệt giếng trời tại Quận Tân Bình' },
+  { src: '/images/cong-trinh/Thi công Decal lưới dán kính showroom GEELY tại Bình Dương.webp', alt: 'Mặt tiền kính showroom GEELY tại Bình Dương' },
 ];
 const quote = getServiceCta('phim-cach-nhiet').href;
 const catalogueBySlug = new Map(products.map(product => [product.slug, product]));
@@ -240,7 +240,7 @@ const catalogueFilms = films.flatMap(film => {
     headingId="thermal-consultation-title"
     title="Chọn phim cách nhiệt theo hướng nắng"
     description="Chia sẻ ảnh và kích thước kính để iDecal tư vấn độ truyền sáng, khảo sát và mang mẫu phim đến tận nơi miễn phí."
-    image={{ src: '/images/Banner/iDecal-don-vi-dan-phim-cach-nhiet-nha-kinh-tphcm.jpeg', alt: 'Tham khảo phim cách nhiệt trên kính nhà', width: 1024, height: 768 }}
+    image={{ src: '/images/Banner/iDecal-don-vi-dan-phim-cach-nhiet-nha-kinh-tphcm.webp', alt: 'Tham khảo phim cách nhiệt trên kính nhà', width: 1024, height: 768 }}
     primary={{ href: quote, label: 'Đăng ký khảo sát & dán mẫu' }}
     secondary={{ href: '#bao-gia', label: 'Xem bảng giá tham khảo' }}
   />

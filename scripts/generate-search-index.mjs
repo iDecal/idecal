@@ -33,7 +33,7 @@ for(const location of locations){
  for(const source of candidates){
   if(!source||!URL.canParse(source,url))continue;
   const candidate=new URL(source,url);
-  if(candidate.origin!==url.origin||!candidate.pathname.startsWith('/images/')||candidate.pathname==='/images/idecal-logo.png'||! /\.(?:avif|webp|png|jpe?g)$/i.test(candidate.pathname))continue;
+  if(candidate.origin!==url.origin||!candidate.pathname.startsWith('/images/')||candidate.pathname==='/images/idecal-logo.webp'||! /\.(?:avif|webp|png|jpe?g)$/i.test(candidate.pathname))continue;
   if(!(await stat('dist'+decodeURIComponent(candidate.pathname)).catch(()=>null))?.isFile())continue;
   image=candidate.pathname;
   break;

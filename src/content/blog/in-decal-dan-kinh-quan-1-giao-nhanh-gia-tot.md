@@ -29,7 +29,7 @@ Với quy trình tối ưu và đội ngũ sẵn sàng đáp ứng tiến độ 
 - In poster quảng cáo, banner dán kính cho các chương trình khuyến mãi, khai trương...
 - in Decal theo chất liệu yêu cầu: Decal trong suốt, Decal sữa, in Backlit film, in vải canvas,…bằng mực in UV cao cấp hoặc mực dầu thông thường.
 
-<img src="/images/blog-wordpress/9da6d4f7203013119d9d.jpg" alt="in Decal dán kính trang trí quảng cáo mặt tiền kinh doanh giá rẻ Quận 1" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/9da6d4f7203013119d9d.webp" alt="in Decal dán kính trang trí quảng cáo mặt tiền kinh doanh giá rẻ Quận 1" loading="lazy" decoding="async" />
 
 In decal dán kính trang trí Show window thương hiệu thời trang tại Quận 1
 

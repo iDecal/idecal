@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Dịch vụ in Decal", "Dịch vụ trang trí"]
 pubDate: "2025-05-31T23:55:54+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/9cf76e5589993ec1ebd5.jpg"
+image: "/images/blog-wordpress/9cf76e5589993ec1ebd5.webp"
 wordpressId: 28841
 originalUrl: "https://idecal.vn/in-an-thi-cong-dan-decal-kinh-tiem-nail/"
 focusKeyword: "in decal dán kính tiệm nail, Tranh dán kính tiệm nail, dán decal kính tiệm nail"

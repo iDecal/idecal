@@ -13,7 +13,8 @@
     "wordpressId": 27108,
     "title": "Thi công decal dán kính bếp căn hộ chị ruby - quận 2",
     "sha256": "5757090ee739c4ab6b970345cde98df80d42058348fe5dbaf8e0c365c0af1d38",
-    "bodySha256": "eb754cc4186a03eaa92ad2c84e33f6b8cb241cb01613b60b17c730941d408666"
+    "bodySha256": "eb754cc4186a03eaa92ad2c84e33f6b8cb241cb01613b60b17c730941d408666",
+    "optimizedImageBodySha256": "36b05d6a84be091b7ff5fba0a8c25184c4937124e8469a38a18e17a0aa65f4c2"
   },
   "5-ly-do-ban-nen-chon-decal-dan-kinh-cho-khong-gian-song": {
     "wordpressId": 32198,
@@ -29,25 +30,29 @@
     "cmsRevision": {
       "bodySha256": "ce7129e04e4b70ffb61f94b01cce27c523913e1356a57633f1b626e5b925bc2e",
       "reason": "Owner requested removing the duplicate manually entered table of contents."
-    }
+    },
+    "optimizedImageBodySha256": "0094b41a1326de747eeb1e6a11f1dd2d207c29663deeb9eec2db1920e892718c"
   },
   "8-mau-decal-dan-kinh-tiem-nail-xinh-xan": {
     "wordpressId": 2122,
     "title": "8+ mẫu Decal dán kính tiệm Nail xinh xắn bạn nên tham khảo",
     "sha256": "f89eaab11d1d1eafb76c9bd29df1834cb1b07e702fc5e7d349320fde0d7354ad",
-    "bodySha256": "deaa4c7e1e1a9699d0658c6a8a0a86fff32e717b3d0d1d20b053d586c1683f40"
+    "bodySha256": "deaa4c7e1e1a9699d0658c6a8a0a86fff32e717b3d0d1d20b053d586c1683f40",
+    "optimizedImageBodySha256": "cbac1811e417abd8deef2c9db66c802f5afdc52348b876508a11b01f96469b21"
   },
   "loi-ich-cua-phim-dan-noi-that": {
     "wordpressId": 33752,
     "title": "Lợi ích của phim dán nội thất",
     "sha256": "0bf50a21dd3f5e2d0a5c19e4b1eb1eb9c54f1f3254aa86c05a45ae3bfb9a626f",
-    "bodySha256": "56b4d7d88df263fc9ac153fea399100a957593416910002ffa590155c5a77f66"
+    "bodySha256": "56b4d7d88df263fc9ac153fea399100a957593416910002ffa590155c5a77f66",
+    "optimizedImageBodySha256": "290dd125ea4a633d14580fec8fcb70a12c6e225d539a784598e8ba252dcb4479"
   },
   "tan-trang-quay-bar-voi-decal-gach-bong": {
     "wordpressId": 28973,
     "title": "Tân trang quầy bar với Decal gạch bông – Đẹp, tiết kiệm, dễ thi công",
     "sha256": "6d9ecc408c475504c76f95658e4dbc34778ee99a5b2e54b94675114a4e72df35",
-    "bodySha256": "34b8095508ff7e2b25b7eaff7e398644aeb235446babb8b262a350150e315b94"
+    "bodySha256": "34b8095508ff7e2b25b7eaff7e398644aeb235446babb8b262a350150e315b94",
+    "optimizedImageBodySha256": "2978562af56d93bcb1f647a0da29e6f03727afdb6f3a78759346678af2ada256"
   },
   "in-an-thi-cong-dan-decal-kinh-tiem-nail": {
     "wordpressId": 28841,
@@ -63,37 +68,43 @@
     "cmsRevision": {
       "bodySha256": "25b111cb4480cd6257013201f0d06d6f521364932b0ab64910a0ecbe1a8c6bde",
       "reason": "Owner requested replacing 0981851815 with 0866077040 across the website."
-    }
+    },
+    "optimizedImageBodySha256": "71c24a2cf91df905d337383c1030d196b4045655dfc6de1e88ffa36ff4f09cfd"
   },
   "thi-cong-trang-tri-vm-gian-hang-chuyen-nghiep": {
     "wordpressId": 21142,
     "title": "Thi công trang trí VM gian hàng chuyên nghiệp",
     "sha256": "0eb546c4fcb66c8033592d47ed7df580d48490d4f3e2a05d41f7ffc51b36c13d",
-    "bodySha256": "c0242b0a3e12505c631f0856c4e7319b0557a42b90d1c89e4572e70bfdfc8941"
+    "bodySha256": "c0242b0a3e12505c631f0856c4e7319b0557a42b90d1c89e4572e70bfdfc8941",
+    "optimizedImageBodySha256": "beb487b3b04c743acf1c22e952ee21c6fa59dbe8b6092d912f755b70c44df00c"
   },
   "9-loai-decal-dan-kinh-cua-so-cho-ngoi-nha-ban": {
     "wordpressId": 25623,
     "title": "9+ loại Decal dán kính cửa sổ cho ngôi nhà bạn",
     "sha256": "6132687b6355eebfd98aa11de5ab370968353a3533d8683f7941eea49709c422",
-    "bodySha256": "ba2ee01a954ebcdf664225a9b7eb51eeed89c1fa18647bb4bcaf026b7b5d99e0"
+    "bodySha256": "ba2ee01a954ebcdf664225a9b7eb51eeed89c1fa18647bb4bcaf026b7b5d99e0",
+    "optimizedImageBodySha256": "725aa945c5e51b453f936bf837e53e9695d1a8df06bdccc734f0579d8feeb5fd"
   },
   "in-decal-dan-kinh-quan-1-giao-nhanh-gia-tot": {
     "wordpressId": 28417,
     "title": "In Decal dán kính Quận 1 - Giao nhanh, giá tốt",
     "sha256": "c6aca9dae0a15fb84781589c101017c781b0d12e81887c52fbd53869687d8504",
-    "bodySha256": "8b1e4eb7b1bad5116dd6db8d8ca1c03ca61275fd4646c11b77113897a5b68112"
+    "bodySha256": "8b1e4eb7b1bad5116dd6db8d8ca1c03ca61275fd4646c11b77113897a5b68112",
+    "optimizedImageBodySha256": "a1dc53ab61ae487c01ccc4e9fba47d5b9f6a36c9824acb8fe419bf6d62f28ec9"
   },
   "decal-dan-san-quang-cao": {
     "wordpressId": 34640,
     "title": "Decal dán sàn Quảng Cáo - Giải pháp Marketing 3D Ấn tượng & Giá rẻ",
     "sha256": "2e610db99df394ee38835c19d30b702ff119e9bed4692d647ec487210092b269",
-    "bodySha256": "eaa4283565f5fd5bcb71ae2d0034cd0108239e2754044fd60517b4c73187ad76"
+    "bodySha256": "eaa4283565f5fd5bcb71ae2d0034cd0108239e2754044fd60517b4c73187ad76",
+    "optimizedImageBodySha256": "4d1deee4d25e22756389c92e4e58fb4769439c02266a5916715100e6eb4768ad"
   },
   "decal-luoi-la-gi-tim-hieu-ve-vat-lieu-decal-luoi-trong-in-an": {
     "wordpressId": 30356,
     "title": "Decal lưới là gì? Tìm hiểu về vât liệu Decal lưới trong in ấn",
     "sha256": "78217cc891823ffdd50640be5d95234df339db79f93ef81ad438e599e0075a17",
-    "bodySha256": "31b3f576e5558c8946b6d91b49fc64b1a5e4c57154a71e5f6bb5bed51fcd7b56"
+    "bodySha256": "31b3f576e5558c8946b6d91b49fc64b1a5e4c57154a71e5f6bb5bed51fcd7b56",
+    "optimizedImageBodySha256": "f145898bea8a7229737eaff6807534bddb2593a962f5fc0995e2eb626b2300de"
   },
   "bao-gia-decal-mo-dan-kinh-van-phong-thang-11-2025": {
     "wordpressId": 33477,
@@ -104,7 +115,8 @@
     "cmsRevision": {
       "bodySha256": "84f7a08bf9b0d7609e4ac1da3e2cd21960d9dccc64ee215c3087eaa0d43a5806",
       "reason": "Owner requested updating current pricing and editorial year labels to 2026; original URLs and publication dates retained."
-    }
+    },
+    "optimizedImageBodySha256": "a5a2d4328c33a2313c3021ef0f3987a9c19044418bb0c982fcac1d1e41929271"
   },
   "thi-cong-decal-luoi-dan-kinh-hcm-binh-duong": {
     "wordpressId": 28332,
@@ -114,7 +126,8 @@
     "cmsRevision": {
       "bodySha256": "988a5369459e3585a988eae5b5a6c3e37a3503d68ca6292d9a6660bac42e3364",
       "reason": "Owner requested updating current pricing and editorial year labels to 2026; original URLs and publication dates retained."
-    }
+    },
+    "optimizedImageBodySha256": "570edc8aaf9dd235fb3acaf52f77c4a5a5d817f9a5ae61517d5cdf3cffd6ff00"
   },
   "tim-hieu-ve-cac-thong-so-ky-thuat-cua-phim-chong-nang": {
     "wordpressId": 17471,
@@ -126,25 +139,29 @@
     "wordpressId": 35594,
     "title": "Cách tháo Decal dán kính Nhanh – Sạch",
     "sha256": "55ca203e22cc4c655537e83c9621380dfb7154e62fa2ba5f566e36b268c09721",
-    "bodySha256": "43b2588f2934c2dd621f687719f48b56c166da5677b3ac39dcefad3572e7cf80"
+    "bodySha256": "43b2588f2934c2dd621f687719f48b56c166da5677b3ac39dcefad3572e7cf80",
+    "optimizedImageBodySha256": "6b3ff8b54dc042a229775a4b638f2a3aa61e035517a61bc5160ffbee3ba09959"
   },
   "dan-decal-quang-cao-xe-tai-cho-ubc-tivi": {
     "wordpressId": 27362,
     "title": "Dán decal quảng cáo xe tải - thương hiệu UBC tivi",
     "sha256": "47d48f83aa9b07b934815642d6d8cf0e3b44f7c840637932830fc46c3eb3c4db",
-    "bodySha256": "31aa6c63c1612cb64b5a7a157ea43b999f5d5d343390c636fcd81d68593034fe"
+    "bodySha256": "31aa6c63c1612cb64b5a7a157ea43b999f5d5d343390c636fcd81d68593034fe",
+    "optimizedImageBodySha256": "f2df5f3373e53e8a16cecacaf58685826d8708580e493624320a7b4601d6fb40"
   },
   "su-dung-kinh-hay-dan-ppf-cho-mat-ban-noi-that": {
     "wordpressId": 26872,
     "title": "Sử dụng kính hay dán PPF cho mặt bàn nội thất?",
     "sha256": "9075695667daa6db41791e6dbd00709029f025c5252d16b6a34f977be5be5161",
-    "bodySha256": "98957856d5708466625d4e4fda29f93446b33de9821a36fc6caf9261d8f56a72"
+    "bodySha256": "98957856d5708466625d4e4fda29f93446b33de9821a36fc6caf9261d8f56a72",
+    "optimizedImageBodySha256": "6e019e38fa929a7e041000b01c0f0f6f3d62caec5263fb10a8a3506f1da9b683"
   },
   "decal-mo-in-logo-cat-logo-gia-re-tai-tp-hcm": {
     "wordpressId": 1198,
     "title": "Decal mờ in Logo, cắt Logo giá rẻ tại TP HCM",
     "sha256": "2d2a6f093459e798ed1183143126294b797ae3f724654740c4c11013bee97d4f",
-    "bodySha256": "b5aa2d68ea7f7a99f837d17e7666c9c0cf323e4b575632624b1047650e4c23d3"
+    "bodySha256": "b5aa2d68ea7f7a99f837d17e7666c9c0cf323e4b575632624b1047650e4c23d3",
+    "optimizedImageBodySha256": "71a9517a4b122350e62a67c04d2de33fdcf40de8a9b67c84d19117c142255c60"
   },
   "dich-vu-in-pp-can-formex-hcm-gia-re-lay-lien": {
     "wordpressId": 1999,
@@ -154,13 +171,15 @@
     "cmsRevision": {
       "bodySha256": "d213c8363496d56468c4125ab2a5b9aeee7d5d581e448820d0db24de55bf0047",
       "reason": "Owner requested updating current pricing and editorial year labels to 2026; original URLs and publication dates retained."
-    }
+    },
+    "optimizedImageBodySha256": "9895ec93765c5455f68a97fd22fba2f138417cf09ad1369ac33491f521119e7a"
   },
   "lam-moi-be-mat-tu-bep-voi-phim-dan-noi-that": {
     "wordpressId": 28573,
     "title": "Làm mới bề mặt tủ bếp với phim dán nội thất",
     "sha256": "7a18e842303953ad06a4c4c6a90de2242e324d8f2b608c8f213c3ab47ebd2c98",
-    "bodySha256": "c44a36b6380c8828c7d6b6bcef45aff0ad78abb457039e00b0fee75baca70afa"
+    "bodySha256": "c44a36b6380c8828c7d6b6bcef45aff0ad78abb457039e00b0fee75baca70afa",
+    "optimizedImageBodySha256": "559537baffe43684197dd4915bfabc9d7e4a794f60e52aafb88a1fa54249f541"
   },
   "decal-chong-nang-loai-nao-tot-nhat-2025": {
     "wordpressId": 33813,
@@ -171,25 +190,29 @@
     "cmsRevision": {
       "bodySha256": "e6c695a436941373e2a58486f67bfb3f60090979f48c21e7ffb6d859274d64ef",
       "reason": "Owner requested updating current pricing and editorial year labels to 2026; original URLs and publication dates retained."
-    }
+    },
+    "optimizedImageBodySha256": "6025dae507ed28d3189606f8855c29fc90ecdc83a158160646d2c66b6a21aa8f"
   },
   "decal-gia-gach-mosaic-tuong-cu-nhung-lai-moi": {
     "wordpressId": 1205,
     "title": "Decal Giả Gạch Mosaic – Tưởng cũ nhưng lại mới",
     "sha256": "f8a96d3700423d2b01ba0062efb33d40cbfc9b9190b27f60fdcf51a55fb985a7",
-    "bodySha256": "b7c8be91cbde82f8262fadd1d6a14edd2523cb6c8208dc6f77dbe7a6021adbc5"
+    "bodySha256": "b7c8be91cbde82f8262fadd1d6a14edd2523cb6c8208dc6f77dbe7a6021adbc5",
+    "optimizedImageBodySha256": "17621e69b5741ef174a3a81602673126074253cc9ccd452b336cd957bac07ba5"
   },
   "huong-dan-ban-trang-tri-kinh-tiem-nail-thu-hut-bat-mat": {
     "wordpressId": 19894,
     "title": "Hướng dẫn bạn trang trí kính Tiệm Nail thu hút & bắt mắt",
     "sha256": "1e2481f2ab1ae69caddea621bc89d7df5903470702b99ea905ee0c10acadea8d",
-    "bodySha256": "17f52273912ef7b3be1d90cdc2715e525192966b36bafb0dc8d3e91235836e49"
+    "bodySha256": "17f52273912ef7b3be1d90cdc2715e525192966b36bafb0dc8d3e91235836e49",
+    "optimizedImageBodySha256": "90fce67deebb33936e9ae93da8f380a2840b35fa12cad98ee8ba03cdf7aa58d8"
   },
   "top-4-mau-decal-3d-dan-kinh-cao-cap": {
     "wordpressId": 32250,
     "title": "Top 4 mẫu Decal 3D dán kính cao cấp cho không gian sang trọng",
     "sha256": "4a5005e2ea62b10cb70f9d99662af0adb6ac5f4efe16ddf82b997cd14ef61a7a",
-    "bodySha256": "4b34f28d39da88d6b9e170ea5e0ad1c2b3775b29ebde5f09817fc6de3800ca71"
+    "bodySha256": "4b34f28d39da88d6b9e170ea5e0ad1c2b3775b29ebde5f09817fc6de3800ca71",
+    "optimizedImageBodySha256": "c670a204e7eeb4fe20727570284be1200687397329e6da4287ec2d7f389547a1"
   },
   "dich-vu-dan-decal-chong-nang-phim-cach-nhiet-tai-binh-duong": {
     "wordpressId": 28185,
@@ -199,49 +222,57 @@
     "cmsRevision": {
       "bodySha256": "e5a8e0fd16a6971e2f98c84ab9b3118ddfa0aaa5f17a64ebb62da87bc46a5bbc",
       "reason": "Owner requested replacing 0981851815 with 0866077040 across the website."
-    }
+    },
+    "optimizedImageBodySha256": "c14b96a381d5c39b6f92f77fd354e9d9eed3ccb2d4d02666676ffa24a5bf716b"
   },
   "thi-cong-mo-hinh-quang-cao-posm-pp-can-formex": {
     "wordpressId": 21078,
     "title": "Thi công POSM mô hình quảng cáo - PP cán formex",
     "sha256": "be4286897903e6369108fc3a7cc9c0b934014faa54895bb2d989b7ed68acfcaa",
-    "bodySha256": "3c389091fb2b807a423ea5171325542e58400cd1f3d65a485c21f31e39b25d29"
+    "bodySha256": "3c389091fb2b807a423ea5171325542e58400cd1f3d65a485c21f31e39b25d29",
+    "optimizedImageBodySha256": "c604be92c134f95ebc700b30cbca37a4ebd7012da6abcc7a0edc3e88189a8f91"
   },
   "10-y-tuong-decal-dan-kinh-phong-tam-hien-dai": {
     "wordpressId": 26406,
     "title": "10+ ý tưởng Decal dán kính phòng tắm hiện đại - Đẹp, riêng tư, Tối giản",
     "sha256": "e8fe4d46c17f13d9de2edf38b29b987f887bb3194f8810d209b28b29c659bada",
-    "bodySha256": "f72855c02dae764e11cf7388d56143c2783c3c6d1898f4e11f5046b996dfc30a"
+    "bodySha256": "f72855c02dae764e11cf7388d56143c2783c3c6d1898f4e11f5046b996dfc30a",
+    "optimizedImageBodySha256": "aabccae014413f73936ee158a5239341d26681ec5870fc132083149a5eaf920e"
   },
   "decal-avery-vat-lieu-cao-cap-cho-nganh-in-an-quang-cao": {
     "wordpressId": 29048,
     "title": "Decal Avery – Giải pháp vật liệu cao cấp cho ngành in ấn quảng cáo",
     "sha256": "35249ff0932a60e4ef2e0d666105038a708e51d995ade775104ca1593edeb706",
-    "bodySha256": "a1cc768f79f3f714e2eca5d332ec3a9f5781798a86796024359b17ef050d50d3"
+    "bodySha256": "a1cc768f79f3f714e2eca5d332ec3a9f5781798a86796024359b17ef050d50d3",
+    "optimizedImageBodySha256": "b219bb02024f19e19d48705d6e30c0d7bfbfcdd1beb9275c17cd263858a46e04"
   },
   "in-an-thi-cong-backlit-film-tron-goi": {
     "wordpressId": 20606,
     "title": "In Backlit Film: Chất Lượng Hình Ảnh Hoàn Hảo Trong Hộp Đèn Siêu Mỏng",
     "sha256": "c526bdc3f8a1c58a2550e93dbf6d79804a7012cd0780837177b2869f643d92b1",
-    "bodySha256": "1c3597863669bac21201f6b65eccd261af60278345c0d1a4d6db9fca0c68ccfa"
+    "bodySha256": "1c3597863669bac21201f6b65eccd261af60278345c0d1a4d6db9fca0c68ccfa",
+    "optimizedImageBodySha256": "6f17a32b63124266bee5c0032e49dcc4a32920079c7464258039281199fd1011"
   },
   "cat-decal-chu-dan-kinh-trang-tri-shop-chi-voi-199k": {
     "wordpressId": 1591,
     "title": "Cắt Decal chữ dán kính - Trang trí SHOP chỉ với 199K",
     "sha256": "b68319ccbf4cebf9e70458b6fd23be3729d50de2197201e0b0813e625eab46ce",
-    "bodySha256": "97494d1fed2b1b130d01fa874bd6a51d8a3f32321f4213b7af3d30eb30e31b99"
+    "bodySha256": "97494d1fed2b1b130d01fa874bd6a51d8a3f32321f4213b7af3d30eb30e31b99",
+    "optimizedImageBodySha256": "508cb9421821250ca43f281e92bfbf6b36fba70fd993c38da14673415e24b6a1"
   },
   "phim-dan-noi-that-quay-bar": {
     "wordpressId": 28981,
     "title": "Thay áo mới cho quầy bar với Phim dán nội thất – Sang trọng và hiện đại",
     "sha256": "9db00b5e221ab479d003eae8914320da08f3b94c014fedd9462175e2959cca1d",
-    "bodySha256": "d08154b43aa3f8bb14ef9985c0cecd55ce20c7b717d3547ec6e5f2b8663742f3"
+    "bodySha256": "d08154b43aa3f8bb14ef9985c0cecd55ce20c7b717d3547ec6e5f2b8663742f3",
+    "optimizedImageBodySha256": "c751f1dc226d88b5b701a837cf7589fa1be20737c870ec96b1955015cbab229c"
   },
   "video-5-buoc-huong-dan-dan-decal-kinh-don-gian": {
     "wordpressId": 19047,
     "title": "Video 5 bước hướng dẫn dán Decal kính đơn giản",
     "sha256": "6525aa1be5ea9cc1319bea49aa5371cfbabe7a1f2cf77efa8067dad0acd53002",
-    "bodySha256": "5b871bbe84ed7bb344a17833f94527be14c3f636427b70f01ee1e28695df87c6"
+    "bodySha256": "5b871bbe84ed7bb344a17833f94527be14c3f636427b70f01ee1e28695df87c6",
+    "optimizedImageBodySha256": "c4bb905a1f7f4708dce35bf73b8119dc5669eab18cc72423a3e42a15bc828191"
   },
   "thi-cong-dan-pp-kho-lon-chuyen-nghiep": {
     "wordpressId": 1926,
@@ -251,13 +282,15 @@
     "cmsRevision": {
       "bodySha256": "9e025198de9298f739feec9aa44b07122ac3fe7b032dcb1951d51bd16b21a4f7",
       "reason": "Owner requested replacing 0981851815 with 0866077040 across the website."
-    }
+    },
+    "optimizedImageBodySha256": "a05d55abce3db5db24165ef3c8ff10598633436abd4d74797b01ee539f883a84"
   },
   "decal-oracal-la-gi-decal-noi-that-cao-cap-tu-germany": {
     "wordpressId": 2157,
     "title": "Decal Oracal là gì? Decal nội thất cao cấp từ Germany",
     "sha256": "e99d14e5c15f98521763f736a2e51545a6e51513d32f1c2dbc7598f919bcc7a8",
-    "bodySha256": "ebb7a82c5c14256df04b44f33223e740fc653a99fff10d9f6833009bb4aa5fe7"
+    "bodySha256": "ebb7a82c5c14256df04b44f33223e740fc653a99fff10d9f6833009bb4aa5fe7",
+    "optimizedImageBodySha256": "12ebe9274d5780c5e01cb712c137f3530deb003a683f657923b857502ffc1278"
   },
   "xu-huong-decal-dan-kinh-van-phong-hot-nhat-nam-2025": {
     "wordpressId": 27478,
@@ -268,7 +301,8 @@
     "cmsRevision": {
       "bodySha256": "667d57d2e594ef5b77094f030a1c5e4c8dcbacc2345cc5a6975f2b63c11ac1fb",
       "reason": "Owner requested updating current pricing and editorial year labels to 2026; original URLs and publication dates retained."
-    }
+    },
+    "optimizedImageBodySha256": "b17f66815b001a824901c1cdd0241252e3da6d24256b347086e9702958b6c08e"
   },
   "mien-phi-thiet-ke-decal-mo-dan-kinh-van-phong": {
     "wordpressId": 28306,
@@ -280,13 +314,15 @@
     "wordpressId": 28703,
     "title": "Tiêu chuẩn thiết kế Decal mờ dán kính văn phòng",
     "sha256": "b764fa0068970a20aa3e8be02766ff7ad74456569ed4f2d34bf0a8375e78ea9f",
-    "bodySha256": "31273f24e47c7c2edb04a6eeceac8ba6c9f1e27f8f8f6ba5eab2cf58bdfafc4a"
+    "bodySha256": "31273f24e47c7c2edb04a6eeceac8ba6c9f1e27f8f8f6ba5eab2cf58bdfafc4a",
+    "optimizedImageBodySha256": "9d8d2331245848c4c30e9360f2528f707b275db2239b661b51faffae98e98fe4"
   },
   "lam-moi-khong-gian-bep-voi-decal-gach-bong-don-gian-va-tien-loi": {
     "wordpressId": 17547,
     "title": "Làm mới không gian bếp với Decal gạch bông: Đơn giản và tiện lợi",
     "sha256": "6434d76591e681e68b5cd8a56d2eea06302d49a2989907b100e44346276fead7",
-    "bodySha256": "10ccf5d688d7fe42f6536deef9256784e97037b12a2857f49f7c3562d79472ca"
+    "bodySha256": "10ccf5d688d7fe42f6536deef9256784e97037b12a2857f49f7c3562d79472ca",
+    "optimizedImageBodySha256": "794673f8fb27963b7e73fa19ce72f60e6f3717bc6940e8f9648df700d3edd04d"
   },
   "in-an-va-thi-cong-decal-trang-tri-phong-game": {
     "wordpressId": 28673,
@@ -298,19 +334,22 @@
     "wordpressId": 34308,
     "title": "25+ Mẫu Decal dán kính Khách sạn sang trọng, nâng tầm không gian.",
     "sha256": "44ac74d199456d0e96f1fccadf9511ffe2dd4ad093082480112e7609bfae0ab8",
-    "bodySha256": "63e89f87cbfcd3b6e02f20631e41ab0cd6a321fe37e4987713724e2ca234390e"
+    "bodySha256": "63e89f87cbfcd3b6e02f20631e41ab0cd6a321fe37e4987713724e2ca234390e",
+    "optimizedImageBodySha256": "6aa7b5b70a56daadbee81f46f650c65cbc12f8968002a3060e97f5d9a700f981"
   },
   "mau-decal-mo-dan-kinh-van-phong-hr": {
     "wordpressId": 34610,
     "title": "Nâng Tầm Thương Hiệu Với 3 Mẫu Decal Mờ Dán Kính Văn Phòng HR",
     "sha256": "c0699498db37350e7384308812b2dcc12d29587f5174c3ce40d24149c9d9d40a",
-    "bodySha256": "a81d283ee82bada744e78e1ad097540496eee38914578077fff1109df32ae0bd"
+    "bodySha256": "a81d283ee82bada744e78e1ad097540496eee38914578077fff1109df32ae0bd",
+    "optimizedImageBodySha256": "8849de57452566236cac0803f62a45b2251b742d8dbae3510ad9596defb0212d"
   },
   "10-mau-decal-dan-kinh-spa-quang-cao-show-window-thu-hut": {
     "wordpressId": 19211,
     "title": "10+ Mẫu Decal dán kính Spa quảng cáo show window thu hút",
     "sha256": "f502902f26d8a149669c41c032e02ea9584cc2b506500865b536f1e930c94bfc",
-    "bodySha256": "f38f647976f2ea67415bc1963775fd9293ac67028f934abe758908b5a540a5bf"
+    "bodySha256": "f38f647976f2ea67415bc1963775fd9293ac67028f934abe758908b5a540a5bf",
+    "optimizedImageBodySha256": "2dce79bf46a8932709a28e5356e1ceb860b02fdf0c6d36c576ba8839b021dc2f"
   },
   "xu-huong-trang-tri-noi-that-voi-decal-moi-nhat": {
     "wordpressId": 18411,
@@ -322,7 +361,8 @@
     "wordpressId": 2115,
     "title": "Show window là gì? Hướng dẫn dán tranh kính Show window",
     "sha256": "25f5bfbc5170e7a897a78d307b09747c1e0c4c556ddd1c2a0fff32573166682e",
-    "bodySha256": "f9d692fd76b0d5fba06ac094b4625b76d936cf55b3dd737f121df670e25cb5d5"
+    "bodySha256": "f9d692fd76b0d5fba06ac094b4625b76d936cf55b3dd737f121df670e25cb5d5",
+    "optimizedImageBodySha256": "b04e7150e4bea293b9db492c1001b1216f3ab57180c69c71367d49ee0c461c96"
   },
   "sale-phim-cach-nhiet-nha-kinh-gia-chi-180k-m2": {
     "wordpressId": 28852,
@@ -358,7 +398,8 @@
     "wordpressId": 17605,
     "title": "Tăng khách hàng với Decal dán kính Nha Khoa ngay mặt tiền kinh doanh",
     "sha256": "c4a873ae6dbad469faf68cca23fe0bc8702860eec9d6f7b788501d70a5267deb",
-    "bodySha256": "7f867a236ab2f78d430705b818d6e557b281563a24552334b5b3daf93fcf3087"
+    "bodySha256": "7f867a236ab2f78d430705b818d6e557b281563a24552334b5b3daf93fcf3087",
+    "optimizedImageBodySha256": "d278b5ba4bf471d33c865a4e61513b1a45b5fa95688b216db110b3b31418426d"
   },
   "dich-vu-decal-show-window-bien-cua-hang-thanh-tam-diem-hut-khach": {
     "wordpressId": 33722,
@@ -381,7 +422,8 @@
       "commit": "11ec8ec52e1c48e47f1acc409308a306836b5b30",
       "bodySha256": "789ba1b29ccfdd33847798cc6b1dd6fc8ea5f4e2c1ec04a77c332f0cd4047110",
       "reason": "Material links moved to approved flat URLs; original article text retained."
-    }
+    },
+    "optimizedImageBodySha256": "754ce1e082a0312a9445eb175a2e7a3f48c25e5c15e25b57c2ff6a131222725d"
   },
   "loi-ich-cua-decal-dan-kinh-chong-nang": {
     "wordpressId": 32210,
@@ -393,7 +435,8 @@
     "wordpressId": 32479,
     "title": "Cắt Decal vi tính là gì? Ứng dụng cắt Decal",
     "sha256": "b83898c85df6a6b0734955cba5636867623f206d5764fe8ad852b6783ad5c007",
-    "bodySha256": "afda2acd4c5af519ead9193c4541fbac32e911e7cbad005ae0c0a61159f801ca"
+    "bodySha256": "afda2acd4c5af519ead9193c4541fbac32e911e7cbad005ae0c0a61159f801ca",
+    "optimizedImageBodySha256": "1a42f5ba7614e62c04e7de754787ad613b98a5af8adefcb22e2486a3d183c44d"
   },
   "giay-decal-dan-kinh-chong-nang-hieu-qua-tren-90": {
     "wordpressId": 937,
@@ -403,13 +446,15 @@
     "cmsRevision": {
       "commit": "5b92d51d593f630967354b7eda962d9684e960e6",
       "bodySha256": "94e02367a2edcce4bd4dcb2e25916964ae8735f449ccd7b7cbce3aa3fcff804b"
-    }
+    },
+    "optimizedImageBodySha256": "51227f001a383f200c0fea5e75ee0e87f25fb797b6c25baaafba0deac300deab"
   },
   "thi-cong-dan-decal-gian-hang-trien-lam-hong-son-llc": {
     "wordpressId": 26946,
     "title": "Thi công dán Decal gian hàng triễn lãm Hồng sơn LLC",
     "sha256": "5488325db52362cfd5e1ceffd55bd120ecb71f1be330b8f0cf08336d79ac20ff",
-    "bodySha256": "49536b85bc0c6bdcd6e80192c15a73eeb995fd9619fa7d1805ee51fb2bbe4493"
+    "bodySha256": "49536b85bc0c6bdcd6e80192c15a73eeb995fd9619fa7d1805ee51fb2bbe4493",
+    "optimizedImageBodySha256": "cbde78231534f83c0e53fe7684c90120c2610d3a3ae13ce5aa8e36d80e3e01a3"
   },
   "gioi-thieu-phim-trang-tri-kinh-cao-cap-pov-tu-han-quoc": {
     "wordpressId": 29041,
@@ -419,7 +464,8 @@
     "cmsRevision": {
       "bodySha256": "8df663538ff729b028ca0095511daed1a07723e4b0cdf936cdf9b1823e2a23ed",
       "reason": "Owner requested updating current pricing and editorial year labels to 2026; original URLs and publication dates retained."
-    }
+    },
+    "optimizedImageBodySha256": "1c1d2cb6a53f63cf52fc9c970ba36a7c0f07664eea55ccb83d64cea61751be93"
   },
   "bi-quyet-tang-doanh-thu-cuoi-nam-2024-voi-decal-dan-kinh-sieu-an-tuong": {
     "wordpressId": 1595,
@@ -430,25 +476,29 @@
     "cmsRevision": {
       "bodySha256": "6e043f2dc368c61f0b208ef205fc6ee343a807ebfa4410a80e78e2dc0672ead3",
       "reason": "Owner requested updating current pricing and editorial year labels to 2026; original URLs and publication dates retained."
-    }
+    },
+    "optimizedImageBodySha256": "26bdc23d0597f3fda6fb9fe96503632d703ab60ee493284414529f0133d4a6c4"
   },
   "dich-vu-in-pp-gia-re-lay-gap": {
     "wordpressId": 18866,
     "title": "Dịch vụ in PP giá rẻ – In PP gấp lấy ngay 4h tại TP.HCM & Bình Dương",
     "sha256": "7be788cc97757cba13ca886588b684f4ad9c222fd1db331ce96ca107de022a76",
-    "bodySha256": "46624899cafb7742fc70dcaa35c10c3d30fa8a4d0da436aa6485eeefab948fc8"
+    "bodySha256": "46624899cafb7742fc70dcaa35c10c3d30fa8a4d0da436aa6485eeefab948fc8",
+    "optimizedImageBodySha256": "895d70d65a06697d350f9c56c434e253b70ac4daf91ead5514ecbba614844bcd"
   },
   "thi-cong-trang-tri-gian-hang-hoi-cho-trien-lam-gia-tot-tai-tphcm": {
     "wordpressId": 19190,
     "title": "Thi công trang trí gian hàng, hội chợ, triễn lãm giá tốt tại TPHCM",
     "sha256": "5be4da500ba55fd7ef5a6138fc247c157d9e3f4d7aab9ef79ca77d310cc4d3b1",
-    "bodySha256": "190738ac77f453c10427272ba8d0a3bcc16bad31a03a7ee66523c45c48880530"
+    "bodySha256": "190738ac77f453c10427272ba8d0a3bcc16bad31a03a7ee66523c45c48880530",
+    "optimizedImageBodySha256": "625d10f0284b4dc82d08e793cae5d2e788898d99167836d954668ebe44265f7f"
   },
   "dan-decal-thang-may-giai-phap-refresh-khong-gian": {
     "wordpressId": 26885,
     "title": "dán Decal thang máy - Giải pháp 'refresh' không gian",
     "sha256": "6de0ad3f6e57e98578fdc712aeae371bd73f3bfccc9b0034e3173af6c7189aa4",
-    "bodySha256": "1146f3fe412653ff672cee7d8b82cd4bf28ae2568be3496b7278147bbab2b6da"
+    "bodySha256": "1146f3fe412653ff672cee7d8b82cd4bf28ae2568be3496b7278147bbab2b6da",
+    "optimizedImageBodySha256": "a4323dec641ebb42f997e2bdaa12e6ea98732fea657c35361f102cce436cdf4f"
   },
   "199-mau-decal-dan-kinh-trang-tri-quan-cafe-dep": {
     "wordpressId": 33822,
@@ -464,25 +514,29 @@
     "wordpressId": 17929,
     "title": "Kích thước Poster chuẩn và phổ biến nhất hiện nay",
     "sha256": "cd52e0616f7cd2eb36c5aaffa6c7922717a929d5bd02e8ef3656729e2539b992",
-    "bodySha256": "0c111f77fcc7f0c15c8eff87220db4681df4a61dac417ec7d8c191269a8ad602"
+    "bodySha256": "0c111f77fcc7f0c15c8eff87220db4681df4a61dac417ec7d8c191269a8ad602",
+    "optimizedImageBodySha256": "ffb2de777e7de2d964124e35a84082232dfb02d403f37dd383b6cd817c8489cd"
   },
   "in-decal-quang-cao-gia-re-tai-idecal": {
     "wordpressId": 26468,
     "title": "In decal quảng cáo giá rẻ tại iDecal – Nhanh & Chất Lượng",
     "sha256": "9c87d41dab8fe44282ef5b289ddc475c61fdc63f5bc4ae439316321bf6ec05f9",
-    "bodySha256": "449593f90ade8dc6e6fc92f85f82accaad70cbadebed2b4ec1d46008bdea9f37"
+    "bodySha256": "449593f90ade8dc6e6fc92f85f82accaad70cbadebed2b4ec1d46008bdea9f37",
+    "optimizedImageBodySha256": "bf02661cecd636c072561f575ee02c6284ae04ed99f59a0fecce3deb574c508f"
   },
   "loi-ich-cua-decal-mo-dan-kinh-van-phong": {
     "wordpressId": 33583,
     "title": "Lợi ích của Decal mờ dán kính văn phòng – Tăng riêng tư & thẩm mỹ",
     "sha256": "7fbdb80c625399ea32ef74e4905370b85daba75ff6206acac309d6cf0380d85f",
-    "bodySha256": "04ce665eccfff43a23d2c22c76e01a55ca89c3073e36f912947de11ea00f3648"
+    "bodySha256": "04ce665eccfff43a23d2c22c76e01a55ca89c3073e36f912947de11ea00f3648",
+    "optimizedImageBodySha256": "30f273512cdbb8587ee286c4edb97602cf7954716f01a7a04f6bd3e6d8a27d3b"
   },
   "50-mau-decal-mo-hoa-van-trang-tri-nha-dep": {
     "wordpressId": 1593,
     "title": "Tổng hợp 50 mẫu Decal mờ hoa văn trang trí nhà đẹp",
     "sha256": "ef394c12f41d697b412df66c189438b51ca51f2bef0326d1090289098eaa43ba",
-    "bodySha256": "23e16f8ea6fe90dd8bfdeea789e16e0223c00f23beeff83f950ef8f4fca39175"
+    "bodySha256": "23e16f8ea6fe90dd8bfdeea789e16e0223c00f23beeff83f950ef8f4fca39175",
+    "optimizedImageBodySha256": "c5508f4a523249db7bdba52f1bad56cac7a7526c9c9cbd5ea944b6e0c85584d8"
   },
   "bao-gia-decal-chong-nang-phim-cach-nhiet-dan-kinh-2025": {
     "wordpressId": 33603,
@@ -493,7 +547,8 @@
     "cmsRevision": {
       "bodySha256": "cc329c8fa9080552175ac238b7b3f5cc5817c711d8821791ff124bd342c01083",
       "reason": "Owner requested updating current pricing and editorial year labels to 2026; original URLs and publication dates retained."
-    }
+    },
+    "optimizedImageBodySha256": "5d17233debf612435902bcb7126a27f475d952fda4ee385f3430250c19218f81"
   },
   "tu-van-chon-decal-dan-kinh-phong-khach-sang-trong": {
     "wordpressId": 18038,
@@ -509,6 +564,7 @@
     "cmsRevision": {
       "bodySha256": "64e1ccd98ae63c5df795691bdeb693e6352dc23cdcf21ddd493979edaa7772fa",
       "reason": "Owner requested replacing 0981851815 with 0866077040 across the website."
-    }
+    },
+    "optimizedImageBodySha256": "6d8aae692f1f5368b2a7769750cb1bba65e82c353edb3b6f5bdfdd744a9182ce"
   }
 }

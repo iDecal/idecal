@@ -42,7 +42,7 @@ for(const image of proof.images.filter(image=>!source.brandImages.some(brand=>br
 assert.equal(photos.images.length,12);
 assert.equal(Object.keys(photos.replacements).length,7);
 for(const photo of photos.images){
- assert.equal(createHash('sha256').update(await readFile('public'+photo.src)).digest('hex'),photo.sha256,'Uploaded JPEG must retain its original bytes: '+photo.src);
+ assert.equal(createHash('sha256').update(await readFile('public'+photo.src)).digest('hex'),photo.webpSha256,'Published WebP must match the approved image bytes: '+photo.src);
  assert.ok(mainNodes.some(node=>node.tagName==='a'&&attr(node,'data-upload-photo')!==undefined&&attr(node,'href')===photo.src),'Missing gallery photo: '+photo.src);
 }
 const materialCards=mainNodes.filter(node=>(attr(node,'class')??'').split(' ').includes('interior-film-pattern'));
@@ -78,4 +78,4 @@ assert.ok(!mainNodes.some(node=>node.tagName==='form'),'Do not import forms into
 const redirects=await readFile('public/_redirects','utf8');
 assert.ok(redirects.includes('/dich-vu/film-noi-that/ /dich-vu-film-dan-noi-that/ 301'));
 assert.ok((await readFile('dist/film-dan-noi-that/index.html','utf8')).includes('href="/dich-vu-film-dan-noi-that/"'));
-console.log('Interior film passed: '+retainedBlocks.length+' retained source blocks, 2 requested introduction blocks removed, 6 materials, 4 original applications plus elevator, 7 approved image replacements, 12 unchanged uploaded JPEGs with gallery links, 7 closed FAQs with matching schema and original H1/canonical.');
+console.log('Interior film passed: '+retainedBlocks.length+' retained source blocks, 2 requested introduction blocks removed, 6 materials, 4 original applications plus elevator, 7 approved image replacements, 12 verified WebP photos with gallery links, 7 closed FAQs with matching schema and original H1/canonical.');

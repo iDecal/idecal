@@ -6,7 +6,7 @@ categorySlug: "bao-gia"
 categories: ["Báo giá"]
 pubDate: "2025-11-20T12:00:00+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/26e342c60ed7dfb32295.jpg"
+image: "/images/blog-wordpress/26e342c60ed7dfb32295.webp"
 wordpressId: 34197
 originalUrl: "https://idecal.vn/bao-gia-thi-cong-dan-decal-kinh-mo-tron-goi/"
 focusKeyword: "thi công decal"

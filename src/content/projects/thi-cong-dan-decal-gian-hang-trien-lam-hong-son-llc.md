@@ -5,14 +5,14 @@ cardDescription: "iDecal thi công decal trang trí gian hàng Hồng Sơn LLC t
 category: "Sự kiện"
 pubDate: "2025-04-24T10:23:28+07:00"
 completedDate: "2025-04-27"
-image: "/images/blog-wordpress/d19c3a97acd27741145a.jpg"
+image: "/images/blog-wordpress/d19c3a97acd27741145a.webp"
 wordpressId: 26946
 originalUrl: "https://idecal.vn/thi-cong-dan-decal-gian-hang-trien-lam-hong-son-llc/"
 xmlPreserved: true
 client: "Hồng Sơn LLC"
 location: "SECC, Quận 7, TP.HCM"
 service: "Dán decal trang trí gian hàng triển lãm"
-gallery: ["/images/blog-wordpress/b4e737c63ccf4c47df77.jpg", "/images/blog-wordpress/583505e0d22598bc61b8.jpg", "/images/blog-wordpress/bbbc152cc9b88b34577e.jpg", "/images/blog-wordpress/32270e276378fb659b71.jpg"]
+gallery: ["/images/blog-wordpress/b4e737c63ccf4c47df77.webp", "/images/blog-wordpress/583505e0d22598bc61b8.webp", "/images/blog-wordpress/bbbc152cc9b88b34577e.webp", "/images/blog-wordpress/32270e276378fb659b71.webp"]
 ---
 
 - **Khách hàng:** Hồng Sơn LLC
@@ -37,10 +37,10 @@ gallery: ["/images/blog-wordpress/b4e737c63ccf4c47df77.jpg", "/images/blog-wordp
 📍 **Bạn cần thi công decal gian hàng chuyên nghiệp tại SECC ?**  
 [Đặt dịch vụ Decal Quận 7](https://idecal.vn/thi-cong-decal/dich-vu-thi-cong-decal-quan-7-chuyen-nghiep/) ngay hôm nay để được tư vấn và báo giá nhanh chóng!
 
-<img src="/images/blog-wordpress/b4e737c63ccf4c47df77.jpg" alt="Thi công dán Decal gian hàng triễn lãm Hồng sơn LLC" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/b4e737c63ccf4c47df77.webp" alt="Thi công dán Decal gian hàng triễn lãm Hồng sơn LLC" loading="lazy" decoding="async" />
 
-<img src="/images/blog-wordpress/583505e0d22598bc61b8.jpg" alt="Thi công dán Decal gian hàng triễn lãm Hồng sơn LLC" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/583505e0d22598bc61b8.webp" alt="Thi công dán Decal gian hàng triễn lãm Hồng sơn LLC" loading="lazy" decoding="async" />
 
-<img src="/images/blog-wordpress/bbbc152cc9b88b34577e.jpg" alt="Thi công dán Decal gian hàng triễn lãm Hồng sơn LLC" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/bbbc152cc9b88b34577e.webp" alt="Thi công dán Decal gian hàng triễn lãm Hồng sơn LLC" loading="lazy" decoding="async" />
 
-<img src="/images/blog-wordpress/32270e276378fb659b71.jpg" alt="Thi công dán Decal gian hàng triễn lãm Hồng sơn LLC" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/32270e276378fb659b71.webp" alt="Thi công dán Decal gian hàng triễn lãm Hồng sơn LLC" loading="lazy" decoding="async" />

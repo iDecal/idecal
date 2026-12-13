@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Công trình hoàn thành"]
 pubDate: "2025-04-25T21:48:25+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/0db356a704cd8479dea0.jpg"
+image: "/images/blog-wordpress/0db356a704cd8479dea0.webp"
 wordpressId: 27108
 originalUrl: "https://idecal.vn/thi-cong-decal-mo-dan-kinh-bep-can-ho-chi-ruby-quan-2/"
 xmlPreserved: true
@@ -35,14 +35,14 @@ xmlPreserved: true
 
 ### Trước khi thi công:
 
-<img src="/images/blog-wordpress/d22ddf681e07e283ea8d.jpg" alt="Thi công decal dán kính bếp căn hộ chị ruby - quận 2" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/d22ddf681e07e283ea8d.webp" alt="Thi công decal dán kính bếp căn hộ chị ruby - quận 2" loading="lazy" decoding="async" />
 
-<img src="/images/blog-wordpress/9f0bb1ac1b4403e4c7b9.jpg" alt="Thi công decal dán kính bếp căn hộ chị ruby - quận 2" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/9f0bb1ac1b4403e4c7b9.webp" alt="Thi công decal dán kính bếp căn hộ chị ruby - quận 2" loading="lazy" decoding="async" />
 
 <span id="hinh-anh-sau-khi-thi-cong"></span>
 
 ### Hình ảnh sau khi thi công:
 
-<img src="/images/blog-wordpress/180468cc7dff1b6709ab.jpg" alt="Thi công decal dán kính bếp căn hộ chị ruby - quận 2" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/180468cc7dff1b6709ab.webp" alt="Thi công decal dán kính bếp căn hộ chị ruby - quận 2" loading="lazy" decoding="async" />
 
-<img src="/images/blog-wordpress/0537b679fcc4f7a666c2.jpg" alt="Thi công decal dán kính bếp căn hộ chị ruby - quận 2" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/0537b679fcc4f7a666c2.webp" alt="Thi công decal dán kính bếp căn hộ chị ruby - quận 2" loading="lazy" decoding="async" />

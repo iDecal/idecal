@@ -6,7 +6,7 @@ categorySlug: "mau-thiet-ke"
 categories: ["Mẫu thiết kế"]
 pubDate: "2024-04-20T18:17:00+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/0a802c29b586f0a8e1cf.jpg"
+image: "/images/blog-wordpress/0a802c29b586f0a8e1cf.webp"
 wordpressId: 1593
 originalUrl: "https://idecal.vn/50-mau-decal-mo-hoa-van-trang-tri-nha-dep/"
 seoDescription: "Hiện nay, có 2 loại Decal mờ hoa văn phổ biến : Decal kính mờ hoa văn in sẵn và decal dán kính hoa văn in/cắt theo thiết kế. Cùng iDecal tìm hiểu từng loại riêng biệt dưới đây nhé"
@@ -50,4 +50,4 @@ Decal dán kính dạng này được bày bán nhiều tại các cửa hàng D
 
 ## Decal dán kính hoa văn in/cắt theo thiết kế
 
-<img src="/images/blog-wordpress/0a802c29b586f0a8e1cf.jpg" alt="Decal mờ dá kính hoa văn tam giác được thiết kế cho cong ty, văn phòng" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/0a802c29b586f0a8e1cf.webp" alt="Decal mờ dá kính hoa văn tam giác được thiết kế cho cong ty, văn phòng" loading="lazy" decoding="async" />

@@ -2,7 +2,7 @@ import pricing from '../data/service-pricing.json';
 
 const illustrations: Record<string, { image: string; unit: string }> = {
   'decal-mo': { image: '/images/van-phong/giai-phap-decal-mo.webp', unit: 'm²' },
-  'film-noi-that': { image: '/images/Banner/film-dan-noi-that-van-go.jpg', unit: 'm' },
+  'film-noi-that': { image: '/images/Banner/film-dan-noi-that-van-go.webp', unit: 'm' },
   'phim-cach-nhiet': { image: '/images/van-phong/giai-phap-cach-nhiet.webp', unit: 'm²' },
 };
 
@@ -50,7 +50,7 @@ export const sampleReviews = [
   {
     quote: 'Film vân gỗ giúp đồng bộ bề mặt nội thất với màu sắc của căn phòng.',
     name: 'Ví dụ cho nội thất',
-    image: { src: '/images/Banner/film-dan-noi-that-van-go.jpg', alt: 'Film nội thất vân gỗ', width: 275, height: 183 },
+    image: { src: '/images/film-noi-that/cong-trinh/sanh-noi-that-van-go.webp', alt: 'Film nội thất vân gỗ', width: 960, height: 1280 },
   },
 ];
 

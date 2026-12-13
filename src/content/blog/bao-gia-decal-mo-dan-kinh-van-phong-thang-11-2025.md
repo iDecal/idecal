@@ -6,7 +6,7 @@ categorySlug: "bao-gia"
 categories: ["Decal kính văn phòng"]
 pubDate: "2025-11-02T21:00:12+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/1165789c1e3a94e122e4.jpg"
+image: "/images/blog-wordpress/1165789c1e3a94e122e4.webp"
 wordpressId: 33477
 originalUrl: "https://idecal.vn/bao-gia-decal-mo-dan-kinh-van-phong-thang-11-2025/"
 focusKeyword: "báo giá decal mờ dán kính văn phòng"
@@ -90,6 +90,6 @@ Chi phí nhân công dán decal mờ dao động từ **40.000 – 90.000 VNĐ/m
 3. **Vị trí:** Địa điểm thi công (TP.HCM, Hà Nội, tỉnh thành khác...) và độ cao.
 4. **Yêu cầu thiết kế:** Cung cấp file logo (dạng AI, Corel, PDF) hoặc yêu cầu thiết kế mới.
 
-<img src="/images/blog-wordpress/6bcf678ef5bcec355f3e.jpg" alt="Báo giá decal mờ dán kính văn phòng mới nhất 2026 &amp; Quy trình đặt dịch vụ thi công decal dán kính văn phòng tại công t iDecal" loading="lazy" decoding="async" width="800" height="800" />
+<img src="/images/blog-wordpress/6bcf678ef5bcec355f3e.webp" alt="Báo giá decal mờ dán kính văn phòng mới nhất 2026 &amp; Quy trình đặt dịch vụ thi công decal dán kính văn phòng tại công t iDecal" loading="lazy" decoding="async" width="800" height="800" />
 
 **Liên hệ ngay với [iDecal – Dịch vụ Decal dán kính văn phòng chuyên nghiệp](https://idecal.vn/decal-dan-kinh-van-phong/)** để được **tư vấn miễn phí, khảo sát tận nơi và nhận báo giá chi tiết trong ngày!**

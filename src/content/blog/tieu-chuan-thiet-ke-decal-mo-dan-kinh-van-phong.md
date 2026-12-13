@@ -6,7 +6,7 @@ categorySlug: "huong-dan"
 categories: ["Decal kính văn phòng"]
 pubDate: "2025-05-25T17:00:53+07:00"
 author: "iDecal"
-image: "/images/blog-wordpress/b56e1d45ffe5e703cffe.jpg"
+image: "/images/blog-wordpress/b56e1d45ffe5e703cffe.webp"
 wordpressId: 28703
 originalUrl: "https://idecal.vn/tieu-chuan-thiet-ke-decal-mo-dan-kinh-van-phong/"
 xmlPreserved: true
@@ -22,4 +22,4 @@ Nhiều khách hàng thắc mắc rằng chiều cao decal mờ dán kính bao n
 
 ### Decal mờ trơn
 
-<img src="/images/blog-wordpress/dbed0e3ebde0e1a64497.jpg" alt="Thiết kế decal mờ trơn cho văn phòng" loading="lazy" decoding="async" />
+<img src="/images/blog-wordpress/dbed0e3ebde0e1a64497.webp" alt="Thiết kế decal mờ trơn cho văn phòng" loading="lazy" decoding="async" />
