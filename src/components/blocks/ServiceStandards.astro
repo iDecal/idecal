@@ -28,11 +28,14 @@ const {
 ---
 <section id={id} class="service-standards" data-light-blue-surface aria-labelledby={`${id}-title`}>
   <div class="container standards-layout">
-    <img {...image} class="standards-photo" loading="lazy" decoding="async" />
+    <div>
+      <img {...image} class="standards-photo" loading="lazy" decoding="async" />
+      <slot name="image-details" />
+    </div>
     <div class="standards-copy">
       {eyebrow && <p data-heading-label>{eyebrow}</p>}
       <h2 id={`${id}-title`}>{title}</h2>
-      <p class="standards-description">{description}</p>
+      {description && <p class="standards-description">{description}</p>}
       {points.length > 0 && (
         <ul class="standards-points">
           {points.map(point => <li><span aria-hidden="true">✓</span>{point}</li>)}
