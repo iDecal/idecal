@@ -1,4 +1,4 @@
-@layer component-link-tone, heading-presentation, product-order-controls;
+@layer component-link-tone, heading-presentation, product-order-controls, contact-hero-actions;
 @import "./editorial-service-heroes.css";
 @import "./scrollable-tables.css";
 @import "./call-buttons.css";

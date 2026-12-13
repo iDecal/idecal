@@ -70,9 +70,16 @@ const displayPhone = /^0\d{9}$/.test(dial) ? dial.replace(/^(\d{4})(\d{3})(\d{3}
     font-size:14px;
     font-weight:600;
   }
-  .contact-order-jump { background:var(--ui-primary); }
-  .contact-hero-secondary { border:1px solid var(--ui-primary); }
-  .contact-hero-secondary:hover { background:var(--ui-accent-surface); }
+  @layer contact-hero-actions {
+    .contact-hero-actions > a {
+      border: 1px solid var(--ui-primary) !important;
+      border-radius: 999px !important;
+    }
+    .contact-order-jump { background: var(--ui-primary) !important; }
+    .contact-order-jump:hover { background: var(--ui-primary-hover) !important; }
+    .contact-hero-secondary { background: transparent !important; }
+    .contact-hero-secondary:hover { background: var(--ui-accent-surface) !important; }
+  }
   .contact-hotline {
     container-type:inline-size;
     inset-inline-end:12px;
