@@ -9,8 +9,8 @@ const headingId = `${id}-title`;
 
 const benefits = [
   { title: 'Chất lượng đảm bảo', description: 'Sử dụng 100% Decal chính hãng từ 3M, Llumar, V-KOOL', icon: 'm12 3 7 3v5c0 4-2.5 7-7 10-4.5-3-7-6-7-10V6l7-3Zm-3 9 2 2 4-4' },
-  { title: 'Thi công chuyên nghiệp', description: 'Đội ngũ thợ giàu kinh nghiệm, quy trình chuẩn', icon: 'M5 7h14v13H5zM9 7V4h6v3M5 12h14m-9 0v2h4v-2' },
-  { title: 'Bảo hành dài hạn', description: 'Bảo hành 2–5 năm tùy hạng mục. Phạm vi và thời hạn được xác nhận theo sản phẩm và điều kiện thi công.', icon: 'M6 21h12m-6 0v-4M8 3h8v8a4 4 0 0 1-8 0V3Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4' },
+  { title: 'Thi công chuyên nghiệp', description: 'Đội ngũ thợ giàu kinh nghiệm, quy trình chuẩn', icon: 'M4 7h16v13H4zM9 7V4h6v3M4 12h16m-10 0v2h4v-2' },
+  { title: 'Bảo hành dài hạn', description: 'Bảo hành 2–5 năm tùy hạng mục. Phạm vi và thời hạn được xác nhận theo sản phẩm và điều kiện thi công.', icon: 'M5 3h14v18H5zM8 7h8m-8 7 2.5 2.5 5-5' },
   { title: 'Giá cả cạnh tranh', description: 'Báo giá minh bạch, không phát sinh chi phí', icon: 'M3 4v7l9 9 8-8-9-8H3Zm4 4h.01' },
 ];
 ---
@@ -24,7 +24,7 @@ const benefits = [
         {benefits.map(({ title, description, icon }) => (
           <li class="home-benefit">
             <span class="home-benefit-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={icon} /></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d={icon} /></svg>
             </span>
             <div><h3>{title}</h3><p>{description}</p></div>
           </li>
@@ -60,13 +60,14 @@ const benefits = [
   .home-benefits-copy h2 { margin:0 0 12px; }
   .home-benefits-eyebrow { margin:0 0 12px; color:var(--ui-primary); font-size:13px; font-weight:650; }
   .home-benefits-intro { margin:0 0 20px; color:var(--ui-text-muted); }
-  .home-benefits-list { display:grid; gap:14px; margin:0; padding:0; list-style:none; }
-  .home-benefit { display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:start; gap:12px; margin:0; }
+  .home-benefits-list { display:grid; gap:clamp(18px, 2vw, 24px); margin:0; padding:0; list-style:none; }
+  .home-benefit { display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:start; gap:clamp(12px, 1.4vw, 17px); margin:0; }
   .home-benefit-icon {
     display:grid;
     place-items:center;
     position:relative;
-    width:clamp(42px, 4.5vw, 56px);
+    width:clamp(36px, 3.4vw, 46px);
+    margin-top:2px;
     aspect-ratio:1;
     border:1px solid var(--ui-primary);
     border-radius:50%;
@@ -77,16 +78,16 @@ const benefits = [
     content:"";
     position:absolute;
     inset:-1px;
-    border:clamp(3px, .4vw, 5px) solid transparent;
+    border:3px solid transparent;
     border-left-color:currentColor;
     border-bottom-color:currentColor;
     border-radius:50%;
     pointer-events:none;
   }
-  .home-benefit-icon svg { width:42%; height:42%; }
-  .home-benefit h3 { margin:0 0 4px; font-size:16px; line-height:1.4; }
-  .home-benefit p { margin:0; color:var(--ui-text-muted); font-size:14px; }
-  .home-benefits-about { display:inline-flex; align-items:center; gap:8px; min-height:48px; margin-top:8px; color:var(--ui-primary); font-weight:650; }
+  .home-benefit-icon svg { width:52%; height:52%; }
+  .home-benefit h3 { --heading-h3-local:clamp(16px, 1.45vw, 18px); margin:0 0 4px; line-height:1.35; }
+  .home-benefit p { margin:0; color:var(--ui-text-muted); font-size:14px; line-height:1.55; }
+  .home-benefits-about { display:inline-flex; align-items:center; gap:8px; min-height:48px; margin-top:12px; color:var(--ui-primary); font-weight:650; }
   .home-benefits-visual { display:grid; gap:10px; min-width:0; }
   .home-benefits-photo { aspect-ratio:5 / 3; overflow:hidden; border-radius:18px; background:var(--ui-accent-surface); }
   .home-benefits-photo :global(:is(img, video)) { display:block; width:100%; height:100%; object-fit:cover; }
