@@ -23,7 +23,9 @@ const { title = 'Giá tham khảo theo dịch vụ', description, plans } = Astr
       <h2>{title}</h2>
       {description && <p>{description}</p>}
     </header>
-    <ul class="plan-grid">
+    {plans.length > 1 && <p class="plan-swipe-hint">Vuốt ngang để xem thêm mức giá</p>}
+    <ul class:list={['plan-grid', { 'plan-grid-swipe': plans.length > 1 }]}
+      tabindex={plans.length > 1 ? 0 : undefined} aria-label={plans.length > 1 ? 'Các mức giá tham khảo' : undefined}>
       {plans.map(plan => (
         <li class="plan">
           <img src={plan.image} alt="" width="112" height="76" loading="lazy" decoding="async" />
@@ -46,14 +48,37 @@ const { title = 'Giá tham khảo theo dịch vụ', description, plans } = Astr
   .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 26px; }
   .plan { display: flex; flex-direction: column; min-width: 0; border: 2px solid var(--ui-primary); border-radius: 24px; padding: clamp(18px, 3vw, 30px); background: white; box-shadow: 0 7px 0 -1px var(--ui-primary); }
   img { width: 112px; height: 76px; border-radius: 8px; object-fit: cover; margin-bottom: 16px; }
-  h3 { margin: 0 0 8px; }
-  .plan-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 0 0 16px; }
-  .plan-price strong { color: var(--ui-accent-ink); font-size: clamp(17px, 1.65vw, 22px); font-weight: 650; line-height: 1.3; }
+  h3 { --heading-h3-local: 17px; margin: 0 0 8px; }
+  .plan-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 0 0 12px; }
+  .plan-price strong { color: var(--ui-accent-ink); font-size: clamp(16px, 1.5vw, 19px); font-weight: 650; line-height: 1.3; }
   .plan-price span { font-size: 0.875rem; white-space: nowrap; }
-  dl { margin: 0 0 24px; }
+  dl { margin: 0 0 18px; line-height: 1.5; }
+  @layer pricing-plan-type {
+    .plan :is(dt, dd) { font-size: 14px !important; }
+    .plan-swipe-hint { font-size: 13px !important; }
+  }
   dl > div { padding: 8px 0; border-bottom: 1px solid var(--ui-accent-surface-hover); }
   dt { font-weight: 600; }
   dd { margin: 0; color: var(--text-muted); }
-  .plan-link { align-self: start; margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--ui-primary); border-radius: 999px; font-weight: 650; }
+  .plan-link { align-self: start; margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--ui-primary); border-radius: 999px; font-size: 14px; font-weight: 650; }
   .plan-link-featured { background: var(--ui-primary); }
+  .plan-swipe-hint { display: none; }
+  .plan-grid:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 4px; border-radius: 16px; }
+
+  @media (max-width: 767px) {
+    header { margin-bottom: 16px; }
+    .plan-swipe-hint { display: block; margin: 0 0 8px; }
+    .plan-grid-swipe {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(92%, 370px);
+      gap: 12px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1px;
+      padding: 1px 1px 10px;
+    }
+    .plan-grid-swipe .plan { scroll-snap-align: start; }
+  }
 </style>
