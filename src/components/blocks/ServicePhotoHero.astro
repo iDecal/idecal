@@ -1,0 +1,139 @@
+---
+interface Photo {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  audience?: string;
+  photo: Photo;
+  project: { title: string; href: string; photo: Photo };
+  priority?: boolean;
+}
+
+const { title, description, audience, photo, project, priority = false } = Astro.props;
+const quoteHref = '/lien-he-idecal/#yeu-cau';
+const navigation = [
+  { href: '/gioi-thieu-idecal/', label: 'Giới thiệu' },
+  { href: '/dich-vu/', label: 'Dịch vụ' },
+  { href: '/bang-gia/', label: 'Bảng giá' },
+];
+---
+<section class="service-photo-hero" aria-label={title} data-heading-theme="dark">
+  <img class="hero-photo" {...photo} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
+  <div class="hero-inner">
+    <nav aria-label="Điều hướng dịch vụ">
+      <a class="hero-brand" href="/" data-link-tone="dark">
+        <img src="/images/idecal-logo.webp" alt="" width="30" height="30" loading="lazy" /> iDecal
+      </a>
+      <ul>
+        {navigation.map(({ href, label }) => <li><a href={href} data-link-tone="dark">{label}</a></li>)}
+      </ul>
+      <a class="action nav-action" href="/lien-he-idecal/" data-link-tone="light">Liên hệ</a>
+    </nav>
+    <div class="hero-main">
+      <div class="hero-copy">
+        {audience && <p class="audience">{audience}</p>}
+        <h2>{title}</h2>
+        <p class="description">{description}</p>
+        <a class="action quote-action" href={quoteHref} data-link-tone="light">
+          Nhận báo giá <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <a class="hero-project" href={project.href} data-link-tone="light">
+        <img {...project.photo} loading="lazy" decoding="async" />
+        <span class="project-copy">
+          <span class="project-label">Công trình hoàn thành</span>
+          <strong>{project.title}</strong>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .service-photo-hero {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    overflow: hidden;
+    background: var(--ui-accent-ink);
+    color: white;
+  }
+  .hero-photo, .service-photo-hero::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-photo { z-index: -2; object-fit: cover; object-position: 60% center; }
+  .service-photo-hero::before {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(100deg, rgb(9 30 60 / .93) 0%, rgb(14 46 83 / .75) 37%, rgb(15 45 78 / .2) 100%);
+  }
+  .hero-inner { max-width: 80rem; margin: auto; padding: clamp(14px, 3.5vw, 40px); }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px clamp(9px, 1.6vw, 18px);
+    border: 1px solid rgb(255 255 255 / .25);
+    border-radius: 14px;
+    background: rgb(17 49 87 / .78);
+  }
+  nav ul { order: 1; display: flex; flex-wrap: wrap; width: 100%; gap: 2px 12px; padding: 0; margin: 0; list-style: none; }
+  nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .875rem; font-weight: 650; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  nav .hero-brand { font-size: 1.25rem; }
+  .hero-brand img { width: 30px; height: 30px; object-fit: contain; }
+  .hero-main { display: grid; gap: 32px; margin-top: clamp(24px, 4vw, 50px); }
+  .hero-copy h2 {
+    --heading-h2-local: clamp(2rem, 4.6vw, 3.5rem);
+    max-width: 17ch;
+    margin: 0;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .audience {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 5px 12px;
+    border: 1px solid rgb(255 255 255 / .7);
+    border-radius: 999px;
+    color: white;
+    font-size: .8125rem;
+  }
+  .description { max-width: 42ch; margin: 14px 0 20px; color: white; }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: white;
+    font-weight: 650;
+  }
+  .action:hover, .hero-project:hover { background: var(--ui-accent-surface); }
+  .quote-action span { font-size: 1.125rem; }
+  .hero-project {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 21rem);
+    min-width: 0;
+    padding: 10px;
+    border-radius: 14px;
+    background: white;
+  }
+  .hero-project img { width: clamp(78px, 10vw, 108px); height: 80px; object-fit: cover; border-radius: 8px; }
+  .project-copy { display: grid; gap: 5px; }
+  .project-label { font-size: .75rem; }
+  .project-copy strong { font-size: .875rem; line-height: 1.4; }
+  @container (min-width: 40rem) {
+    nav ul { order: 0; width: auto; gap: 10px clamp(12px, 3vw, 35px); }
+    .hero-main { min-height: 390px; grid-template-columns: minmax(0, 1fr) minmax(0, .78fr); }
+    .hero-project { justify-self: end; align-self: end; }
+  }
+</style>

@@ -39,6 +39,8 @@ import QuoteRequest from '../components/QuoteRequest.astro';
 import ServicePhotoGrid from '../components/blocks/ServicePhotoGrid.astro';
 import ContactFormPanel from '../components/blocks/ContactFormPanel.astro';
 import AccordionFaq from '../components/blocks/AccordionFaq.astro';
+import FeaturedCapabilities from '../components/blocks/FeaturedCapabilities.astro';
+import ServicePhotoHero from '../components/blocks/ServicePhotoHero.astro';
 import { sampleServices } from './sample-service-grid';
 
 const projects = (await getCollection('projects'))
@@ -141,6 +143,19 @@ const installationFaq = [
       <BlockExample id="hero-v4" title="V4 · Hero liên hệ có hotline" source="blocks/ContactHero">
         <ContactHero heading="h2" headingId="mau-hero-lien-he" />
       </BlockExample>
+      <BlockExample id="hero-v5" title="V5 · Hero dịch vụ phủ ảnh" source="blocks/ServicePhotoHero">
+        <ServicePhotoHero
+          title="Giải pháp decal cho từng không gian"
+          description="iDecal tư vấn, thiết kế và thi công decal dán kính, phim cách nhiệt và film nội thất theo yêu cầu."
+          audience="Nhà ở, văn phòng và cửa hàng"
+          photo={{ src: '/images/Banner/Dich-vu-dan-Decal-kinh-mo-van-phong-TP-HCM.webp', alt: 'Vách kính dán decal mờ trong văn phòng', width: 1408, height: 768 }}
+          project={{
+            title: 'Dán decal mờ cắt logo FAM INTERIOR',
+            href: '/cong-trinh-hoan-thanh/decal-mo-logo-fam-interior/',
+            photo: { src: '/images/cong-trinh/fam-interior/dan-decal-mo-vach-kinh-van-phong-fam-interior.webp', alt: '', width: 1280, height: 961 },
+          }}
+        />
+      </BlockExample>
     </section>
 
     <section class="library-group" id="loi-ich" aria-labelledby="loi-ich-title">
@@ -162,6 +177,18 @@ const installationFaq = [
       </BlockExample>
       <BlockExample id="loi-ich-v7" title="V7 · Ảnh tròn và lý do chọn iDecal" source="homepage/HomeBenefits">
         <HomeBenefits />
+      </BlockExample>
+      <BlockExample id="loi-ich-v8" title="V8 · Tính năng nổi bật" source="blocks/FeaturedCapabilities">
+        <FeaturedCapabilities
+          title="Từ chọn mẫu đến thi công decal"
+          image={{ src: '/images/van-phong/thi-cong-vach-kinh.webp', alt: 'Kỹ thuật viên thi công trên vách kính văn phòng', width: 960, height: 1280 }}
+          features={[
+            { icon: 'consultation', title: 'Tư vấn chọn vật liệu', description: 'Chọn độ mờ, mức cản nắng và hoa văn phù hợp với vị trí dán.' },
+            { icon: 'design', title: 'Thiết kế theo yêu cầu', description: 'Điều chỉnh logo, họa tiết và bố cục theo kích thước bề mặt.' },
+            { icon: 'installation', title: 'Thi công tại công trình', description: 'Kiểm tra mặt kính, vệ sinh và hoàn thiện các mép decal sau khi dán.' },
+            { icon: 'print-cut', title: 'In và cắt theo mẫu', description: 'Gia công decal cho cửa kính, vách ngăn và khu vực trưng bày.' },
+          ]}
+        />
       </BlockExample>
     </section>
 
