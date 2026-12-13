@@ -37,7 +37,7 @@
   display: grid;
   align-items: end;
   isolation: isolate;
-  min-height: clamp(300px, 46.6vw, 750px);
+  min-height: 350px;
   padding: 24px clamp(20px, 7.5vw, 112px) 62px;
 }
 
