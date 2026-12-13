@@ -11,7 +11,7 @@ export function presentCtaArrows(doc,pathname){
  const main=walk(doc).find(n=>n.tagName==='main');if(!main)return false;
  let changed=false;const groups=new Map();
  for(const a of walk(main).filter(n=>n.tagName==='a')){
-  if(a.attrs?.some(x=>x.name==='data-site-cta'))continue;
+  if(a.attrs?.some(x=>x.name==='data-site-cta'||x.name==='data-cta-custom'))continue;
   const label=content(a).trim(),cls=get(a,'class'),href=get(a,'href');
   const cardAction=walk(a).find(n=>n.tagName==='span'&&/^(tư vấn|báo giá|xem|đọc|tìm hiểu)/i.test(content(n).trim())&&n.childNodes?.some(c=>c.tagName==='svg'));
   if(!href||href==='#'||/^(tel:|mailto:)/.test(href)||(!cardAction&&walk(a).some(n=>['img','h1','h2','h3','h4'].includes(n.tagName))))continue;

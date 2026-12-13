@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { parse } from 'parse5';
 import { interiorFilmProductIntros } from '../src/data/interior-film-product-intros.ts';
 
 // Validate generated output, including dynamic content links and local image references.
@@ -180,6 +181,21 @@ for (const product of catalogueProducts) {
 assert.equal((catalogueIndex.match(/class="catalogue-card\b/g) ?? []).length, catalogueProducts.length, 'Product index must list all products');
 assert.ok(catalogueIndex.includes('data-catalog-filters'), 'Product index must offer catalogue filters');
 assert.ok(catalogueIndex.includes('Giá bán sản phẩm') && catalogueIndex.includes('Giá thi công'), 'Product cards must distinguish both price types');
+
+// The generic action pass must leave dedicated Hero V4 buttons and their arrows intact.
+for (const route of ['lien-he-idecal', 'mau-component', 'component']) {
+  const document = parse(await readFile(path.join(root, route, 'index.html'), 'utf8'));
+  const descendants = node => [node, ...(node.childNodes ?? []).flatMap(descendants)];
+  const buttons = descendants(document).filter(node =>
+    node.tagName === 'a' && node.attrs.some(attr => attr.name === 'data-cta-custom')
+  );
+  assert.equal(buttons.length, 2, `Hero V4 buttons: ${route}`);
+  for (const button of buttons) {
+    assert.ok(!button.attrs.some(attr => ['data-site-cta', 'data-cta-text'].includes(attr.name)),
+      `Hero V4 must retain its button presentation: ${route}`);
+    assert.ok(button.childNodes.some(node => node.tagName === 'svg'), `Missing Hero V4 arrow: ${route}`);
+  }
+}
 
 let references = 0;
 const failures = [];

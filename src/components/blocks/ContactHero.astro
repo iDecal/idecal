@@ -41,8 +41,14 @@ const displayPhone = /^0\d{9}$/.test(dial) ? dial.replace(/^(\d{4})(\d{3})(\d{3}
       <Heading id={headingId} class="contact-hero-title">{title}</Heading>
       <p class="contact-hero-description">{description}</p>
       <div class="contact-hero-actions">
-        <a href={primary.href} class="contact-order-jump" data-link-tone="dark">{primary.label} <span aria-hidden="true">↓</span></a>
-        <a href={secondary.href} class="contact-hero-secondary" data-link-tone="light">{secondary.label} <span aria-hidden="true">→</span></a>
+        <a href={primary.href} class="contact-hero-primary" data-cta-custom data-link-tone="dark">
+          <span>{primary.label}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v15m-6-6 6 6 6-6" /></svg>
+        </a>
+        <a href={secondary.href} class="contact-hero-secondary" data-cta-custom data-link-tone="light">
+          <span>{secondary.label}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </a>
       </div>
     </header>
     <figure class="split-intro-media">
@@ -65,18 +71,19 @@ const displayPhone = /^0\d{9}$/.test(dial) ? dial.replace(/^(\d{4})(\d{3})(\d{3}
     align-items:center;
     gap:10px;
     min-height:48px;
-    padding:8px 16px;
     border-radius:999px;
     font-size:14px;
     font-weight:600;
   }
+  .contact-hero-actions svg { flex:0 0 18px; width:18px; height:18px; }
   @layer contact-hero-actions {
     .contact-hero-actions > a {
+      padding: 8px clamp(14px, 2vw, 20px) !important;
       border: 1px solid var(--ui-primary) !important;
       border-radius: 999px !important;
     }
-    .contact-order-jump { background: var(--ui-primary) !important; }
-    .contact-order-jump:hover { background: var(--ui-primary-hover) !important; }
+    .contact-hero-primary { background: var(--ui-primary) !important; }
+    .contact-hero-primary:hover { background: var(--ui-primary-hover) !important; }
     .contact-hero-secondary { background: transparent !important; }
     .contact-hero-secondary:hover { background: var(--ui-accent-surface) !important; }
   }
@@ -98,6 +105,5 @@ const displayPhone = /^0\d{9}$/.test(dial) ? dial.replace(/^(\d{4})(\d{3})(\d{3}
   @media (max-width: 767px) {
     .contact-hero-description { margin-bottom:16px; }
     .contact-hero-actions { gap:8px; }
-    .contact-hero-actions > a { padding-inline:12px; }
   }
 </style>

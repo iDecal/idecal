@@ -19,7 +19,7 @@ export function presentActionButtons(nodes) {
       changed = true;
       continue;
     }
-    if (!isAction) continue;
+    if (!isAction || node.attrs.some(attr => attr.name === 'data-cta-custom')) continue;
     node.attrs.push({name: 'data-pill-action', value: ''});
     changed = true;
     if (!quoteLabel.test(label) || !/^\/lien-he-idecal(?:[/?#]|$)/.test(href)) continue;
