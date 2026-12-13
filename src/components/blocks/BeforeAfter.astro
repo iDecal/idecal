@@ -7,14 +7,20 @@ interface Photo {
 }
 interface Props {
   title: string;
+  eyebrow?: string;
+  description?: string;
   before: Photo;
   after: Photo;
   variant?: 'v1' | 'v2';
 }
-const { title, before, after, variant = 'v1' } = Astro.props;
+const { title, eyebrow, description, before, after, variant = 'v1' } = Astro.props;
 ---
 <section class="container comparison" aria-label={title}>
-  <h2>{title}</h2>
+  <header class="comparison-heading">
+    {eyebrow && <p data-heading-label>{eyebrow}</p>}
+    <h2>{title}</h2>
+    {description && <p class="comparison-description">{description}</p>}
+  </header>
   <before-after-slider class:list={['comparison-photos', variant]}>
     <figure>
       <img {...before} loading="lazy" decoding="async" />
@@ -60,8 +66,16 @@ const { title, before, after, variant = 'v1' } = Astro.props;
 </script>
 <style>
   .comparison { padding-block: 32px; }
+  .comparison-heading { margin: 0 auto 24px; text-align: center; }
+  @layer heading-presentation {
+    .comparison-heading [data-heading-label],
+    .comparison-heading [data-heading-label]::after { margin-inline: auto !important; }
+  }
+  .comparison-heading h2 { margin: 0; }
+  .comparison-description { margin: 8px 0 0; color: var(--ui-text-muted); }
   .comparison-photos { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 768px) {
+    .comparison-heading:has(+ .comparison-photos.v1),
     .comparison-photos.v1 { width: 70%; margin-inline: auto; }
   }
   figure { margin: 0; overflow: hidden; border-radius: 16px; background: var(--ui-accent-surface); }
