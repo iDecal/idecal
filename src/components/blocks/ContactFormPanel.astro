@@ -1,0 +1,112 @@
+---
+import { contactLocations } from '../../data/contact-locations';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Liên hệ với iDecal',
+  description = 'Gửi nhu cầu về vật liệu, kích thước hoặc thi công để iDecal tư vấn cho bạn.',
+} = Astro.props;
+const email = 'hi@idecal.vn';
+const address = contactLocations.find(({ slug }) => slug === 'tp-hcm')!.address;
+const contacts = [
+  { label: 'Điện thoại', value: '0866 077 040', href: 'tel:0866077040', icon: '☎' },
+  { label: 'Email', value: email, href: `mailto:${email}`, icon: '✉' },
+  { label: 'Địa chỉ TP.HCM', value: address, href: '/lien-he-idecal/', icon: '⌖' },
+];
+---
+<section class="contact-form-panel" aria-label={title}>
+  <header class="intro">
+    <h2>{title}</h2>
+    <p>{description}</p>
+  </header>
+  <div class="contact-grid">
+    <div class="contact-details brand-dark">
+      <h3>Thông tin liên hệ</h3>
+      <p>Gọi tư vấn, gửi email hoặc xem địa chỉ iDecal.</p>
+      <ul>
+        {contacts.map(({ label, value, href, icon }) => (
+          <li>
+            <a href={href} data-link-tone="dark">
+              <span class="contact-icon" aria-hidden="true">{icon}</span>
+              <span><strong>{label}</strong><span class="contact-value">{value}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <form class="contact-fields" data-contact-draft data-email={email} hidden>
+      <label>Họ và tên <input name="name" autocomplete="name" required maxlength="80" placeholder="Nhập họ và tên" /></label>
+      <div class="field-pair">
+        <label>Email (nếu có) <input name="email" type="email" autocomplete="email" maxlength="120" placeholder="Nhập email" /></label>
+        <label>Số điện thoại <input name="phone" type="tel" autocomplete="tel" required minlength="9" maxlength="20" placeholder="Nhập số điện thoại" /></label>
+      </div>
+      <label>Chủ đề
+        <select name="topic" required>
+          <option value="">Chọn chủ đề</option>
+          <option>Tư vấn sản phẩm</option>
+          <option>Báo giá thi công</option>
+          <option>Hỗ trợ bảo hành</option>
+          <option>Liên hệ khác</option>
+        </select>
+      </label>
+      <label>Nội dung <textarea name="message" rows="4" required maxlength="1000" placeholder="Mô tả nhu cầu của bạn"></textarea></label>
+      <button type="submit" data-cta-custom>Soạn email gửi iDecal</button>
+      <div data-contact-draft-result role="status"><a hidden>Mở lại bản nháp email</a></div>
+    </form>
+    <noscript><a class="contact-fallback" href={`mailto:${email}`}>Gửi email cho iDecal</a></noscript>
+  </div>
+</section>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact-draft]')) {
+    const draftLink = form.querySelector<HTMLAnchorElement>('[data-contact-draft-result] a')!;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const subject = `iDecal – ${fields.get('topic')}`;
+      const body = [
+        `Họ và tên: ${fields.get('name')}`,
+        `Số điện thoại: ${fields.get('phone')}`,
+        `Email: ${fields.get('email') || '—'}`,
+        '',
+        fields.get('message'),
+      ].join('\r\n');
+      draftLink.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      draftLink.hidden = false;
+      window.location.href = draftLink.href;
+    });
+    form.hidden = false;
+  }
+</script>
+
+<style>
+  .contact-form-panel { container-type: inline-size; padding: clamp(24px, 5vw, 56px) clamp(14px, 3vw, 32px) 10px; }
+  .intro { margin-bottom: 24px; text-align: center; }
+  h2 { margin: 0 0 10px; text-wrap: balance; }
+  p { margin: 0; }
+  .contact-grid { display: grid; gap: clamp(14px, 2vw, 24px); }
+  .contact-details, .contact-fields, .contact-fallback { border-radius: 16px; padding: clamp(18px, 2.8vw, 30px); }
+  .contact-details { display: flex; flex-direction: column; background: #183f7a; color: white; }
+  .contact-details h3 { margin: 0 0 8px; color: white; font-size: clamp(1.4rem, 3vw, 2rem); }
+  .contact-details p { color: #e2edff; }
+  ul { display: grid; gap: 12px; list-style: none; padding: 24px 0 0; margin: auto 0 0; }
+  li a { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 15px; border-radius: 12px; background: #2c5288; }
+  li a:hover { background: #254876; }
+  .contact-icon { font-family: system-ui, sans-serif; font-size: 1.25rem; }
+  .contact-value { display: block; font-size: .875rem; overflow-wrap: anywhere; }
+  .contact-fields, .contact-fallback { background: var(--ui-accent-surface); }
+  .contact-fields:not([hidden]) { display: grid; align-content: start; gap: 14px; }
+  .field-pair { display: grid; gap: 14px; }
+  label { display: grid; min-width: 0; gap: 5px; color: var(--ui-accent-ink); font-size: .875rem; font-weight: 600; }
+  input, select, textarea { width: 100%; min-height: 44px; border: 1px solid var(--ui-accent-surface-hover); border-radius: 8px; background: white; padding: 9px 12px; font-size: 1rem; font-weight: 400; }
+  textarea { resize: vertical; }
+  button { min-height: 44px; border-radius: 999px; padding: 9px 12px; background: var(--ui-accent-ink); color: white; font-weight: 600; }
+  button:hover { background: var(--ui-primary-hover); }
+  [data-contact-draft-result]:has(> [hidden]) { display: none; }
+  @container (min-width: 42rem) { .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container (min-width: 54rem) { .field-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

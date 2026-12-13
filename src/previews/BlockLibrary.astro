@@ -36,6 +36,10 @@ import HomeRecentProjects from '../components/homepage/HomeRecentProjects.astro'
 import Process from '../components/blocks/Process.astro';
 import HomeConsultation from '../components/homepage/HomeConsultation.astro';
 import QuoteRequest from '../components/QuoteRequest.astro';
+import ServicePhotoGrid from '../components/blocks/ServicePhotoGrid.astro';
+import ContactFormPanel from '../components/blocks/ContactFormPanel.astro';
+import AccordionFaq from '../components/blocks/AccordionFaq.astro';
+import { sampleServices } from './sample-service-grid';
 
 const projects = (await getCollection('projects'))
   .sort((a, b) => +b.data.pubDate - +a.data.pubDate)
@@ -78,6 +82,13 @@ const steps = [
   { title: 'Chọn vật liệu', description: 'Duyệt mẫu theo nhu cầu sử dụng.' },
   { title: 'Thi công', description: 'Dán decal và kiểm tra hoàn thiện.' },
 ];
+const installationFaq = [
+  { question: 'Thi công decal mất bao lâu?', answer: 'Thời gian phụ thuộc vào diện tích, hiện trạng bề mặt và loại vật liệu. iDecal xác nhận lịch sau khi nhận thông tin công trình.' },
+  { question: 'Decal dán kính có được bảo hành không?', answer: 'Thời hạn và phạm vi bảo hành được xác nhận theo vật liệu, hạng mục và điều kiện thi công trong báo giá hoặc hồ sơ công trình.' },
+  { question: 'Có thể chọn mẫu decal trước khi thi công không?', answer: 'Bạn có thể trao đổi với iDecal về độ mờ, màu sắc và hoa văn để chọn mẫu phù hợp với kính và ánh sáng thực tế.' },
+  { question: 'Cần gửi gì để nhận báo giá?', answer: 'Vui lòng gửi ảnh bề mặt cần dán, kích thước dự kiến, mẫu bạn quan tâm và khu vực thi công.' },
+  { question: 'Có thể in logo hoặc hoa văn riêng không?', answer: 'iDecal nhận in và cắt decal theo yêu cầu. Nếu đã có logo hoặc file thiết kế, bạn có thể gửi kèm để được tư vấn.' },
+];
 ---
 <Layout title="Thư viện component iDecal" description="Xem và tra cứu các mẫu component của iDecal theo nhóm và mã V1, V2." noindex>
   <header class="container library-intro">
@@ -88,6 +99,7 @@ const steps = [
           <li><a href="#dieu-huong">Header, Navigation và Footer</a></li>
           <li><a href="#hero">Hero</a></li>
           <li><a href="#loi-ich">Lợi ích</a></li>
+          <li><a href="#dich-vu">Dịch vụ</a></li>
           <li><a href="#san-pham">Lưới sản phẩm</a></li>
           <li><a href="#bang-gia">Bảng giá</a></li>
           <li><a href="#truoc-sau">Trước và sau</a></li>
@@ -99,6 +111,7 @@ const steps = [
           <li><a href="#faq">Câu hỏi thường gặp</a></li>
           <li><a href="#danh-gia">Đánh giá</a></li>
           <li><a href="#cta">Kêu gọi hành động</a></li>
+          <li><a href="#lien-he">Liên hệ</a></li>
           <li><a href="#do-kinh">Đo kính</a></li>
       </ul>
     </nav>
@@ -149,6 +162,13 @@ const steps = [
       </BlockExample>
       <BlockExample id="loi-ich-v7" title="V7 · Ảnh tròn và lý do chọn iDecal" source="homepage/HomeBenefits">
         <HomeBenefits />
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="dich-vu" aria-labelledby="dich-vu-title">
+      <h2 id="dich-vu-title">Dịch vụ</h2>
+      <BlockExample id="dich-vu-v1" title="V1 · Lưới dịch vụ có ảnh bên cạnh" source="blocks/ServicePhotoGrid">
+        <ServicePhotoGrid title="Dịch vụ decal của iDecal" description="Chọn giải pháp theo bề mặt và nhu cầu sử dụng của bạn." items={sampleServices} />
       </BlockExample>
     </section>
 
@@ -253,6 +273,9 @@ const steps = [
       <BlockExample id="faq-v4" title="V4 · FAQ bảng giá có ảnh" source="blocks/PricingFaq">
         <PricingFaq id="mau-faq-bang-gia" />
       </BlockExample>
+      <BlockExample id="faq-v5" title="V5 · FAQ dạng thẻ bo góc" source="blocks/AccordionFaq">
+        <AccordionFaq title="Câu hỏi trước khi thi công decal" description="Thông tin về chọn mẫu, lịch thi công và báo giá." items={installationFaq} variant="v3" initiallyOpen />
+      </BlockExample>
     </section>
 
     <section class="library-group" id="danh-gia" aria-labelledby="danh-gia-title">
@@ -272,6 +295,13 @@ const steps = [
       </BlockExample>
       <BlockExample id="cta-v4" title="V4 · Banner liên hệ với ảnh nhân viên" source="ContactBanner">
         <ContactBanner />
+      </BlockExample>
+    </section>
+
+    <section class="library-group" id="lien-he" aria-labelledby="lien-he-title">
+      <h2 id="lien-he-title">Liên hệ</h2>
+      <BlockExample id="lien-he-v1" title="V1 · Thông tin và biểu mẫu liên hệ hai cột" source="blocks/ContactFormPanel">
+        <ContactFormPanel />
       </BlockExample>
     </section>
 
