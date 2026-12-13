@@ -7,11 +7,11 @@ Nguồn người dùng cung cấp:
 
 ## Trang chủ
 
-`src/content/homepage/public.html` giữ nguyên phần giao diện công khai: header, các khối nội dung và footer. `source-audit.json` lưu văn bản, tiêu đề và ID của các khối để kiểm tra tính toàn vẹn nội dung. Mọi câu chữ trong `main` được kiểm tra đối chiếu với bản nguồn khi chạy `npm test`.
+Route `/` ghép các khối Astro trong [src/components/homepage](../src/components/homepage) tại [index.astro](../src/pages/index.astro). `source-audit.json` lưu văn bản, tiêu đề và ID đã duyệt để đối chiếu khi chạy `npm test`.
 
-Toàn bộ CSS inline liên quan đến giao diện nằm ở `src/styles/homepage/source.css`, chỉ tải trên trang chủ. Không dùng `Layout.astro` cho route này để tránh CSS Tailwind của các trang khác thay đổi thiết kế nguồn. Font Lexend được phục vụ cục bộ; `compat.css` chỉ bổ sung tương tác/menu và ngữ cảnh font.
+`HomeSections.astro` nạp CSS nguồn, CSS tương thích và xử lý ảnh dự phòng. Trang chủ truyền `as="main"`. Khi đặt một khối bên trong `Layout.astro`, dùng `HomeSections` mặc định để giữ một landmark `main` trên trang.
 
-Hai HTML được lưu khi người dùng đang đăng nhập WordPress. Thanh quản trị, thống kê quản trị, thông tin tài khoản, script theo dõi và runtime WordPress không được đưa vào trang công khai. `src/scripts/homepage.ts` thay thế các tương tác menu/accordion cần thiết. Nội dung và nhãn liên kết được giữ, URL được nối tới các route đang có trong website Astro.
+Hai HTML nguồn được lưu khi người dùng đang đăng nhập WordPress. Phần công khai dùng các component Astro và tương tác trình duyệt, không tải runtime WordPress.
 
 CSS nền công khai còn thiếu được bổ sung từ:
 
@@ -23,15 +23,19 @@ Các stylesheet WordPress/Greenshift được phân phối theo GPL-2.0-or-later
 
 ## Mẫu trang chủ lưu để dùng lại
 
-Mốc tham chiếu là commit `7f8a1fe`. Route `/` nạp [HTML trang chủ](../src/content/homepage/public.html) qua [index.astro](../src/pages/index.astro), cùng [CSS nguồn](../src/styles/homepage/source.css) và [CSS tuỳ chỉnh](../src/styles/homepage/compat.css). Khi cần dùng lại, lấy đúng phần tương ứng ở mốc này và thay nội dung, ảnh, liên kết theo trang đích.
+Các component có nội dung mặc định của trang chủ. Truyền nội dung phù hợp với trang đích khi dùng lại.
 
-| Mẫu | Vị trí trong HTML | Đặc điểm cần giữ khi dùng lại |
-| --- | --- | --- |
-| Card sản phẩm và giải pháp | `.home-services-overview` → `.home-services-grid` → `.home-service-card` | Sáu thẻ, lưới 3 cột trên máy tính, 2 trên máy tính bảng, 1 trên điện thoại. Ảnh cover 3:2 ở trên, tên và mô tả ở dưới. Liên kết chi tiết đặt cuối thẻ. |
-| Câu hỏi thường gặp | `.home-faq-intro` và hàng `#gspb_row-id-gsbp-d95ffc5` | Phần mở đầu có chữ và ảnh, theo sau là hai nhóm Thi công Decal và Thiết kế & in ấn. Mỗi nhóm mở tối đa một câu hỏi. Giữ thao tác chuột, Enter và Space cùng trạng thái `aria-expanded` theo [homepage.ts](../src/scripts/homepage.ts). |
-| Hero trang chủ | `#gspb_row-id-gsbp-2ad1bfb` và ảnh `.gsbp-6d50174` | Nội dung bên trái, ảnh bên phải, hai cột căn giữa theo chiều dọc từ 768 px. Điện thoại xếp nội dung trước ảnh. Thẻ thống kê nằm vắt qua mép dưới bên phải ảnh, chữ số lớn màu xanh. Kiểu số nằm trong [ux-policy.css](../src/styles/ux-policy.css), vị trí thẻ nằm trong CSS tuỳ chỉnh. |
+| Component | Tùy chỉnh |
+| --- | --- |
+| `HomeHero` | Props `title`, `eyebrow`, `image`; slot `description`, `actions`, `benefits`, `stat`. |
+| `HomePartnerStrip` | Prop `logos` với đường dẫn, alt và kích thước từng ảnh. |
+| `HomeServiceGrid` | Prop `items`; slot `title` và `description`. Mỗi mục dùng `HomeServiceCard`. |
+| `HomeServiceProcess` | Prop `title` và slot `items`. |
+| `HomeBenefits` | Slot `eyebrow`, `title`, `description`, `items`, `image`. |
+| `HomeConsultation` | Props `title`, `description`; slot `actions`, `image`. |
+| `HomeFAQ` | Props `firstTitle`, `secondTitle`; slot `eyebrow`, `heading`, `description`, `image`, `first`, `second`. |
 
-Số liệu và nội dung của trang chủ thuộc bản tham chiếu. Khi áp dụng mẫu sang trang khác, dùng số liệu và nội dung phù hợp với trang đích.
+Dùng mỗi khối tối đa một lần trên một trang vì các ID hiện có là đích của liên kết và selector bố cục. Khi dùng hero mà không có lưới dịch vụ cùng trang, cung cấp slot `actions` với đích phù hợp.
 
 ## Tài nguyên ảnh
 

@@ -1,0 +1,43 @@
+---
+interface Logo { src: string; alt: string; width?: number | string; height?: number | string; title?: string; class?: string }
+interface Props { logos?: Logo[] }
+const { logos = [
+  {
+    "src": "/images/logo-hang/LOGO - Decal Avery.png",
+    "alt": "Thương hiệu Decal dán kính Avery ứng dụng trong ngành in ấn & cách nhiệt cửa kính",
+    "class": "wp-image-34900",
+    "title": "Trang chủ 2",
+    "width": "750",
+    "height": "332"
+  },
+  {
+    "src": "/images/logo-hang/LOGO-Llumar.png",
+    "alt": "Thương hiệu Phim cách nhiệt LLumar nổi tiếng",
+    "class": "wp-image-34450",
+    "title": "Trang chủ 3",
+    "width": "600",
+    "height": "368"
+  },
+  {
+    "src": "/images/logo-hang/LOGO-3M.png",
+    "alt": "Thương hiệu Decal trang trí kính 3M",
+    "class": "wp-image-34896",
+    "title": "Trang chủ 4",
+    "width": "789",
+    "height": "316"
+  },
+  {
+    "src": "/images/logo-hang/logo-rainier.webp",
+    "alt": "Phim cách nhiệt nhà kính chuyên dụng",
+    "class": "wp-image-36248",
+    "title": "Trang chủ 5",
+    "width": "520",
+    "height": "520"
+  }
+] } = Astro.props;
+---
+<div class="home-partner-strip" id="gspb_row-id-gsbp-aa4530a"><div class="home-partner-grid">
+    {logos.map(({ class: imageClass, ...logo }) => (
+      <div class="home-partner-logo"><img {...logo} class={imageClass} decoding="async" loading="lazy" /></div>
+    ))}
+  </div></div>

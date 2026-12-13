@@ -350,8 +350,8 @@
   :root { --home-content-width: calc(100cqw - 40px); }
 }
 
-body > .site-header > nav > .container,
-body > #site-footer > .container,
+body:has(> .homepage-original) > .site-header > nav > .container,
+body:has(> .homepage-original) > #site-footer > .container,
 .homepage-original #gspb_container-id-gsbp-a7c2a6f.home-services-overview,
 .homepage-original #gspb_row-id-gsbp-d9148c4.home-faq-intro,
 .homepage-original #gspb_row-id-gsbp-d95ffc5 > .gspb_row__content {

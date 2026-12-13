@@ -1,0 +1,9 @@
+---
+import HomeServiceCard from './HomeServiceCard.astro';
+import { homeServiceItems, type HomeServiceItem } from './home-service-items';
+interface Props { items?: HomeServiceItem[] }
+const { items = homeServiceItems } = Astro.props;
+---
+<section class="home-services-overview" id="gspb_container-id-gsbp-a7c2a6f"><span aria-hidden="true" id="dich-vu"></span><div class="home-services-heading"><h2 class="gspb_heading gspb_heading-id-gsbp-1942437" id="gspb_heading-id-gsbp-1942437"><slot name="title"><mark class="has-inline-color has-inputtext-color" style="background-color:rgba(0, 0, 0, 0)">Dịch vụ Decal </mark>dán kính trọn gói</slot></h2><p class="gspb_text gspb_text-id-gsbp-4eed2ba" id="gspb_text-id-gsbp-4eed2ba"><slot name="description">Chúng tôi cung cấp giải pháp trang trí kính &amp; Dịch vụ decal dán kính cách nhiệt toàn diện</slot></p></div><div class="home-services-grid">
+    {items.map(item => <HomeServiceCard {...item} />)}
+  </div></section>

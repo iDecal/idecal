@@ -10,9 +10,14 @@ import '@fontsource-variable/inter';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import interVietnamese from '@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2?url';
 import interExtended from '@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url';
-import '../styles/homepage/source.css';
-import '../styles/homepage/compat.css';
-import publicHomepage from '../content/homepage/public.html?raw';
+import HomeSections from '../components/homepage/HomeSections.astro';
+import HomeHero from '../components/homepage/HomeHero.astro';
+import HomePartnerStrip from '../components/homepage/HomePartnerStrip.astro';
+import HomeServiceGrid from '../components/homepage/HomeServiceGrid.astro';
+import HomeServiceProcess from '../components/homepage/HomeServiceProcess.astro';
+import HomeBenefits from '../components/homepage/HomeBenefits.astro';
+import HomeConsultation from '../components/homepage/HomeConsultation.astro';
+import HomeFAQ from '../components/homepage/HomeFAQ.astro';
 ---
 <!doctype html>
 <html lang="vi">
@@ -29,10 +34,15 @@ import publicHomepage from '../content/homepage/public.html?raw';
   </head>
   <body class="bg-background font-body text-secondary">
     <Header />
-    <div class="homepage-original home gspbody gspb-bodyfront greenshift-theme"><div class="wp-site-blocks">
-    <Fragment set:html={publicHomepage} />
-    </div></div>
+    <HomeSections as="main">
+      <HomeHero />
+      <HomePartnerStrip />
+      <HomeServiceGrid />
+      <HomeServiceProcess />
+      <HomeBenefits />
+      <HomeConsultation />
+      <HomeFAQ />
+    </HomeSections>
     <Footer />
-    <script>import '../scripts/homepage';</script>
   </body>
 </html>

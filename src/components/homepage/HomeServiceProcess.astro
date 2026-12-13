@@ -1,0 +1,29 @@
+---
+interface Props { title?: string }
+const { title = "Dịch vụ decal theo yêu cầu" } = Astro.props;
+---
+<section aria-labelledby="home-process-title" class="home-process home-process-compact" id="gspb_row-id-gsbp-c9028b0">
+  <div class="process-inner">
+    <h2 id="home-process-title">{title}</h2>
+    <div class="service-summary-grid"><slot name="items">
+      <article class="service-summary">
+        <span class="service-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8m-8 3h5"></path></svg></span>
+        <h3>Tư vấn chọn decal</h3>
+        <p>Đội ngũ chuyên viên sẽ khảo sát và đề xuất loại <strong>decal dán kính</strong>, decal cách nhiệt phù hợp nhất với mục đích sử dụng (<a href="/phim-cach-nhiet-nha-kinh/">Decal dán kính chống nắng,</a> Film trang trí hay Decal mờ riêng tư).</p>
+        <a class="service-summary-action" href="/lien-he-idecal/#yeu-cau">Tư vấn chọn Decal</a>
+      </article>
+      <article class="service-summary">
+        <span class="service-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M10 14l1-4 7-7 3 3-7 7-4 1z"></path></svg></span>
+        <h3>Thiết kế mẫu decal độc quyền</h3>
+        <p>Thiết kế <strong>decal dán kính</strong> mờ theo yêu cầu, tích hợp logo và nhận diện thương hiệu cho doanh nghiệp.</p>
+        <a class="service-summary-action" href="/dich-vu/thiet-ke/">Đặt thiết kế</a>
+      </article>
+      <article class="service-summary">
+        <span class="service-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h12a4 4 0 0 1 0 8v-4H3z" transform="translate(0 -2)"></path><path d="M5 13V5h13v8M7 9h8"></path></svg></span>
+        <h3>Thi công decal chuyên nghiệp</h3>
+        <p>Đội ngũ thợ lành nghề, thi công <strong>dán decal kính</strong> nhanh chóng, sạch sẽ, đảm bảo bề mặt phẳng mịn, không bọt khí và bảo hành dài hạn.</p>
+        <a class="service-summary-action" href="/dich-vu/thi-cong-decal/">Tư vấn thi công</a>
+      </article>
+    </slot></div>
+  </div>
+</section>

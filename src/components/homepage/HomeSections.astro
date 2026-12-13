@@ -1,0 +1,13 @@
+---
+import '../../styles/homepage/source.css';
+import '../../styles/homepage/compat.css';
+interface Props { as?: 'main' | 'div' }
+const { as = 'div' } = Astro.props;
+const Root = as;
+---
+<div class="homepage-original home gspbody gspb-bodyfront greenshift-theme"><div class="wp-site-blocks">
+  <Root class="wp-block-group site-content has-contrastcolor-background-color has-background is-layout-flow wp-block-group-is-layout-flow" id={as === 'main' ? 'wp--skip-link--target' : undefined} style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--50);padding-right:0;padding-bottom:var(--wp--preset--spacing--50);padding-left:0"><div class="entry-content wp-block-post-content has-global-padding is-layout-constrained wp-container-core-post-content-is-layout-386b8298 wp-block-post-content-is-layout-constrained">
+    <slot />
+  </div></Root>
+</div></div>
+<script>import '../../scripts/homepage';</script>
