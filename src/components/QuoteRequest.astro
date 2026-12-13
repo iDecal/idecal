@@ -1,0 +1,135 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  email?: string;
+}
+
+const {
+  title = 'Nhận báo giá cho công trình của bạn',
+  description = 'Cho iDecal biết loại decal, kích thước và khu vực thi công để được tư vấn vật liệu và báo giá phù hợp.',
+  email = 'hi@idecal.vn',
+} = Astro.props;
+---
+
+<section class="container">
+  <div class="quote-panel">
+    <div class="quote-copy">
+      <h2 class="brand-heading">{title}</h2>
+      <p>{description}</p>
+    </div>
+
+    <div class="quote-card">
+      <form data-quote-form data-email={email} hidden>
+        <label>
+          <span>Họ và tên</span>
+          <input name="name" autocomplete="name" required maxlength="80" />
+        </label>
+        <label>
+          <span>Email <small>(không bắt buộc)</small></span>
+          <input name="email" type="email" autocomplete="email" maxlength="254" />
+        </label>
+        <label>
+          <span>Số điện thoại</span>
+          <input name="phone" type="tel" autocomplete="tel" required minlength="9" maxlength="20" />
+        </label>
+        <label>
+          <span>Nhu cầu báo giá</span>
+          <textarea name="message" rows="3" required maxlength="1000"></textarea>
+        </label>
+        <button type="submit">Soạn email báo giá</button>
+      </form>
+      <noscript><a href={`mailto:${email}`}>Gửi yêu cầu qua email</a></noscript>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-quote-form]')) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const body = [
+        `Họ và tên: ${fields.get('name')}`,
+        `Email: ${fields.get('email') || 'Không cung cấp'}`,
+        `Số điện thoại: ${fields.get('phone')}`,
+        '',
+        `Nhu cầu báo giá: ${fields.get('message')}`,
+      ].join('\r\n');
+
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Yêu cầu báo giá iDecal')}&body=${encodeURIComponent(body)}`;
+    });
+    form.hidden = false;
+  }
+</script>
+
+<style>
+  .quote-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 72px);
+    margin-bottom: 56px;
+    padding: clamp(20px, 4vw, 48px);
+    border-radius: 24px;
+    background: theme('colors.secondary.DEFAULT');
+    color: white;
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    color: inherit;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    text-wrap: balance;
+  }
+
+  p { max-width: 48ch; margin: 0; color: inherit; }
+
+  .quote-card {
+    margin-bottom: -88px;
+    padding: clamp(16px, 3vw, 32px);
+    border-radius: 24px;
+    background: theme('colors.surface');
+    color: theme('colors.secondary.DEFAULT');
+  }
+
+  form:not([hidden]) { display: grid; gap: 12px; }
+  label { display: grid; gap: 4px; font-size: 0.875rem; font-weight: 600; }
+  small { display: inline; font-weight: 400; }
+
+  input,
+  textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid currentColor;
+    border-radius: 24px;
+    background: white;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  textarea { resize: vertical; border-radius: 18px; }
+
+  button {
+    justify-self: start;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--ui-primary);
+    color: white;
+    font-weight: 600;
+  }
+
+  :is(input, textarea, button, a):focus-visible {
+    outline: 2px solid var(--ui-primary);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 767px) {
+    .quote-panel { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
+    .quote-card { margin-bottom: 0; }
+  }
+</style>
