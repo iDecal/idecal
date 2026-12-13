@@ -1,4 +1,11 @@
 ---
 import WhyChooseIDecal from '../WhyChooseIDecal.astro';
 ---
-<WhyChooseIDecal id="gspb_row-id-gsbp-c9f30fb" showContact={false} />
+<div class="alignfull home-benefits-row" id="gspb_row-id-gsbp-c9f30fb">
+  <WhyChooseIDecal showContact={false} />
+</div>
+<style>
+  @media (max-width: 767px) {
+    .home-benefits-row { padding-inline: 20px; }
+  }
+</style>
