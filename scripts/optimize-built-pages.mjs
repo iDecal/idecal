@@ -6,6 +6,7 @@ import {parse,serialize} from 'parse5';
 import sharp from 'sharp';
 import {presentServiceHeroes} from './present-service-heroes.mjs';
 import {presentHeroMedia} from './present-hero-media.mjs';
+import {presentHomeDelivery} from './present-home-delivery.mjs';
 import {presentCtaArrows} from './present-cta-arrows.mjs';
 import {presentCallButtons} from './present-call-buttons.mjs';
 import {presentActionButtons} from './present-action-buttons.mjs';
@@ -73,6 +74,7 @@ for(const file of (await files(root)).filter(f=>f.endsWith('.html'))){
    if(graph&&list.length>=2){graph.json['@graph'].push({'@type':'BreadcrumbList',itemListElement:list.map((x,i)=>({'@type':'ListItem',position:i+1,...x}))});graph.node.childNodes[0].value=JSON.stringify(graph.json).replaceAll('<','\\u003c');breadcrumbs++;changed=true;}
   }
  }
+ if(file===join(root,'index.html')){await presentHomeDelivery(doc,root);changed=true;}
  if(changed)await writeFile(file,serialize(doc));
 }
 console.log(`Delivery optimized: ${enhanced} responsive image instances, ${dimensions} reserved image dimensions, ${breadcrumbs} visible breadcrumb schemas; ${Math.round(saved/1024)} KiB saved across unique image variants.`);

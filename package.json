@@ -22,6 +22,7 @@
     "@astrojs/check": "^0.9.12",
     "@tailwindcss/typography": "^0.5.10",
     "@types/node": "^24.19.2",
+    "beasties": "0.5.7",
     "postcss": "^8.5.32",
     "tailwindcss": "^3.4.1",
     "typescript": "~5.9.3"

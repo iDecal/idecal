@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'Chính sách bảo hành';
+const description = 'Xem thời hạn, phạm vi bảo hành decal dán kính và cách gửi yêu cầu hỗ trợ cho iDecal.';
+---
+<Layout title={`${title} | iDecal`} description={description}>
+  <article class="container warranty-policy">
+    <header>
+      <nav aria-label="Đường dẫn trang"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
+      <h1>{title}</h1>
+      <p>Phạm vi và thời hạn bảo hành được xác nhận theo vật liệu, hạng mục và điều kiện thi công trong báo giá hoặc hồ sơ công trình.</p>
+    </header>
+
+    <section aria-labelledby="warranty-period">
+      <h2 id="warranty-period">Thời hạn bảo hành</h2>
+      <ul>
+        <li><strong>2–5 năm</strong> tùy hạng mục thi công.</li>
+        <li><strong>2 năm</strong> đối với trường hợp bong tróc decal do thi công, theo hạng mục đã xác nhận.</li>
+        <li><strong>1 tháng sau thi công</strong> đối với dòng decal dán kính giá rẻ.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="warranty-coverage">
+      <h2 id="warranty-coverage">Phạm vi áp dụng</h2>
+      <p>Chính sách trên áp dụng cho decal dán kính sử dụng trong nội thất. iDecal đối chiếu mã vật liệu, hạng mục và tình trạng thực tế với nội dung bảo hành đã xác nhận cho từng công trình.</p>
+    </section>
+
+    <section aria-labelledby="warranty-request">
+      <h2 id="warranty-request">Cách gửi yêu cầu bảo hành</h2>
+      <p>Gửi địa chỉ công trình, thời gian thi công và ảnh vị trí cần kiểm tra. Bạn có thể gửi kèm báo giá hoặc biên bản bàn giao nếu có để iDecal đối chiếu.</p>
+      <div class="warranty-contact">
+        <a class="btn-primary-solid" href="/lien-he-idecal/#yeu-cau">Gửi yêu cầu bảo hành</a>
+        <a href="tel:0866077040">Gọi 0866 077 040</a>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .warranty-policy { max-width: 900px; padding-block: clamp(28px, 5vw, 64px); }
+  header, section { margin-bottom: clamp(24px, 4vw, 44px); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; font-size: .875rem; }
+  h1, h2 { margin: 0 0 12px; }
+  ul { margin: 0; padding-inline-start: 1.25rem; list-style: disc; }
+  li + li { margin-top: 8px; }
+  .warranty-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+</style>

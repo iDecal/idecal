@@ -20,3 +20,11 @@
     --content-link-hover:initial;
   }
 }
+
+/* Darker link ink on the light-blue service and newsletter surfaces. */
+@layer component-link-tone {
+  body .homepage-original .home-process a,
+  body #site-footer a.footer-newsletter-link { color:#005ebd!important; }
+  body .homepage-original .home-process a:hover,
+  body #site-footer a.footer-newsletter-link:hover { color:#004a94!important; }
+}
