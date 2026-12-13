@@ -3,46 +3,177 @@ import Layout from '../layouts/Layout.astro';
 
 const title = 'Chính sách bảo hành';
 const description = 'Xem thời hạn, phạm vi bảo hành decal dán kính và cách gửi yêu cầu hỗ trợ cho iDecal.';
+const photoDirectory = '/images/cong-trinh/fam-interior';
+const warrantyPeriods = [
+  { duration: '2–5', unit: 'năm', description: 'Thời hạn bảo hành tùy hạng mục thi công.' },
+  { duration: '2', unit: 'năm', description: 'Áp dụng khi decal bong tróc do thi công, theo hạng mục đã xác nhận.' },
+  { duration: '1', unit: 'tháng', description: 'Tính từ khi thi công xong, áp dụng cho dòng decal dán kính giá rẻ.' },
+];
 ---
 <Layout title={`${title} | iDecal`} description={description}>
-  <article class="container warranty-policy">
-    <header>
-      <nav aria-label="Đường dẫn trang"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
-      <h1>{title}</h1>
-      <p>Phạm vi và thời hạn bảo hành được xác nhận theo vật liệu, hạng mục và điều kiện thi công trong báo giá hoặc hồ sơ công trình.</p>
+  <article class="warranty-policy">
+    <header class="warranty-hero">
+      <div class="container hero-inner">
+        <nav class="breadcrumbs" aria-label="Đường dẫn trang">
+          <a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+        </nav>
+        <div class="hero-grid">
+          <div>
+            <h1>{title}</h1>
+            <p class="hero-intro">Phạm vi và thời hạn bảo hành được xác nhận theo vật liệu, hạng mục và điều kiện thi công trong báo giá hoặc hồ sơ công trình.</p>
+            <a class="btn-primary-solid" href="#yeu-cau-bao-hanh">
+              Gửi yêu cầu bảo hành <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <figure class="hero-photo">
+            <img src={`${photoDirectory}/dan-decal-mo-vach-kinh-van-phong-fam-interior.webp`} alt="Nhân viên iDecal thi công decal mờ trên vách kính FAM INTERIOR" width="1280" height="961" fetchpriority="high" />
+            <figcaption>Thi công decal mờ tại văn phòng FAM INTERIOR</figcaption>
+          </figure>
+        </div>
+      </div>
     </header>
 
-    <section aria-labelledby="warranty-period">
+    <section class="container warranty-terms" aria-labelledby="warranty-period">
       <h2 id="warranty-period">Thời hạn bảo hành</h2>
-      <ul>
-        <li><strong>2–5 năm</strong> tùy hạng mục thi công.</li>
-        <li><strong>2 năm</strong> đối với trường hợp bong tróc decal do thi công, theo hạng mục đã xác nhận.</li>
-        <li><strong>1 tháng sau thi công</strong> đối với dòng decal dán kính giá rẻ.</li>
+      <ul class="period-grid">
+        {warrantyPeriods.map(({ duration, unit, description }) => (
+          <li>
+            <strong class="duration">{duration} <span>{unit}</span></strong>
+            <p>{description}</p>
+          </li>
+        ))}
       </ul>
+      <div class="coverage" aria-labelledby="warranty-coverage" role="region">
+        <h3 id="warranty-coverage">Phạm vi áp dụng</h3>
+        <p>Chính sách áp dụng cho decal dán kính sử dụng trong nội thất. iDecal đối chiếu mã vật liệu, hạng mục và tình trạng thực tế với nội dung bảo hành đã xác nhận cho từng công trình.</p>
+      </div>
     </section>
 
-    <section aria-labelledby="warranty-coverage">
-      <h2 id="warranty-coverage">Phạm vi áp dụng</h2>
-      <p>Chính sách trên áp dụng cho decal dán kính sử dụng trong nội thất. iDecal đối chiếu mã vật liệu, hạng mục và tình trạng thực tế với nội dung bảo hành đã xác nhận cho từng công trình.</p>
-    </section>
-
-    <section aria-labelledby="warranty-request">
-      <h2 id="warranty-request">Cách gửi yêu cầu bảo hành</h2>
-      <p>Gửi địa chỉ công trình, thời gian thi công và ảnh vị trí cần kiểm tra. Bạn có thể gửi kèm báo giá hoặc biên bản bàn giao nếu có để iDecal đối chiếu.</p>
-      <div class="warranty-contact">
-        <a class="btn-primary-solid" href="/lien-he-idecal/#yeu-cau">Gửi yêu cầu bảo hành</a>
-        <a href="tel:0866077040">Gọi 0866 077 040</a>
+    <section class="container warranty-support" id="yeu-cau-bao-hanh" aria-labelledby="warranty-request">
+      <div class="support-grid">
+        <img class="support-photo" src={`${photoDirectory}/vach-kinh-decal-mo-van-phong-fam-interior.webp`} alt="Vách kính văn phòng FAM INTERIOR sau khi dán decal mờ" width="1280" height="961" loading="lazy" decoding="async" />
+        <div class="support-content">
+          <h2 id="warranty-request">Cách gửi yêu cầu bảo hành</h2>
+          <p>Để iDecal kiểm tra và đối chiếu, vui lòng gửi kèm:</p>
+          <ul>
+            <li>Địa chỉ công trình</li>
+            <li>Thời gian thi công</li>
+            <li>Ảnh vị trí cần kiểm tra</li>
+            <li>Báo giá hoặc biên bản bàn giao (nếu có)</li>
+          </ul>
+          <div class="warranty-contact">
+            <a class="btn-primary-solid" href="/lien-he-idecal/#yeu-cau">Gửi yêu cầu</a>
+            <a class="phone" href="tel:0866077040">Gọi 0866 077 040</a>
+          </div>
+        </div>
       </div>
     </section>
   </article>
 </Layout>
 
 <style>
-  .warranty-policy { max-width: 900px; padding-block: clamp(28px, 5vw, 64px); }
-  header, section { margin-bottom: clamp(24px, 4vw, 44px); }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; font-size: .875rem; }
-  h1, h2 { margin: 0 0 12px; }
-  ul { margin: 0; padding-inline-start: 1.25rem; list-style: disc; }
-  li + li { margin-top: 8px; }
+  .warranty-policy { color: var(--ui-accent-ink); }
+  h1, h2, h3, p, figure { margin: 0; }
+  h1 { font-size: clamp(2.45rem, 5vw, 4.25rem); line-height: 1.12; }
+  h2 { font-size: clamp(1.75rem, 3vw, 2.55rem); line-height: 1.2; }
+  .warranty-hero {
+    background: linear-gradient(115deg, var(--ui-accent-surface), #f6faff);
+    border-bottom: 1px solid var(--ui-accent-surface-hover);
+  }
+  .hero-inner { padding-block: clamp(22px, 3vw, 38px) clamp(36px, 6vw, 78px); }
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: clamp(20px, 4vw, 38px);
+    font-size: .875rem;
+  }
+  .breadcrumbs a, .phone { color: var(--ui-primary-hover); }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 72px);
+  }
+  .hero-intro {
+    max-width: 45ch;
+    margin-block: 18px 26px;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.65;
+  }
+  .hero-photo, .support-photo { border-radius: clamp(16px, 2.5vw, 30px); }
+  .hero-photo { position: relative; overflow: hidden; }
+  .hero-photo img, .support-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .hero-photo figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 36px 18px 15px;
+    background: linear-gradient(transparent, rgba(10, 26, 49, .9));
+    color: white;
+    font-size: .875rem;
+  }
+  .warranty-terms { padding-block: clamp(36px, 6vw, 84px) clamp(28px, 5vw, 56px); }
+  .period-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 16px;
+  }
+  .period-grid li {
+    padding: clamp(18px, 2.5vw, 30px);
+    border-radius: 18px;
+    background: var(--ui-accent-surface);
+  }
+  .duration {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--ui-primary-hover);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+  }
+  .duration span { font-size: .48em; }
+  .coverage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 12px 24px;
+    padding: clamp(18px, 2.5vw, 30px);
+    border: 1px solid var(--ui-accent-surface-hover);
+    border-radius: 18px;
+  }
+  .warranty-support {
+    padding-bottom: clamp(36px, 7vw, 90px);
+    scroll-margin-top: 100px;
+  }
+  .support-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 56px);
+    align-items: center;
+    padding: clamp(16px, 3vw, 40px);
+    border-radius: clamp(18px, 3vw, 34px);
+    background: var(--ui-accent-surface);
+  }
+  .support-content p { margin-top: 12px; }
+  .support-content ul {
+    margin: 10px 0 22px;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+  }
+  .support-content li + li { margin-top: 5px; }
+  .support-content li::marker { color: var(--ui-primary-hover); }
   .warranty-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .phone { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 760px) {
+    .hero-grid, .support-grid, .coverage, .period-grid { grid-template-columns: minmax(0, 1fr); }
+    .support-photo { order: 1; }
+  }
 </style>
