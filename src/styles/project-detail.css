@@ -44,16 +44,13 @@
 .case-comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 16px); }
 .case-comparison-grid figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 8px; font-size: 14px; font-weight: 650; }
 .case-comparison-grid figcaption span { font-size: 12px; font-weight: 500; color: var(--case-muted); }
-.case-project-nav { display: flex; justify-content: center; margin-bottom: clamp(24px, 4vw, 48px); }
-.case-project-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; font-size: 14px; font-weight: 650; }
-.case-project-all svg { width: 16px; height: 16px; }
-.case-slider-controls button, .project-case .case-project-all {
+.case-slider-controls button {
   border: 1px solid var(--case-line);
   border-radius: 6px;
   background: var(--case-panel);
   color: var(--case-ink);
 }
-.case-slider-controls button:hover, .project-case .case-project-all:hover { background: var(--case-line); }
+.case-slider-controls button:hover { background: var(--case-line); }
 .case-body > [data-recent-projects] { padding-block: 0; }
 .case-viewer { width: min(1200px, calc(100% - 24px)); max-height: 94dvh; margin: auto; overflow: auto; padding: 12px; border: 0; border-radius: 10px; background: white; color: var(--case-ink); }
 .case-viewer::backdrop { background: #071725e6; }

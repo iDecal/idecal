@@ -246,8 +246,8 @@ const headingId = id === 'cong-trinh-gan-day' ? 'recent-projects-title' : `${id}
     color:var(--ui-primary);
   }
   .recent-project-card-link:is(:hover,:focus-visible) .recent-project-arrow {
+    --component-link-ink:var(--ui-action-ink);
     background:var(--ui-primary);
-    color:var(--ui-action-ink);
   }
   @media (max-width:639px) {
     [data-recent-variant="cards"] .recent-projects-grid { grid-template-columns:minmax(0, 1fr); }
