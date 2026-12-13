@@ -4,7 +4,7 @@
 }
 .product-showcase .product-detail-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: start;
   gap: clamp(22px, 4vw, 56px);
 }
