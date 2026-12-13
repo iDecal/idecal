@@ -21,7 +21,7 @@ export function presentCtaArrows(doc,pathname){
   const explicit=Boolean(cardAction)||/btn|button|cta|read-more|consult|quote|about-link|order-jump/.test(cls)||(/^(xem|đọc|tìm hiểu|khám phá|nhận|liên hệ|tư vấn|trao đổi|chọn mẫu|đặt|gửi|báo giá|điền thông tin)/i.test(label)&&/[→↗↘↓]/.test(label));
   if(!explicit||(!cardAction&&label.length>150)||!label)continue;
   const target=cardAction??a;
-  const cardLink=Boolean(cardAction)||/product-card-read|solution-button|read-more|blog-read/.test(cls)||ancestors.some(n=>n.tagName==='article'&&(walk(n).some(c=>c.tagName==='img')||/card|solution/.test(get(n,'class'))));
+  const cardLink=Boolean(cardAction)||/product-card-read|solution-button|read-more|blog-read/.test(cls)||(!a.attrs.some(x=>x.name==='data-cta-button')&&ancestors.some(n=>n.tagName==='article'&&(walk(n).some(c=>c.tagName==='img')||/card|solution/.test(get(n,'class')))));
   // Remove imported arrows before applying the shared treatment.
   for(const n of walk(target)){
    if(n.nodeName==='#text')n.value=n.value.replace(/[→↗↘↓]/g,'');

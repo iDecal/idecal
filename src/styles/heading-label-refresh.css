@@ -17,7 +17,7 @@
     border-radius: 0 !important;
     background: none !important;
     box-shadow: none !important;
-    color: var(--contrast-label-ink, var(--heading-surface-ink, var(--ui-primary))) !important;
+    color: var(--contrast-label-ink, var(--ui-primary)) !important;
     -webkit-text-fill-color: currentColor !important;
     font-size: 14px !important;
     font-weight: 550 !important;
@@ -33,6 +33,20 @@
 
   body :is([data-heading-label], [class*='eyebrow'], [class*='kicker'], .consult-label, .case-category)::before {
     content: none !important;
+  }
+
+  body :is([data-heading-label], [class*='eyebrow'], [class*='kicker'], .consult-label, .case-category):has(+ :is(h1, h2, h3))::after {
+    content: "" !important;
+    display: block !important;
+    width: min(40px, 100%) !important;
+    height: 0 !important;
+    margin: 8px auto 0 0 !important;
+    border-block-start: 2px solid currentColor !important;
+    background: none !important;
+  }
+
+  body :is(.brand-dark, [data-theme='dark'], [data-heading-theme='dark']) {
+    --contrast-label-ink: var(--ui-accent-on-dark);
   }
 
   body :is([data-heading-label], [class*='eyebrow'], [class*='kicker'], .consult-label, .case-category) + :is(h1, h2, h3) {
