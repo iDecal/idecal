@@ -97,7 +97,8 @@
 /decal-mo-trang-tron-van-phong /decal-mo-dan-kinh/ 301
 /decal-mo-ke-soc-ngang /decal-mo-dan-kinh/ 301
 /decal-mo-hoa-tiet-cham /decal-mo-dan-kinh/ 301
-/decal-pov-hyundai-sheet-2025 /decal-mo-dan-kinh/ 301
+/decal-pov-hyundai-sheet-2025 /film-trang-tri-kinh/ 301
+/decal-pov-hyundai-sheet-2025/ /film-trang-tri-kinh/ 301
 /tranh-standee-pp-can-formex-kho-a3-a2 /san-pham/tranh-standee-pp-can-formex-kho-a3-a2/ 301
 /decal-mo-hoa-tiet-rem-trang /san-pham/decal-mo-hoa-tiet-rem-trang/ 301
 /decal-mo-o-vuong /san-pham/decal-mo-o-vuong/ 301
@@ -895,7 +896,8 @@
 
 /san-pham/decal-mo-hoa-tiet-cham/ /decal-mo-dan-kinh/ 301
 
-/san-pham/decal-pov-hyundai-sheet-2025/ /decal-mo-dan-kinh/ 301
+/san-pham/decal-pov-hyundai-sheet-2025 /film-trang-tri-kinh/ 301
+/san-pham/decal-pov-hyundai-sheet-2025/ /film-trang-tri-kinh/ 301
 
 
 # Imported original interior film service page

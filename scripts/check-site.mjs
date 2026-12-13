@@ -102,6 +102,8 @@ for (const category of catalogueCategories) {
   const expected = catalogueProducts.filter(product => product.category === category.slug).length;
   if (category.slug === 'phim-cach-nhiet') {
     assert.ok(html.includes('href="/phim-cach-nhiet/nha-kinh/"'), 'Thermal category must link to its new residential subcategory');
+  } else if (category.slug === 'film-trang-tri-kinh') {
+    assert.equal((html.match(/data-category="film-trang-tri-kinh"/g) ?? []).length, expected, 'Decorative film category must include every assigned product');
   } else if (!['decal-mo-dan-kinh', 'decal-pvc', 'phim-bao-ve'].includes(category.slug)) assert.equal((html.match(/class="catalogue-card\b/g) ?? []).length, expected, `Legacy category count mismatch: ${category.slug}`);
 }
 // New navigation groups may overlap by application while preserving original product URLs.

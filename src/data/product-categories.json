@@ -521,5 +521,19 @@
     "image": "/images/phim-cach-nhiet/Thi-cong-dan-phim-cach-nhiet-van-phong-cong-ty.webp",
     "needs": [],
     "editorCreated": true
+  },
+  {
+    "slug": "film-trang-tri-kinh",
+    "name": "Phim trang trí kính",
+    "headline": "Thêm họa tiết, tạo chiều sâu cho ô kính",
+    "description": "Phim chuyển sắc, giả lụa và họa tiết POV cho cửa, vách kính và showroom.",
+    "benefits": [],
+    "priceTitle": "Báo giá phim trang trí kính",
+    "priceNote": "Liên hệ để xác nhận giá theo mẫu, khổ phim và hiện trạng kính.",
+    "prices": [],
+    "faqs": [],
+    "service": "thi-cong-decal",
+    "image": "/images/uploads/decal-kinh-3d-van-song-mau-tra.webp",
+    "needs": []
   }
 ]

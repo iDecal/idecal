@@ -1292,8 +1292,8 @@
   {
     "slug": "phim-trang-tri-kinh-den-chuyen-sac",
     "name": "Phim trang trí kính đen chuyển sắc ( Black Gradient)",
-    "category": "decal-mo-dan-kinh",
-    "subcategory": "Decal dán kính văn phòng",
+    "category": "film-trang-tri-kinh",
+    "subcategory": "Film trang trí kính POV",
     "brand": "POV",
     "price": 280000,
     "code": "IDC-043",
@@ -1457,8 +1457,8 @@
   {
     "slug": "decal-dan-kinh-gradient",
     "name": "Decal mờ chuyển sắc 2 đầu (Gradient 2 way)",
-    "category": "decal-mo-dan-kinh",
-    "subcategory": "Decal dán kính văn phòng",
+    "category": "film-trang-tri-kinh",
+    "subcategory": "Phim trang trí kính",
     "brand": "OEM",
     "price": 240000,
     "code": "IDC-048",
@@ -1888,8 +1888,8 @@
   {
     "slug": "phim-dan-kinh-loang-suong-cham-bi-gradient-one-way",
     "name": "Phim dán kính loang sương chấm bi ( Gradient one way)",
-    "category": "decal-mo-dan-kinh",
-    "subcategory": "Decal dán kính văn phòng",
+    "category": "film-trang-tri-kinh",
+    "subcategory": "Phim trang trí kính",
     "brand": "iDecal",
     "price": 280000,
     "code": "IDC-062",
@@ -2157,8 +2157,8 @@
   {
     "slug": "decal-dan-kinh-gia-lua-cao-cap",
     "name": "Decal dán kính giả Lụa",
-    "category": "decal-mo-dan-kinh",
-    "subcategory": "Decal dán kính sóng 3D",
+    "category": "film-trang-tri-kinh",
+    "subcategory": "Phim trang trí kính",
     "brand": "iDecal",
     "price": 285000,
     "code": "IDC-072",
@@ -2192,8 +2192,8 @@
   {
     "slug": "film-dan-kinh-caro-den-pov01",
     "name": "Film dán kính Caro đen POV01",
-    "category": "decal-mo-dan-kinh",
-    "subcategory": "film trang trí kính",
+    "category": "film-trang-tri-kinh",
+    "subcategory": "Film trang trí kính POV",
     "brand": "POV",
     "price": 280000,
     "code": "IDC-073",
@@ -3688,7 +3688,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88001",
     "name": "Film trang trí kính POV 88001 – chấm chuyển sắc",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -3728,7 +3728,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88201",
     "name": "Film trang trí kính POV 88201 – chấm chuyển sắc khổ rộng",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -3768,7 +3768,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88091",
     "name": "Film trang trí kính POV 88091 – chấm chuyển sắc đen",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -3808,7 +3808,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88092",
     "name": "Film trang trí kính POV 88092 – chuyển sắc trung tâm",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -3848,7 +3848,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88292",
     "name": "Film trang trí kính POV 88292 – chuyển sắc trung tâm khổ rộng",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -3888,7 +3888,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88090",
     "name": "Film trang trí kính POV 88090 – chuyển sắc trung tâm đen",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -3928,7 +3928,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88290",
     "name": "Film trang trí kính POV 88290 – chuyển sắc trung tâm đen khổ rộng",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -3968,7 +3968,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88099",
     "name": "Film trang trí kính POV 88099 – vệt mưa chuyển sắc",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4008,7 +4008,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88294",
     "name": "Film trang trí kính POV 88294 – kim cương chuyển sắc",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4048,7 +4048,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88093",
     "name": "Film trang trí kính POV 88093 – sương mờ chuyển sắc",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4088,7 +4088,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88000",
     "name": "Film trang trí kính POV 88000 – trắng mờ",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4128,7 +4128,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88005",
     "name": "Film trang trí kính POV 88005 – chấm trắng",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4168,7 +4168,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88205",
     "name": "Film trang trí kính POV 88205 – chấm nhỏ",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4208,7 +4208,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88016",
     "name": "Film trang trí kính POV 88016 – vệt trắng",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4248,7 +4248,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88212",
     "name": "Film trang trí kính POV 88212 – sọc dệt",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4288,7 +4288,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88011",
     "name": "Film trang trí kính POV 88011 – sọc trắng",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4328,7 +4328,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88012",
     "name": "Film trang trí kính POV 88012 – sọc đen",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4368,7 +4368,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88095",
     "name": "Film trang trí kính POV 88095 – lưới trắng",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4408,7 +4408,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88098",
     "name": "Film trang trí kính POV 88098 – lưới đen",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4448,7 +4448,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88214",
     "name": "Film trang trí kính POV 88214 – ô sọc",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4488,7 +4488,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88215",
     "name": "Film trang trí kính POV 88215 – tam giác vân vải",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4528,7 +4528,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88231",
     "name": "Film trang trí kính POV 88231 – bản đồ sao",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
@@ -4568,7 +4568,7 @@
   {
     "slug": "film-trang-tri-kinh-pov-88041",
     "name": "Film trang trí kính POV 88041 – chấm nhận diện kính cho chim",
-    "category": "decal-mo-dan-kinh",
+    "category": "film-trang-tri-kinh",
     "subcategory": "Film trang trí kính POV",
     "brand": "Hyundae Sheet",
     "price": null,
