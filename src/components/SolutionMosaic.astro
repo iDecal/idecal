@@ -1,0 +1,103 @@
+---
+interface Tile {
+  title: string;
+  href: string;
+  image: string;
+}
+interface FeaturedTile extends Tile {
+  description: string;
+  action: string;
+}
+interface Props {
+  id?: string;
+  title?: string;
+  tiles?: [Tile, Tile, Tile];
+  featured?: FeaturedTile;
+}
+
+const {
+  id = 'giai-phap-decal',
+  title = 'Giải pháp decal iDecal',
+  tiles = [
+    { title: 'Phim cách nhiệt nhà kính', href: '/phim-cach-nhiet-nha-kinh/', image: '/images/van-phong/giai-phap-cach-nhiet.webp' },
+    { title: 'Decal mờ văn phòng', href: '/decal-dan-kinh-van-phong/', image: '/images/van-phong/giai-phap-decal-mo.webp' },
+    { title: 'Film trang trí kính', href: '/film-trang-tri-kinh/', image: '/images/van-phong/giai-phap-film-van-song.webp' },
+  ],
+  featured = {
+    title: 'Giải pháp decal cho từng không gian',
+    description: 'Khám phá dịch vụ thiết kế, in, cắt và thi công decal cho nhà ở, văn phòng và cửa hàng.',
+    action: 'Khám phá dịch vụ',
+    href: '/dich-vu/',
+    image: '/images/Banner/Dich-vu-decal-dan-kinh-cach-nhiet.webp',
+  },
+} = Astro.props;
+---
+<section id={id} class="solution-mosaic" aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`} class="sr-only">{title}</h2>
+  <div class="solution-mosaic-grid">
+    {tiles.map((tile, index) => (
+      <a class:list={['solution-tile', { 'solution-tile-wide': index === 0 }]} href={tile.href} data-heading-theme="dark">
+        <img src={tile.image} alt="" width="800" height="520" loading="lazy" decoding="async" />
+        <h3>{tile.title}</h3>
+      </a>
+    ))}
+    <article class="solution-tile solution-feature" data-heading-theme="dark">
+      <img src={featured.image} alt="" width="870" height="580" loading="lazy" decoding="async" />
+      <div class="solution-feature-copy">
+        <h3>{featured.title}</h3>
+        <p>{featured.description}</p>
+        <a class="solution-feature-link" href={featured.href}>{featured.action}</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .solution-mosaic { padding-block:clamp(20px, 4vw, 56px); background:#fff; }
+  .solution-mosaic-grid {
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr)) minmax(0, 2.56fr);
+    grid-template-rows:repeat(2, minmax(0, 1fr));
+    gap:clamp(6px, 1vw, 12px);
+    width:min(1200px, calc(100% - 40px));
+    min-height:clamp(420px, 43vw, 540px);
+    margin-inline:auto;
+  }
+  .solution-tile {
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    align-items:flex-end;
+    min-width:0;
+    overflow:hidden;
+    border-radius:clamp(12px, 2vw, 22px);
+    padding:clamp(14px, 2.5vw, 34px);
+    background:var(--ui-accent-ink);
+    color:var(--ui-action-ink);
+    --heading-surface-ink:var(--ui-action-ink);
+  }
+  .solution-tile-wide { grid-column:span 2; }
+  .solution-feature { grid-area:1 / 3 / 3 / 4; }
+  .solution-tile img, .solution-tile::before { position:absolute; inset:0; width:100%; height:100%; }
+  .solution-tile img { z-index:-2; object-fit:cover; }
+  .solution-tile::before { content:""; z-index:-1; background:linear-gradient(0deg, rgba(9, 29, 54, .9), rgba(9, 29, 54, .13)); }
+  .solution-tile h3 { margin:0; color:var(--ui-action-ink); font-size:clamp(17px, 2.1vw, 30px); line-height:1.25; overflow-wrap:anywhere; }
+  .solution-feature-copy p { margin:8px 0 16px; color:var(--ui-action-ink); }
+  .solution-feature-link {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:48px;
+    padding:8px 20px;
+    border-radius:999px;
+    background:var(--ui-accent-surface);
+    color:var(--ui-accent-ink);
+    font-weight:650;
+  }
+  .solution-feature-link:hover { background:var(--ui-accent-surface-hover); }
+  @media (max-width:767px) {
+    .solution-mosaic-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:none; min-height:0; }
+    .solution-tile { min-height:170px; }
+    .solution-feature { grid-area:auto; grid-column:span 2; min-height:260px; }
+  }
+</style>
