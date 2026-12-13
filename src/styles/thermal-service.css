@@ -53,14 +53,14 @@
 .thermal-film-landing .hero {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  min-height: 580px;
+  min-height: var(--service-hero-min-height);
   color: var(--ink);
   background: var(--white);
 }
 
 .thermal-film-landing .thermal-hero-content {
   align-self: center;
-  padding: clamp(36px, 5vw, 88px) clamp(24px, 4vw, 72px);
+  padding: var(--service-hero-copy-padding);
 }
 
 .thermal-film-landing .thermal-hero-media {
@@ -770,7 +770,7 @@ main .thermal-film-landing .faq-layout-with-guide[data-service-faq] {
 
 @media (max-width: 767px) {
   .thermal-film-landing .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .thermal-film-landing .thermal-hero-media { min-height: clamp(240px, 58vw, 400px); }
+  .thermal-film-landing .thermal-hero-media { min-height: var(--service-hero-mobile-media); }
   .thermal-film-landing .thermal-banner-image { object-position: 64% center; }
   .thermal-film-landing .hero-proof {
     flex-wrap: wrap;

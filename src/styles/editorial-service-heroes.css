@@ -1,114 +1,174 @@
-/* Shared service layout for both Astro dev and the static build. */
+/* Layout shared with the thermal-film hero. */
+:root {
+  --service-hero-min-height: 580px;
+  --service-hero-copy-padding: clamp(36px, 5vw, 88px) clamp(24px, 4vw, 72px);
+  --service-hero-mobile-media: clamp(240px, 58vw, 400px);
+}
+
 @layer editorial-service-heroes {
   body [data-service-hero] {
-    padding-block: clamp(36px, 5vw, 76px) !important;
-    border-bottom: 1px solid #dfe9f4 !important;
-    background: var(--ui-page-wash) !important;
+    padding: 0 !important;
+    border-bottom: 0 !important;
+    background: #fff !important;
+    --heading-surface-ink: #102e57 !important;
   }
 
   body [data-service-hero] [data-hero-layout] {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) !important;
-    gap: clamp(32px, 4.5vw, 72px) !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-areas: "copy media" !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    min-height: var(--service-hero-min-height);
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body [data-service-hero] [data-hero-copy] {
+    grid-area: copy;
+    display: block !important;
+    align-self: center;
+    min-width: 0;
+    padding: var(--service-hero-copy-padding) !important;
   }
 
   body [data-service-hero] h1 {
-    max-width: 22ch !important;
-    margin-bottom: 16px !important;
-    line-height: 1.16 !important;
-    letter-spacing: -.035em !important;
+    max-width: 610px !important;
+    margin: 22px 0 24px !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.055em !important;
+    text-wrap: wrap;
   }
 
   body [data-service-hero] [data-hero-copy] > :is([data-heading-label], [class*='eyebrow'], [class*='kicker']) {
+    display: flex !important;
+    align-items: center;
+    gap: 9px;
     width: fit-content !important;
-    margin: 0 0 16px !important;
-    padding: 6px 12px !important;
-    border: 1px solid #cfe0f5 !important;
-    border-radius: 999px !important;
-    background: #ffffffba !important;
-    font-size: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    color: #176681 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  body [data-service-hero] [data-hero-copy] > :is([data-heading-label], [class*='eyebrow'], [class*='kicker'])::before {
+    content: "" !important;
+    display: block !important;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 2px;
+    background: #dcecf0 !important;
+    mask: none !important;
+  }
+
+  body [data-service-hero] [data-hero-actions] {
+    gap: 11px !important;
+    margin: 30px 0 0 !important;
+  }
+
+  body [data-service-hero] [data-hero-actions] > a {
+    min-height: 48px !important;
+    padding: 12px 17px !important;
+    border: 1px solid #102e57 !important;
+    border-radius: 11px !important;
+    background: #102e57 !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+  }
+
+  body [data-service-hero] [data-hero-actions] > a + a {
+    border-color: #d6e3e9 !important;
+    background: #fff !important;
+    color: #102e57 !important;
+  }
+
+  body [data-service-hero] [data-hero-actions] > a:hover {
+    border-color: #176681 !important;
   }
 
   body [data-service-hero] [data-hero-media] {
+    grid-area: media;
+    position: relative !important;
+    inset: auto !important;
+    align-self: stretch !important;
     width: 100% !important;
     max-width: none !important;
-    height: clamp(270px, 33vw, 400px) !important;
-    max-height: 400px !important;
+    height: auto !important;
+    max-height: none !important;
     aspect-ratio: auto !important;
     overflow: hidden !important;
-  }
-
-  body [data-service-hero] [data-hero-media],
-  body [data-service-hero] [data-hero-media] :is(figure, picture, img, .interior-film-image, [data-product-image]) {
+    margin: 0 !important;
+    padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
-    background: transparent !important;
     box-shadow: none !important;
-    filter: none !important;
-    mask-image: none !important;
-    transform: none !important;
-    scale: none !important;
-    animation: none !important;
-    transition: none !important;
+    background: #f3f7f8 !important;
   }
 
-  body [data-service-hero] [data-hero-media]::before,
-  body [data-service-hero] [data-hero-media]::after,
-  body [data-service-hero] [data-hero-media] :is(figure, picture, .interior-film-image, [data-product-image])::before,
-  body [data-service-hero] [data-hero-media] :is(figure, picture, .interior-film-image, [data-product-image])::after {
-    content: none !important;
+  body [data-service-hero] [data-hero-media] > :is(figure, picture, img, .interior-film-image, [data-product-image]) {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
   }
 
-  body [data-service-hero] [data-hero-media] :is(picture, img) {
+  body [data-service-hero] [data-hero-media] :is(figure, picture, img, .interior-film-image, [data-product-image]) {
     display: block !important;
     width: 100% !important;
     height: 100% !important;
     max-height: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
   }
 
   body [data-service-hero] [data-hero-media] img {
     object-fit: cover !important;
-    object-position: var(--hero-photo-position, center) !important;
+    object-position: var(--hero-photo-position, center 42%) !important;
   }
 
-  body [data-service-hero] [data-hero-media] figcaption {
-    display: none !important;
+  body [data-service-hero] [data-hero-media] :is(figcaption, [data-hero-caption]) {
+    position: absolute !important;
+    display: block !important;
+    inset: auto clamp(16px, 3vw, 48px) clamp(16px, 3vw, 48px) auto !important;
+    width: min(calc(100% - 32px), 210px) !important;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 16px 18px !important;
+    border: 1px solid #d6e3e9 !important;
+    border-radius: 14px !important;
+    background: #fffffff5 !important;
+    color: #102e57 !important;
+    box-shadow: none !important;
+    font-size: 13px !important;
+    animation: none !important;
   }
 
-  @media (max-width: 1023px) {
-    body [data-service-hero] [data-hero-layout] {
-      grid-template-columns: minmax(0, 1fr) !important;
-      gap: 24px !important;
-    }
-
-    body [data-service-hero] h1 {
-      max-width: 28ch !important;
-    }
+  body [data-service-hero] [data-hero-media]::before,
+  body [data-service-hero] [data-hero-media]::after,
+  body [data-service-hero] [data-hero-media] :is(figcaption, [data-hero-caption])::before {
+    content: none !important;
   }
 
   @media (max-width: 767px) {
-    body [data-service-hero] {
-      padding-block: 28px !important;
-    }
-
     body [data-service-hero] [data-hero-layout] {
-      gap: 18px !important;
-    }
-
-    body [data-service-hero] h1 {
-      max-width: none !important;
-      margin: 0 !important;
-    }
-
-    body [data-service-hero] [data-hero-copy] > :is([data-heading-label], [class*='eyebrow'], [class*='kicker']) {
-      margin-bottom: 0 !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-areas: "copy" "media" !important;
+      min-height: 0;
     }
 
     body [data-service-hero] [data-hero-media] {
-      height: clamp(200px, 60vw, 320px) !important;
-    }
-
-    body [data-service-hero] [data-hero-actions] {
-      margin-top: 0 !important;
+      min-height: var(--service-hero-mobile-media) !important;
     }
   }
 }

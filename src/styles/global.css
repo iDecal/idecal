@@ -1,3 +1,4 @@
+@import "./editorial-service-heroes.css";
 @import "./scrollable-tables.css";
 @import "./call-buttons.css";
 @import "./action-pill-buttons.css";
@@ -9,7 +10,6 @@
 @import './feature-hero.css';
 @import './action-buttons.css';
 @import './project-footer-refresh.css';
-@import './editorial-service-heroes.css';
 @import './heading-button-contrast.css';
 @import './surface-corrections.css';
 @import './cta-photo-backgrounds.css';
