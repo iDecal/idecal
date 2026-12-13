@@ -4,15 +4,15 @@ Chọn danh mục theo nội dung của trang, sau đó chọn biến thể theo
 
 | Danh mục | V1 | V2 | V3 |
 | --- | --- | --- | --- |
-| Hero | [Hero dịch vụ](../src/components/ServiceHero.astro) với ảnh bên cạnh | [Hero trang chủ](../src/components/homepage/HomeHero.astro) có nhóm điểm mạnh | [Header ảnh đại diện](../src/components/FeaturedPageHeader.astro) có điều hướng |
+| Hero | Đã gỡ mẫu khỏi thư viện | [Hero trang chủ](../src/components/homepage/HomeHero.astro) có nhóm điểm mạnh | [Header ảnh đại diện](../src/components/FeaturedPageHeader.astro) có điều hướng |
 | Lợi ích | [Tại sao chọn iDecal](../src/components/WhyChooseIDecal.astro) với ảnh và liên hệ | [Lưới giải pháp](../src/components/SolutionOverview.astro) có icon | |
 | Lưới sản phẩm | [ProductGrid](../src/components/blocks/ProductGrid.astro) dạng thẻ rộng | `ProductGrid` dạng lưới gọn | `ProductGrid` dạng dải cuộn ngang |
 | Bảng giá | [PriceTable](../src/components/blocks/PriceTable.astro) dạng bảng cuộn ngang | Đã gỡ mẫu khỏi thư viện | [PricingPlans](../src/components/PricingPlans.astro) dạng thẻ giá nổi bật |
-| Trước và sau | [BeforeAfter](../src/components/blocks/BeforeAfter.astro) với hai ảnh bằng nhau | `BeforeAfter` nhấn mạnh ảnh sau thi công | |
+| Trước và sau | [BeforeAfter](../src/components/blocks/BeforeAfter.astro) với hai ảnh bằng nhau | Đã gỡ mẫu khỏi thư viện | |
 | Thông số kỹ thuật | [TechnicalSpecs](../src/components/blocks/TechnicalSpecs.astro) dạng hàng | `TechnicalSpecs` dạng ô thông số | |
-| Công trình | [ProjectShowcaseGrid](../src/components/ProjectShowcaseGrid.astro) có phân trang | [HomeRecentProjects](../src/components/homepage/HomeRecentProjects.astro) dạng dải dự án gần đây | [InstallationPhotoGallery](../src/components/InstallationPhotoGallery.astro) có phóng ảnh |
-| Quy trình | [Process](../src/components/blocks/Process.astro) dạng danh sách dọc | `Process` dạng lưới các bước | `Process` dạng thẻ so le có icon |
-| Câu hỏi thường gặp | [AccordionFaq](../src/components/blocks/AccordionFaq.astro) một cột | `AccordionFaq` hai cột trên màn hình rộng | |
+| Công trình | [ProjectShowcaseGrid](../src/components/ProjectShowcaseGrid.astro) có phân trang | [HomeRecentProjects](../src/components/homepage/HomeRecentProjects.astro) dạng dải công trình gần đây | Đã gỡ mẫu khỏi thư viện |
+| Quy trình | Đã gỡ mẫu khỏi thư viện | [Process](../src/components/blocks/Process.astro) dạng lưới các bước | `Process` dạng thẻ so le có icon |
+| Câu hỏi thường gặp | [AccordionFaq](../src/components/blocks/AccordionFaq.astro) một cột | `AccordionFaq` hai cột trên màn hình rộng | Đã gỡ mẫu khỏi thư viện |
 | Kêu gọi hành động | Đã gỡ mẫu khỏi thư viện | [HomeConsultation](../src/components/homepage/HomeConsultation.astro) có hotline | [QuoteRequest](../src/components/QuoteRequest.astro) soạn email báo giá |
 
 ## Xem và chỉnh sửa
@@ -53,7 +53,7 @@ Các mẫu bổ sung như bài viết gần đây, lưới ảnh giải pháp v�
 
 [PricingPlans](../src/components/PricingPlans.astro) là V3 của nhóm Bảng giá. [ClientReviews](../src/components/ClientReviews.astro) hiển thị đánh giá với ảnh tròn và nút chuyển. Trang mẫu dùng bảng giá hiện có và ghi rõ nội dung đánh giá minh họa.
 
-[ImageBenefits](../src/components/blocks/ImageBenefits.astro) là V4 của nhóm Lợi ích, có ảnh bên trái và lưới nội dung bên phải. [SplitFaq](../src/components/blocks/SplitFaq.astro) là V3 của nhóm FAQ, có phần giới thiệu riêng và danh sách đóng mở. Các prop HTML lấy từ nội dung biên tập trong kho mã.
+[ImageBenefits](../src/components/blocks/ImageBenefits.astro) là V4 của nhóm Lợi ích, có ảnh bên trái và lưới nội dung bên phải. Các prop HTML lấy từ nội dung biên tập trong kho mã.
 
 [CompanyCollage](../src/components/blocks/CompanyCollage.astro) là V5 của nhóm Lợi ích, có hai ảnh xếp lớp và ô số liệu. Truyền `primaryImage`, `secondaryImage`, `stat` và `attribution`; slot `signature` dùng khi có chữ ký đã duyệt.
 
@@ -63,4 +63,4 @@ Các mẫu bổ sung như bài viết gần đây, lưới ảnh giải pháp v�
 
 [ContactHero](../src/components/blocks/ContactHero.astro) là V4 của nhóm Hero, gồm hai nút điều hướng, ảnh và thẻ hotline có thể gọi. Truyền `heading="h2"` khi dùng bên dưới H1 của trang.
 
-[DirectoryHero](../src/components/DirectoryHero.astro) là Hero V5. [ProjectPhotoCard](../src/components/ProjectPhotoCard.astro) là Công trình V4. Công trình V5 dùng `HomeRecentProjects` với `variant="cards"`. [GlassMeasurementGuide](../src/components/GlassMeasurementGuide.astro) là Đo kính V1.
+[DirectoryHero](../src/components/DirectoryHero.astro) là Hero V5. Mẫu Công trình V4 đã được gỡ khỏi thư viện. Công trình V5 dùng `HomeRecentProjects` với `variant="cards"`. [GlassMeasurementGuide](../src/components/GlassMeasurementGuide.astro) là Đo kính V1.

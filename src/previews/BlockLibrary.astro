@@ -4,15 +4,13 @@ import MaterialCardGrid from '../components/blocks/MaterialCardGrid.astro';
 import ServiceStandards from '../components/blocks/ServiceStandards.astro';
 import Layout from '../layouts/Layout.astro';
 import DirectoryHero from '../components/DirectoryHero.astro';
-import ProjectPhotoCard from '../components/ProjectPhotoCard.astro';
 import GlassMeasurementGuide from '../components/GlassMeasurementGuide.astro';
 import { getCollection } from 'astro:content';
 import { products } from '../data/catalogue';
 import CompanyCollage from '../components/blocks/CompanyCollage.astro';
 import { sampleCollage, sampleStaggeredProcess } from './sample-company-process';
 import ImageBenefits from '../components/blocks/ImageBenefits.astro';
-import SplitFaq from '../components/blocks/SplitFaq.astro';
-import { officeBenefits, officeFaq } from '../data/office-glass-blocks';
+import { officeBenefits } from '../data/office-glass-blocks';
 import CompanyServices from '../components/CompanyServices.astro';
 import ContactBanner from '../components/ContactBanner.astro';
 import PricingPlans from '../components/PricingPlans.astro';
@@ -20,7 +18,6 @@ import ClientReviews from '../components/ClientReviews.astro';
 import { samplePlans, samplePricingDescription, sampleReviews, sampleReviewNote } from './sample-pricing-reviews';
 import BlockExample from './BlockExample.astro';
 import HomeSections from '../components/homepage/HomeSections.astro';
-import ServiceHero from '../components/ServiceHero.astro';
 import HomeHero from '../components/homepage/HomeHero.astro';
 import FeaturedPageHeader from '../components/FeaturedPageHeader.astro';
 import WhyChooseIDecal from '../components/WhyChooseIDecal.astro';
@@ -31,7 +28,6 @@ import BeforeAfter from '../components/blocks/BeforeAfter.astro';
 import TechnicalSpecs from '../components/blocks/TechnicalSpecs.astro';
 import ProjectShowcaseGrid from '../components/ProjectShowcaseGrid.astro';
 import HomeRecentProjects from '../components/homepage/HomeRecentProjects.astro';
-import InstallationPhotoGallery from '../components/InstallationPhotoGallery.astro';
 import Process from '../components/blocks/Process.astro';
 import AccordionFaq from '../components/blocks/AccordionFaq.astro';
 import HomeConsultation from '../components/homepage/HomeConsultation.astro';
@@ -53,14 +49,6 @@ const after = {
   width: 881,
   height: 768,
 };
-const photos = projects.slice(0, 3).map(({ data }) => ({
-  src: data.image,
-  alt: data.title,
-  title: data.title,
-  caption: data.title,
-  width: 960,
-  height: 540,
-}));
 const prices = [
   { title: 'Decal mờ văn phòng', installationPrice: 'Theo diện tích và hiện trạng' },
   { title: 'Film trang trí kính', installationPrice: 'Theo mẫu và quy cách' },
@@ -104,9 +92,6 @@ const faqs = [
   <div class="container library">
     <section class="library-group" id="hero" aria-labelledby="hero-title">
       <h2 id="hero-title">Hero</h2>
-      <BlockExample id="hero-v1" title="V1 · Ảnh bên cạnh" source="ServiceHero">
-        <ServiceHero heading="h2" title="Dịch vụ decal dán kính" eyebrow="iDecal" image={cover.src} imageAlt={cover.alt}><p slot="description">Tư vấn và thi công cho nhà ở, văn phòng và cửa hàng.</p></ServiceHero>
-      </BlockExample>
       <BlockExample id="hero-v2" title="V2 · Hero trang chủ" source="homepage/HomeHero">
         <HomeSections><HomeHero heading="h2"><a slot="actions" href="/dich-vu/" class="btn-primary-solid">Khám phá dịch vụ</a></HomeHero></HomeSections>
       </BlockExample>
@@ -176,9 +161,6 @@ const faqs = [
       <BlockExample id="truoc-sau-v1" title="V1 · Hai ảnh cân đối" source="blocks/BeforeAfter">
         <BeforeAfter title="Minh họa bố cục trước và sau" before={before} after={after} variant="v1" />
       </BlockExample>
-      <BlockExample id="truoc-sau-v2" title="V2 · Ảnh sau nổi bật" source="blocks/BeforeAfter">
-        <BeforeAfter title="Minh họa bố cục trước và sau" before={before} after={after} variant="v2" />
-      </BlockExample>
     </section>
 
     <section class="library-group" id="thong-so" aria-labelledby="thong-so-title">
@@ -199,14 +181,6 @@ const faqs = [
       <BlockExample id="cong-trinh-v2" title="V2 · Công trình hoàn thành" source="homepage/HomeRecentProjects">
         <HomeRecentProjects projects={projects.slice(0,5)} />
       </BlockExample>
-      <BlockExample id="cong-trinh-v3" title="V3 · Thư viện phóng ảnh" source="InstallationPhotoGallery">
-        <div class="container"><InstallationPhotoGallery photos={photos} /></div>
-      </BlockExample>
-      <BlockExample id="cong-trinh-v4" title="V4 · Thẻ ảnh với tiêu đề nổi" source="ProjectPhotoCard">
-        <div class="library-photo-cards">
-          {projects.slice(0, 2).map(project => <ProjectPhotoCard project={project} />)}
-        </div>
-      </BlockExample>
       <BlockExample id="cong-trinh-v5" title="V5 · Dải công trình liên quan hai thẻ" source="homepage/HomeRecentProjects">
         <div class="library-photo-cards-carousel">
           <HomeRecentProjects id="mau-cong-trinh-lien-quan" title="Công trình liên quan" variant="cards" projects={projects.slice(0, 3)} />
@@ -216,9 +190,6 @@ const faqs = [
 
     <section class="library-group" id="quy-trinh" aria-labelledby="quy-trinh-title">
       <h2 id="quy-trinh-title">Quy trình</h2>
-      <BlockExample id="quy-trinh-v1" title="V1 · Danh sách dọc" source="blocks/Process">
-        <Process title="Quy trình" steps={steps} variant="v1" />
-      </BlockExample>
       <BlockExample id="quy-trinh-v2" title="V2 · Lưới các bước" source="blocks/Process">
         <Process title="Quy trình" steps={steps} variant="v2" />
       </BlockExample>
@@ -234,11 +205,6 @@ const faqs = [
       </BlockExample>
       <BlockExample id="faq-v2" title="V2 · Hai cột" source="blocks/AccordionFaq">
         <AccordionFaq title="Câu hỏi" items={faqs} variant="v2" />
-      </BlockExample>
-      <BlockExample id="faq-v3" title="V3 · Giới thiệu và danh sách câu hỏi" source="blocks/SplitFaq">
-        <SplitFaq id="mau-faq-van-phong" title={officeFaq.title} eyebrow={officeFaq.eyebrow} items={officeFaq.items}>
-          <Fragment slot="description" set:html={officeFaq.descriptionHtml} />
-        </SplitFaq>
       </BlockExample>
     </section>
 
@@ -280,11 +246,7 @@ const faqs = [
   .library { padding-bottom: 48px; }
   .library-group { margin-top: 28px; scroll-margin-top: 100px; }
   .library-group > h2 { margin-bottom: 12px; }
-  .library-photo-cards, .library-photo-cards-carousel { padding: clamp(16px, 3vw, 32px); }
-  .library-photo-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .library-photo-cards-carousel { padding: clamp(16px, 3vw, 32px); }
   .library-photo-cards-carousel > :global([data-recent-projects]) { padding-block: 0; }
   .library-cta-preview { container-type: inline-size; }
-  @media (max-width: 639px) {
-    .library-photo-cards { grid-template-columns: 1fr; }
-  }
 </style>
