@@ -1,9 +1,12 @@
 ---
+import PriceTable from './blocks/PriceTable.astro';
+import FeatureMatrix from './blocks/FeatureMatrix.astro';
+import Process from './blocks/Process.astro';
 import SplitServiceCta from './SplitServiceCta.astro';
 import { getEntry } from 'astro:content';
 import ThermalIcon from './ThermalIcon.astro';
 import ThermalProductCard from './blocks/ThermalProductCard.astro';
-import { catalogueFilms } from '../data/thermal-catalogue';
+import { catalogueFilms, thermalComparison } from '../data/thermal-catalogue';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import { getServiceCta } from '../data/service-cta';
 import { thermalCopy as copy, thermalFaqs, thermalPhotos, thermalTitle } from '../data/thermal-service';
@@ -114,6 +117,11 @@ const quote = getServiceCta('phim-cach-nhiet').href;
       </div>
     </div>
   </section>
+  <div class="container">
+    <FeatureMatrix id="so-sanh-phim" title="So sánh phim cách nhiệt"
+      description="Đối chiếu thông số tham khảo của từng mẫu theo danh mục phim iDecal."
+      {...thermalComparison} />
+  </div>
   <span id="bao-gia-phim-cach-nhiet" class="legacy-anchor" aria-hidden="true"></span>
   <section class="section film-pricing-section" id="bao-gia">
     <div class="container px-4">
@@ -121,16 +129,7 @@ const quote = getServiceCta('phim-cach-nhiet').href;
         <h2 id="thermal-pricing-title">{copy.pricing.heading}</h2>
         <p>{copy.pricing.intro}</p>
       </div>
-      <div class="film-price-scroll" role="region" tabindex="0" aria-labelledby="thermal-pricing-title">
-        <table class="film-price-table">
-          <thead><tr>{copy.pricing.columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
-          <tbody>
-            {copy.pricing.rows.map(([name, ...values]) => (
-              <tr><th scope="row">{name}</th>{values.map(value => <td>{value}</td>)}</tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <PriceTable table={{ label: copy.pricing.heading, columns: copy.pricing.columns, rows: copy.pricing.rows, class: 'film-price-table' }} />
       <ul class="film-price-notes">{copy.pricing.notes.map(note => <li>{note}</li>)}</ul>
     </div>
   </section>
@@ -158,18 +157,7 @@ const quote = getServiceCta('phim-cach-nhiet').href;
   <span id="thi-cong-phim" class="legacy-anchor" aria-hidden="true"></span>
   <section class="section" id="quy-trinh">
     <div class="container px-4">
-      <div class="section-head">
-        <h2>{copy.process.heading}</h2>
-      </div>
-      <ol class="process film-process" role="list">
-        {copy.process.items.map((item, index) => (
-          <li class="step">
-            <span class="step-num">{index + 1}</span>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-          </li>
-        ))}
-      </ol>
+      <Process title={copy.process.heading} steps={copy.process.items} variant="v2" />
       <span id="anh-thi-cong-phim" class="legacy-anchor" aria-hidden="true"></span>
       <div class="gallery" id="thuc-te">
         <InstallationPhotoGallery photos={thermalPhotos} id="anh-thi-cong-phim-anh" heading={copy.galleryHeading} />

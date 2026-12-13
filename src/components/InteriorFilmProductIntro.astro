@@ -1,4 +1,5 @@
 ---
+import { catalogueInstallationPrices } from '../data/catalogue-installation-prices';
 import ProductImage from './ProductImage.astro';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import interiorPhotos from '../data/interior-film-photos.json';
@@ -39,6 +40,7 @@ const installations = interiorPhotos.images.filter(item => intro.installationIds
           <div><dt>Đơn vị cung cấp</dt><dd>iDecal</dd></div>
           <div><dt>Thương hiệu</dt><dd>{product.brand}</dd></div>
           <div><dt>Giá</dt><dd>{formatPrice(product.price)}</dd></div>
+          <div><dt>Giá thi công</dt><dd>{catalogueInstallationPrices[product.category] ?? 'Liên hệ báo giá'}</dd></div>
         </dl>
         <div class="interior-product-actions">
           <a href={quoteHref} class="btn-primary-solid">Tư vấn mẫu & báo giá</a>

@@ -1,4 +1,5 @@
 ---
+import BeforeAfter from '../../components/blocks/BeforeAfter.astro';
 import HomeRecentProjects from '../../components/homepage/HomeRecentProjects.astro';
 import Layout from '../../layouts/Layout.astro';
 import materialData from '../../data/project-materials.json';
@@ -23,10 +24,12 @@ const comparison=entry.data.beforeAfter;
 const investor = entry.data.investor ?? (entry.data.client !== 'Khách hàng iDecal' ? entry.data.client : undefined);
 const completion = entry.data.completedDate;
 const completionLabel = completion?.toLocaleDateString('vi-VN', { timeZone: 'UTC' });
-const comparisonImages = comparison ? [
-  { src: comparison.before, label: 'Trước thi công', alt: comparison.beforeAlt },
-  { src: comparison.after, label: 'Sau thi công', alt: comparison.afterAlt },
-] : [];
+const comparisonPhoto = (source: string, alt: string | undefined, label: string) => ({
+  src: displayImage(source),
+  alt: alt ?? `${entry.data.title} – ${label}`,
+  width: 1000,
+  height: 700,
+});
 ---
 <Layout title={`${entry.data.title} | iDecal`} description={entry.data.description} image={entry.data.image}>
   <article class="project-case" data-case-gallery>
@@ -66,18 +69,17 @@ const comparisonImages = comparison ? [
     </section>
 
     <div class="container case-body">
-      {comparison && <section class="case-comparison" aria-labelledby="case-comparison-title">
-        <h2 id="case-comparison-title">Trước &amp; sau thi công</h2>
-        {comparison.placeholder && <p class="case-comparison-note">Ảnh minh họa bố cục trước–sau, chưa phải cặp ảnh đối chiếu thực tế.</p>}
-        <div class="case-comparison-grid">
-          {comparisonImages.map(item => <figure>
-            <a href={item.src} target="_blank" rel="noopener" aria-label={`Xem lớn: ${item.label}`}>
-              <img src={displayImage(item.src)} alt={item.alt ?? `${entry.data.title} – ${item.label.toLowerCase()}`} width="1000" height="700" loading="lazy" />
-            </a>
-            <figcaption>{item.label}{comparison.placeholder && <span>Ảnh minh họa</span>}</figcaption>
-          </figure>)}
-        </div>
-      </section>}
+      {comparison && (
+        <BeforeAfter title="Trước & sau thi công" eyebrow="Đối chiếu ảnh công trình"
+          description={comparison.placeholder ? 'Ảnh minh họa bố cục trước–sau, chưa phải cặp ảnh đối chiếu thực tế.' : 'Kéo nút tròn để so sánh trước và sau thi công.'}
+          before={comparisonPhoto(comparison.before, comparison.beforeAlt, 'trước thi công')}
+          after={comparisonPhoto(comparison.after, comparison.afterAlt, 'sau thi công')}>
+          <nav class="case-comparison-links" aria-label="Xem ảnh công trình ở kích thước đầy đủ">
+            <a href={comparison.before} target="_blank" rel="noopener">Xem ảnh trước thi công</a>
+            <a href={comparison.after} target="_blank" rel="noopener">Xem ảnh sau thi công</a>
+          </nav>
+        </BeforeAfter>
+      )}
 
       <HomeRecentProjects
         id="case-related"
@@ -101,6 +103,9 @@ const comparisonImages = comparison ? [
     </dialog>
   </article>
 </Layout>
+<style>
+  .case-comparison-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 12px; }
+</style>
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('[data-case-gallery]')) {
     const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-case-image]')];

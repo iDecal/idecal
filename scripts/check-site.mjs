@@ -180,7 +180,7 @@ for (const product of catalogueProducts) {
 }
 assert.equal((catalogueIndex.match(/class="catalogue-card\b/g) ?? []).length, catalogueProducts.length, 'Product index must list all products');
 assert.ok(catalogueIndex.includes('data-catalog-filters'), 'Product index must offer catalogue filters');
-assert.ok(catalogueIndex.includes('Giá bán sản phẩm') && catalogueIndex.includes('Giá thi công'), 'Product cards must distinguish both price types');
+assert.equal((catalogueIndex.match(/<dt[^>]*>Giá tham khảo<\/dt>/g) ?? []).length, catalogueProducts.length, 'Each catalogue card shows its reference price');
 
 // The generic action pass must leave dedicated Hero V4 buttons and their arrows intact.
 for (const route of ['lien-he-idecal', 'mau-component', 'component']) {

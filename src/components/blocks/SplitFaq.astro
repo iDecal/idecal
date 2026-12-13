@@ -3,24 +3,28 @@ interface Props {
   id: string;
   title: string;
   eyebrow?: string;
-  items: { question: string; answerHtml: string }[];
+  items: ({ question: string; answer: string } | { question: string; answerHtml: string })[];
+  class?: string;
+  listClass?: string;
+  headingId?: string;
 }
 
-const { id, title, eyebrow, items } = Astro.props;
-const headingId = `${id}-title`;
+const { id, title, eyebrow, items, class: classes, listClass, headingId = `${id}-title` } = Astro.props;
 ---
 {items.length > 0 && (
-  <section class="container split-faq" id={id} data-service-faq aria-labelledby={headingId}>
+  <section id={id} class:list={['container split-faq', classes]} data-service-faq aria-labelledby={headingId}>
     <header data-service-faq-heading>
       {eyebrow && <p data-heading-label>{eyebrow}</p>}
       <h2 id={headingId}>{title}</h2>
       {Astro.slots.has('description') && <div class="split-faq-description"><slot name="description" /></div>}
     </header>
-    <div data-service-faq-list>
-      {items.map(({ question, answerHtml }) => (
+    <div class:list={['area-faq-list', listClass]} data-service-faq-list>
+      {items.map(item => (
         <details>
-          <summary>{question}</summary>
-          <div class="split-faq-answer" set:html={answerHtml} />
+          <summary>{item.question}</summary>
+          {'answerHtml' in item
+            ? <div class="split-faq-answer" set:html={item.answerHtml} />
+            : <div class="split-faq-answer"><p>{item.answer}</p></div>}
         </details>
       ))}
     </div>
