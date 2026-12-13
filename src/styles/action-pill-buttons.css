@@ -1,5 +1,5 @@
 @layer action-pill-buttons {
-  :is([data-pill-action], [data-site-cta]:not([data-cta-text])) {
+  :is([data-pill-action], [data-site-cta]:not([data-cta-text])):not(.product-thumbnail) {
     border-radius: 999px !important;
   }
 

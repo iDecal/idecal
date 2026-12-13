@@ -17,7 +17,7 @@ Chọn danh mục theo nội dung của trang, sau đó chọn biến thể theo
 
 ## Xem và chỉnh sửa
 
-Chạy `npm run dev` rồi mở đường dẫn `/thu-vien-component/` trên máy chủ Astro. Trang này nạp trực tiếp 32 biến thể và ghi tên tệp nguồn trên mỗi mẫu. Route chỉ có trong chế độ phát triển.
+Chạy `npm run dev` rồi mở đường dẫn `/thu-vien-component/` trên máy chủ Astro. Trang này nạp trực tiếp 34 biến thể và ghi tên tệp nguồn trên mỗi mẫu. Route chỉ có trong chế độ phát triển.
 
 Sửa component trong `src/components` khi muốn áp dụng cho mọi trang đang import component đó. Sửa dữ liệu trong [BlockLibrary.astro](../src/previews/BlockLibrary.astro) khi muốn đổi ví dụ của thư viện. Astro cập nhật bản xem trước khi lưu. Website tĩnh nhận thay đổi sau lần build và xuất bản tiếp theo.
 
@@ -56,3 +56,7 @@ Các mẫu bổ sung như bài viết gần đây, lưới ảnh giải pháp v�
 [ImageBenefits](../src/components/blocks/ImageBenefits.astro) là V4 của nhóm Lợi ích, có ảnh bên trái và lưới nội dung bên phải. [SplitFaq](../src/components/blocks/SplitFaq.astro) là V3 của nhóm FAQ, có phần giới thiệu riêng và danh sách đóng mở. Các prop HTML lấy từ nội dung biên tập trong kho mã.
 
 [CompanyCollage](../src/components/blocks/CompanyCollage.astro) là V5 của nhóm Lợi ích, có hai ảnh xếp lớp và ô số liệu. Truyền `primaryImage`, `secondaryImage`, `stat` và `attribution`; slot `signature` dùng khi có chữ ký đã duyệt.
+
+[ServiceStandards](../src/components/blocks/ServiceStandards.astro) là V6 của nhóm Lợi ích, gồm ảnh, tiêu chuẩn dịch vụ và nút điều hướng. Component dùng chung ở trang Giới thiệu và trang mẫu.
+
+[MaterialCardGrid](../src/components/blocks/MaterialCardGrid.astro) là V4 của nhóm Lưới sản phẩm, dành cho mẫu vật liệu có mô tả, ứng dụng và liên kết chọn mẫu. Trang mẫu hiển thị ba thẻ qua `limit`; trang dịch vụ hiển thị đủ sáu thẻ.

@@ -1,0 +1,76 @@
+---
+import about from '../../data/about-page.json';
+
+interface Props {
+  id?: string;
+  title?: string;
+  eyebrow?: string;
+  description?: string;
+  points?: string[];
+  image?: { src: string; alt: string; width: number; height: number };
+  action?: { href: string; label: string };
+}
+
+const {
+  id = 'tieu-chuan-dich-vu',
+  title = about.qualityTitle,
+  eyebrow = about.qualityKicker,
+  description = about.qualityIntro,
+  points = about.qualityPoints,
+  image = {
+    src: '/images/Banner/banner-gioi-thieu-idecal.webp',
+    alt: 'Giải pháp và dịch vụ decal iDecal',
+    width: 668,
+    height: 667,
+  },
+  action = { href: '/#dich-vu', label: 'Tất cả dịch vụ' },
+} = Astro.props;
+---
+<section id={id} class="service-standards" data-light-blue-surface aria-labelledby={`${id}-title`}>
+  <div class="container standards-layout">
+    <img {...image} class="standards-photo" loading="lazy" decoding="async" />
+    <div class="standards-copy">
+      {eyebrow && <p data-heading-label>{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p class="standards-description">{description}</p>
+      {points.length > 0 && (
+        <ul class="standards-points">
+          {points.map(point => <li><span aria-hidden="true">✓</span>{point}</li>)}
+        </ul>
+      )}
+      <a href={action.href} class="btn-primary-solid standards-action" data-link-tone="dark">
+        {action.label}
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14" /></svg>
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .service-standards { padding-block: clamp(32px, 5.5vw, 70px); background: var(--ui-accent-surface); }
+  .standards-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(24px, 5vw, 66px);
+  }
+  .standards-photo { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 24px; }
+  h2 { margin: 0 0 14px; }
+  .standards-description { margin: 0; }
+  .standards-points { display: grid; gap: 12px; margin: 24px 0 0; }
+  .standards-points li { display: flex; align-items: start; gap: 9px; line-height: 1.5; }
+  .standards-points li > span {
+    display: grid;
+    place-items: center;
+    flex: 0 0 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ui-accent-surface-hover);
+    color: var(--ui-primary-hover);
+    font-size: .875rem;
+  }
+  .standards-action { margin-top: 24px; }
+  @media (max-width: 767px) {
+    .standards-layout { grid-template-columns: minmax(0, 1fr); }
+    .standards-photo { aspect-ratio: 4 / 3; }
+  }
+</style>

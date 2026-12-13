@@ -1,4 +1,6 @@
 ---
+import MaterialCardGrid from '../components/blocks/MaterialCardGrid.astro';
+import ServiceStandards from '../components/blocks/ServiceStandards.astro';
 import Layout from '../layouts/Layout.astro';
 import Process from '../components/blocks/Process.astro';
 import CompanyCollage from '../components/blocks/CompanyCollage.astro';
@@ -29,6 +31,8 @@ import { samplePlans, samplePricingDescription, sampleReviews, sampleReviewNote 
 </SplitFaq>
   <Process {...sampleStaggeredProcess} />
   <CompanyCollage {...sampleCollage} />
+  <ServiceStandards />
+  <MaterialCardGrid limit={3} />
 </Layout>
 
 <style>

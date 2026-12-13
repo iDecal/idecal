@@ -27,7 +27,7 @@ const bookingData = {
     <div class="booking-form-grid">
       <div><label for="booking-name">Họ và tên <span aria-hidden="true">*</span></label><input id="booking-name" name="name" autocomplete="name" required maxlength="80" /></div>
       <div><label for="booking-phone">Số điện thoại <span aria-hidden="true">*</span></label><input id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="9" maxlength="20" /></div>
-      <div class="booking-full"><label for="booking-service">Nhu cầu <span aria-hidden="true">*</span></label><select id="booking-service" name="service" required><option value="">Chọn nhu cầu</option><option value="mua-san-pham">Mua sản phẩm / vật liệu</option>{services.map(service => <option value={service.slug}>{service.name}</option>)}</select></div>
+      <div class="booking-full"><label for="booking-service">Nhu cầu <span aria-hidden="true">*</span></label><select id="booking-service" name="service" required><option value="">Chọn nhu cầu</option><option value="tu-van-san-pham">Tư vấn sản phẩm</option><option value="mua-san-pham">Mua sản phẩm / vật liệu</option>{services.map(service => <option value={service.slug}>{service.name}</option>)}</select></div>
       <div class="booking-full"><label for="booking-notes">Ghi chú <span class="booking-optional">(nếu có)</span></label><textarea id="booking-notes" name="notes" rows="2" maxlength="1500" placeholder="Ví dụ: mẫu bạn thích, kích thước hoặc khu vực thi công"></textarea></div>
     </div>
     <div class="booking-form-actions"><button type="submit" class="btn-primary-solid">Soạn yêu cầu đặt hàng</button><button type="reset" class="booking-reset">Điền lại</button></div>

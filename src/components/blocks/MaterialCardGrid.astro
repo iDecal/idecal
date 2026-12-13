@@ -1,0 +1,93 @@
+---
+import InteriorFilmImage from '../InteriorFilmImage.astro';
+import source from '../../data/interior-film-original.json';
+import { interiorFilmProductIntros } from '../../data/interior-film-product-intros';
+
+interface Card {
+  id: string;
+  headingId: string;
+  title: string;
+  image: { src: string; alt: string; title: string; width: number; height: number };
+  descriptionHtml: string;
+  uses: string[];
+  links: { href: string; label: string }[];
+}
+
+interface Props {
+  id?: string;
+  headingId?: string;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  cards?: Card[];
+  limit?: number;
+}
+
+const materialIds = ['van-go', 'van-da', 'don-sac', 'kim-loai', 'be-tong', 'van-vai'];
+const filmCards = source.patterns.map((pattern, index) => {
+  const slug = pattern.links[0]?.href.split('/').filter(Boolean).at(-1);
+  return {
+    id: 'film-' + materialIds[index],
+    headingId: pattern.heading.id,
+    title: pattern.heading.title,
+    image: pattern.image,
+    descriptionHtml: pattern.blocks[0].html,
+    uses: slug ? (interiorFilmProductIntros[slug]?.uses ?? []).map(use => use.title) : [],
+    links: pattern.links,
+  };
+});
+const {
+  id = 'mau-film-noi-that',
+  headingId = source.patternsHeading.id,
+  eyebrow = 'Vật liệu & bề mặt',
+  title = source.patternsHeading.title,
+  subtitle = source.patternsHeading.subtitle,
+  cards = filmCards,
+  limit = cards.length,
+} = Astro.props;
+---
+<section id={id} class="container interior-film-section material-card-section" aria-labelledby={headingId}>
+  <header class="material-card-heading">
+    <div>
+      {eyebrow && <p data-heading-label>{eyebrow}</p>}
+      <h2 id={headingId}>{title}</h2>
+    </div>
+    {subtitle && <p>{subtitle}</p>}
+  </header>
+  <div class="interior-film-patterns">
+    {cards.slice(0, limit).map(card => (
+      <article class="interior-film-pattern" id={card.id} aria-labelledby={card.headingId}>
+        <figure><InteriorFilmImage image={card.image} /></figure>
+        <div class="interior-film-pattern-copy">
+          <h3 id={card.headingId}>{card.title}</h3>
+          <div class="interior-film-original-copy" set:html={card.descriptionHtml} />
+          {card.uses.length > 0 && (
+            <ul class="interior-film-material-uses" role="list" aria-label="Ứng dụng phổ biến">
+              {card.uses.map(use => <li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 6 3 3 5-7" /></svg>{use}</li>)}
+            </ul>
+          )}
+          {card.links.map(link => <a href={link.href} class="interior-film-link" data-link-tone="light">{link.label}<span aria-hidden="true">→</span></a>)}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  .material-card-section { padding-block: clamp(30px, 5vw, 68px); }
+  .material-card-heading { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:12px 24px; margin-bottom:24px; }
+  .material-card-heading :is(h2,p) { margin:0; }
+  .material-card-heading > p { font-size:14px; }
+  .interior-film-patterns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:clamp(18px, 3vw, 30px); }
+  .interior-film-pattern { border:1px solid var(--ui-accent-surface-hover); border-radius:14px; overflow:hidden; background:white; }
+  figure { margin:0; aspect-ratio:1.7; overflow:hidden; }
+  .interior-film-pattern-copy { padding:clamp(16px, 2vw, 26px); }
+  h3 { margin:0 0 12px; }
+  .interior-film-original-copy { font-size:14px; line-height:1.75; overflow-wrap:anywhere; }
+  .interior-film-original-copy :global(p:last-child) { margin-bottom:0; }
+  .interior-film-material-uses { display:flex; flex-wrap:wrap; gap:6px 14px; border-top:1px solid var(--ui-accent-surface-hover); margin:18px 0 0; padding:12px 0; font-size:13px; }
+  .interior-film-material-uses li { display:flex; align-items:center; gap:5px; }
+  .interior-film-material-uses svg { flex:none; color:var(--ui-primary); }
+  .interior-film-link { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; padding-block:8px; border-top:1px solid var(--ui-accent-surface-hover); font-size:14px; font-weight:650; }
+  @media(max-width:1023px) { .interior-film-patterns { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:640px) { .interior-film-patterns { grid-template-columns:minmax(0,1fr); } }
+</style>

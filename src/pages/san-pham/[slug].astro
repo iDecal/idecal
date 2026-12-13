@@ -29,6 +29,7 @@ const galleryImages = isPVC ? [
   ...pvcFinishes.map(finish => ({ src: finishImages[finish.value as keyof typeof finishImages], label: `${product.name} – minh họa bề mặt ${finish.label.toLocaleLowerCase('vi-VN')}`, finish: finish.value })),
   ...product.images.filter(src => !src.startsWith('/images/pvc-colors/')).map((src,index) => ({ src, label: `${product.name} – ảnh ${index+1}`, finish: '' })),
 ] : product.images.map((src,index) => ({ src, label: `${product.name} – ảnh ${index+1}`, finish: '' }));
+const thumbnails = galleryImages.slice(0, 5);
 const specs = productSpecs(product).filter(spec => spec.label !== 'Thương hiệu');
 const normalizeText = (text: string) => text.replace(/\s+/g, ' ').trim();
 const descriptionParagraphs = [...new Set([product.description, ...product.paragraphs].map(normalizeText))].filter(Boolean);
@@ -61,9 +62,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
           </a>
         </div>
         {isPVC && <p class="pvc-gallery-note" data-pvc-gallery-status aria-live="polite">Bề mặt bóng · Hình minh họa, đối chiếu mẫu thật khi chọn màu.</p>}
-        {galleryImages.length > 1 && <div class="product-thumbnails" role="group" aria-label="Chọn ảnh sản phẩm">
-          {galleryImages.map((image, index) => (
-            <button type="button" class="product-thumbnail h-20 w-20 shrink-0 overflow-hidden" data-image-product={product.slug}
+        {thumbnails.length > 1 && <div class="product-thumbnails" role="group" aria-label="Chọn ảnh sản phẩm">
+          {thumbnails.map((image, index) => (
+            <button type="button" class="product-thumbnail" data-image-product={product.slug}
               data-gallery-source={image.src} data-gallery-label={image.label} data-gallery-finish={image.finish || undefined}
               aria-pressed={index === 0}
               aria-label={image.finish ? `Xem minh họa bề mặt ${image.finish === 'bong' ? 'bóng' : 'nhám (mờ)'}` : `Ảnh ${index + 1}`}>
@@ -83,7 +84,6 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
         <p class="product-short-description">{shortDescription}</p>
         <form class="product-order" action="/lien-he-idecal/#yeu-cau" method="get">
           <input type="hidden" name="san-pham" value={product.slug} />
-          <input type="hidden" name="dich-vu" value={isPVC ? 'cat-decal' : 'mua-san-pham'} />
           {isPVC && <>
             <p class="pvc-options-size">Quy cách cuộn <strong>{pvcRollSize}</strong><span>Cắt lẻ theo yêu cầu</span></p>
             <fieldset>
@@ -97,15 +97,17 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
             </fieldset>
           </>}
           <label for="product-quantity" class="product-quantity-label">Số lượng</label>
-          <div class="product-order-row">
+          <div class="product-quantity-row">
             <div class="product-quantity">
               <button type="button" data-product-step="-1" aria-label="Giảm số lượng" hidden>−</button>
               <input id="product-quantity" type="number" name="so-luong" min="1" max="9999" step="1" value="1" required />
               <button type="button" data-product-step="1" aria-label="Tăng số lượng" hidden>+</button>
             </div>
-            <button type="submit" class="product-buy-button">Mua sản phẩm</button>
           </div>
-          <a href={`/lien-he-idecal?san-pham=${encodeURIComponent(product.slug)}&dich-vu=${encodeURIComponent(category.service)}#yeu-cau`} class="product-install-link">Đặt lịch thi công <span aria-hidden="true">→</span></a>
+          <div class="product-order-actions">
+            <button type="submit" name="dich-vu" value="tu-van-san-pham" class="product-order-action product-consult-button">Tư vấn</button>
+            <button type="submit" name="dich-vu" value="thi-cong-decal" class="product-order-action product-install-action">Đặt thi công</button>
+          </div>
         </form>
         {product.catalogue && <div class="pov-source"><p>Ảnh mẫu từ catalogue POV 2025 · Đối chiếu mẫu thật trước khi đặt.</p><a href={`${product.catalogue.pdf}#page=${product.catalogue.page}`} target="_blank" rel="noopener">Xem catalogue gốc · trang {product.catalogue.page} →</a>{product.catalogue.collection && <a href={products.some(item => item.slug === product.catalogue?.collection) ? `/san-pham/${product.catalogue.collection}` : `/${product.category}`}>Xem danh mục mẫu POV →</a>}</div>}
       </div>
@@ -144,6 +146,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
 <script>
   document.querySelectorAll<HTMLElement>('[data-product-detail]').forEach(root => {
     const image = root.querySelector<HTMLImageElement>('[data-main-gallery] [data-product-photo]');
+    const firstSource = image?.getAttribute('src');
+    const firstSrcset = image?.getAttribute('srcset');
+    const firstSizes = image?.getAttribute('sizes');
     const buttons = root.querySelectorAll<HTMLButtonElement>('[data-gallery-source]');
     const finishes = root.querySelectorAll<HTMLInputElement>('input[name="be-mat"]');
     const status = root.querySelector<HTMLElement>('[data-pvc-gallery-status]');
@@ -178,6 +183,13 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
       image.hidden = false;
       image.alt = button.dataset.galleryLabel ?? image.alt;
       image.title = button.dataset.galleryTitle ?? image.alt;
+      if (src === firstSource && firstSrcset) {
+        image.setAttribute('srcset', firstSrcset);
+        if (firstSizes) image.setAttribute('sizes', firstSizes);
+      } else {
+        image.removeAttribute('srcset');
+        image.removeAttribute('sizes');
+      }
       image.src = src;
       if (zoom) zoom.href = src;
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));

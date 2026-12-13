@@ -1,4 +1,6 @@
 ---
+import MaterialCardGrid from '../components/blocks/MaterialCardGrid.astro';
+import ServiceStandards from '../components/blocks/ServiceStandards.astro';
 import '../styles/global.css';
 import '@fontsource-variable/lexend';
 import '@fontsource-variable/inter';
@@ -88,7 +90,7 @@ const faqs = [
 <body>
   <header class="container library-intro">
     <h1>iDecal Block Library</h1>
-    <p>32 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
+    <p>34 biến thể dùng lại. Mỗi mẫu ghi tên tệp Astro để bạn tìm và chỉnh sửa.</p>
     <nav aria-label="Danh mục component" data-link-tone="light">
       <ul>
           <li><a href="#hero">Hero</a></li>
@@ -138,6 +140,9 @@ const faqs = [
       <BlockExample title="V5 · Giới thiệu và ảnh xếp lớp" source="blocks/CompanyCollage">
         <CompanyCollage {...sampleCollage} />
       </BlockExample>
+      <BlockExample title="V6 · Tiêu chuẩn dịch vụ" source="blocks/ServiceStandards">
+        <ServiceStandards />
+      </BlockExample>
     </section>
 
     <section class="library-group" id="san-pham" aria-labelledby="san-pham-title">
@@ -150,6 +155,9 @@ const faqs = [
       </BlockExample>
       <BlockExample title="V3 · Cuộn ngang" source="blocks/ProductGrid">
         <ProductGrid title="Sản phẩm" products={products.slice(0,4)} variant="v3" />
+      </BlockExample>
+      <BlockExample title="V4 · Thẻ vật liệu và ứng dụng" source="blocks/MaterialCardGrid">
+        <MaterialCardGrid limit={3} />
       </BlockExample>
     </section>
 

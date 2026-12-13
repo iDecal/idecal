@@ -3,13 +3,12 @@ import SplitServiceCta from './SplitServiceCta.astro';
 import BannerBenefits from './BannerBenefits.astro';
 import source from '../data/interior-film-original.json';
 import {interiorFilmApplications as applications} from '../data/interior-film-applications';
-import { interiorFilmProductIntros } from '../data/interior-film-product-intros';
+import MaterialCardGrid from './blocks/MaterialCardGrid.astro';
 import {interiorFilmFaqs} from '../data/interior-film-presentation';
 import {interiorFilmGallery} from '../data/interior-film-visuals';
 import InteriorFilmImage from './InteriorFilmImage.astro';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import '../styles/interior-film.css';
-const materialIds=['van-go','van-da','don-sac','kim-loai','be-tong','van-vai'];
 const quote='/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
 ---
 <div class="interior-film-page" data-interior-film>
@@ -27,30 +26,7 @@ const quote='/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
     </div>
   </section>
 
-  <section id="mau-film-noi-that" class="container interior-film-section" aria-labelledby={source.patternsHeading.id}>
-    <header class="interior-film-section-heading"><div><p class="interior-film-eyebrow" data-heading-label>Vật liệu & bề mặt</p><h2 id={source.patternsHeading.id}>{source.patternsHeading.title}</h2></div>{source.patternsHeading.subtitle&&<p>{source.patternsHeading.subtitle}</p>}</header>
-    <div class="interior-film-patterns">
-      {source.patterns.map((pattern, index) => {
-        const slug = pattern.links[0].href.split('/').filter(Boolean).at(-1);
-        const uses = slug ? interiorFilmProductIntros[slug]?.uses ?? [] : [];
-        return (
-          <article class="interior-film-pattern" id={'film-' + materialIds[index]} aria-labelledby={pattern.heading.id}>
-            <figure><InteriorFilmImage image={pattern.image} /></figure>
-            <div class="interior-film-pattern-copy">
-              <h3 id={pattern.heading.id}>{pattern.heading.title}</h3>
-              <div class="interior-film-original-copy" set:html={pattern.blocks[0].html} />
-              {uses.length > 0 && (
-                <ul class="interior-film-material-uses" role="list" aria-label="Ứng dụng phổ biến">
-                  {uses.map(use => <li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 6 3 3 5-7" /></svg>{use.title}</li>)}
-                </ul>
-              )}
-              {pattern.links.map(link => <a href={link.href} class="interior-film-link">{link.label}<span aria-hidden="true">→</span></a>)}
-            </div>
-          </article>
-        );
-      })}
-    </div>
-  </section>
+  <MaterialCardGrid />
 
   <section id="loi-ich-film-noi-that" class="interior-film-soft" aria-labelledby={source.benefits.heading.id}>
     <div class="container interior-film-section">
