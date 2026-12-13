@@ -17,6 +17,7 @@ import ImageBenefits from '../components/blocks/ImageBenefits.astro';
 import { officeBenefits } from '../data/office-glass-blocks';
 import CompanyServices from '../components/CompanyServices.astro';
 import SplitFaq from '../components/blocks/SplitFaq.astro';
+import PricingFaq from '../components/blocks/PricingFaq.astro';
 import ContactBanner from '../components/ContactBanner.astro';
 import PricingPlans from '../components/PricingPlans.astro';
 import ClientReviews from '../components/ClientReviews.astro';
@@ -254,6 +255,9 @@ const faqs = [
       <h2 id="faq-title">Câu hỏi thường gặp</h2>
       <BlockExample id="faq-v3" title="V3 · Tiêu đề và câu hỏi hai cột" source="blocks/SplitFaq">
         <SplitFaq id="mau-cau-hoi-hai-cot" title="Câu hỏi thường gặp" eyebrow="Giải đáp trước khi thi công" items={faqs} />
+      </BlockExample>
+      <BlockExample id="faq-v4" title="V4 · FAQ bảng giá có ảnh" source="blocks/PricingFaq">
+        <PricingFaq id="mau-faq-bang-gia" />
       </BlockExample>
     </section>
 

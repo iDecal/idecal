@@ -1,0 +1,71 @@
+---
+import SplitFaq from './SplitFaq.astro';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'cau-hoi' } = Astro.props;
+
+const pricingFaqs = [
+  {
+    question: 'Giá trong bảng đã bao gồm công dán chưa?',
+    answer: 'Giá Decal mờ dán kính gồm vật liệu và nhân công. Giá film nội thất là giá vật tư, chưa gồm công dán. Bảng cắt chữ ghi rõ mức trọn gói và mức theo mét dài. Với phim cách nhiệt, iDecal xác nhận phạm vi báo giá theo mẫu phim và công trình.',
+  },
+  {
+    question: 'Giá tính theo mét vuông hay mét dài?',
+    answer: 'Decal mờ dán kính và phim cách nhiệt tính theo mét vuông (m²). Film nội thất trong bảng tính theo mét dài (m). Cắt chữ Decal có mức trọn gói hoặc theo mét dài tùy khổ cắt và số lượng.',
+  },
+  {
+    question: 'Bảng giá đã bao gồm VAT chưa?',
+    answer: 'Các bảng Decal mờ và cắt chữ ghi rõ giá chưa bao gồm VAT. Với các hạng mục khác, hãy kiểm tra phần thuế trong báo giá cụ thể trước khi đặt hàng.',
+  },
+  {
+    question: 'Tháo Decal cũ và vệ sinh kính có tính riêng không?',
+    answer: 'Có. Bảng Decal mờ ghi mức tham khảo 20.000–40.000đ/m² cho tháo gỡ và vệ sinh. Chi phí thực tế tùy lớp keo cũ, hiện trạng kính và vị trí trong nhà hay ngoài trời.',
+  },
+  {
+    question: 'Cần gửi thông tin gì để nhận báo giá cụ thể?',
+    answer: 'Gửi ảnh bề mặt, kích thước từng ô kính hoặc khu vực cần dán, số lượng, địa điểm thi công và mẫu bạn thích. Nếu đã có logo hoặc file thiết kế, bạn có thể gửi kèm khi trao đổi.',
+  },
+];
+---
+<SplitFaq id={id} class="pricing-faq" title="Câu hỏi thường gặp về bảng giá" eyebrow="Thông tin trước khi đặt dịch vụ" items={pricingFaqs}>
+  <img
+    slot="description"
+    src="/images/van-phong/tu-van-mau-decal.webp"
+    alt="Các mẫu màu và vật liệu trên bàn tư vấn thiết kế Decal"
+    width="1200"
+    height="800"
+    loading="lazy"
+    decoding="async"
+  />
+</SplitFaq>
+
+<style>
+  :global(.pricing-faq h2) { max-width: 13ch; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 2;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-top: clamp(8px, 1.4vw, 20px);
+  }
+
+  :global(.pricing-faq[data-service-faq] [data-service-faq-list] > details:first-child) {
+    border-top: 0;
+  }
+
+  :global(.pricing-faq[data-service-faq] [data-service-faq-list] > details:last-child) {
+    border-bottom: 0;
+  }
+
+  :global(.pricing-faq[data-service-faq] [data-service-faq-list] > details > summary) {
+    padding-block: 20px;
+    font-size: clamp(16px, 1.3vw, 18px);
+    font-weight: 450;
+  }
+</style>
