@@ -4605,5 +4605,101 @@
       "page": 34,
       "collection": "decal-pov-hyundai-sheet-2025"
     }
+  },
+  {
+    "slug": "phim-cach-nhiet-icetouch-hd30",
+    "name": "Phim cách nhiệt IceTouch HD 30",
+    "category": "phim-cach-nhiet",
+    "subcategory": "Phim cách nhiệt",
+    "brand": "IceTouch",
+    "price": null,
+    "code": "HD30",
+    "description": "IceTouch HD 30 có độ truyền sáng 38%, nằm giữa HD 20 và HD 50 trong nhóm mẫu này.",
+    "paragraphs": [
+      "Tài liệu IceTouch ghi mẫu HD 30 có độ truyền sáng 38%, cản 71% tia hồng ngoại và cản 99% tia UV."
+    ],
+    "images": [
+      "/images/image-placeholder.svg"
+    ],
+    "attributes": {
+      "thuong-hieu": [
+        "IceTouch"
+      ]
+    },
+    "uses": [
+      "Cửa sổ và vách kính cần cân bằng giữa độ sáng và giảm chói"
+    ]
+  },
+  {
+    "slug": "phim-cach-nhiet-icetouch-hd20",
+    "name": "Phim cách nhiệt IceTouch HD 20",
+    "category": "phim-cach-nhiet",
+    "subcategory": "Phim cách nhiệt",
+    "brand": "IceTouch",
+    "price": null,
+    "code": "HD20",
+    "description": "IceTouch HD 20 có độ truyền sáng 22% và cản 82% tia hồng ngoại theo tài liệu sản phẩm.",
+    "paragraphs": [
+      "Tài liệu IceTouch ghi mẫu HD 20 có độ truyền sáng 22%, cản 82% tia hồng ngoại và cản 99% tia UV."
+    ],
+    "images": [
+      "/images/image-placeholder.svg"
+    ],
+    "attributes": {
+      "thuong-hieu": [
+        "IceTouch"
+      ]
+    },
+    "uses": [
+      "Cửa sổ và vách kính cần giảm ánh sáng chiếu trực tiếp"
+    ]
+  },
+  {
+    "slug": "phim-cach-nhiet-icetouch-hd50",
+    "name": "Phim cách nhiệt IceTouch HD 50",
+    "category": "phim-cach-nhiet",
+    "subcategory": "Phim cách nhiệt",
+    "brand": "IceTouch",
+    "price": null,
+    "code": "HD50",
+    "description": "IceTouch HD 50 có độ truyền sáng 57%, cao nhất trong bốn mẫu được giới thiệu.",
+    "paragraphs": [
+      "Tài liệu IceTouch ghi mẫu HD 50 có độ truyền sáng 57%, cản 45% tia hồng ngoại và cản 99% tia UV."
+    ],
+    "images": [
+      "/images/image-placeholder.svg"
+    ],
+    "attributes": {
+      "thuong-hieu": [
+        "IceTouch"
+      ]
+    },
+    "uses": [
+      "Cửa sổ và vách kính cần giữ nhiều ánh sáng tự nhiên"
+    ]
+  },
+  {
+    "slug": "phim-cach-nhiet-icetouch-hds15",
+    "name": "Phim cách nhiệt IceTouch HDS 15",
+    "category": "phim-cach-nhiet",
+    "subcategory": "Phim cách nhiệt",
+    "brand": "IceTouch",
+    "price": null,
+    "code": "HDS15",
+    "description": "IceTouch HDS 15 có độ truyền sáng 8,4% và cản 91% tia hồng ngoại theo tài liệu sản phẩm.",
+    "paragraphs": [
+      "Tài liệu IceTouch ghi mẫu HDS 15 có độ truyền sáng 8,4%, cản 91% tia hồng ngoại và cản 99% tia UV."
+    ],
+    "images": [
+      "/images/image-placeholder.svg"
+    ],
+    "attributes": {
+      "thuong-hieu": [
+        "IceTouch"
+      ]
+    },
+    "uses": [
+      "Vị trí cần giảm chói mạnh và chấp nhận ít ánh sáng tự nhiên hơn"
+    ]
   }
 ]

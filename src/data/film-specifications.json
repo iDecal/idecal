@@ -115,5 +115,41 @@
     "vlr": null,
     "thicknessMil": null,
     "warrantyYears": null
+  },
+  "phim-cach-nhiet-icetouch-hd30": {
+    "vlt": 38,
+    "irr": 71,
+    "uvr": 99,
+    "tser": null,
+    "vlr": null,
+    "thicknessMil": null,
+    "warrantyYears": null
+  },
+  "phim-cach-nhiet-icetouch-hd20": {
+    "vlt": 22,
+    "irr": 82,
+    "uvr": 99,
+    "tser": null,
+    "vlr": null,
+    "thicknessMil": null,
+    "warrantyYears": null
+  },
+  "phim-cach-nhiet-icetouch-hd50": {
+    "vlt": 57,
+    "irr": 45,
+    "uvr": 99,
+    "tser": null,
+    "vlr": null,
+    "thicknessMil": null,
+    "warrantyYears": null
+  },
+  "phim-cach-nhiet-icetouch-hds15": {
+    "vlt": 8.4,
+    "irr": 91,
+    "uvr": 99,
+    "tser": null,
+    "vlr": null,
+    "thicknessMil": null,
+    "warrantyYears": null
   }
 }
