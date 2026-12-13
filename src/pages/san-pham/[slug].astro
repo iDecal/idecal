@@ -74,7 +74,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
         </div>}
       </div>
       <div class="product-summary min-w-0">
-        <a class="product-category-link" href={relatedCategoryUrl}>{category.name}</a>
+        <p class="product-category"><a class="product-category-link" href={relatedCategoryUrl}>{category.name}</a></p>
         <h1 class="product-detail-title brand-heading">{product.name}</h1>
         <div class="product-price-block">
           <p class="product-detail-price">{formatPrice(product.price)}</p>

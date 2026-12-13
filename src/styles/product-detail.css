@@ -54,7 +54,17 @@
   border-radius: clamp(18px, 3vw, 40px);
   background: white;
 }
-.product-category-link { display: inline-block; margin-bottom: 4px; text-decoration: underline; text-underline-offset: 4px; font-size: 14px; }
+.product-category { margin: 0 0 6px; }
+.product-category-link {
+  display: flex;
+  width: fit-content;
+  min-height: 24px;
+  align-items: end;
+  font-size: 14px;
+  line-height: 1.25;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .product-showcase .product-detail-title { margin: 0 0 12px; overflow-wrap: anywhere; }
 .product-showcase .product-price-block { margin-bottom: 16px; padding-inline-start: 0; border: 0; }
 .product-showcase .product-detail-price { color: #102e57; font-size: clamp(19px, 2vw, 26px); }
