@@ -31,7 +31,7 @@ Các component có nội dung mặc định của trang chủ. Truyền nội du
 | `HomePartnerStrip` | Prop `logos` với đường dẫn, alt và kích thước từng ảnh. |
 | `HomeServiceGrid` | Prop `items`; slot `title` và `description`. Mỗi mục dùng `HomeServiceCard`. |
 | `HomeServiceProcess` | Prop `title` và slot `items`. |
-| `HomeBenefits` | Slot `eyebrow`, `title`, `description`, `items`, `image`. |
+| `HomeBenefits` | Props `phone`, `email`; slot `eyebrow`, `title`, `description`, `items`, `image`. |
 | `HomeRecentProjects` | Prop `projects` nhận các mục từ collection công trình theo thứ tự hiển thị. |
 | `HomeConsultation` | Props `title`, `description`; slot `actions`, `image`. |
 | `HomeFAQ` | Props `firstTitle`, `secondTitle`; slot `eyebrow`, `heading`, `description`, `image`, `first`, `second`. |
