@@ -1,0 +1,105 @@
+---
+interface Highlight {
+  value: string;
+  label: string;
+  icon: 'partners' | 'warranty';
+}
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  image?: { src: string; alt: string; width: number; height: number };
+  highlights?: Highlight[];
+}
+
+const {
+  id = 'gioi-thieu-nang-luc',
+  eyebrow = 'Giới thiệu iDecal',
+  title = 'Giải pháp decal dán kính và chống nóng',
+  description = 'iDecal tư vấn vật liệu, thiết kế và thi công decal cho nhà ở, văn phòng và cửa hàng.',
+  image = { src: '/images/van-phong/office-glass-01.webp', alt: 'Vách kính văn phòng dán decal mờ', width: 881, height: 768 },
+  highlights = [
+    { value: '200+', label: 'Công ty nội thất đối tác', icon: 'partners' },
+    { value: '2–5 năm', label: 'Bảo hành tùy hạng mục', icon: 'warranty' },
+  ],
+} = Astro.props;
+
+const icons = {
+  partners: 'M4 21h16M6 21V5h8v16m0-11h4v11M9 8h2m-2 4h2m-2 4h2',
+  warranty: 'm12 3 7 3v5c0 4.5-3 7.5-7 10-4-2.5-7-5.5-7-10V6l7-3Zm-3 9 2 2 4-4',
+};
+---
+<section id={id} class="company-highlights" aria-labelledby={`${id}-title`}>
+  <div class="company-highlights-layout">
+    <figure class="company-highlights-photo">
+      <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+    </figure>
+    <div class="company-highlights-copy">
+      <p class="company-highlights-eyebrow">{eyebrow}</p>
+      <h2 id={`${id}-title`} class="brand-heading">{title}</h2>
+      <p class="company-highlights-intro">{description}</p>
+      {highlights.length > 0 && (
+        <dl class="company-highlights-list">
+          {highlights.map(({ label, value, icon }) => (
+            <div class="company-highlight">
+              <dt>{label}</dt>
+              <dd>
+                <span class="company-highlight-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={icons[icon]} /></svg>
+                </span>
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .company-highlights { background:#fff; color:var(--ui-accent-ink); padding-block:clamp(32px, 6vw, 88px); }
+  .company-highlights-layout {
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    align-items:center;
+    gap:clamp(24px, 6vw, 88px);
+    width:min(1200px, calc(100% - 40px));
+    margin-inline:auto;
+  }
+  .company-highlights-photo {
+    position:relative;
+    isolation:isolate;
+    width:min(100%, 460px);
+    aspect-ratio:1;
+    margin:0 auto;
+    padding:0 clamp(9px, 1.5vw, 20px) clamp(9px, 1.5vw, 20px) 0;
+  }
+  .company-highlights-photo::before {
+    content:"";
+    position:absolute;
+    inset:5% 3% 0 0;
+    z-index:-1;
+    border:clamp(9px, 1.8vw, 25px) solid transparent;
+    border-block-end-color:var(--ui-primary);
+    border-inline-start-color:var(--ui-primary);
+    border-radius:50%;
+    transform:rotate(-10deg);
+  }
+  .company-highlights-photo img { display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; background:var(--ui-accent-surface); }
+  .company-highlights-eyebrow { color:var(--ui-primary); font-size:13px; font-weight:650; margin:0 0 14px; }
+  .company-highlights-eyebrow::after { content:""; display:block; width:40px; height:2px; margin-top:8px; background:var(--ui-primary); }
+  .company-highlights-copy h2 { margin:0 0 14px; }
+  .company-highlights-intro { color:var(--ui-text-muted); margin:0; }
+  .company-highlights-list { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; margin:24px 0 0; }
+  .company-highlight { position:relative; display:grid; gap:4px; padding-inline-start:calc(clamp(32px, 4vw, 48px) + 8px); }
+  .company-highlight-icon { position:absolute; inset:0 auto auto 0; display:grid; place-items:center; width:clamp(32px, 4vw, 48px); aspect-ratio:1; border-radius:50%; background:var(--ui-primary); color:var(--ui-action-ink); }
+  .company-highlight-icon svg { width:56%; height:56%; }
+  .company-highlight dt { grid-row:2; font-size:13px; color:var(--ui-text-muted); }
+  .company-highlight dd { grid-row:1; margin:0; font-size:clamp(19px, 3vw, 40px); font-weight:750; line-height:1.1; }
+  @media (max-width:767px) {
+    .company-highlights-layout { grid-template-columns:minmax(0, 1fr); }
+    .company-highlights-photo { width:min(100%, 360px); }
+  }
+</style>

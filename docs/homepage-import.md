@@ -44,6 +44,10 @@ Lưu các thiết kế component mới trong `src/components`. Chỉ gắn vào 
 
 [`WhyChooseIDecal.astro`](../src/components/WhyChooseIDecal.astro) là bản hai cột với ảnh thi công và thanh liên hệ. Component nhận `id`, `phone`, `email` và các slot `eyebrow`, `title`, `description`, `items`, `image`.
 
+[`ProjectShowcaseGrid.astro`](../src/components/ProjectShowcaseGrid.astro) hiển thị collection công trình theo thứ tự truyền qua prop `projects`. Có thể đặt `title` và `id`. Mỗi trang hiển thị tối đa bảy thẻ, thẻ thứ năm trải hai cột trên màn hình rộng.
+
+[`CompanyHighlights.astro`](../src/components/CompanyHighlights.astro) là mẫu giới thiệu nền trắng với ảnh tròn và số liệu. Truyền `image`, `eyebrow`, `title`, `description` và `highlights` theo nội dung trang đích.
+
 ## Tài nguyên ảnh
 
 Hai HTML không kèm các thư mục `_files`. Ảnh có `srcset` hoặc URL trong CSS giữ nguồn gốc từ `idecal.vn`; khi nguồn đó không tải được, dùng ảnh tương ứng hiện có trong repository. Riêng ảnh `img.jpg` của phần giải pháp không còn URL gốc trong file, đang dùng ảnh iDecal sẵn có. Danh sách xử lý từng ảnh nằm ở `source-audit.json`.
