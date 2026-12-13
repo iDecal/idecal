@@ -1,0 +1,76 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { postCategory, sortBlogPosts } from '../data/blog-categories';
+import { relatedGuides } from '../data/content-topics';
+import { blogCategoryPath } from '../data/navigation-paths';
+
+interface Props {
+  id?: string;
+  title?: string;
+  eyebrow?: string;
+  currentPost?: CollectionEntry<'blog'>;
+  posts?: CollectionEntry<'blog'>[];
+  allHref?: string;
+}
+
+const { id = 'bai-viet-noi-bat', currentPost, posts: suppliedPosts, title = currentPost ? 'Bài viết liên quan' : 'Bài viết gần đây', eyebrow = 'Blog iDecal', allHref = '/blog/' } = Astro.props;
+let posts = suppliedPosts;
+if (!posts) {
+  const allPosts = await getCollection('blog');
+  posts = currentPost
+    ? relatedGuides(allPosts, { topics: currentPost.data.contentTopics, context: currentPost.data.focusKeyword ?? currentPost.data.title, exclude: currentPost.id })
+    : sortBlogPosts(allPosts);
+}
+const selected = posts.filter(post => post.id !== currentPost?.id).slice(0, 3);
+const dateFormat = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long', timeZone: 'Asia/Ho_Chi_Minh' });
+---
+{selected.length > 0 && (
+  <section id={id} class="blog-post-showcase" aria-labelledby={`${id}-title`}>
+    <div class="blog-showcase-inner">
+      <header class="blog-showcase-heading">
+        <p>{eyebrow}</p>
+        <h2 id={`${id}-title`} class="brand-heading">{title}</h2>
+      </header>
+      <div class="blog-showcase-grid">
+        {selected.map(post => {
+          const category = postCategory(post);
+          const date = post.data.date ?? post.data.pubDate;
+          return (
+            <article class="blog-showcase-card">
+              <a class="blog-showcase-image" href={`/blog/${post.id}/`} aria-label={post.data.title}>
+                <img src={post.data.image} alt="" width="800" height="510" loading="lazy" decoding="async" />
+                <time datetime={date.toISOString()}>{dateFormat.format(date)}</time>
+              </a>
+              <a class="blog-showcase-category" href={blogCategoryPath(category.slug)}>{category.name}</a>
+              <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+              {post.data.author && <p class="blog-showcase-author">{post.data.author}</p>}
+            </article>
+          );
+        })}
+      </div>
+      <div class="blog-showcase-footer">
+        <a class="btn-primary-solid" href={allHref}>Xem tất cả bài viết <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .blog-post-showcase { padding-block:clamp(30px, 5vw, 72px); background:#fff; color:var(--ui-accent-ink); }
+  .blog-showcase-inner { width:min(1200px, calc(100% - 40px)); margin-inline:auto; }
+  .blog-showcase-heading { margin-bottom:clamp(20px, 3vw, 38px); text-align:center; }
+  .blog-showcase-heading p { margin:0 0 12px; color:var(--ui-primary); font-size:13px; font-weight:700; }
+  .blog-showcase-heading p::after { content:""; display:block; width:44px; height:2px; margin:8px auto 0; background:var(--ui-primary); }
+  .blog-showcase-heading h2 { margin:0; }
+  .blog-showcase-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(18px, 3vw, 34px); }
+  .blog-showcase-card { min-width:0; }
+  .blog-showcase-image { display:block; position:relative; overflow:hidden; border-radius:16px; background:var(--ui-accent-surface); }
+  .blog-showcase-image img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:cover; }
+  .blog-showcase-image time { position:absolute; inset:auto auto 8px 8px; padding:4px 10px; border-radius:999px; background:var(--ui-primary); color:var(--ui-action-ink); font-size:12px; font-weight:650; }
+  .blog-showcase-category { display:inline-flex; align-items:center; min-height:44px; color:var(--ui-text-muted); font-size:13px; text-decoration:underline; text-underline-offset:3px; }
+  .blog-showcase-card h3 { margin:0 0 10px; font-size:clamp(17px, 2vw, 24px); line-height:1.35; }
+  .blog-showcase-card h3 a { color:inherit; }
+  .blog-showcase-author { margin:0; color:var(--ui-text-muted); font-size:14px; }
+  .blog-showcase-footer { display:flex; justify-content:center; margin-top:clamp(24px, 4vw, 44px); }
+  @media (max-width:767px) { .blog-showcase-grid { grid-template-columns:minmax(0, 1fr); } }
+</style>

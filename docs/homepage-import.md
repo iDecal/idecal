@@ -50,6 +50,8 @@ Lưu các thiết kế component mới trong `src/components`. Chỉ gắn vào 
 
 [`ServiceStrengths.astro`](../src/components/ServiceStrengths.astro) là dải ba điểm mạnh nền trắng với icon tròn. Prop `items` nhận tiêu đề, mô tả và một trong các icon `advice`, `pricing`, `installation`. Có thể đặt `id` và `title` cho từng khối.
 
+[`BlogPostShowcase.astro`](../src/components/BlogPostShowcase.astro) hiển thị tối đa ba bài mới theo ngày đăng. Truyền `currentPost` để chọn bài liên quan hoặc `posts` để chọn danh sách riêng. Các prop `id`, `title`, `eyebrow` và `allHref` tùy chỉnh tiêu đề, điểm neo và liên kết xem tất cả.
+
 ## Tài nguyên ảnh
 
 Hai HTML không kèm các thư mục `_files`. Ảnh có `srcset` hoặc URL trong CSS giữ nguồn gốc từ `idecal.vn`; khi nguồn đó không tải được, dùng ảnh tương ứng hiện có trong repository. Riêng ảnh `img.jpg` của phần giải pháp không còn URL gốc trong file, đang dùng ảnh iDecal sẵn có. Danh sách xử lý từng ảnh nằm ở `source-audit.json`.
