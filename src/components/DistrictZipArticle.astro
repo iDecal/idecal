@@ -1,4 +1,10 @@
 ---
+import ContactHero from "./blocks/ContactHero.astro";
+import Process from "./blocks/Process.astro";
+import PriceTable from "./blocks/PriceTable.astro";
+import ServicePhotoGrid from "./blocks/ServicePhotoGrid.astro";
+import { archivedCards, archivedNumberedList, archivedPriceTable } from "../lib/district-article";
+
 interface Photo {
   src: string;
   alt: string;
@@ -20,25 +26,49 @@ interface Props {
 const { article, booking, embedded = false } = Astro.props;
 const Title = embedded ? 'h2' : 'h1';
 const SectionTitle = embedded ? 'h3' : 'h2';
+const headingId = embedded ? 'quan-9-title' : 'area-article-title';
+const sections = article.sections.map(section => ({
+  ...section,
+  cards: archivedCards(section.html),
+  pricing: section.id === 'bao-gia-quan-7' ? archivedPriceTable(section.html) : undefined,
+  process: section.id === 'gspb_heading-id-gsbp-a41ced5' ? archivedNumberedList(section.html) : undefined,
+}));
 ---
 <article class="area-article" id={embedded ? 'quan-9' : undefined}>
-  <header class="area-article-hero">
-    <div class="container area-article-layout">
-      <div class="area-article-copy">
-        <Title>{article.title}</Title>
-        <div class="area-article-prose" set:html={article.introHtml} />
-        <a class="btn-primary-solid" href={booking}>Gửi yêu cầu tư vấn</a>
-      </div>
-      <img class="area-article-cover" {...article.image}
-        loading={embedded ? 'lazy' : 'eager'} fetchpriority={embedded ? undefined : 'high'} decoding="async" />
-    </div>
-  </header>
+  <ContactHero headingId={headingId} heading={Title} image={article.image}>
+    <Fragment slot="copy">
+      <Title id={headingId}>{article.title}</Title>
+      <div class="area-article-prose" set:html={article.introHtml} />
+      <a class="btn-primary-solid area-article-action" href={booking}>Gửi yêu cầu tư vấn</a>
+    </Fragment>
+  </ContactHero>
 
   <div class="container area-article-body">
-    {article.sections.map((section) => (
-      <section class="area-article-section">
-        <SectionTitle id={section.id}>{section.title}</SectionTitle>
-        <div class="area-article-prose" set:html={embedded ? section.html.replaceAll('<h3 ', '<h4 ').replaceAll('</h3>', '</h4>') : section.html} />
+    {sections.map((section) => (
+      <section class:list={['area-article-section', { 'area-article-cards': section.cards.items.length > 1 }]}>
+        {section.cards.items.length > 1 ? (
+          <ServicePhotoGrid title={section.title} headingId={section.id} heading={SectionTitle} items={section.cards.items}>
+            <div slot="description" set:html={section.cards.introHtml} />
+          </ServicePhotoGrid>
+        ) : section.process ? (
+          <>
+            <Process title={section.title} headingId={section.id} steps={section.process.steps} variant="v2">
+              <div slot="description" class="area-article-prose" set:html={section.process.before} />
+            </Process>
+            <div class="area-article-prose" set:html={section.process.after} />
+          </>
+        ) : (
+          <>
+            <SectionTitle id={section.id}>{section.title}</SectionTitle>
+            {section.pricing ? (
+              <>
+                <div class="area-article-prose" set:html={section.pricing.before} />
+                <PriceTable table={{ label: section.title, ...section.pricing }} />
+                <div class="area-article-prose price-followup" set:html={section.pricing.after} />
+              </>
+            ) : <div class="area-article-prose" set:html={embedded ? section.html.replaceAll('<h3 ', '<h4 ').replaceAll('</h3>', '</h4>') : section.html} />}
+          </>
+        )}
       </section>
     ))}
   </div>
@@ -46,17 +76,8 @@ const SectionTitle = embedded ? 'h3' : 'h2';
 
 <style>
   .area-article { scroll-margin-top: 100px; }
-  .area-article-hero { background: var(--ui-accent-surface); }
-  .area-article-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(20px, 5vw, 64px);
-    padding-block: clamp(24px, 5vw, 56px);
-  }
-  .area-article-copy :is(h1, h2) { margin: 0 0 16px; text-wrap: balance; }
-  .area-article-copy .btn-primary-solid { margin-top: 8px; padding-inline: 20px; }
-  .area-article-cover { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
+  .area-article-action { margin-top: 8px; padding-inline: 20px; }
+  .area-article :global(.split-intro-copy > :is(h1, h2)) { margin: 0 0 16px; text-wrap: balance; }
   .area-article-body { padding-block: clamp(22px, 5vw, 52px); }
   .area-article-section { max-width: 940px; margin-inline: auto; }
   .area-article-section + .area-article-section { margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--ui-accent-surface-hover); }
@@ -76,11 +97,8 @@ const SectionTitle = embedded ? 'h3' : 'h2';
   .area-article-prose :global(.area-article-photos figure:only-child) { max-width: 650px; grid-column: 1 / -1; }
   .area-article-prose :global(.area-article-photos img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
   .area-article-prose :global(figcaption) { margin-top: 6px; font-size: .875rem; }
-  .area-article-prose :global(.area-article-table) { overflow-x: auto; margin-block: 16px; }
-  .area-article-prose :global(table) { width: 100%; border-collapse: collapse; }
-  .area-article-prose :global(:is(th, td)) { border: 1px solid var(--ui-accent-surface-hover); padding: 10px; text-align: left; }
-  .area-article-prose :global(th) { background: var(--ui-accent-surface); }
-  @media (max-width: 767px) {
-    .area-article-layout { grid-template-columns: minmax(0, 1fr); }
-  }
+  .area-article-section.area-article-cards { max-width: none; }
+  .area-article-section :global(.service-photo-grid), .area-article-section :global(.process-block) { padding: 0; }
+  .area-article-section :global([data-table-scroll="2"] table) { min-width: 0; }
+  .price-followup { margin-top: 14px; }
 </style>

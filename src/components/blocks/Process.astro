@@ -3,30 +3,36 @@ import ServiceIcon from '../ServiceIcon.astro';
 
 interface Step {
   title: string;
-  description: string;
+  id?: string;
+  description?: string;
+  descriptionHtml?: string;
   icon?: 'consultation' | 'design' | 'print-cut' | 'installation';
 }
 
 interface Props {
   title: string;
+  headingId?: string;
   steps: Step[];
   eyebrow?: string;
   variant?: 'v1' | 'v2' | 'v3';
 }
-const { title, steps, eyebrow, variant = 'v1' } = Astro.props;
+const { title, headingId, steps, eyebrow, variant = 'v1' } = Astro.props;
 ---
 {steps.length > 0 && (
   <section class:list={['container process-block', { 'process-staggered': variant === 'v3' }]} aria-label={title}>
     <header>
       {eyebrow && <p data-heading-label>{eyebrow}</p>}
-      <h2>{title}</h2>
+      <h2 id={headingId}>{title}</h2>
       <slot name="description" />
     </header>
     <ol class:list={['steps', variant]} role="list">
       {steps.map((step, index) => (
         <li>
           <span aria-hidden="true">{index + 1}</span>
-          <div><h3>{step.title}</h3><p>{step.description}</p></div>
+          <div>
+            <h3 id={step.id}>{step.title}</h3>
+            {step.descriptionHtml ? <div class="step-description" set:html={step.descriptionHtml} /> : step.description && <p>{step.description}</p>}
+          </div>
           {variant === 'v3' && step.icon && <ServiceIcon name={step.icon} size={40} />}
         </li>
       ))}
@@ -68,4 +74,7 @@ const { title, steps, eyebrow, variant = 'v1' } = Astro.props;
   }
   h3, p { margin: 0; }
   p { margin-top: 6px; }
+  .step-description { margin-top: 6px; }
+  .step-description :global(p:last-child) { margin-bottom: 0; }
+  .step-description :global(ul) { list-style: disc; padding-inline-start: 1.125em; }
 </style>

@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ContactHero from './blocks/ContactHero.astro';
+import Process from './blocks/Process.astro';
+import { archivedHeroCopy, archivedSteps } from '../lib/district-article';
 import LocalInstallationPhotos from './LocalInstallationPhotos.astro';
 import LocalAreaFaq from './LocalAreaFaq.astro';
 import LocalNearbyAreas from './LocalNearbyAreas.astro';
@@ -11,18 +14,23 @@ import '../styles/district-clean.css';
 import '../styles/local-context.css';
 const district=districts.find(item=>item.slug==='quan-4')!;
 const faq=getAreaFaqs('quan-4',[{question:district.question,answer:district.answer}]);
+const hero = archivedHeroCopy(data.heroHtml);
+const process = archivedSteps(data.processHeaderHtml, data.processItems);
 const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,provider:{'@id':'https://idecal.vn/#organization'},areaServed:{'@type':'Place',name:'Khu vực Quận 4'}},areaFaqSchema(faq.items)];
 ---
 <Layout title={data.title} description={data.description} image={data.images[0].src} canonicalURL={data.originalUrl} structuredData={schema}>
 <article class="q4-page">
-<header class="q4-hero" data-feature-hero><div class="container feature-imported-hero" set:html={data.heroHtml
-    .replace('id="gspb_row-id-gsbp-e6f6a71"','id="gspb_row-id-gsbp-e6f6a71" data-hero-layout')
-    .replace('id="gspb_col-id-gsbp-72d44c7"','id="gspb_col-id-gsbp-72d44c7" data-hero-media')
-    .replace(/(<img\b[^>]*>)(<\/figure>)?/, '$1$2<span data-hero-caption>Thi công phim cách nhiệt cho kính</span>')}></div></header>
+<ContactHero headingId={hero.headingId} image={data.images[0]} phone="">
+    <Fragment slot="copy">
+      <Fragment set:html={hero.html} />
+    </Fragment>
+    <figcaption slot="photo-note">Thi công phim cách nhiệt cho kính</figcaption>
+  </ContactHero>
 <section class="container q4-reasons"><div set:html={data.reasonsHeaderHtml}></div><div class="q4-reason-columns">{data.reasonsItems.map(item=><div set:html={item}></div>)}</div></section>
 <section class="q4-applications"><div class="container" set:html={data.applicationsHtml}></div></section>
 <section class="container q4-design" set:html={data.designHtml}></section>
-<section class="q4-workflow"><div class="container"><div set:html={data.processHeaderHtml}></div><ol>{data.processItems.map(item=><li set:html={item}></li>)}</ol></div></section>
+<Fragment set:html={process.anchors} />
+<Process title={process.title} headingId={process.id} steps={process.steps} variant="v2" />
 <div class="container q4-finish"><section class="q4-tips" set:html={data.tipsHtml}></section><section class="q4-conclusion" set:html={data.conclusionHtml}></section></div>
 <p class="container local-context-note">{district.localContext}</p>
   <LocalInstallationPhotos areaKey="quan-4" areaName="Quận 4" />

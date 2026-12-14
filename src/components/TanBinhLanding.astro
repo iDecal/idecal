@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ContactHero from './blocks/ContactHero.astro';
+import NavigationLinks from './blocks/NavigationLinks.astro';
+import { archivedNavigation } from '../lib/district-article';
 import LocalInstallationPhotos from './LocalInstallationPhotos.astro';
 import LocalAreaFaq from './LocalAreaFaq.astro';
 import LocalNearbyAreas from './LocalNearbyAreas.astro';
@@ -21,12 +24,22 @@ const { introHtml, remainingHtml } = prepareBlogArticle(compiled);
 const galleryAnchor = '<p><span id="' + data.galleryHeadingId + '">';
 const galleryStart = remainingHtml.indexOf(galleryAnchor);
 const articleHtml = galleryStart === -1 ? remainingHtml : remainingHtml.slice(0, galleryStart);
+const articleLinks = archivedNavigation(data.tocHtml);
 const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,provider:{'@id':'https://idecal.vn/#organization'},areaServed:{'@type':'Place',name:'Khu vực Tân Bình'}},areaFaqSchema(faq.items)];
 ---
 <Layout title={data.title} description={data.description} image={frontmatter.image} canonicalURL={data.originalUrl} structuredData={schema}>
 <article class="tb-page">
-<header class="tb-hero" data-feature-hero><div class="container" data-hero-layout><div><p class="tb-eyebrow">iDecal · In ấn & thi công</p><h1>{data.heading}</h1><div class="tb-lead" set:html={introHtml}></div><a class="btn-primary-solid" href={districtBookingUrl(district.slug)}>Gửi ảnh và nhu cầu →</a></div><figure data-hero-media><img src={frontmatter.image} alt={frontmatter.title} width="1012" height="1024" fetchpriority="high" /><figcaption>Thi công Decal tại khu vực Tân Bình</figcaption></figure></div></header>
-<div class="container tb-layout"><aside class="tb-outline"><details><summary>Mục lục bài viết<span aria-hidden="true">+</span></summary><div set:html={data.tocHtml}></div></details><a href="tel:0866077040" class="tb-phone">Tư vấn: 0866.077.040</a></aside><div class="tb-copy" set:html={articleHtml} /></div>
+<ContactHero headingId="tan-binh-title"
+  image={{ src: frontmatter.image, alt: frontmatter.title, width: 1012, height: 1024 }} phone="">
+  <Fragment slot="copy">
+    <p class="tb-eyebrow">iDecal · In ấn & thi công</p>
+    <h1 id="tan-binh-title">{data.heading}</h1>
+    <div class="tb-lead" set:html={introHtml}></div>
+    <a class="btn-primary-solid" href={districtBookingUrl(district.slug)}>Gửi ảnh và nhu cầu →</a>
+  </Fragment>
+  <figcaption slot="photo-note">Thi công Decal tại khu vực Tân Bình</figcaption>
+</ContactHero>
+<div class="container tb-layout"><aside class="tb-outline"><details><summary>Mục lục bài viết<span aria-hidden="true">+</span></summary><NavigationLinks label="Mục lục bài viết" links={articleLinks} /></details><a href="tel:0866077040" class="tb-phone">Tư vấn: 0866.077.040</a></aside><div class="tb-copy" set:html={articleHtml} /></div>
 <p class="container local-context-note">{district.localContext}</p>
   <LocalInstallationPhotos areaKey="quan-tan-binh" areaName="Tân Bình" heading={data.galleryTitle} headingId={data.galleryHeadingId} />
 <div class="container tb-current"><p>Thông tin trong bài gốc được giữ nguyên. Số liên hệ hiện tại: <a href="tel:0866077040">0866.077.040</a>. Khi đặt dịch vụ, vui lòng xác nhận mã vật liệu, thời hạn bảo hành và địa chỉ phường/xã hiện tại.</p><a href={districtBookingUrl(district.slug)} class="btn-primary-solid">Trao đổi dịch vụ tại Tân Bình →</a></div>

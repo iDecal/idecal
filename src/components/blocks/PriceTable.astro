@@ -9,7 +9,7 @@ interface PriceRow {
 interface Props {
   title?: string;
   rows?: PriceRow[];
-  table?: { label: string; columns: string[]; rows: string[][]; class?: string };
+  table?: { label: string; columns: string[]; rows: string[][]; class?: string; rowLinks?: (string | undefined)[] };
   note?: string;
   variant?: 'v1' | 'v2';
 }
@@ -17,7 +17,7 @@ interface Props {
 const { title, rows = [], table, note, variant = 'v1' } = Astro.props;
 const columns = table?.columns ?? ['Hạng mục', 'Giá bán', 'Giá thi công'];
 const tableRows = table
-  ? table.rows.map(([title, ...values]) => ({ title, values }))
+    ? table.rows.map(([title, ...values], index) => ({ title, values, href: table.rowLinks?.[index] }))
   : rows.map(({ title, salePrice, installationPrice, note }) => ({
     title, note, values: [salePrice ?? 'Liên hệ', installationPrice ?? 'Liên hệ'],
   }));
@@ -33,7 +33,7 @@ const Wrapper = title ? 'section' : 'div';
           <tbody>
             {tableRows.map(row => (
               <tr>
-                <th scope="row">{row.title}{'note' in row && row.note && <small>{row.note}</small>}</th>
+                <th scope="row">{'href' in row && row.href ? <a href={row.href}>{row.title}</a> : row.title}{'note' in row && row.note && <small>{row.note}</small>}</th>
                 {row.values.map(value => <td>{value}</td>)}
               </tr>
             ))}

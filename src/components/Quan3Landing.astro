@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ContactHero from './blocks/ContactHero.astro';
+import Process from './blocks/Process.astro';
+import { archivedHeroCopy, archivedSteps } from '../lib/district-article';
 import LocalInstallationPhotos from './LocalInstallationPhotos.astro';
 import LocalAreaFaq from './LocalAreaFaq.astro';
 import LocalNearbyAreas from './LocalNearbyAreas.astro';
@@ -11,18 +14,23 @@ import '../styles/district-clean.css';
 import '../styles/local-context.css';
 const district=districts.find(item=>item.slug==='quan-3')!;
 const faq=getAreaFaqs(district.slug,[{question:district.question,answer:district.answer}]);
+const hero = archivedHeroCopy(data.heroHtml);
+const process = archivedSteps(data.processHeaderHtml, data.processItems);
 const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,provider:{'@id':'https://idecal.vn/#organization'},areaServed:{'@type':'Place',name:'Khu vực Quận 3'}},areaFaqSchema(faq.items)];
 ---
 <Layout title={data.title} description={data.description} image={data.images[0].src} canonicalURL={data.originalUrl} structuredData={schema}>
 <article class="q3-page">
-<header class="q3-cover" data-feature-hero><div class="container feature-imported-hero" set:html={data.heroHtml
-    .replace('id="gspb_row-id-gsbp-efabd71"','id="gspb_row-id-gsbp-efabd71" data-hero-layout')
-    .replace('id="gspb_col-id-gsbp-6499e14"','id="gspb_col-id-gsbp-6499e14" data-hero-media')
-    .replace(/(<img\b[^>]*>)(<\/figure>)?/, '$1$2<span data-hero-caption>Decal mờ 3D cho vách kính</span>')}></div></header>
+<ContactHero headingId={hero.headingId} image={data.images[0]} phone="">
+    <Fragment slot="copy">
+      <Fragment set:html={hero.html} />
+    </Fragment>
+    <figcaption slot="photo-note">Decal mờ 3D cho vách kính</figcaption>
+  </ContactHero>
 <div class="container q3-overview"><section set:html={data.conceptHtml}></section><section set:html={data.whyHtml}></section></div>
 <section class="container q3-materials" set:html={data.materialsHtml}></section>
 <section class="q3-trends"><div class="container" set:html={data.trendsHtml}></div></section>
-<section class="container q3-process"><div set:html={data.processHeaderHtml}></div><ol>{data.processItems.map(item=><li set:html={item}></li>)}</ol></section>
+<Fragment set:html={process.anchors} />
+<Process title={process.title} headingId={process.id} steps={process.steps} variant="v3" />
 <section class="container q3-contact" set:html={data.contactHtml}></section>
 <p class="container q3-current-note">Các ưu đãi tháng 10/2025 được giữ theo bài gốc. Khi gửi yêu cầu, vui lòng xác nhận giá, mã vật liệu, phạm vi và điều kiện bảo hành hiện tại; gửi địa chỉ phường/xã hiện tại kèm tên Quận 3 cũ để đối chiếu vị trí.</p>
 <p class="container local-context-note">{district.localContext}</p>

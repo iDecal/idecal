@@ -1,33 +1,48 @@
 ---
 interface Props {
   title: string;
+  headingId?: string;
+  heading?: 'h2' | 'h3';
   description?: string;
   items: {
-    category: string;
+    category?: string;
+    id?: string;
     title: string;
-    description: string;
-    href: string;
-    image: { src: string; alt: string; width: number; height: number };
+    description?: string;
+    bodyHtml?: string;
+    href?: string;
+    image?: { src: string; alt: string; width: number; height: number };
+    imageHref?: string;
+    caption?: string;
   }[];
 }
 
-const { title, description, items } = Astro.props;
+const { title, headingId, heading: Heading = 'h2', description, items } = Astro.props;
+const ItemHeading = Heading === 'h3' ? 'h4' : 'h3';
 ---
 <section class="service-photo-grid" aria-label={title}>
   <header>
-    <h2>{title}</h2>
+    <Heading id={headingId}>{title}</Heading>
     {description && <p>{description}</p>}
+    <slot name="description" />
   </header>
   <ul>
     {items.map((item) => (
-      <li>
+      <li class:list={{ 'with-photo': item.image }}>
         <div class="card-copy">
-          <p class="category">{item.category}</p>
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-          <a href={item.href} aria-label={`Xem chi tiết: ${item.title}`}>Xem chi tiết <span aria-hidden="true">→</span></a>
+          {item.category && <p class="category">{item.category}</p>}
+          <ItemHeading id={item.id}>{item.title}</ItemHeading>
+          {item.bodyHtml ? <div class="card-body" set:html={item.bodyHtml} /> : item.description && <p>{item.description}</p>}
+          {item.href && <a href={item.href} aria-label={`Xem chi tiết: ${item.title}`}>Xem chi tiết <span aria-hidden="true">→</span></a>}
         </div>
-        <img {...item.image} loading="lazy" decoding="async" />
+        {item.image && (
+          <figure>
+            {item.imageHref
+              ? <a href={item.imageHref}><img {...item.image} loading="lazy" decoding="async" /></a>
+              : <img {...item.image} loading="lazy" decoding="async" />}
+            {item.caption && <figcaption>{item.caption}</figcaption>}
+          </figure>
+        )}
       </li>
     ))}
   </ul>
@@ -38,7 +53,7 @@ const { title, description, items } = Astro.props;
     padding: clamp(24px, 5vw, 56px) clamp(14px, 3vw, 32px) 10px;
   }
   header { margin: 0 auto 24px; text-align: center; }
-  h2 { margin: 0 auto 12px; max-width: 24ch; text-wrap: balance; }
+  header :is(h2, h3) { margin: 0 auto 12px; max-width: 24ch; text-wrap: balance; scroll-margin-top: 100px; }
   header p { margin: 0; }
   ul { display: grid; gap: clamp(14px, 2vw, 24px); margin: 0; padding: 0; list-style: none; }
   li {
@@ -50,7 +65,9 @@ const { title, description, items } = Astro.props;
   }
   .card-copy { display: flex; flex-direction: column; align-items: flex-start; }
   .category { margin: 0 0 6px; font-size: .8125rem; font-weight: 650; color: var(--ui-primary-hover); }
-  h3 { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.3; }
+  .card-copy :is(h3, h4) { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.3; scroll-margin-top: 100px; }
+  .card-body :global(:is(ul, ol)) { list-style: revert; padding-inline-start: 1.125em; }
+  .card-body :global(:is(p, ul, ol):last-child) { margin-bottom: 0; }
   .card-copy p:not(.category) { margin: 0 0 18px; font-size: .9375rem; }
   .card-copy a {
     display: inline-flex;
@@ -67,11 +84,13 @@ const { title, description, items } = Astro.props;
   }
   .card-copy a:hover { border-color: var(--ui-primary); }
   img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 9; object-fit: cover; border-radius: 11px; }
+  figure { align-self: center; min-width: 0; }
+  figcaption { margin-top: 6px; font-size: .875rem; }
   @container (min-width: 29rem) {
-    li { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    img { align-self: center; }
+    li.with-photo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @container (min-width: 51rem) {
     ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    ul:has(> li:nth-child(3):last-child):not(:has(> .with-photo)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>
