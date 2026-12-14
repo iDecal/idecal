@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ContactHero from './blocks/ContactHero.astro';
 import PriceTable from './blocks/PriceTable.astro';
-import { archivedHeroCopy, archivedPriceTable } from '../lib/district-article';
+import { archivedPriceTable } from '../lib/district-article';
 import LocalInstallationPhotos from './LocalInstallationPhotos.astro';
 import LocalAreaFaq from './LocalAreaFaq.astro';
 import LocalNearbyAreas from './LocalNearbyAreas.astro';
@@ -15,20 +15,32 @@ import '../styles/local-context.css';
 const district=districts.find(item=>item.slug==='quan-1')!;
 const faq=getAreaFaqs('quan-1',[{question:district.question,answer:district.answer}]);
 const booking=districtBookingUrl('quan-1');
-const hero = archivedHeroCopy(data.heroHtml);
+const { hero } = data;
 const pricing = archivedPriceTable(data.pricingHtml)!;
 const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,serviceType:'In ấn và thi công Decal dán kính',provider:{'@id':'https://idecal.vn/#organization'},areaServed:{'@type':'Place',name:'Khu vực Quận 1'}},areaFaqSchema(faq.items)];
 ---
 <Layout title={data.title} description={data.description} image={data.images[0].src} canonicalURL={data.originalUrl} structuredData={schema}>
 <article class="q1-page">
-  <ContactHero headingId={hero.headingId} image={data.images[0]} phone="">
+  <ContactHero headingId={hero.titleId} image={data.images[0]} phone="" variant="compact">
     <Fragment slot="copy">
-      <Fragment set:html={hero.html} />
-      <aside class="q1-consult"><p>Tư vấn</p><a href="tel:0866077040">0866.077.040</a><span>Gửi ảnh kính và nhu cầu của bạn</span><a class="btn-primary-solid" href={booking}>Nhận tư vấn →</a></aside>
+      <div class="q1-hero-copy">
+        <h1 id={hero.titleId}>{hero.title}</h1>
+        <p class="q1-hero-tagline">{hero.tagline}</p>
+        <h2 id={hero.overview.titleId}>{hero.overview.title}</h2>
+        <p class="q1-hero-summary" set:html={hero.overview.descriptionHtml} />
+        <ul class="q1-hero-highlights" role="list">
+          {hero.overview.highlights.map(highlight => <li><span aria-hidden="true">✓</span>{highlight}</li>)}
+        </ul>
+        <div class="q1-hero-actions">
+          <a class="q1-hero-primary" href={booking} data-cta-custom data-link-tone="dark">Nhận tư vấn</a>
+          <a class="q1-hero-secondary" href={hero.quote.href} data-cta-custom data-link-tone="light">{hero.quote.label}</a>
+          <a href={hero.overview.link.href}>{hero.overview.link.label}</a>
+        </div>
+        <p class="q1-hero-contact"><span>Tư vấn</span> <a href="tel:0866077040">0866.077.040</a> <span>Gửi ảnh kính và nhu cầu của bạn</span></p>
+      </div>
     </Fragment>
-    <figcaption slot="photo-note">Thi công Decal tại khu vực Quận 1</figcaption>
+    <figcaption slot="photo-note" class="q1-hero-caption">Thi công Decal tại khu vực Quận 1</figcaption>
   </ContactHero>
-  <section class="container q1-about" set:html={data.aboutHtml}></section>
   <section class="container q1-price-layout"><div>
     <Fragment set:html={pricing.before} />
     <PriceTable table={{ label: 'Báo giá dán decal kính Quận 1', ...pricing }} />
