@@ -17,7 +17,7 @@ const aliases=JSON.parse(await readFile('docs/local-district-aliases.json','utf8
 for(const [source,target] of Object.entries(aliases)){assert.ok(redirects.includes(`${source} ${target} 301`));assert.ok((await stat(path.join('dist',target,'index.html'))).isFile());}
 
 const merged=await readFile('dist/khu-vuc/tp-hcm/quan-7/index.html','utf8');
-assert.ok(merged.includes('Thi công Decal &amp; film tại khu vực Quận 7'));
+assert.ok(merged.includes('Dịch vụ Decal dán kính Quận 7 uy tín'));
 assert.ok(merged.includes('Thi công Decal và film tại Nhà Bè'));
 assert.ok(merged.includes('Cửa kính các phòng ở Nhà Bè'));
 assert.ok(merged.includes('https://idecal.vn/khu-vuc/tp-hcm/quan-7/'));

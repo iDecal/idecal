@@ -1,0 +1,86 @@
+---
+interface Photo {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+interface Props {
+  article: {
+    title: string;
+    introHtml: string;
+    image: Photo;
+    sections: { id: string; title: string; html: string }[];
+  };
+  booking: string;
+  embedded?: boolean;
+}
+
+const { article, booking, embedded = false } = Astro.props;
+const Title = embedded ? 'h2' : 'h1';
+const SectionTitle = embedded ? 'h3' : 'h2';
+---
+<article class="area-article" id={embedded ? 'quan-9' : undefined}>
+  <header class="area-article-hero">
+    <div class="container area-article-layout">
+      <div class="area-article-copy">
+        <Title>{article.title}</Title>
+        <div class="area-article-prose" set:html={article.introHtml} />
+        <a class="btn-primary-solid" href={booking}>Gửi yêu cầu tư vấn</a>
+      </div>
+      <img class="area-article-cover" {...article.image}
+        loading={embedded ? 'lazy' : 'eager'} fetchpriority={embedded ? undefined : 'high'} decoding="async" />
+    </div>
+  </header>
+
+  <div class="container area-article-body">
+    {article.sections.map((section) => (
+      <section class="area-article-section">
+        <SectionTitle id={section.id}>{section.title}</SectionTitle>
+        <div class="area-article-prose" set:html={embedded ? section.html.replaceAll('<h3 ', '<h4 ').replaceAll('</h3>', '</h4>') : section.html} />
+      </section>
+    ))}
+  </div>
+</article>
+
+<style>
+  .area-article { scroll-margin-top: 100px; }
+  .area-article-hero { background: var(--ui-accent-surface); }
+  .area-article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(20px, 5vw, 64px);
+    padding-block: clamp(24px, 5vw, 56px);
+  }
+  .area-article-copy :is(h1, h2) { margin: 0 0 16px; text-wrap: balance; }
+  .area-article-copy .btn-primary-solid { margin-top: 8px; padding-inline: 20px; }
+  .area-article-cover { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
+  .area-article-body { padding-block: clamp(22px, 5vw, 52px); }
+  .area-article-section { max-width: 940px; margin-inline: auto; }
+  .area-article-section + .area-article-section { margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--ui-accent-surface-hover); }
+  .area-article-section > :is(h2, h3) { margin: 0 0 14px; scroll-margin-top: 100px; }
+  .area-article-prose :global(p:empty) { display: none; }
+  .area-article-prose :global(:is(h3, h4)) { margin: 22px 0 8px; }
+  .area-article-prose :global(:is(ul, ol)) { padding-inline-start: 24px; margin: 10px 0 16px; }
+  .area-article-prose :global(ul) { list-style: disc; }
+  .area-article-prose :global(ol) { list-style: decimal; }
+  .area-article-prose :global(li + li) { margin-top: 6px; }
+  .area-article-prose :global(.area-article-photos) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-block: 16px;
+  }
+  .area-article-prose :global(.area-article-photos figure:only-child) { max-width: 650px; grid-column: 1 / -1; }
+  .area-article-prose :global(.area-article-photos img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+  .area-article-prose :global(figcaption) { margin-top: 6px; font-size: .875rem; }
+  .area-article-prose :global(.area-article-table) { overflow-x: auto; margin-block: 16px; }
+  .area-article-prose :global(table) { width: 100%; border-collapse: collapse; }
+  .area-article-prose :global(:is(th, td)) { border: 1px solid var(--ui-accent-surface-hover); padding: 10px; text-align: left; }
+  .area-article-prose :global(th) { background: var(--ui-accent-surface); }
+  @media (max-width: 767px) {
+    .area-article-layout { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

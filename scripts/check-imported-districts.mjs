@@ -1,11 +1,12 @@
 import imageSeo from '../src/data/image-seo.json' with {type:'json'};
+import districtArticles from '../src/data/district-zip-articles.json' with {type:'json'};
 const expectedImageAlt=src=>imageSeo.find(image=>image.src===decodeURIComponent(src))?.alt;
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 const decode=value=>value.replace(/&#x([0-9a-f]+);/gi,(_,v)=>String.fromCodePoint(parseInt(v,16))).replace(/&#(\d+);/g,(_,v)=>String.fromCodePoint(Number(v))).replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&nbsp;',' ');
 const normalize=value=>decode(value).replace(/\s+/g,' ').trim();
 const redirects=await readFile('public/_redirects','utf8');const sitemap=await readFile('dist/sitemap.xml','utf8');
-for(const number of [1,2,3,4,'tan-binh']){
+for(const number of [1,3,4,'tan-binh']){
  const proof=JSON.parse(await readFile(`docs/quan-${number}-original-content.json`,'utf8'));
  const html=await readFile(`dist${new URL(proof.originalUrl).pathname}index.html`,'utf8');
  const className=number==='tan-binh'?'tb':`q${number}`;
@@ -25,6 +26,37 @@ for(const number of [1,2,3,4,'tan-binh']){
  assert.ok(!body.includes('wp-admin'));assert.ok(!body.includes('fluent_form_ff_form'));assert.ok(!body.includes('local-related-posts'));assert.ok(!body.includes('class="local-photo-projects"'));
  console.log(`Quận ${number} passed: ${proof.textNodes.length} original editorial text blocks, ${proof.images.length} images, original headings/title/canonical and distinct q${number} layout.`);
 }
+
+const districtArticleRoutes = {
+ 'quan-2': '/vi-tri/decal-dan-kinh-quan-2/',
+ 'quan-7': '/khu-vuc/tp-hcm/quan-7/',
+ 'quan-9': '/khu-vuc/tp-hcm/thanh-pho-thu-duc/',
+ 'quan-10': '/khu-vuc/tp-hcm/quan-10/',
+ 'quan-binh-thanh': '/khu-vuc/tp-hcm/quan-binh-thanh/',
+};
+for (const [area, article] of Object.entries(districtArticles)) {
+ const route = districtArticleRoutes[area];
+ const html = await readFile(`dist${route}index.html`, 'utf8');
+ const imported = html.match(/<article class="area-article"[^>]*>[\s\S]*?<\/article>/)?.[0];
+ assert.ok(imported, `Missing ZIP article ${area}`);
+ const visible = normalize(imported.replace(/<[^>]*>/g,' '));
+ assert.ok(visible.includes(article.title), `Missing title ${area}`);
+ for (const section of article.sections) {
+  assert.ok(imported.includes(`id="${section.id}"`), `Missing ZIP heading ${area}: ${section.title}`);
+  assert.ok(visible.includes(section.title));
+ }
+ const photos = [article.image.src, ...article.sections.flatMap(({html}) => [...html.matchAll(/<img src="([^"]+)"/g)].map(match => match[1]))];
+ for (const photo of photos) {
+  assert.ok(imported.includes(`src="${photo}"`), `Missing photo ${photo}`);
+  await readFile(`dist${photo}`);
+ }
+ assert.ok(html.includes(`rel="canonical" href="https://idecal.vn${route}"`), `Canonical ${area}`);
+ assert.ok(sitemap.includes(`<loc>https://idecal.vn${route}</loc>`));
+ const sourcePath = new URL(article.source).pathname;
+ const target = area === 'quan-9' ? `${route}#quan-9` : route;
+ assert.ok(redirects.split('\n').includes(`${sourcePath} ${target} 301`), `Redirect for ${area}`);
+}
+console.log('ZIP district articles passed: content, photos, canonical routes and legacy URL redirects.');
 
 const rules=new Map(redirects.split('\n').filter(line=>line&&!line.startsWith('#')).map(line=>line.split(/\s+/)).map(([source,target])=>[source,target]));
 const imported=JSON.parse(await readFile('docs/wordpress-blog-import.json','utf8'));

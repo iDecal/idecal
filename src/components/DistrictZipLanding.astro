@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DistrictZipArticle from './DistrictZipArticle.astro';
+import LocalAreaFaq from './LocalAreaFaq.astro';
+import LocalNearbyAreas from './LocalNearbyAreas.astro';
+import LocalInstallationPhotos from './LocalInstallationPhotos.astro';
+import articles from '../data/district-zip-articles.json';
+import { districts, districtBookingUrl, districtUrl } from '../data/districts';
+import { areaFaqSchema, getAreaFaqs } from '../data/local-area-content';
+
+type AreaKey = Exclude<keyof typeof articles, 'quan-9'>;
+interface Props { areaKey: AreaKey; }
+const { areaKey } = Astro.props;
+const district = districts.find(({ slug }) => slug === areaKey)!;
+const article = articles[areaKey];
+const booking = districtBookingUrl(areaKey);
+const canonical = new URL(districtUrl(areaKey).replace(/\/?$/, '/'), Astro.site).href;
+const originalFaq = { question: district.question, answer: district.answer };
+const faq = getAreaFaqs(areaKey, areaKey === 'quan-2' ? article.faq : [...article.faq, originalFaq]);
+const areaName = [district.name, ...(district.mergedAreas ?? []).map(({ name }) => name)].join(', ');
+const schemas = [
+  {
+    '@type': 'Service',
+    name: article.title,
+    url: canonical,
+    serviceType: 'Thi công decal dán kính và film',
+    provider: { '@id': new URL('/#organization', Astro.site).href },
+    areaServed: { '@type': 'Place', name: `Khu vực ${district.name}` },
+  },
+  areaFaqSchema(faq.items),
+];
+---
+<Layout title={article.title} description={article.description} canonicalURL={canonical} image={article.image.src} structuredData={schemas}>
+  <DistrictZipArticle article={article} booking={booking} />
+  <div class="container imported-area-note">
+    <p>{district.localContext}</p>
+    <p>Khi đặt dịch vụ, vui lòng gửi địa chỉ phường/xã hiện tại. Giá, lịch thi công, ưu đãi và điều kiện bảo hành được xác nhận theo từng công trình.</p>
+    {district.mergedAreas?.map((area) => (
+      <section>
+        <h2>Thi công Decal và film tại {area.name}</h2>
+        <p>{area.intro}</p>
+        <p>{area.localContext}</p>
+        <p>{area.siteNote}</p>
+      </section>
+    ))}
+  </div>
+  <LocalInstallationPhotos areaKey={areaKey} areaName={areaName} />
+  <LocalAreaFaq title={faq.title} items={faq.items} />
+  <LocalNearbyAreas areaKey={areaKey} />
+</Layout>
+
+<style>
+  .imported-area-note { padding-block: 16px 24px; }
+  .imported-area-note :is(p, section) { max-width: 940px; margin-inline: auto; }
+  .imported-area-note section { margin-top: 24px; }
+</style>
