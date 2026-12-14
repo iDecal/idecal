@@ -174,6 +174,33 @@
       "height": 538
     },
     "introHtml": "<p>iDecal là lựa chọn uy tín cho nhiều nhà thầu, khách hàng có nhu cầu về dịch vụ decal dán kính Quận 2.</p>\n<p>Quận 2, ngày nay thuộc thành phố Thủ Đức, Hồ Chí Minh là một trong những quận mới nổi với nhiều tòa nhà, khu đô thị mọc lên. Vì thế nhu cầu thi công decal dán kính Quận 2 trang trí văn phòng, căn hộ, phim cách nhiệt chống nắng nóng, in Decal quảng cáo cũng ngày càng tăng lên.</p>\n<p>Chúng tôi cung cấp dịch vụ:</p>\n<p><a href=\"/decal-dan-kinh-van-phong/\">Decal dán kính văn phòng Quận 2</a></p>\n<p>Phim cách nhiệt chống nắng</p>\n<p>In ấn Decal dán kính giao nhanh Quận 2</p>\n<p>dán Phim nội thất</p>\n<p><a href=\"tel:0866077040\">Tư vấn: 0866-077-040</a></p>\n<p>Phục vụ tại khu vực Quận 2 cũ</p>",
+    "hero": {
+      "eyebrow": "Phục vụ tại khu vực Quận 2 cũ",
+      "description": [
+        "iDecal là lựa chọn uy tín cho nhiều nhà thầu, khách hàng có nhu cầu về dịch vụ decal dán kính Quận 2.",
+        "Quận 2, ngày nay thuộc thành phố Thủ Đức, Hồ Chí Minh là một trong những quận mới nổi với nhiều tòa nhà, khu đô thị mọc lên. Vì thế nhu cầu thi công decal dán kính Quận 2 trang trí văn phòng, căn hộ, phim cách nhiệt chống nắng nóng, in Decal quảng cáo cũng ngày càng tăng lên."
+      ],
+      "services": [
+        {
+          "label": "Decal dán kính văn phòng Quận 2",
+          "href": "/decal-dan-kinh-van-phong/"
+        },
+        {
+          "label": "Phim cách nhiệt chống nắng",
+          "href": "/phim-cach-nhiet-nha-kinh/"
+        },
+        {
+          "label": "In ấn Decal dán kính giao nhanh Quận 2",
+          "href": "/dich-vu/in-an-gia-cong-decal/"
+        },
+        {
+          "label": "dán Phim nội thất",
+          "href": "/dich-vu-film-dan-noi-that/"
+        }
+      ],
+      "servicesLabel": "Chúng tôi cung cấp dịch vụ:",
+      "callLabel": "Tư vấn: 0866-077-040"
+    },
     "sections": [
       {
         "title": "Lợi ích khi sử dụng dịch vụ",

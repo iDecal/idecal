@@ -191,7 +191,10 @@ assert.equal((catalogueIndex.match(/<dt[^>]*>Giá tham khảo<\/dt>/g) ?? []).le
 for (const route of ['lien-he-idecal', 'mau-component', 'component']) {
   const document = parse(await readFile(path.join(root, route, 'index.html'), 'utf8'));
   const descendants = node => [node, ...(node.childNodes ?? []).flatMap(descendants)];
-  const buttons = descendants(document).filter(node =>
+  const hero = descendants(document).find(node => node.tagName === 'section'
+    && node.attrs.some(attr => attr.name === 'class' && attr.value.split(' ').includes('contact-hero-block')));
+  assert.ok(hero, `Hero V4: ${route}`);
+  const buttons = descendants(hero).filter(node =>
     node.tagName === 'a' && node.attrs.some(attr => attr.name === 'data-cta-custom')
   );
   assert.equal(buttons.length, 2, `Hero V4 buttons: ${route}`);

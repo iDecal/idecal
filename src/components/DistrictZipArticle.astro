@@ -17,6 +17,13 @@ interface Props {
   article: {
     title: string;
     introHtml: string;
+    hero?: {
+      description: string[];
+      eyebrow: string;
+      services: { label: string; href: string }[];
+      servicesLabel: string;
+      callLabel: string;
+    };
     image: Photo;
     sections: {
       id: string;
@@ -42,13 +49,23 @@ const sections = article.sections.map(({ html = '', ...section }) => ({
 }));
 ---
 <article class="area-article" id={embedded ? 'quan-9' : undefined}>
-  <ContactHero headingId={headingId} heading={Title} image={article.image}>
+  {article.hero ? (
+    <ContactHero
+      {...article.hero}
+      title={article.title}
+      headingId={headingId}
+      heading={Title}
+      image={article.image}
+      primary={{ href: booking, label: 'Gửi yêu cầu tư vấn' }}
+      variant="compact"
+    />
+  ) : <ContactHero headingId={headingId} heading={Title} image={article.image}>
     <Fragment slot="copy">
       <Title id={headingId}>{article.title}</Title>
       <div class="area-article-prose" set:html={article.introHtml} />
       <a class="btn-primary-solid area-article-action" href={booking}>Gửi yêu cầu tư vấn</a>
     </Fragment>
-  </ContactHero>
+  </ContactHero>}
 
   <div class="container area-article-body">
     {sections.map((section) => (

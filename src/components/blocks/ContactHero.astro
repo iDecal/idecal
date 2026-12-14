@@ -6,12 +6,16 @@ interface Props {
   heading?: 'h1' | 'h2';
   eyebrow?: string;
   title?: string;
-  description?: string;
+  description?: string | string[];
   phone?: string;
   phoneLabel?: string;
   image?: { src: string; alt: string; width: number; height: number };
   primary?: { href: string; label: string };
   secondary?: { href: string; label: string };
+  variant?: 'default' | 'compact';
+  services?: { href: string; label: string }[];
+  servicesLabel?: string;
+  callLabel?: string;
 }
 const {
   headingId = 'contact-title',
@@ -29,28 +33,44 @@ const {
   },
   primary = { href: '/lien-he-idecal/#yeu-cau', label: 'Điền thông tin đặt hàng' },
   secondary = { href: '/san-pham', label: 'Xem mẫu sản phẩm' },
+  variant = 'default',
+  services = [],
+  servicesLabel,
+  callLabel,
 } = Astro.props;
 const dial = phone.replace(/[^+\d]/g, '');
 const displayPhone = /^0\d{9}$/.test(dial) ? dial.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3') : phone;
+const compact = variant === 'compact';
+const callAction = compact && dial;
+const secondaryAction = callAction ? { href: `tel:${dial}`, label: callLabel ?? `Gọi ${displayPhone}` } : secondary;
+const paragraphs = Array.isArray(description) ? description : [description];
 ---
 
-<section class="split-intro contact-hero-block border-b border-border" aria-labelledby={headingId}>
+<section class:list={['split-intro contact-hero-block border-b border-border', { 'contact-hero-compact': compact }]} aria-labelledby={headingId}>
   <div class="container split-intro-grid">
     <header class="split-intro-copy">
       <slot name="copy">
         {eyebrow && <p data-heading-label>{eyebrow}</p>}
         <Heading id={headingId} class="contact-hero-title">{title}</Heading>
-        <p class="contact-hero-description">{description}</p>
+        {paragraphs.map(paragraph => <p class="contact-hero-description">{paragraph}</p>)}
         <div class="contact-hero-actions">
           <a href={primary.href} class="contact-hero-primary" data-cta-custom data-link-tone="dark">
             <span>{primary.label}</span>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v15m-6-6 6 6 6-6" /></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d={compact ? 'M4 12h15m-6-6 6 6-6 6' : 'M12 4v15m-6-6 6 6 6-6'} /></svg>
           </a>
-          <a href={secondary.href} class="contact-hero-secondary" data-cta-custom data-link-tone="light">
-            <span>{secondary.label}</span>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+          <a href={secondaryAction.href} class="contact-hero-secondary" data-cta-custom data-link-tone="light">
+            <span>{secondaryAction.label}</span>
+            {!callAction && <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>}
           </a>
         </div>
+        {services.length > 0 && (
+          <nav class="contact-hero-services" aria-label={servicesLabel ?? 'Dịch vụ iDecal'}>
+            {servicesLabel && <p>{servicesLabel}</p>}
+            <ul>
+              {services.map(service => <li><a href={service.href}>{service.label}</a></li>)}
+            </ul>
+          </nav>
+        )}
       </slot>
     </header>
     <figure class="split-intro-media">
@@ -68,6 +88,7 @@ const displayPhone = /^0\d{9}$/.test(dial) ? dial.replace(/^(\d{4})(\d{3})(\d{3}
 <style>
   .contact-hero-title { margin: 0 0 16px; text-wrap: balance; }
   .contact-hero-description { max-width: 55ch; margin: 0 0 22px; line-height: 1.7; }
+  .contact-hero-description:has(+ .contact-hero-description) { margin-bottom: 10px; }
   .contact-hero-actions { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
   .contact-hero-actions > a {
     display:inline-flex;
@@ -79,6 +100,15 @@ const displayPhone = /^0\d{9}$/.test(dial) ? dial.replace(/^(\d{4})(\d{3})(\d{3}
     font-weight:600;
   }
   .contact-hero-actions svg { flex:0 0 18px; width:18px; height:18px; }
+  .contact-hero-compact { padding-block: clamp(28px, 5vw, 72px); background: linear-gradient(120deg, #fff 10%, var(--ui-accent-surface) 100%); }
+  .contact-hero-compact .split-intro-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); }
+  .contact-hero-compact .split-intro-media img { aspect-ratio: 3 / 2; }
+  .contact-hero-compact .contact-hero-title { max-width: 24ch; }
+  .contact-hero-services { margin-top: 24px; padding-top: 13px; border-top: 1px solid var(--ui-accent-surface-hover); }
+  .contact-hero-services p { margin: 0; font-size: .875rem; font-weight: 600; }
+  .contact-hero-services ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; padding: 0; margin: 0; }
+  .contact-hero-services a { display: flex; align-items: center; min-height: 40px; font-size: .875rem; line-height: 1.4; }
+  .contact-hero-services a:hover { text-decoration: underline; text-underline-offset: 3px; }
   @layer contact-hero-actions {
     .contact-hero-actions > a {
       padding: 8px clamp(14px, 2vw, 20px) !important;
@@ -106,6 +136,7 @@ const displayPhone = /^0\d{9}$/.test(dial) ? dial.replace(/^(\d{4})(\d{3})(\d{3}
     white-space:nowrap;
   }
   @media (max-width: 767px) {
+    .contact-hero-compact .split-intro-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .contact-hero-description { margin-bottom:16px; }
     .contact-hero-actions { gap:8px; }
   }

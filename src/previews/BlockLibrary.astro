@@ -42,6 +42,7 @@ import AccordionFaq from '../components/blocks/AccordionFaq.astro';
 import FeaturedCapabilities from '../components/blocks/FeaturedCapabilities.astro';
 import ImageBenefits from '../components/blocks/ImageBenefits.astro';
 import districtArticles from '../data/district-zip-articles.json';
+import { districtBookingUrl } from '../data/districts';
 import ServicePhotoHero from '../components/blocks/ServicePhotoHero.astro';
 import { sampleServices } from './sample-service-grid';
 
@@ -156,6 +157,17 @@ const installationFaq = [
             href: '/cong-trinh-hoan-thanh/decal-mo-logo-fam-interior/',
             photo: { src: '/images/cong-trinh/fam-interior/dan-decal-mo-vach-kinh-van-phong-fam-interior.webp', alt: '', width: 1280, height: 961 },
           }}
+        />
+      </BlockExample>
+      <BlockExample id="hero-v6" title="V6 · Hero dịch vụ và liên kết nhanh" source="blocks/ContactHero">
+        <ContactHero
+          {...districtArticles['quan-2'].hero}
+          title={districtArticles['quan-2'].title}
+          heading="h2"
+          headingId="mau-hero-dich-vu-quan-2"
+          image={districtArticles['quan-2'].image}
+          primary={{ href: districtBookingUrl('quan-2'), label: 'Gửi yêu cầu tư vấn' }}
+          variant="compact"
         />
       </BlockExample>
     </section>

@@ -41,6 +41,12 @@ for (const [area, article] of Object.entries(districtArticles)) {
  assert.ok(imported, `Missing ZIP article ${area}`);
  const visible = normalize(imported.replace(/<[^>]*>/g,' '));
  assert.ok(visible.includes(article.title), `Missing title ${area}`);
+ if (article.hero) {
+  for (const line of article.introHtml.matchAll(/<p>(.*?)<\/p>/g)) {
+   const original = normalize(line[1].replace(/<[^>]*>/g, ' '));
+   assert.ok(visible.includes(original), `Missing original hero copy ${area}: ${original}`);
+  }
+ }
  for (const section of article.sections) {
   assert.ok(imported.includes(`id="${section.id}"`), `Missing ZIP heading ${area}: ${section.title}`);
   assert.ok(visible.includes(section.title));
