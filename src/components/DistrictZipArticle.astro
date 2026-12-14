@@ -69,7 +69,7 @@ const sections = article.sections.map(({ html = '', ...section }) => ({
 
   <div class="container area-article-body">
     {sections.map((section) => (
-      <section class:list={['area-article-section', { 'area-article-cards': section.cards.items.length > 1 }]}>
+      <section class="area-article-section">
         {section.benefits ? (
           <ImageBenefits title={section.title} headingId={section.id} {...section.benefits} variant="split" />
         ) : section.cards.items.length > 1 ? (
@@ -105,7 +105,6 @@ const sections = article.sections.map(({ html = '', ...section }) => ({
   .area-article-action { margin-top: 8px; padding-inline: 20px; }
   .area-article :global(.split-intro-copy > :is(h1, h2)) { margin: 0 0 16px; text-wrap: balance; }
   .area-article-body { padding-block: clamp(22px, 5vw, 52px); }
-  .area-article-section { max-width: 940px; margin-inline: auto; }
   .area-article-section + .area-article-section { margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--ui-accent-surface-hover); }
   .area-article-section > :is(h2, h3) { margin: 0 0 14px; scroll-margin-top: 100px; }
   .area-article-prose :global(p:empty) { display: none; }
@@ -123,7 +122,7 @@ const sections = article.sections.map(({ html = '', ...section }) => ({
   .area-article-prose :global(.area-article-photos figure:only-child) { max-width: 650px; grid-column: 1 / -1; }
   .area-article-prose :global(.area-article-photos img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
   .area-article-prose :global(figcaption) { margin-top: 6px; font-size: .875rem; }
-  .area-article-section.area-article-cards { max-width: none; }
+  .area-article-section .area-article-prose > :global(p) { max-width: 75ch; }
   .area-article-section :global(.service-photo-grid), .area-article-section :global(.process-block) { padding: 0; }
   .area-article-section :global([data-table-scroll="2"] table) { min-width: 0; }
   .price-followup { margin-top: 14px; }

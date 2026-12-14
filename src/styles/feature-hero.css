@@ -226,7 +226,7 @@
 
     body [data-feature-hero] :is([data-hero-layout], [data-hero-layout] > .gspb_row__content),
     body [data-feature-hero][data-hero-layout] { grid-template-columns: minmax(0, 1fr) !important; }
-    body [data-feature-hero] > .container { padding-inline: 20px !important; }
+    body [data-feature-hero]:not(.district-hero) > .container { padding-inline: 20px !important; }
     body .contact-hero [data-hero-layout] { grid-template-areas: 'intro' 'media' !important; }
     body [data-product-detail] .product-detail-layout[data-hero-layout] {
       grid-template-areas: 'media' 'copy';

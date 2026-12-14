@@ -1,6 +1,5 @@
 /* A quieter visual hierarchy for district pages; original copy and layouts stay intact. */
 :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page){--district-line:#e9eef4;--district-muted:#617185;color:#26465f}
-:is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) .container{max-width:1120px;min-width:0;padding-left:28px;padding-right:28px}
 :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) h1{font-size:clamp(28px,3.1vw,38px);line-height:1.4;font-weight:550;letter-spacing:-.025em;max-width:790px}
 :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) h2{font-size:clamp(22px,2.2vw,27px);line-height:1.5;font-weight:550;letter-spacing:-.015em}
 :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) h3,:is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) h4{font-size:18px;line-height:1.65;font-weight:500}
@@ -41,7 +40,6 @@
 .q2-page .q2-faq-groups{gap:32px}
 .q3-page .q3-overview{gap:32px}
 .q3-page .q3-overview>section+section{padding-left:30px;border-color:var(--district-line)}
-.q3-page .q3-materials,.q3-page .q3-process,.q3-page .q3-contact,.q3-page .q3-current-note{max-width:920px}
 .q3-page .q3-materials h3,.q3-page .q3-materials h4{border-color:var(--district-line)}
 .q3-page .q3-trends .wp-block-gallery{gap:18px;margin:22px 0 28px}
 .q3-page .q3-trends .wp-block-gallery img{aspect-ratio:4/3;border-radius:8px}
@@ -91,7 +89,6 @@
 :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) .local-nearby-areas a{padding:3px 0;background:none;border:0;border-radius:0;font-size:13px}
 @media(max-width:900px){.tb-page .tb-layout{grid-template-columns:190px minmax(0,1fr);gap:26px}.q1-page .q1-price-layout{grid-template-columns:minmax(0,1fr)}.district-page .district-service-grid{gap:22px}.q1-page .q1-offers{padding:22px}}
 @media(max-width:767px){
- :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) .container{padding-left:22px;padding-right:22px}
  :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) h1{font-size:29px;line-height:1.4;letter-spacing:-.02em}
  :is(.district-page,.q1-page,.q2-page,.q3-page,.q4-page,.q12-page,.tb-page) h2{font-size:23px;line-height:1.5}
  .district-page .district-hero,.q1-page .q1-hero,.q2-page .q2-intro,.q3-page .q3-cover,.q4-page .q4-hero,.q12-page .q12-hero,.tb-page .tb-hero{padding-top:28px;padding-bottom:28px}
