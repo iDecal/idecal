@@ -3,6 +3,7 @@ import ContactHero from "./blocks/ContactHero.astro";
 import Process from "./blocks/Process.astro";
 import PriceTable from "./blocks/PriceTable.astro";
 import ServicePhotoGrid from "./blocks/ServicePhotoGrid.astro";
+import ImageBenefits from "./blocks/ImageBenefits.astro";
 import { archivedCards, archivedNumberedList, archivedPriceTable } from "../lib/district-article";
 
 interface Photo {
@@ -17,7 +18,12 @@ interface Props {
     title: string;
     introHtml: string;
     image: Photo;
-    sections: { id: string; title: string; html: string }[];
+    sections: {
+      id: string;
+      title: string;
+      html?: string;
+      benefits?: { image: Photo; imageHref?: string; items: { title: string; descriptionHtml: string }[] };
+    }[];
   };
   booking: string;
   embedded?: boolean;
@@ -27,11 +33,12 @@ const { article, booking, embedded = false } = Astro.props;
 const Title = embedded ? 'h2' : 'h1';
 const SectionTitle = embedded ? 'h3' : 'h2';
 const headingId = embedded ? 'quan-9-title' : 'area-article-title';
-const sections = article.sections.map(section => ({
+const sections = article.sections.map(({ html = '', ...section }) => ({
   ...section,
-  cards: archivedCards(section.html),
-  pricing: section.id === 'bao-gia-quan-7' ? archivedPriceTable(section.html) : undefined,
-  process: section.id === 'gspb_heading-id-gsbp-a41ced5' ? archivedNumberedList(section.html) : undefined,
+  html,
+  cards: archivedCards(html),
+  pricing: section.id === 'bao-gia-quan-7' ? archivedPriceTable(html) : undefined,
+  process: section.id === 'gspb_heading-id-gsbp-a41ced5' ? archivedNumberedList(html) : undefined,
 }));
 ---
 <article class="area-article" id={embedded ? 'quan-9' : undefined}>
@@ -46,7 +53,9 @@ const sections = article.sections.map(section => ({
   <div class="container area-article-body">
     {sections.map((section) => (
       <section class:list={['area-article-section', { 'area-article-cards': section.cards.items.length > 1 }]}>
-        {section.cards.items.length > 1 ? (
+        {section.benefits ? (
+          <ImageBenefits title={section.title} headingId={section.id} {...section.benefits} variant="split" />
+        ) : section.cards.items.length > 1 ? (
           <ServicePhotoGrid title={section.title} headingId={section.id} heading={SectionTitle} items={section.cards.items}>
             <div slot="description" set:html={section.cards.introHtml} />
           </ServicePhotoGrid>

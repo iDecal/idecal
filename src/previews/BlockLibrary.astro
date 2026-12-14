@@ -40,6 +40,8 @@ import ServicePhotoGrid from '../components/blocks/ServicePhotoGrid.astro';
 import ContactFormPanel from '../components/blocks/ContactFormPanel.astro';
 import AccordionFaq from '../components/blocks/AccordionFaq.astro';
 import FeaturedCapabilities from '../components/blocks/FeaturedCapabilities.astro';
+import ImageBenefits from '../components/blocks/ImageBenefits.astro';
+import districtArticles from '../data/district-zip-articles.json';
 import ServicePhotoHero from '../components/blocks/ServicePhotoHero.astro';
 import { sampleServices } from './sample-service-grid';
 
@@ -189,6 +191,11 @@ const installationFaq = [
             { icon: 'print-cut', title: 'In và cắt theo mẫu', description: 'Gia công decal cho cửa kính, vách ngăn và khu vực trưng bày.' },
           ]}
         />
+      </BlockExample>
+      <BlockExample id="loi-ich-v9" title="V9 · Lý do chọn iDecal và ảnh bên cạnh" source="blocks/ImageBenefits">
+        {districtArticles['quan-2'].sections.filter(section => section.benefits).map(section => (
+          <ImageBenefits title={section.title} headingId="loi-ich-v9-preview" {...section.benefits!} variant="split" />
+        ))}
       </BlockExample>
     </section>
 
@@ -350,6 +357,7 @@ const installationFaq = [
   .library { padding-bottom: 48px; }
   .library-group { margin-top: 28px; scroll-margin-top: 100px; }
   .library-group > h2 { margin-bottom: 12px; }
+  #loi-ich-v9 :global(.image-benefits-split) { padding: clamp(16px, 3vw, 36px); }
   .library-photo-cards-carousel { padding: clamp(16px, 3vw, 32px); }
   .library-photo-cards-carousel > :global([data-recent-projects]) { padding-block: 0; }
   .library-cta-preview { container-type: inline-size; }

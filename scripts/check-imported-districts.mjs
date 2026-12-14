@@ -45,7 +45,8 @@ for (const [area, article] of Object.entries(districtArticles)) {
   assert.ok(imported.includes(`id="${section.id}"`), `Missing ZIP heading ${area}: ${section.title}`);
   assert.ok(visible.includes(section.title));
  }
- const photos = [article.image.src, ...article.sections.flatMap(({html}) => [...html.matchAll(/<img src="([^"]+)"/g)].map(match => match[1]))];
+ const photos = [article.image.src, ...article.sections.flatMap(({html = '', benefits}) =>
+  benefits ? [benefits.image.src] : [...html.matchAll(/<img src="([^"]+)"/g)].map(match => match[1]))];
  for (const photo of photos) {
   assert.ok(imported.includes(`src="${photo}"`), `Missing photo ${photo}`);
   await readFile(`dist${photo}`);

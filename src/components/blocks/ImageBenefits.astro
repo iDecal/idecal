@@ -1,28 +1,35 @@
 ---
 interface Props {
-  id: string;
+  id?: string;
+  headingId?: string;
   title: string;
   image: { src: string; alt: string; width: number; height: number };
+  imageHref?: string;
   items: { title: string; descriptionHtml: string }[];
+  variant?: 'grid' | 'split';
 }
 
-const { id, title, image, items } = Astro.props;
-const headingId = `${id}-title`;
+const { id, headingId = id ? `${id}-title` : undefined, title, image, imageHref, items, variant = 'grid' } = Astro.props;
+const Item = variant === 'split' ? 'div' : 'article';
 ---
 {items.length > 0 && (
-  <section class="container image-benefits" id={id} aria-labelledby={headingId}>
+  <section class:list={['container image-benefits', { 'image-benefits-split': variant === 'split' }]} id={id} aria-labelledby={headingId} aria-label={headingId ? undefined : title}>
     <header>
       <h2 id={headingId}>{title}</h2>
       {Astro.slots.has('description') && <div><slot name="description" /></div>}
     </header>
     <div class="image-benefits-layout">
-      <figure><img {...image} loading="lazy" decoding="async" /></figure>
+      <figure>
+        {imageHref
+          ? <a href={imageHref} aria-label={`Xem ảnh: ${image.alt}`}><img {...image} loading="lazy" decoding="async" /></a>
+          : <img {...image} loading="lazy" decoding="async" />}
+      </figure>
       <div class="image-benefits-grid">
         {items.map(item => (
-          <article>
+          <Item class="image-benefit">
             <h3>{item.title}</h3>
             <p set:html={item.descriptionHtml} />
-          </article>
+          </Item>
         ))}
       </div>
     </div>
@@ -42,13 +49,26 @@ const headingId = `${id}-title`;
   figure { margin: 0; }
   img { display: block; width: 100%; aspect-ratio: 1.1; object-fit: cover; border-radius: 16px; }
   .image-benefits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 28px); }
-  article { border-top: 1px solid var(--ui-accent-surface-hover); padding-top: 14px; }
+  .image-benefit { border-top: 1px solid var(--ui-accent-surface-hover); padding-top: 14px; }
   h3 { margin: 0 0 8px; }
-  article p { margin: 0; font-size: .9rem; }
+  .image-benefit p { margin: 0; font-size: .9rem; }
+  .image-benefits-split { padding-block: 0; padding-inline: 0; }
+  .image-benefits-split h2 { scroll-margin-top: 100px; }
+  .image-benefits-split .image-benefits-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .image-benefits-split figure { order: 1; }
+  .image-benefits-split img { aspect-ratio: 4 / 3; }
+  .image-benefits-split .image-benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .image-benefits-split .image-benefit {
+    border: 1px solid var(--ui-accent-surface-hover);
+    border-radius: 12px;
+    padding: clamp(12px, 2vw, 18px);
+    background: var(--ui-accent-surface);
+  }
   @media (max-width: 1100px) { .image-benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 767px) {
-    .image-benefits-layout { grid-template-columns: minmax(0, 1fr); }
+    .image-benefits-layout, .image-benefits-split .image-benefits-layout { grid-template-columns: minmax(0, 1fr); }
     img { aspect-ratio: 1.7; }
   }
   @media (max-width: 420px) { .image-benefits-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .image-benefits-split .image-benefits-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

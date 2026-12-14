@@ -188,7 +188,33 @@
       {
         "title": "Tại sao chọn iDecal?",
         "id": "gspb_heading-id-gsbp-f6c166c",
-        "html": "<p><strong>Chuyên nghiệp<br></strong>Đội ngũ thi công giàu kinh nghiệm</p>\n<p><strong>Giá cạnh tranh<br></strong>Giá thành cực kỳ cạnh tranh trên thị trường</p>\n<p><strong>Bảo hành chu đáo<br></strong>Chăm sóc sau bán hàng chu đáo</p>\n<p><strong>Tiết kiêm thời gian</strong><br>Bạn không cần mất thêm thời gian tìm kiếm nữa</p>\n<div class=\"area-article-photos\"><figure><a href=\"/images/khu-vuc/bai-viet/dich-vu-in-pp-gia-re-giao-nhanh-8e2c28ac.webp\"><img src=\"/images/khu-vuc/bai-viet/dich-vu-in-pp-gia-re-giao-nhanh-8e2c28ac.webp\" alt=\"Dich vu in PP gia re giao nhanh\" width=\"900\" height=\"675\" loading=\"lazy\" decoding=\"async\"></a></figure></div>"
+        "benefits": {
+          "image": {
+            "src": "/images/khu-vuc/bai-viet/dich-vu-in-pp-gia-re-giao-nhanh-8e2c28ac.webp",
+            "alt": "Máy in khổ lớn đang in PP nhiều màu",
+            "width": 900,
+            "height": 675
+          },
+          "imageHref": "/images/khu-vuc/bai-viet/dich-vu-in-pp-gia-re-giao-nhanh-8e2c28ac.webp",
+          "items": [
+            {
+              "title": "Chuyên nghiệp",
+              "descriptionHtml": "Đội ngũ thi công giàu kinh nghiệm"
+            },
+            {
+              "title": "Giá cạnh tranh",
+              "descriptionHtml": "Giá thành cực kỳ cạnh tranh trên thị trường"
+            },
+            {
+              "title": "Bảo hành chu đáo",
+              "descriptionHtml": "Chăm sóc sau bán hàng chu đáo"
+            },
+            {
+              "title": "Tiết kiệm thời gian",
+              "descriptionHtml": "Bạn không cần mất thêm thời gian tìm kiếm nữa"
+            }
+          ]
+        }
       },
       {
         "title": "Nhận báo giá decal dán kính Quận 2 ngay!",
