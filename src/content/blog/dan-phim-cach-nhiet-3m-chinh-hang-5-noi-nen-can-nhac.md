@@ -21,7 +21,7 @@ contentTopics: ["thermal", "installation", "pricing"]
 
 <h3>Phù hợp với ai và cách làm việc</h3>
 
-<p>iDecal hợp với bạn nếu cần dán phim cách nhiệt cho cửa kính nhà, văn phòng, showroom hoặc quán cà phê tại TP.HCM và muốn một đầu mối lo từ tư vấn đến thi công. Công ty cam kết dùng phim chính hãng từ 3M, Llumar và V-KOOL, có chứng chỉ CO/CQ, và có hơn 10 năm trong ngành decal.</p>
+<p>iDecal hợp với bạn nếu cần dán phim cách nhiệt cho cửa kính nhà, văn phòng, showroom hoặc quán cà phê tại TP.HCM và muốn một đầu mối lo từ tư vấn đến thi công. Công ty cam kết dùng phim chính hãng từ 3M, Llumar và Rainnier, có chứng chỉ CO/CQ, và có hơn 10 năm trong ngành decal.</p>
 
 <p>Bạn gửi kích thước hoặc ảnh kính qua hotline/Zalo 0866.077.040 để có giá sơ bộ. Kỹ thuật viên khảo sát miễn phí, mang mẫu thật để bạn xem độ tối và độ phản gương, rồi báo giá tận nơi trong khoảng 30 phút. Báo giá ghi rõ chỉ tính nhân công hay trọn gói gồm vật liệu và lắp đặt.</p>
 
@@ -35,7 +35,7 @@ contentTopics: ["thermal", "installation", "pricing"]
 
 <tr><td>Khói sáng P.K18</td><td>160.000 đồng</td><td>Truyền sáng 71%, ngăn UV 99%, xuất xứ Đài Loan</td></tr>
 
-<tr><td>Rainier RS20</td><td>280.000 đồng</td><td>Dòng phổ thông, khổ 1,52 m</td></tr>
+<tr><td>Rainnier RS20</td><td>280.000 đồng</td><td>Dòng phổ thông, khổ 1,52 m</td></tr>
 
 <tr><td>Bạc phản gương</td><td>280.000 đồng</td><td>Hàn Quốc, ngăn UV 99%, hồng ngoại đến 90%</td></tr>
 

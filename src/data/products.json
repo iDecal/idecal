@@ -2224,12 +2224,12 @@
     "name": "Phim cách nhiệt R20S",
     "category": "phim-cach-nhiet",
     "subcategory": "Phim cách nhiệt",
-    "brand": "Rainier",
+    "brand": "Rainnier",
     "price": 280000,
     "code": "R20S",
-    "description": "Phim cách nhiệt nhà kính thương hiệu Rainier là dòng phim dán kính phổ thông",
+    "description": "Phim cách nhiệt nhà kính thương hiệu Rainnier là dòng phim dán kính phổ thông",
     "paragraphs": [
-      "Phim cách nhiệt nhà kính thương hiệu Rainier là dòng phim dán kính phổ thông"
+      "Phim cách nhiệt nhà kính thương hiệu Rainnier là dòng phim dán kính phổ thông"
     ],
     "images": [
       "https://idecal.vn/wp-content/uploads/2026/09/rainier-rs20.webp",
@@ -2242,7 +2242,7 @@
         "Cắt theo yêu cầu"
       ],
       "thuong-hieu": [
-        "Rainier"
+        "Rainnier"
       ]
     },
     "uses": [
@@ -2271,15 +2271,15 @@
   },
   {
     "slug": "phim-cach-nhiet-r10s",
-    "name": "Phim cách nhiệt Rainier R10S",
+    "name": "Phim cách nhiệt Rainnier R10S",
     "category": "phim-cach-nhiet",
     "subcategory": "Phim cách nhiệt",
-    "brand": "Rainier",
+    "brand": "Rainnier",
     "price": null,
     "code": "R10S",
-    "description": "Rainier R10S là phim cách nhiệt dán kính tông tối, có độ truyền sáng 7% theo thẻ mẫu.",
+    "description": "Rainnier R10S là phim cách nhiệt dán kính tông tối, có độ truyền sáng 7% theo thẻ mẫu.",
     "paragraphs": [
-      "Theo thẻ mẫu Rainier R10S, phim cản 65% tia hồng ngoại và 99,9% tia UV.",
+      "Theo thẻ mẫu Rainnier R10S, phim cản 65% tia hồng ngoại và 99,9% tia UV.",
       "Độ truyền sáng 7% phù hợp để cân nhắc cho vị trí cần giảm chói và chấp nhận ánh sáng tự nhiên vào phòng ít hơn."
     ],
     "images": [
@@ -2287,7 +2287,7 @@
     ],
     "attributes": {
       "thuong-hieu": [
-        "Rainier"
+        "Rainnier"
       ]
     },
     "uses": [
@@ -2296,15 +2296,15 @@
   },
   {
     "slug": "phim-cach-nhiet-rsbd",
-    "name": "Phim cách nhiệt Rainier RSBD",
+    "name": "Phim cách nhiệt Rainnier RSBD",
     "category": "phim-cach-nhiet",
     "subcategory": "Phim cách nhiệt",
-    "brand": "Rainier",
+    "brand": "Rainnier",
     "price": null,
     "code": "RSBD",
-    "description": "Rainier RSBD là mẫu phim dán kính tông xanh thuộc dòng Rainier Building Colorful, có độ truyền sáng 20% theo thẻ mẫu.",
+    "description": "Rainnier RSBD là mẫu phim dán kính tông xanh thuộc dòng Rainnier Building Colorful, có độ truyền sáng 20% theo thẻ mẫu.",
     "paragraphs": [
-      "Theo thẻ mẫu Rainier Building Colorful RSBD, phim cản 70% tia hồng ngoại và 78% tia UV.",
+      "Theo thẻ mẫu Rainnier Building Colorful RSBD, phim cản 70% tia hồng ngoại và 78% tia UV.",
       "Có thể đối chiếu sắc xanh và độ sáng qua kính bằng mẫu thực tế trước khi chọn phim cho cửa sổ hoặc vách kính."
     ],
     "images": [
@@ -2314,18 +2314,18 @@
     "imageMetadata": [
       {
         "src": "/images/khu-vuc/quan-binh-thanh/Phim cách nhiệt RSBD ngoài nhìn vào.webp",
-        "alt": "Phim cách nhiệt Rainier RSBD nhìn từ ngoài vào",
-        "title": "Phim cách nhiệt Rainier RSBD nhìn từ ngoài vào | iDecal"
+        "alt": "Phim cách nhiệt Rainnier RSBD nhìn từ ngoài vào",
+        "title": "Phim cách nhiệt Rainnier RSBD nhìn từ ngoài vào | iDecal"
       },
       {
         "src": "/images/catalogue/rainier-rsbd-trong-nhin-ra.webp",
-        "alt": "Phim cách nhiệt Rainier RSBD nhìn từ trong ra",
-        "title": "Phim cách nhiệt Rainier RSBD nhìn từ trong ra | iDecal"
+        "alt": "Phim cách nhiệt Rainnier RSBD nhìn từ trong ra",
+        "title": "Phim cách nhiệt Rainnier RSBD nhìn từ trong ra | iDecal"
       }
     ],
     "attributes": {
       "thuong-hieu": [
-        "Rainier"
+        "Rainnier"
       ]
     },
     "uses": [

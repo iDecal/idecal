@@ -14,8 +14,8 @@ const text=node=>['script','style','svg'].includes(node.tagName)?'':node.nodeNam
 const clean=node=>text(node).replace(/\s+/g,' ').trim();
 const expectedFilms = [
  'Medium Black 18', 'Xanh dương phản gương', 'Khói sáng P.K18', 'Smoke Black',
- 'IceTouch Nano Ceramic', 'Bạc phản gương', 'Xanh nhạt tự nhiên', 'R20S – Rainier', 'R10S – Rainier',
- 'RSBD – Rainier',
+ 'IceTouch Nano Ceramic', 'Bạc phản gương', 'Xanh nhạt tự nhiên', 'R20S – Rainnier', 'R10S – Rainnier',
+ 'RSBD – Rainnier',
 ];
 const sectionIds = ['loi-ich','san-pham','bao-gia','ung-dung','quy-trinh','faq'];
 for(const route of [primary,...aliases]){

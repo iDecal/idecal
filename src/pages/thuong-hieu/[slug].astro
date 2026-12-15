@@ -19,7 +19,7 @@ const featuredProduct = items.find(item => item.images.some(isLocalImage));
 const featuredImage = featuredProduct?.images.find(isLocalImage);
 const fallbackPhoto = groups[0]?.image ?? '/images/van-phong/office-glass-01.webp';
 const presentation: Record<string, { lead: string; accent: string }> = {
-  rainier: { lead: 'Xem mẫu Rainier R20S và đối chiếu màu phim trên kính trước khi chọn cho cửa sổ hoặc mặt dựng.', accent: 'blue' },
+  rainier: { lead: 'Xem mẫu Rainnier R20S và đối chiếu màu phim trên kính trước khi chọn cho cửa sổ hoặc mặt dựng.', accent: 'blue' },
   icetouch: { lead: 'So sánh các mẫu icetouch theo màu phim, độ sáng và mục đích sử dụng trên kính.', accent: 'teal' },
   idecal: { lead: 'Khám phá các mẫu phim chống nắng iDecal, từ khói sáng đến khói đen, để chọn độ sáng phù hợp với không gian.', accent: 'blue' },
   '3m': { lead: 'Nếu bạn đã có mã phim 3M, gửi mã cùng ảnh kính để iDecal trao đổi quy cách và phương án dán.', accent: 'red' },

@@ -11,7 +11,7 @@ export const aboutHref = '/gioi-thieu-idecal/';
 export const contactHref = '/lien-he-idecal/';
 
 const thermalMenuItems: MenuItem[] = [
-  { name: 'Phim cách nhiệt Rainier', href: '/thuong-hieu/rainier/' },
+  { name: 'Phim cách nhiệt Rainnier', href: '/thuong-hieu/rainier/' },
   { name: 'Phim cách nhiệt icetouch', href: '/thuong-hieu/icetouch/' },
   { name: 'Phim cách nhiệt - chống nắng iDecal', href: '/thuong-hieu/idecal/' },
 ];

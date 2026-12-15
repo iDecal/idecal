@@ -23,7 +23,7 @@ contentTopics: ["thermal", "materials", "pricing"]
 
 <h3>Điểm nổi bật</h3>
 
-<p>iDecal chuyên decal dán kính và phim cách nhiệt kính cho nhà ở, văn phòng, showroom, cửa hàng, với hơn 10 năm kinh nghiệm trong ngành decal. Công ty dùng phim chính hãng 3M, Llumar, V-KOOL, có chứng chỉ CO/CQ.</p>
+<p>iDecal chuyên decal dán kính và phim cách nhiệt kính cho nhà ở, văn phòng, showroom, cửa hàng, với hơn 10 năm kinh nghiệm trong ngành decal. Công ty dùng phim chính hãng 3M, Llumar, Rainnier, có chứng chỉ CO/CQ.</p>
 
 <ul>
 
@@ -49,7 +49,7 @@ contentTopics: ["thermal", "materials", "pricing"]
 
 <tr><td>Khói sáng P.K18</td><td>160.000</td><td>Đài Loan, truyền sáng 71%, cản UV 99%</td></tr>
 
-<tr><td>Rainier RS20</td><td>280.000</td><td>Dòng phổ thông, khổ 1,52 m</td></tr>
+<tr><td>Rainnier RS20</td><td>280.000</td><td>Dòng phổ thông, khổ 1,52 m</td></tr>
 
 <tr><td>Màu bạc phản gương</td><td>280.000</td><td>Hàn Quốc, cản đến 90% hồng ngoại, 99% UV</td></tr>
 
@@ -151,7 +151,7 @@ contentTopics: ["thermal", "materials", "pricing"]
 
 <h3>Điểm nổi bật</h3>
 
-<p>Khói sáng P.K18 của Đài Loan cho truyền sáng 71% và cản UV 99%, hợp với chỗ cần sáng nhẹ, không chói. Rainier RS20 là dòng dán kính phổ thông. Khói đen (Smoke black) tối hơn: truyền sáng 10 đến 20%, cản tổng năng lượng mặt trời khoảng 80%, UV từ 99%, dùng được cho cả nhà và xe.</p>
+<p>Khói sáng P.K18 của Đài Loan cho truyền sáng 71% và cản UV 99%, hợp với chỗ cần sáng nhẹ, không chói. Rainnier RS20 là dòng dán kính phổ thông. Khói đen (Smoke black) tối hơn: truyền sáng 10 đến 20%, cản tổng năng lượng mặt trời khoảng 80%, UV từ 99%, dùng được cho cả nhà và xe.</p>
 
 <h3>Phù hợp với ai</h3>
 
@@ -159,7 +159,7 @@ contentTopics: ["thermal", "materials", "pricing"]
 
 <h3>Giá và bảo hành</h3>
 
-<p>P.K18 niêm yết 160.000 đồng, thấp nhất bảng ở mục 1, và Rainier RS20 là 280.000 đồng. Khói đen cần liên hệ để báo giá. Trước khi chọn, hãy hỏi chỉ số cản tổng năng lượng (TSER) và bảo hành của đúng dòng phim, vì phim rẻ có thể cản nhiệt kém hơn phim ceramic.</p>
+<p>P.K18 niêm yết 160.000 đồng, thấp nhất bảng ở mục 1, và Rainnier RS20 là 280.000 đồng. Khói đen cần liên hệ để báo giá. Trước khi chọn, hãy hỏi chỉ số cản tổng năng lượng (TSER) và bảo hành của đúng dòng phim, vì phim rẻ có thể cản nhiệt kém hơn phim ceramic.</p>
 
 <p>Phim khói rẻ chỉ đáng mua khi bạn đã biết chỉ số truyền sáng và cản nhiệt của nó.</p>
 
