@@ -8,7 +8,6 @@ import LocalInstallationPhotos from './LocalInstallationPhotos.astro';
 import LocalNearbyAreas from './LocalNearbyAreas.astro';
 import QuyNhonMap from './QuyNhonMap.astro';
 import QuoteRequest from './QuoteRequest.astro';
-import NavigationLinks from './blocks/NavigationLinks.astro';
 import articles from '../data/imported-regional-articles.json';
 import { areaFaqSchema, getAreaFaqs } from '../data/local-area-content';
 import type { Region } from '../data/regions';
@@ -22,21 +21,10 @@ const { region, article } = Astro.props;
 const booking = `/lien-he-idecal/?khu-vuc=${region.slug}#yeu-cau`;
 const faq = getAreaFaqs(region.slug, article.faq.length ? article.faq : region.faqs);
 const canonicalURL = new URL(`/khu-vuc/${region.slug}/`, Astro.site);
-const navigation = [
-  { name: 'Tất cả khu vực', href: '/khu-vuc' },
-  ...article.sections.map(({ title, id }) => ({ name: title, href: `#${id}` })),
-  { name: 'Ảnh thi công', href: '#anh-thi-cong' },
-  { name: 'Câu hỏi thường gặp', href: '#cau-hoi' },
-  { name: 'Nhận báo giá', href: '#bao-gia-khu-vuc' },
-];
 ---
 <Layout title={`${article.title} | iDecal`} description={article.description} image={article.image.src}
   canonicalURL={canonicalURL} structuredData={[areaFaqSchema(faq.items)]}>
-  <DistrictZipArticle article={article} booking={booking} usePriceTables>
-    <div class="container" slot="navigation">
-      <NavigationLinks label={`Nội dung trang ${region.name}`} links={navigation} />
-    </div>
-  </DistrictZipArticle>
+  <DistrictZipArticle article={article} booking={booking} usePriceTables />
 
   {region.slug === 'binh-duong' && <ContactLocations area="binh-duong" />}
   {region.slug === 'quy-nhon' && <QuyNhonMap />}
