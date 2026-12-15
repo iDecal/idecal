@@ -45,7 +45,12 @@ for(const route of [primary,...aliases]){
  assert.ok(nodes.some(node=>node.tagName==='meta'&&attr(node,'name')==='description'&&attr(node,'content')===copy.description));
  assert.ok(!content.some(node=>attr(node,'data-film-calculator')!==undefined));
  const related=content.find(node=>attr(node,'aria-labelledby')==='thermal-related-title');
- assert.equal(all(related).filter(node=>node.tagName==='a'&&attr(node,'href')?.startsWith('/blog/')).length,3);
+ const relatedArticles=all(related).filter(node=>node.tagName==='article');
+ assert.equal(relatedArticles.length,3);
+ for(const article of relatedArticles){
+   assert.ok(all(article).some(node=>node.tagName==='a'&&attr(node,'href')?.startsWith('/blog/')));
+   assert.ok(clean(all(article).find(node=>attr(node,'class')?.split(' ').includes('blog-showcase-description'))));
+ }
  assert.ok(!content.some(node=>node.attrs?.some(({name,value})=>name.startsWith('on')||value.startsWith('file:'))),'Local file URL or inline event in imported content');
  const galleryPhotos = id => all(content.find(node => attr(node, 'id') === id))
    .filter(node => attr(node, 'data-upload-photo') !== undefined);

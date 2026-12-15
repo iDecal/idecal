@@ -11,9 +11,10 @@ interface Props {
   currentPost?: CollectionEntry<'blog'>;
   posts?: CollectionEntry<'blog'>[];
   allHref?: string;
+  showDescriptions?: boolean;
 }
 
-const { id = 'bai-viet-noi-bat', currentPost, posts: suppliedPosts, title = currentPost ? 'Bài viết liên quan' : 'Bài viết gần đây', eyebrow = 'Blog iDecal', allHref = '/blog/' } = Astro.props;
+const { id = 'bai-viet-noi-bat', currentPost, posts: suppliedPosts, title = currentPost ? 'Bài viết liên quan' : 'Bài viết gần đây', eyebrow = 'Blog iDecal', allHref = '/blog/', showDescriptions = false } = Astro.props;
 let posts = suppliedPosts;
 if (!posts) {
   const allPosts = await getCollection('blog');
@@ -43,6 +44,7 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long', timeZon
               </a>
               <a class="blog-showcase-category" data-link-tone="light" href={blogCategoryPath(category.slug)}>{category.name}</a>
               <h3><a data-link-tone="light" href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+              {showDescriptions && post.data.description && <p class="blog-showcase-description">{post.data.description}</p>}
               {post.data.author && <p class="blog-showcase-author">{post.data.author}</p>}
             </article>
           );
@@ -70,6 +72,7 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long', timeZon
   .blog-showcase-category { display:inline-flex; align-items:center; min-height:44px; color:var(--ui-text-muted); font-size:13px; text-decoration:underline; text-underline-offset:3px; }
   .blog-showcase-card h3 { margin:0 0 10px; font-size:clamp(17px, 2vw, 24px); line-height:1.35; }
   .blog-showcase-card h3 a { color:inherit; }
+  .blog-showcase-description { margin:0 0 10px; color:var(--ui-text-muted); font-size:14px; font-weight:400; }
   .blog-showcase-author { margin:0; color:var(--ui-text-muted); font-size:14px; }
   .blog-showcase-footer { display:flex; justify-content:center; margin-top:clamp(24px, 4vw, 44px); }
   .blog-showcase-footer .btn-primary-solid { --filled-action-radius:999px; }
