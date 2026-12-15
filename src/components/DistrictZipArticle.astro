@@ -34,9 +34,10 @@ interface Props {
   };
   booking: string;
   embedded?: boolean;
+  usePriceTables?: boolean;
 }
 
-const { article, booking, embedded = false } = Astro.props;
+const { article, booking, embedded = false, usePriceTables = false } = Astro.props;
 const Title = embedded ? 'h2' : 'h1';
 const SectionTitle = embedded ? 'h3' : 'h2';
 const headingId = embedded ? 'quan-9-title' : 'area-article-title';
@@ -44,7 +45,7 @@ const sections = article.sections.map(({ html = '', ...section }) => ({
   ...section,
   html,
   cards: archivedCards(html),
-  pricing: section.id === 'bao-gia-quan-7' ? archivedPriceTable(html) : undefined,
+  pricing: usePriceTables || section.id === 'bao-gia-quan-7' ? archivedPriceTable(html) : undefined,
   process: section.id === 'gspb_heading-id-gsbp-a41ced5' ? archivedNumberedList(html) : undefined,
 }));
 ---
