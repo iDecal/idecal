@@ -67,6 +67,8 @@ const sections = article.sections.map(({ html = '', ...section }) => ({
     </Fragment>
   </ContactHero>}
 
+  <slot name="navigation" />
+
   <div class="container area-article-body">
     {sections.map((section) => (
       <section class="area-article-section">

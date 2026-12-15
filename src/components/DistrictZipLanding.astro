@@ -1,4 +1,5 @@
 ---
+import NavigationLinks from './blocks/NavigationLinks.astro';
 import Layout from '../layouts/Layout.astro';
 import DistrictZipArticle from './DistrictZipArticle.astro';
 import LocalAreaFaq from './LocalAreaFaq.astro';
@@ -31,7 +32,15 @@ const schemas = [
 ];
 ---
 <Layout title={article.title} description={article.description} canonicalURL={canonical} image={article.image.src} structuredData={schemas}>
-  <DistrictZipArticle article={article} booking={booking} />
+  <DistrictZipArticle article={article} booking={booking}>
+    <div slot="navigation" class="container">
+      {areaKey === 'quan-binh-thanh' && <NavigationLinks label="Nội dung trang Bình Thạnh" links={[
+        ...article.sections.map(({ id, title }) => ({ name: title, href: `#${id}` })),
+        { name: 'Ảnh thi công thực tế', href: '#anh-thi-cong' },
+        { name: 'Câu hỏi thường gặp', href: '#cau-hoi' },
+      ]} />}
+    </div>
+  </DistrictZipArticle>
   <div class="container imported-area-note">
     <p>{district.localContext}</p>
     <p>Khi đặt dịch vụ, vui lòng gửi địa chỉ phường/xã hiện tại. Giá, lịch thi công, ưu đãi và điều kiện bảo hành được xác nhận theo từng công trình.</p>

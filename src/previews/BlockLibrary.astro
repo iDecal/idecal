@@ -20,6 +20,7 @@ import PricingPlans from '../components/PricingPlans.astro';
 import ClientReviews from '../components/ClientReviews.astro';
 import { samplePlans, samplePricingDescription, sampleReviews, sampleReviewNote } from './sample-pricing-reviews';
 import BlockExample from './BlockExample.astro';
+import HomeFAQ from '../components/homepage/HomeFAQ.astro';
 import HomeSections from '../components/homepage/HomeSections.astro';
 import HomeBenefits from '../components/homepage/HomeBenefits.astro';
 import HomeHero from '../components/homepage/HomeHero.astro';
@@ -321,6 +322,9 @@ const installationFaq = [
       </BlockExample>
       <BlockExample id="faq-v5" title="V5 · FAQ dạng thẻ bo góc" source="blocks/AccordionFaq">
         <AccordionFaq title="Câu hỏi trước khi thi công decal" description="Thông tin về chọn mẫu, lịch thi công và báo giá." items={installationFaq} variant="v3" initiallyOpen />
+      </BlockExample>
+      <BlockExample id="faq-v6" title="V6 · Ảnh minh họa và nhóm câu hỏi" source="homepage/HomeFAQ">
+        <HomeSections><HomeFAQ /></HomeSections>
       </BlockExample>
     </section>
 
