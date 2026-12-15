@@ -56,16 +56,14 @@ for(const route of [primary,...aliases]){
    .filter(node => attr(node, 'data-upload-photo') !== undefined);
  const projectGallery = galleryPhotos('anh-thi-cong-phim-anh');
  assert.equal(projectGallery.length, photoGalleries.projects.length + 3);
- for (const [links, photos] of [
-   [projectGallery.slice(0, photoGalleries.projects.length), photoGalleries.projects],
-   [galleryPhotos('mau-sac-phim-tham-khao'), photoGalleries.reference],
- ]) {
-   assert.deepEqual(links.map(link => attr(link, 'href')), photos.map(photo => photo.src));
-   links.forEach((link, index) => {
-     assert.equal(attr(link, 'data-caption'), photos[index].caption);
-     assert.equal(attr(all(link).find(node => node.tagName === 'img'), 'alt'), photos[index].alt);
-   });
- }
+ assert.ok(!ids.includes('mau-sac-phim-tham-khao'));
+ const addedPhotos = projectGallery.slice(0, photoGalleries.projects.length);
+ assert.deepEqual(addedPhotos.map(link => attr(link, 'href')), photoGalleries.projects.map(photo => photo.src));
+ addedPhotos.forEach((link, index) => {
+   const photo = photoGalleries.projects[index];
+   assert.equal(attr(link, 'data-caption'), photo.caption);
+   assert.equal(attr(all(link).find(node => node.tagName === 'img'), 'alt'), photo.alt);
+ });
  assert.ok(!content.some(node=>node.tagName==='details'&&attr(node,'open')!==undefined),'FAQ closed by default');
  const schemas=nodes.filter(node=>node.tagName==='script'&&attr(node,'type')==='application/ld+json').flatMap(node=>{const data=JSON.parse((node.childNodes??[]).map(child=>child.value??'').join(''));return data['@graph']??[data];});
  assert.ok(schemas.some(schema=>schema['@type']==='Service'&&schema.url===canonical));
