@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {parse} from 'parse5';
 import copy from '../src/data/thermal-landing-copy.json' with {type:'json'};
+import photoGalleries from '../src/data/thermal-photo-galleries.json' with {type:'json'};
 import faqs from '../src/data/thermal-landing-faq.json' with {type:'json'};
 
 const primary='/phim-cach-nhiet-nha-kinh/';
@@ -46,7 +47,20 @@ for(const route of [primary,...aliases]){
  const related=content.find(node=>attr(node,'aria-labelledby')==='thermal-related-title');
  assert.equal(all(related).filter(node=>node.tagName==='a'&&attr(node,'href')?.startsWith('/blog/')).length,3);
  assert.ok(!content.some(node=>node.attrs?.some(({name,value})=>name.startsWith('on')||value.startsWith('file:'))),'Local file URL or inline event in imported content');
- const gallery=content.filter(node=>attr(node,'data-upload-photo')!==undefined);assert.equal(gallery.length,3);
+ const galleryPhotos = id => all(content.find(node => attr(node, 'id') === id))
+   .filter(node => attr(node, 'data-upload-photo') !== undefined);
+ const projectGallery = galleryPhotos('anh-thi-cong-phim-anh');
+ assert.equal(projectGallery.length, photoGalleries.projects.length + 3);
+ for (const [links, photos] of [
+   [projectGallery.slice(0, photoGalleries.projects.length), photoGalleries.projects],
+   [galleryPhotos('mau-sac-phim-tham-khao'), photoGalleries.reference],
+ ]) {
+   assert.deepEqual(links.map(link => attr(link, 'href')), photos.map(photo => photo.src));
+   links.forEach((link, index) => {
+     assert.equal(attr(link, 'data-caption'), photos[index].caption);
+     assert.equal(attr(all(link).find(node => node.tagName === 'img'), 'alt'), photos[index].alt);
+   });
+ }
  assert.ok(!content.some(node=>node.tagName==='details'&&attr(node,'open')!==undefined),'FAQ closed by default');
  const schemas=nodes.filter(node=>node.tagName==='script'&&attr(node,'type')==='application/ld+json').flatMap(node=>{const data=JSON.parse((node.childNodes??[]).map(child=>child.value??'').join(''));return data['@graph']??[data];});
  assert.ok(schemas.some(schema=>schema['@type']==='Service'&&schema.url===canonical));

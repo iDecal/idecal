@@ -1,4 +1,6 @@
 ---
+import InstallationPhotoGallery from '../../components/InstallationPhotoGallery.astro';
+import thermalPhotoGalleries from '../../data/thermal-photo-galleries.json';
 import DirectoryHero from '../../components/DirectoryHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -36,6 +38,11 @@ const categories = [{ slug: 'all', name: 'Tất cả' }, ...projectMenuCategorie
       </div>
       <div id="project-empty" class="projects-empty" hidden><h3>Chưa có công trình được cập nhật cho nhóm này</h3><p>Bạn có thể xem các công trình khác hoặc liên hệ iDecal để trao đổi về không gian của mình.</p><button id="project-reset" type="button" class="btn-idecal-bold">Xem tất cả công trình hoàn thành <span aria-hidden="true">→</span></button></div>
     </section>
+    <div class="container">
+      <InstallationPhotoGallery photos={thermalPhotoGalleries.projects} id="cong-trinh-phim-cach-nhiet"
+        heading="Ảnh công trình dán phim cách nhiệt"
+        introduction="Tham khảo diện mạo của vách kính, mặt tiền và cửa kính nhà xưởng. Bấm vào ảnh để xem lớn." />
+    </div>
     <section class="projects-consult" data-heading-theme="dark" aria-labelledby="projects-contact-title">
       <div class="projects-contact-copy">
         <h2 id="projects-contact-title">Bắt đầu từ một mẫu bạn thích</h2>

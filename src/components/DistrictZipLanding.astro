@@ -4,6 +4,8 @@ import Layout from '../layouts/Layout.astro';
 import DistrictZipArticle from './DistrictZipArticle.astro';
 import LocalAreaFaq from './LocalAreaFaq.astro';
 import LocalNearbyAreas from './LocalNearbyAreas.astro';
+import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
+import thermalPhotoGalleries from '../data/thermal-photo-galleries.json';
 import LocalInstallationPhotos from './LocalInstallationPhotos.astro';
 import articles from '../data/district-zip-articles.json';
 import { districts, districtBookingUrl, districtUrl } from '../data/districts';
@@ -12,6 +14,13 @@ import { areaFaqSchema, getAreaFaqs } from '../data/local-area-content';
 type AreaKey = Exclude<keyof typeof articles, 'quan-9'>;
 interface Props { areaKey: AreaKey; }
 const { areaKey } = Astro.props;
+const { projects, reference } = thermalPhotoGalleries;
+const thermalPhotosByArea: Partial<Record<AreaKey, typeof projects>> = {
+  'quan-2': reference.slice(0, 2),
+  'quan-7': projects.slice(0, 2),
+  'quan-binh-thanh': [projects[2], reference[1]],
+};
+const thermalPhotos = thermalPhotosByArea[areaKey];
 const district = districts.find(({ slug }) => slug === areaKey)!;
 const article = articles[areaKey];
 const booking = districtBookingUrl(areaKey);
@@ -54,6 +63,13 @@ const schemas = [
     ))}
   </div>
   <LocalInstallationPhotos areaKey={areaKey} areaName={areaName} />
+  {thermalPhotos && <div class="container">
+    <InstallationPhotoGallery
+      photos={thermalPhotos}
+      id="anh-tham-khao-phim-cach-nhiet"
+      heading="Ảnh tham khảo phim cách nhiệt nhà kính"
+      introduction="Tham khảo màu phim và hiệu ứng trên kính khi chọn vật liệu cho công trình của bạn. Bấm vào ảnh để xem lớn." />
+  </div>}
   <LocalAreaFaq title={faq.title} items={faq.items} />
   <LocalNearbyAreas areaKey={areaKey} />
 </Layout>

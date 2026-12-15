@@ -1,0 +1,168 @@
+{
+  "iceTouch": [
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/icetouch-hd30.webp",
+      "alt": "Thi công phim IceTouch HD 30 trên cửa khung đen và mặt tiền nhà phố",
+      "title": "IceTouch HD 30 trên cửa kính",
+      "caption": "Ảnh mẫu IceTouch HD 30 cho thấy cửa kính khung đen nhìn từ trong nhà và mặt tiền nhà phố nhìn từ ngoài.",
+      "width": 940,
+      "height": 788
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/icetouch-hd20.webp",
+      "alt": "Vách kính góc và cửa kính phản chiếu cây xanh trong ảnh mẫu IceTouch HD 20",
+      "title": "IceTouch HD 20 trên vách kính góc",
+      "caption": "Hai góc nhìn của mẫu IceTouch HD 20 giúp tham khảo sắc kính khi nhìn từ trong phòng và ngoài cửa.",
+      "width": 940,
+      "height": 788
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/icetouch-hd50.webp",
+      "alt": "Tầm nhìn ra đường và hình cây phản chiếu trên kính trong ảnh mẫu IceTouch HD 50",
+      "title": "IceTouch HD 50 trên kính mặt tiền",
+      "caption": "Ảnh mẫu IceTouch HD 50 minh họa độ trong khi nhìn ra đường và hiệu ứng phản chiếu khi nhìn vào mặt kính.",
+      "width": 940,
+      "height": 788
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/icetouch-hds15.webp",
+      "alt": "Thợ thao tác bên vách kính ánh xanh và ảnh mặt tiền dùng mẫu IceTouch HDS 15",
+      "title": "IceTouch HDS 15 trên vách kính lớn",
+      "caption": "Ảnh mẫu IceTouch HDS 15 ghi lại thao tác thi công bên vách kính và cho thấy diện mạo của mặt tiền khi nhìn từ đường.",
+      "width": 940,
+      "height": 788
+    }
+  ],
+  "projects": [
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/vach-kinh-anh-xanh-khong-gian-rong.webp",
+      "alt": "Vách kính cao ánh xanh bao quanh không gian trống tại công trình dán phim cách nhiệt",
+      "title": "Vách kính ánh xanh trong không gian rộng",
+      "caption": "Góc nhìn từ bên trong công trình cho thấy sắc xanh trên dãy vách kính cao và lượng ánh sáng đi vào không gian rộng.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/mat-tien-kinh-anh-xanh.webp",
+      "alt": "Dãy kính mặt tiền nhìn từ sân sau khi dán phim cách nhiệt xanh dương",
+      "title": "Mặt tiền kính sau khi dán phim ánh xanh",
+      "caption": "Ảnh chụp từ sân cho thấy màu và độ phản chiếu của dãy kính mặt tiền sau khi dán phim xanh dương.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/cua-kinh-phan-guong-nha-xuong.webp",
+      "alt": "Dãy cửa kính khung nâu ở nhà xưởng phản chiếu bầu trời xanh",
+      "title": "Phim phản gương trên cửa kính nhà xưởng",
+      "caption": "Dãy cửa kính khung nâu ở nhà xưởng minh họa hiệu ứng phản chiếu của phim cách nhiệt khi nhìn từ bên ngoài.",
+      "width": 1280,
+      "height": 858
+    }
+  ],
+  "reference": [
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/cua-kinh-nhin-ra-vuon.webp",
+      "alt": "Dãy cửa kính lớn trong nhà nhìn ra cây và sân vườn",
+      "title": "Cửa kính nhìn ra vườn",
+      "caption": "Góc nhìn từ trong nhà cho thấy cảnh sân vườn qua dãy cửa kính lớn, giúp hình dung độ trong khi chọn phim cách nhiệt.",
+      "width": 1337,
+      "height": 856
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/phim-rsbd-nhin-tu-trong.webp",
+      "alt": "Khung cửa sổ dán phim RSBD nhìn ra bầu trời xanh và nhà lân cận",
+      "title": "Phim RSBD nhìn từ trong nhà",
+      "caption": "Góc nhìn qua ô cửa dán phim RSBD cho thấy sắc xanh nhẹ của kính dưới ánh sáng ban ngày.",
+      "width": 959,
+      "height": 1280
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/sunvision-bac-trang-guong.webp",
+      "alt": "Các mép phim bạc tráng gương có nhãn Sunvision",
+      "title": "Phim bạc tráng gương Sunvision",
+      "caption": "Ảnh mẫu Sunvision cho thấy bề mặt bạc tráng gương và độ bóng khi các dải phim uốn cong dưới ánh sáng.",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/mau-phim-bac-phan-guong.webp",
+      "alt": "Các tấm phim màu bạc có phản xạ sáng tối xếp chồng trên nền xám",
+      "title": "Mẫu phim bạc phản gương",
+      "caption": "Các tấm phim bạc xếp lớp giúp quan sát bề mặt phản xạ và ánh sáng trên phần mép cuộn.",
+      "width": 918,
+      "height": 918
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/cuon-phim-xanh-duong-trang-guong.webp",
+      "alt": "Cuộn phim cách nhiệt xanh dương đậm với mặt tráng gương trên nền trắng",
+      "title": "Cuộn phim xanh dương tráng gương",
+      "caption": "Cận cảnh cuộn phim xanh dương đậm cho thấy sự thay đổi sắc độ giữa phần trải phẳng và mặt cong phản sáng.",
+      "width": 1440,
+      "height": 1440
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/cuon-phim-xanh-phan-guong.webp",
+      "alt": "Cuộn phim phản gương xanh dương nhạt đặt trên tấm phim trải phẳng",
+      "title": "Phim xanh dương phản gương dạng cuộn",
+      "caption": "Ảnh cận cảnh ghi lại sắc xanh nhạt ở phần phim trải phẳng và ánh bạc tại mép cong của cuộn.",
+      "width": 550,
+      "height": 550
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/mau-phim-sac-xanh-nhat.webp",
+      "alt": "Bàn tay nâng góc mẫu phim để lộ bề mặt kính sắc xanh nhạt",
+      "title": "Mẫu phim sắc xanh nhạt trên cửa kính",
+      "caption": "Mẫu phim đặt sát khung cửa giúp quan sát sắc xanh nhạt khi so với phần kính lộ ra ở góc.",
+      "width": 1440,
+      "height": 1075
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/mau-phim-sac-xanh-la.webp",
+      "alt": "Bàn tay nâng góc mẫu phim có sắc xanh lá trên cửa sổ",
+      "title": "Mẫu phim sắc xanh lá trên cửa kính",
+      "caption": "Mẫu phim sắc xanh lá được đặt trên cửa sổ để minh họa cách màu phim hiện lên trên mặt kính.",
+      "width": 1440,
+      "height": 1075
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/mau-phim-sac-khoi.webp",
+      "alt": "Bàn tay nâng mép mẫu phim màu khói đậm trên cửa sổ",
+      "title": "Mẫu phim sắc khói trên cửa kính",
+      "caption": "Hình minh họa cho thấy độ tối của mẫu phim màu khói tại phần che phủ kính cửa sổ.",
+      "width": 1200,
+      "height": 896
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/mau-phim-sac-xanh-troi.webp",
+      "alt": "Mẫu phim sắc xanh trời được nhấc mép ở góc khung cửa sổ",
+      "title": "Mẫu phim sắc xanh trời trên cửa kính",
+      "caption": "Góc ảnh cho thấy sắc xanh trời trên phần kính phủ phim và độ bóng ở mép mẫu đang được nhấc lên.",
+      "width": 1440,
+      "height": 1075
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/mau-phim-sac-xanh-xam.webp",
+      "alt": "Bàn tay cầm góc mẫu phim xanh xám đậm trước cửa kính",
+      "title": "Mẫu phim sắc xanh xám trên cửa kính",
+      "caption": "Ảnh giúp hình dung sắc xanh xám đậm trên kính khi cửa sổ hướng ra bầu trời.",
+      "width": 1440,
+      "height": 1075
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/cuon-phim-xanh-bac.webp",
+      "alt": "Mép cuộn bạc bóng và phần phim xanh lam trải trên nền sáng",
+      "title": "Cuộn phim phản gương xanh bạc",
+      "caption": "Ảnh chụp cuộn phim phản gương cho thấy ánh bạc trên mép cuộn và sắc xanh lam ở phần phim đã trải ra.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "src": "/images/phim-cach-nhiet/bo-anh/cuon-phim-guong-bac.webp",
+      "alt": "Cuộn phim gương bạc có các dải phản chiếu sáng tối",
+      "title": "Cuộn phim gương bạc",
+      "caption": "Cận cảnh cuộn phim gương bạc giúp quan sát độ bóng và các dải phản chiếu trên bề mặt.",
+      "width": 1440,
+      "height": 1080
+    }
+  ]
+}

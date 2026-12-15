@@ -8,6 +8,7 @@ import { getEntry } from 'astro:content';
 import ThermalIcon from './ThermalIcon.astro';
 import ThermalProductCard from './blocks/ThermalProductCard.astro';
 import { catalogueFilms, thermalComparison } from '../data/thermal-catalogue';
+import thermalPhotoGalleries from '../data/thermal-photo-galleries.json';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import { getServiceCta } from '../data/service-cta';
 import { thermalCopy as copy, thermalFaqs, thermalPhotos, thermalTitle } from '../data/thermal-service';
@@ -161,10 +162,15 @@ const quote = getServiceCta('phim-cach-nhiet').href;
       <Process title={copy.process.heading} steps={copy.process.items} variant="v2" />
       <span id="anh-thi-cong-phim" class="legacy-anchor" aria-hidden="true"></span>
       <div class="gallery" id="thuc-te">
-        <InstallationPhotoGallery photos={thermalPhotos} id="anh-thi-cong-phim-anh" heading={copy.galleryHeading} />
+        <InstallationPhotoGallery photos={[...thermalPhotoGalleries.projects, ...thermalPhotos]} id="anh-thi-cong-phim-anh" heading={copy.galleryHeading} />
       </div>
     </div>
   </section>
+  <div class="container">
+    <InstallationPhotoGallery photos={thermalPhotoGalleries.reference} id="mau-sac-phim-tham-khao"
+      heading="Hình ảnh tham khảo phim cách nhiệt nhà kính"
+      introduction="Xem sắc phim trên kính và bề mặt cuộn phim trước khi chọn mẫu. Bấm vào ảnh để xem lớn." />
+  </div>
   <span id="cau-hoi-phim" class="legacy-anchor" aria-hidden="true"></span>
   <section class="section faq-section" id="faq">
     <SplitFaq id="faq-phim-cach-nhiet" title={copy.faqHeading} items={thermalFaqs} />
