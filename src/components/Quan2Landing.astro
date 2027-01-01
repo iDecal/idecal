@@ -13,7 +13,7 @@ const district=districts.find(item=>item.slug==='quan-2')!;
 const questions=data.faqGroups.flatMap(group=>group.items);
 const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,serviceType:'Decal dán kính, phim cách nhiệt và film nội thất',provider:{'@id':'https://idecal.vn/#organization'},areaServed:{'@type':'Place',name:'Khu vực Quận 2'}},areaFaqSchema(questions)];
 ---
-<Layout title={data.title} description={data.description} image={data.images[0].src} canonicalURL={data.originalUrl} structuredData={schema}>
+<Layout regionalPage title={data.title} description={data.description} image={data.images[0].src} canonicalURL={data.originalUrl} structuredData={schema}>
 <article class="q2-page">
   <header class="q2-intro" data-feature-hero><div class="container feature-imported-hero" set:html={data.heroHtml
     .replace('id="gspb_row-id-gsbp-6554728"','id="gspb_row-id-gsbp-6554728" data-hero-layout')

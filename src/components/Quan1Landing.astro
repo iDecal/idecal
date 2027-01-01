@@ -19,7 +19,7 @@ const { hero } = data;
 const pricing = archivedPriceTable(data.pricingHtml)!;
 const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,serviceType:'In ấn và thi công Decal dán kính',provider:{'@id':'https://idecal.vn/#organization'},areaServed:{'@type':'Place',name:'Khu vực Quận 1'}},areaFaqSchema(faq.items)];
 ---
-<Layout title={data.title} description={data.description} image={data.images[0].src} canonicalURL={data.originalUrl} structuredData={schema}>
+<Layout regionalPage title={data.title} description={data.description} image={data.images[0].src} canonicalURL={data.originalUrl} structuredData={schema}>
 <article class="q1-page">
   <ContactHero headingId={hero.titleId} image={data.images[0]} phone="" variant="compact">
     <Fragment slot="copy">

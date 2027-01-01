@@ -16,7 +16,7 @@ const localFaq=getAreaFaqs('quan-12',[{question:district.question,answer:distric
 const booking=districtBookingUrl(district.slug);
 const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,serviceType:'Decal dán kính',provider:{'@id':'https://idecal.vn/#organization'},areaServed:{'@type':'Place',name:'Khu vực Quận 12',containedInPlace:{'@type':'Place',name:'TP. Hồ Chí Minh'}}},areaFaqSchema(localFaq.items)];
 ---
-<Layout title={data.title} description={data.description} image={data.hero.image} canonicalURL={data.originalUrl} structuredData={schema}>
+<Layout regionalPage title={data.title} description={data.description} image={data.hero.image} canonicalURL={data.originalUrl} structuredData={schema}>
   <article class="q12-page">
     <ContactHero headingId={data.hero.id}
       image={{ src: data.hero.image, alt: data.hero.imageAlt, width: 1280, height: 960 }} phone="">

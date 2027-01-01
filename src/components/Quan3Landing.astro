@@ -18,7 +18,7 @@ const hero = archivedHeroCopy(data.heroHtml);
 const process = archivedSteps(data.processHeaderHtml, data.processItems);
 const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,provider:{'@id':'https://idecal.vn/#organization'},areaServed:{'@type':'Place',name:'Khu vực Quận 3'}},areaFaqSchema(faq.items)];
 ---
-<Layout title={data.title} description={data.description} image={data.images[0].src} canonicalURL={data.originalUrl} structuredData={schema}>
+<Layout regionalPage title={data.title} description={data.description} image={data.images[0].src} canonicalURL={data.originalUrl} structuredData={schema}>
 <article class="q3-page">
 <ContactHero headingId={hero.headingId} image={data.images[0]} phone="">
     <Fragment slot="copy">

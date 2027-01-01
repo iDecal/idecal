@@ -13,6 +13,7 @@ import '../styles/global.css';
 import '../styles/section-headings.css';
 import '../styles/hero-spacing.css';
 interface Props {
+  regionalPage?: boolean;
 	title: string;
   canonicalURL?: string | URL;
 	image?: string;
@@ -24,7 +25,7 @@ interface Props {
   structuredData?: Record<string,unknown>[];
 }
 
-const { title, canonicalURL, image, type, noindex, publishedTime, modifiedTime, structuredData, description = "Dịch vụ decal dán kính cách nhiệt & trang trí chuyên nghiệp" } = Astro.props;
+const { regionalPage = false, title, canonicalURL, image, type, noindex, publishedTime, modifiedTime, structuredData, description = "Dịch vụ decal dán kính cách nhiệt & trang trí chuyên nghiệp" } = Astro.props;
 ---
 
 <!doctype html>
@@ -41,7 +42,7 @@ const { title, canonicalURL, image, type, noindex, publishedTime, modifiedTime, 
     <link rel="preload" href={lexendVietnamese} as="font" type="font/woff2" crossorigin />
 		<SEO canonicalURL={canonicalURL} title={title} description={description} image={image} type={type} noindex={noindex} publishedTime={publishedTime} modifiedTime={modifiedTime} structuredData={structuredData} />
 	</head>
-	<body data-regional-page={Astro.url.pathname.startsWith("/khu-vuc") ? "true" : undefined} class:list={["bg-background font-body text-secondary", {"is-blog": Astro.url.pathname.startsWith("/blog")} ]}>
+	<body data-regional-page={(regionalPage || Astro.url.pathname.startsWith("/khu-vuc")) ? "true" : undefined} class:list={["bg-background font-body text-secondary", {"is-blog": Astro.url.pathname.startsWith("/blog")} ]}>
 		<Header />
 		
 		<main data-interior-page={Astro.url.pathname !== "/" || undefined} class:list={['page-content', { 'site-section-headings': !Astro.url.pathname.startsWith('/blog') && !noindex }]}>

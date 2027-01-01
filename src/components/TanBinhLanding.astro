@@ -27,7 +27,7 @@ const articleHtml = galleryStart === -1 ? remainingHtml : remainingHtml.slice(0,
 const articleLinks = archivedNavigation(data.tocHtml);
 const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,provider:{'@id':'https://idecal.vn/#organization'},areaServed:{'@type':'Place',name:'Khu vực Tân Bình'}},areaFaqSchema(faq.items)];
 ---
-<Layout title={data.title} description={data.description} image={frontmatter.image} canonicalURL={data.originalUrl} structuredData={schema}>
+<Layout regionalPage title={data.title} description={data.description} image={frontmatter.image} canonicalURL={data.originalUrl} structuredData={schema}>
 <article class="tb-page">
 <ContactHero headingId="tan-binh-title"
   image={{ src: frontmatter.image, alt: frontmatter.title, width: 1012, height: 1024 }} phone="">

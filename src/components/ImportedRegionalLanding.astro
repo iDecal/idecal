@@ -22,7 +22,7 @@ const booking = `/lien-he-idecal/?khu-vuc=${region.slug}#yeu-cau`;
 const faq = getAreaFaqs(region.slug, article.faq.length ? article.faq : region.faqs);
 const canonicalURL = new URL(`/khu-vuc/${region.slug}/`, Astro.site);
 ---
-<Layout title={`${article.title} | iDecal`} description={article.description} image={article.image.src}
+<Layout regionalPage title={`${article.title} | iDecal`} description={article.description} image={article.image.src}
   canonicalURL={canonicalURL} structuredData={[areaFaqSchema(faq.items)]}>
   <DistrictZipArticle article={article} booking={booking} usePriceTables />
 

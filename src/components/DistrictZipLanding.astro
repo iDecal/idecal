@@ -40,7 +40,7 @@ const schemas = [
   areaFaqSchema(faq.items),
 ];
 ---
-<Layout title={article.title} description={article.description} canonicalURL={canonical} image={article.image.src} structuredData={schemas}>
+<Layout regionalPage title={article.title} description={article.description} canonicalURL={canonical} image={article.image.src} structuredData={schemas}>
   <DistrictZipArticle article={article} booking={booking}>
     <div slot="navigation" class="container">
       {areaKey === 'quan-binh-thanh' && <NavigationLinks label="Nội dung trang Bình Thạnh" links={[

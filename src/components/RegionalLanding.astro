@@ -24,7 +24,7 @@ const steps = [
   {title:'Thi công & bàn giao',text:'Chuẩn bị bề mặt, thi công và hướng dẫn vệ sinh, sử dụng.'},
 ];
 ---
-<Layout title={`${content.title} | iDecal`} description={content.description} image={content.heroImage} structuredData={[areaFaqSchema(localFaq.items)]}>
+<Layout regionalPage title={`${content.title} | iDecal`} description={content.description} image={content.heroImage} structuredData={[areaFaqSchema(localFaq.items)]}>
   <div class="regional-landing">
     <section class="regional-hero" data-feature-hero><div class="container"><div class="regional-hero-grid" data-hero-layout><div><p class="regional-eyebrow">Dịch vụ tại {region.name}</p><h1 class="brand-heading">{content.title}</h1><p class="regional-lead">{content.lead}</p><div class="regional-actions"><a href="https://zalo.me/0866077040" class="btn-primary-solid">Tư vấn qua Zalo</a><a href="#dich-vu" class="btn-idecal-bold">Xem dịch vụ ↓</a></div></div><figure class="regional-hero-photo" data-hero-media><img src={content.heroImage} alt={content.imageAlt} width="900" height="675" fetchpriority="high" /><figcaption>{content.imageAlt}</figcaption></figure></div></div></section>
     {region.slug==='tp-hcm'&&<DistrictDirectory />}
