@@ -67,7 +67,10 @@ const {
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: clamp(24px, 5vw, 64px);
-    width: min(1280px, calc(100% - 40px));
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1320px;
+    padding-inline: 20px;
     margin-inline: auto;
     padding-block: clamp(36px, 6vw, 80px);
     --heading-surface-ink: var(--ui-accent-ink);
