@@ -41,7 +41,7 @@ const { title, canonicalURL, image, type, noindex, publishedTime, modifiedTime, 
     <link rel="preload" href={lexendVietnamese} as="font" type="font/woff2" crossorigin />
 		<SEO canonicalURL={canonicalURL} title={title} description={description} image={image} type={type} noindex={noindex} publishedTime={publishedTime} modifiedTime={modifiedTime} structuredData={structuredData} />
 	</head>
-	<body class:list={["bg-background font-body text-secondary", {"is-blog": Astro.url.pathname.startsWith("/blog")} ]}>
+	<body data-regional-page={Astro.url.pathname.startsWith("/khu-vuc") ? "true" : undefined} class:list={["bg-background font-body text-secondary", {"is-blog": Astro.url.pathname.startsWith("/blog")} ]}>
 		<Header />
 		
 		<main data-interior-page={Astro.url.pathname !== "/" || undefined} class:list={['page-content', { 'site-section-headings': !Astro.url.pathname.startsWith('/blog') && !noindex }]}>

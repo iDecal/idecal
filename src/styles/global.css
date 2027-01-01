@@ -1,4 +1,5 @@
-@layer component-link-tone, heading-presentation, product-order-controls, contact-hero-actions, pricing-plan-type;
+@layer regional-hero-design, component-link-tone, heading-presentation, product-order-controls, contact-hero-actions, pricing-plan-type;
+@import "./regional-hero-design.css";
 @import "./editorial-service-heroes.css";
 @import "./scrollable-tables.css";
 @import "./call-buttons.css";
