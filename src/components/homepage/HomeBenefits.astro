@@ -33,7 +33,7 @@ const {
 
 ---
 <section class="round-benefits" id={id} aria-labelledby={`${id}-title`}>
-  <div class="round-benefits-layout">
+  <div class="round-benefits-layout" id={id === 'loi-ich-anh-tron' ? 'gspb_row-id-gsbp-c9f30fb' : undefined}>
     <div>
       <img class="round-benefits-photo" {...image} loading="lazy" decoding="async" />
       <slot name="image-details" />
