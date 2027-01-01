@@ -64,7 +64,7 @@ const {
 <style>
   .round-benefits {
     display: grid;
-    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: clamp(24px, 5vw, 64px);
     width: min(1280px, calc(100% - 40px));
@@ -72,9 +72,12 @@ const {
     padding-block: clamp(36px, 6vw, 80px);
     --heading-surface-ink: var(--ui-accent-ink);
   }
+  .round-benefits > div { min-width: 0; }
   .round-benefits-photo {
     display: block;
     width: 100%;
+    max-width: 360px;
+    margin-inline: auto;
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
@@ -97,8 +100,8 @@ const {
     color: #7c20cc;
   }
   .round-benefits-action { --filled-action-radius: 999px; }
-  @media (max-width: 767px) {
-    .round-benefits { grid-template-columns: minmax(0, 1fr); }
-    .round-benefits-photo { max-width: 360px; margin-inline: auto; }
+  @media (min-width: 1024px) {
+    .round-benefits { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
+    .round-benefits-photo { max-width: none; }
   }
 </style>

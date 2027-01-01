@@ -44,7 +44,7 @@ export function prepareBlogArticle(html: string) {
       slug = stem;
       for (let suffix = 2; usedIds.has(slug); suffix++) slug = `${stem}-${suffix}`;
       usedIds.add(slug);
-      const emptyId = location.attrs?.id;
+      const emptyId = element.sourceCodeLocation?.attrs?.id;
       const start = emptyId?.startOffset ?? location.startOffset + element.tagName.length + 1;
       edits.push({ start, end: emptyId?.endOffset ?? start, value: ` id="${slug}"` });
     }
