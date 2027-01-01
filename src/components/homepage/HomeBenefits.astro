@@ -33,6 +33,7 @@ const {
 
 ---
 <section class="round-benefits" id={id} aria-labelledby={`${id}-title`}>
+  <div class="round-benefits-layout">
   <div>
     <img class="round-benefits-photo" {...image} loading="lazy" decoding="async" />
     <slot name="image-details" />
@@ -59,23 +60,25 @@ const {
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14" /></svg>
     </a>
   </div>
+  </div>
 </section>
 
 <style>
   .round-benefits {
+    padding-block: clamp(36px, 6vw, 80px);
+    --heading-surface-ink: var(--ui-accent-ink);
+  }
+  .round-benefits-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: clamp(24px, 5vw, 64px);
     box-sizing: border-box;
-    width: 100%;
-    max-width: 1320px;
-    padding-inline: 20px;
+    width: var(--home-content-width, calc(100% - 40px));
+    max-width: 1280px;
     margin-inline: auto;
-    padding-block: clamp(36px, 6vw, 80px);
-    --heading-surface-ink: var(--ui-accent-ink);
   }
-  .round-benefits > div { min-width: 0; }
+  .round-benefits-layout > div { min-width: 0; }
   .round-benefits-photo {
     display: block;
     width: 100%;
@@ -104,7 +107,7 @@ const {
   }
   .round-benefits-action { --filled-action-radius: 999px; }
   @media (min-width: 1024px) {
-    .round-benefits { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
+    .round-benefits-layout { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
     .round-benefits-photo { max-width: none; }
   }
 </style>
