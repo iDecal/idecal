@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'section'> {
+  title?: string;
+  headingId?: string;
+  eyebrow?: string;
+}
+const { title, headingId, eyebrow, ...attributes } = Astro.props;
+---
+<section {...attributes} data-component="content-section">
+  {title && <header>
+    {eyebrow && <p data-heading-label>{eyebrow}</p>}
+    <h2 id={headingId}>{title}</h2>
+  </header>}
+  <slot />
+</section>

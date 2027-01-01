@@ -1,4 +1,5 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 import Layout from '../layouts/Layout.astro';
 import ContactHero from './blocks/ContactHero.astro';
 import PriceTable from './blocks/PriceTable.astro';
@@ -41,11 +42,11 @@ const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,serviceTyp
     </Fragment>
     <figcaption slot="photo-note" class="q1-hero-caption">Thi công Decal tại khu vực Quận 1</figcaption>
   </ContactHero>
-  <section class="container q1-price-layout"><div>
+  <ContentSection class="container q1-price-layout"><div>
     <Fragment set:html={pricing.before} />
     <PriceTable table={{ label: 'Báo giá dán decal kính Quận 1', ...pricing }} />
     <Fragment set:html={pricing.after} />
-  </div><aside class="q1-offers" set:html={data.offersHtml}></aside></section>
+  </div><aside class="q1-offers" set:html={data.offersHtml}></aside></ContentSection>
   <span id={data.galleryAlias} class="q1-anchor" aria-hidden="true"></span>
   <p class="container local-context-note">{district.localContext}</p>
   <LocalInstallationPhotos areaKey="quan-1" areaName="Quận 1" heading={data.galleryTitle} headingId={data.galleryHeadingId} />

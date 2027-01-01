@@ -1,8 +1,9 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 import { contactLocations } from '../data/contact-locations';
 const location = contactLocations.find(item => item.slug === 'quy-nhon')!;
 ---
-<section id="ban-do" class="container pb-14 md:pb-20" aria-labelledby="quy-nhon-map-title">
+<ContentSection id="ban-do" class="container pb-14 md:pb-20" aria-labelledby="quy-nhon-map-title">
       <h2 id="quy-nhon-map-title" class="brand-heading">Địa điểm iDecal Quy Nhơn</h2>
       <p>{location.address}</p>
       <iframe
@@ -16,4 +17,4 @@ const location = contactLocations.find(item => item.slug === 'quy-nhon')!;
         referrerpolicy="no-referrer-when-downgrade"
       ></iframe>
       <a href={location.mapUrl} target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-4">Mở vị trí trên Google Maps <span class="sr-only">(mở trong tab mới)</span></a>
-    </section>
+    </ContentSection>

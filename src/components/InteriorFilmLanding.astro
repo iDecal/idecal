@@ -1,4 +1,6 @@
 ---
+import RichContent from "./blocks/RichContent.astro";
+import ContentSection from "./blocks/ContentSection.astro";
 import SplitFaq from './blocks/SplitFaq.astro';
 import SplitServiceCta from './SplitServiceCta.astro';
 import BannerBenefits from './BannerBenefits.astro';
@@ -13,38 +15,38 @@ import '../styles/interior-film.css';
 const quote='/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
 ---
 <div class="interior-film-page" data-interior-film>
-  <section class="interior-film-hero" data-feature-hero data-service-hero>
+  <ContentSection class="interior-film-hero" data-feature-hero data-service-hero>
     <div class="container interior-film-hero-grid" data-hero-layout>
       <div class="interior-film-hero-copy" data-hero-copy>
         <nav class="interior-film-breadcrumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/dich-vu/">Dịch vụ</a><span aria-hidden="true">/</span><span aria-current="page">Film nội thất</span></nav>
         <p class="interior-film-eyebrow" data-heading-label>Làm mới không gian cùng iDecal</p>
         <h1>{source.title}</h1>
-        <div class="interior-film-lead" set:html={source.hero.paragraphs[0].html} />
+        <RichContent class="interior-film-lead" html={source.hero.paragraphs[0].html} />
         <div class="interior-film-actions" data-hero-actions><a href="#mau-film-noi-that" class="btn-primary-solid">Khám phá mẫu film <span aria-hidden="true">↓</span></a><a href={quote} class="interior-film-button-secondary">Tư vấn & báo giá <span aria-hidden="true">→</span></a></div>
-        <div class="interior-film-points" data-hero-benefits><div set:html={source.hero.paragraphs.slice(1).map(block=>block.html).join('')} /><BannerBenefits benefits={source.hero.points.map(title=>({title}))} /></div>
+        <div class="interior-film-points" data-hero-benefits><RichContent html={source.hero.paragraphs.slice(1).map(block=>block.html).join('')} /><BannerBenefits benefits={source.hero.points.map(title=>({title}))} /></div>
       </div>
       <figure class="interior-film-hero-photo" data-hero-media><InteriorFilmImage image={source.hero.images[0]} eager /><figcaption>Film dán nội thất</figcaption></figure>
     </div>
-  </section>
+  </ContentSection>
 
   <MaterialCardGrid />
 
-  <section id="loi-ich-film-noi-that" class="interior-film-soft" aria-labelledby={source.benefits.heading.id}>
+  <ContentSection id="loi-ich-film-noi-that" class="interior-film-soft" aria-labelledby={source.benefits.heading.id}>
     <div class="container interior-film-section">
       <header class="interior-film-section-heading"><div><p class="interior-film-eyebrow" data-heading-label>Cải tạo theo cách linh hoạt</p><h2 id={source.benefits.heading.id}>{source.benefits.heading.title}</h2></div>{source.benefits.heading.subtitle&&<p>{source.benefits.heading.subtitle}</p>}</header>
       <div class="interior-film-benefits-layout"><figure><InteriorFilmImage image={source.benefits.image} /></figure><div class="interior-film-benefits">{source.benefits.items.map((item,index)=><article><span class="interior-film-index" aria-hidden="true">{'0'+(index+1)}</span><div><h3 id={item.id}>{item.title}</h3><p>{item.subtitle}</p></div></article>)}</div></div>
     </div>
-  </section>
+  </ContentSection>
 
-  <section id="ung-dung-film-noi-that" class="container interior-film-section" aria-labelledby={source.applications.heading.id}>
+  <ContentSection id="ung-dung-film-noi-that" class="container interior-film-section" aria-labelledby={source.applications.heading.id}>
     <header class="interior-film-section-heading"><div><p class="interior-film-eyebrow" data-heading-label>Tìm ý tưởng cho không gian</p><h2 id={source.applications.heading.id}>{source.applications.heading.title}</h2></div>{source.applications.heading.subtitle&&<p>{source.applications.heading.subtitle}</p>}</header>
     <div class="interior-film-application-tabs" data-film-tabs aria-label="Chọn vị trí ứng dụng" hidden>{applications.map(item=><button type="button" id={'film-tab-'+item.id} data-film-tab data-film-featured={item.featured||undefined} aria-controls={'film-application-'+item.id}>{item.featured&&<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 9v12M7 6l2-2 2 2m2-2 2 2 2-2"/></svg>}{item.title}</button>)}</div>
-    <div class="interior-film-applications">{applications.map((item,index)=><article id={'film-application-'+item.id} data-film-application data-film-featured={item.featured||undefined}><figure><InteriorFilmImage image={item.image} />{item.caption&&<figcaption class="interior-film-application-caption">{item.caption}</figcaption>}</figure><div class="interior-film-application-copy">{item.featured?<p class="interior-film-eyebrow" data-heading-label>Ứng dụng nổi bật</p>:<span class="interior-film-index" aria-hidden="true">{'0'+(index+1)}</span>}<h3 id={'film-application-title-'+item.id}>{item.heading}</h3>{item.description&&<p class="interior-film-original-copy">{item.description}</p>}{item.points.length>0&&<ul class="interior-film-application-points">{item.points.map(point=><li><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 10 4 4 8-8"/></svg><span>{point}</span></li>)}</ul>}<div class="interior-film-original-copy" set:html={item.blocks.map(block=>block.html).join('')} />{item.links.map(link=><a href={link.href} class:list={['interior-film-link',{'interior-film-featured-link':item.featured}]} aria-label={link.label+' về '+item.title.toLocaleLowerCase('vi-VN')}>{link.label}<span aria-hidden="true">→</span></a>)}</div></article>)}</div>
-  </section>
+    <div class="interior-film-applications">{applications.map((item,index)=><article id={'film-application-'+item.id} data-film-application data-film-featured={item.featured||undefined}><figure><InteriorFilmImage image={item.image} />{item.caption&&<figcaption class="interior-film-application-caption">{item.caption}</figcaption>}</figure><div class="interior-film-application-copy">{item.featured?<p class="interior-film-eyebrow" data-heading-label>Ứng dụng nổi bật</p>:<span class="interior-film-index" aria-hidden="true">{'0'+(index+1)}</span>}<h3 id={'film-application-title-'+item.id}>{item.heading}</h3>{item.description&&<p class="interior-film-original-copy">{item.description}</p>}{item.points.length>0&&<ul class="interior-film-application-points">{item.points.map(point=><li><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 10 4 4 8-8"/></svg><span>{point}</span></li>)}</ul>}<RichContent class="interior-film-original-copy" html={item.blocks.map(block=>block.html).join('')} />{item.links.map(link=><a href={link.href} class:list={['interior-film-link',{'interior-film-featured-link':item.featured}]} aria-label={link.label+' về '+item.title.toLocaleLowerCase('vi-VN')}>{link.label}<span aria-hidden="true">→</span></a>)}</div></article>)}</div>
+  </ContentSection>
 
   <div class="container interior-film-projects"><InstallationPhotoGallery photos={interiorFilmGallery} heading="Ảnh công trình film nội thất" id="anh-cong-trinh-film-noi-that" introduction="Tham khảo cách phối vân trên trần, vách, cửa và quầy nội thất. Bấm vào ảnh để xem đầy đủ chi tiết và các góc hoàn thiện." /></div>
 
-  <section id="cau-hoi-film-noi-that" class="interior-film-faq-wrap" aria-labelledby={source.faq.heading.id}>
+  <ContentSection id="cau-hoi-film-noi-that" class="interior-film-faq-wrap" aria-labelledby={source.faq.heading.id}>
     <SplitFaq id="faq-noi-that" headingId={source.faq.heading.id} title={source.faq.heading.title}
       eyebrow="Trước khi thi công" listClass="interior-film-questions"
       items={interiorFilmFaqs.map(item => ({ question: item.question, answerHtml: item.answer.map(block => block.html).join('') }))}>
@@ -68,7 +70,7 @@ const quote='/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
         </ul>
       </aside>
     </div>
-  </section>
+  </ContentSection>
   <SplitServiceCta
     id="tu-van-film-noi-that"
     headingId="interior-film-contact-title"

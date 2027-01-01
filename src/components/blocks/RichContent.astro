@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'div'> { html: string; }
+const { html, class: className, ...attributes } = Astro.props;
+---
+<div {...attributes} class:list={['rich-content-block', className]} data-component="rich-content" set:html={html} />
+<style>
+ .rich-content-block { min-width:0; overflow-wrap:break-word; }
+ .rich-content-block :global(img) {max-width:100%;height:auto;}
+ .rich-content-block :global(figure) {max-width:100%;}
+</style>

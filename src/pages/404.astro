@@ -1,4 +1,5 @@
 ---
+import ContentSection from "../components/blocks/ContentSection.astro";
 import { catalogueCategoryPath } from '../data/navigation-paths';
 import Layout from '../layouts/Layout.astro';
 import SiteSearchForm from '../components/SiteSearchForm.astro';
@@ -8,7 +9,7 @@ import '../styles/recovery-404.css';
 ---
 <Layout title="404 – Không tìm thấy trang | iDecal" description="Tìm lại sản phẩm, dịch vụ hoặc bài viết bạn cần trên iDecal." canonicalURL="https://idecal.vn/404.html" noindex>
   <div class="recovery-scene">
-    <section class="container recovery-page">
+    <ContentSection class="container recovery-page">
       <div class="recovery-hero" data-feature-hero data-hero-layout>
         <div class="recovery-copy">
           <p class="recovery-badge" data-heading-label><span aria-hidden="true"></span>404 · Đường dẫn không tồn tại</p>
@@ -24,6 +25,6 @@ import '../styles/recovery-404.css';
         </a>
       </div>
       <div class="recovery-discover"><p>Hoặc khám phá nhanh</p><RecoveryLinks /></div>
-    </section>
+    </ContentSection>
   </div>
 </Layout>

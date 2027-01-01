@@ -1,4 +1,5 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 import BlogPostShowcase from './BlogPostShowcase.astro';
 import SplitFaq from './blocks/SplitFaq.astro';
 import PriceTable from './blocks/PriceTable.astro';
@@ -30,7 +31,7 @@ const applicationPhotos = [
 const quote = getServiceCta('phim-cach-nhiet').href;
 ---
 <div class="thermal-film-landing" data-thermal-service>
-  <section class="hero" data-heading-theme="light">
+  <ContentSection class="hero" data-heading-theme="light">
     <div class="thermal-hero-content">
       <div class="eyebrow" data-heading-label="">Phim cách nhiệt nhà kính chính hãng</div>
       <h1>{thermalTitle}</h1>
@@ -64,8 +65,8 @@ const quote = getServiceCta('phim-cach-nhiet').href;
         <span>tiết kiệm điện lạnh cho không gian kính</span>
       </div>
     </div>
-  </section>
-  <section class="section thermal-benefits" id="loi-ich" aria-labelledby="thermal-benefits-title">
+  </ContentSection>
+  <ContentSection class="section thermal-benefits" id="loi-ich" aria-labelledby="thermal-benefits-title">
     <div class="container px-4">
       <header class="thermal-benefits-heading">
         <h2 id="thermal-benefits-title">{copy.benefits.heading}</h2>
@@ -81,8 +82,8 @@ const quote = getServiceCta('phim-cach-nhiet').href;
         ))}
       </div>
     </div>
-  </section>
-  <section class="section" id="chon-phim">
+  </ContentSection>
+  <ContentSection class="section" id="chon-phim">
     <div class="container px-4">
       <div class="section-head">
         <h2>{copy.types.heading}</h2>
@@ -97,17 +98,17 @@ const quote = getServiceCta('phim-cach-nhiet').href;
         ))}
       </div>
     </div>
-  </section>
-  <section class="film-brands" id="thuong-hieu-phim" aria-labelledby="film-brands-title">
+  </ContentSection>
+  <ContentSection class="film-brands" id="thuong-hieu-phim" aria-labelledby="film-brands-title">
     <div class="container px-4 film-brand-row">
       <h2 id="film-brands-title">{copy.brands.heading}</h2>
       <ul class="film-brand-list">
         {copy.brands.items.map(brand => <li>{brand}</li>)}
       </ul>
     </div>
-  </section>
+  </ContentSection>
   <span id="mau-san-pham" class="legacy-anchor" aria-hidden="true"></span>
-  <section class="section products-section" id="san-pham">
+  <ContentSection class="section products-section" id="san-pham">
     <div class="container px-4">
       <div class="section-head">
         <div>
@@ -119,14 +120,14 @@ const quote = getServiceCta('phim-cach-nhiet').href;
         {catalogueFilms.map(film => <ThermalProductCard film={film} />)}
       </div>
     </div>
-  </section>
+  </ContentSection>
   <div class="container">
     <FeatureMatrix id="so-sanh-phim" title="So sánh phim cách nhiệt"
       description="Đối chiếu thông số tham khảo của từng mẫu theo danh mục phim iDecal."
       {...thermalComparison} />
   </div>
   <span id="bao-gia-phim-cach-nhiet" class="legacy-anchor" aria-hidden="true"></span>
-  <section class="section film-pricing-section" id="bao-gia">
+  <ContentSection class="section film-pricing-section" id="bao-gia">
     <div class="container px-4">
       <div class="section-head">
         <h2 id="thermal-pricing-title">{copy.pricing.heading}</h2>
@@ -135,9 +136,9 @@ const quote = getServiceCta('phim-cach-nhiet').href;
       <PriceTable table={{ label: copy.pricing.heading, columns: copy.pricing.columns, rows: copy.pricing.rows, class: 'film-price-table' }} />
       <ul class="film-price-notes">{copy.pricing.notes.map(note => <li>{note}</li>)}</ul>
     </div>
-  </section>
+  </ContentSection>
   <span id="ung-dung-phim" class="legacy-anchor" aria-hidden="true"></span>
-  <section class="section" id="ung-dung">
+  <ContentSection class="section" id="ung-dung">
     <div class="container px-4">
       <div class="section-head">
         <h2>{copy.applications.heading}</h2>
@@ -156,9 +157,9 @@ const quote = getServiceCta('phim-cach-nhiet').href;
         ))}
       </div>
     </div>
-  </section>
+  </ContentSection>
   <span id="thi-cong-phim" class="legacy-anchor" aria-hidden="true"></span>
-  <section class="section" id="quy-trinh">
+  <ContentSection class="section" id="quy-trinh">
     <div class="container px-4">
       <Process title={copy.process.heading} steps={copy.process.items} variant="v2" />
       <span id="anh-thi-cong-phim" class="legacy-anchor" aria-hidden="true"></span>
@@ -166,12 +167,12 @@ const quote = getServiceCta('phim-cach-nhiet').href;
         <InstallationPhotoGallery photos={[...thermalPhotoGalleries.projects, ...thermalPhotos]} id="anh-thi-cong-phim-anh" heading={copy.galleryHeading} />
       </div>
     </div>
-  </section>
+  </ContentSection>
   <span id="cau-hoi-phim" class="legacy-anchor" aria-hidden="true"></span>
-  <section class="section faq-section" id="faq">
+  <ContentSection class="section faq-section" id="faq">
     <SplitFaq id="faq-phim-cach-nhiet" title={copy.faqHeading} items={thermalFaqs} />
     <BlogPostShowcase id="thermal-related" title="Bài viết liên quan" posts={relatedPosts} showDescriptions />
-  </section>
+  </ContentSection>
   <SplitServiceCta
     headingId="thermal-consultation-title"
     title="Chọn phim cách nhiệt theo hướng nắng"

@@ -41,7 +41,8 @@ for(const image of retainedImages){
  assert.equal(attr(actual,'alt'),metadata.alt);
  assert.equal(attr(actual,'title'),metadata.title);
 }
-assert.equal(mainNodes.filter(node=>node.tagName==='summary').length,5);
+// The page outline is navigation. Count the five FAQ summaries independently.
+assert.equal(mainNodes.filter(node=>node.tagName==='summary'&&attr(node.parentNode,'data-page-outline')===undefined).length,5);
 assert.ok(!mainNodes.some(node=>node.tagName==='details'&&attr(node,'open')!==undefined));
 for(const question of proof.questions)assert.ok(mainNodes.some(node=>node.tagName==='summary'&&text(node).includes(question)));
 assert.ok(nodes.some(node=>node.tagName==='link'&&attr(node,'rel')==='canonical'&&attr(node,'href')===proof.sourceCanonical));

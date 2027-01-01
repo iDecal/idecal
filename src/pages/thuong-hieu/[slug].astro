@@ -1,4 +1,5 @@
 ---
+import ContentSection from "../../components/blocks/ContentSection.astro";
 import Layout from '../../layouts/Layout.astro';
 import ProductCatalog from '../../components/ProductCatalog.astro';
 import ProductBrandLogo from '../../components/ProductBrandLogo.astro';
@@ -57,10 +58,10 @@ const photoCaption = featuredProduct?.name ?? `Ảnh minh họa ${groups[0]?.nam
     {items.length > 0 ? (
       <ProductCatalog items={items} heading={`Sản phẩm ${brand.name}`} />
     ) : (
-      <section class="container brand-section">
+      <ContentSection class="container brand-section">
         <h2>Mẫu {brand.name}</h2>
         <p>Catalogue hiện chưa có mẫu riêng của hãng này. Bạn có thể gửi mã hoặc ảnh mẫu cho iDecal để trao đổi quy cách và ứng dụng.</p>
-      </section>
+      </ContentSection>
     )}
   </div>
 </Layout>

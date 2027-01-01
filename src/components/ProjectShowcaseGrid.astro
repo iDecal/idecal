@@ -1,4 +1,5 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 import ProjectPhotoCard from './ProjectPhotoCard.astro';
 import type { CollectionEntry } from 'astro:content';
 
@@ -14,7 +15,7 @@ const pageCount = Math.ceil(projects.length / pageSize);
 const listId = `${id}-list`;
 ---
 {projects.length > 0 && (
-  <section id={id} class="project-showcase" aria-labelledby={`${id}-title`} data-project-showcase>
+  <ContentSection id={id} class="project-showcase" aria-labelledby={`${id}-title`} data-project-showcase>
     <h2 id={`${id}-title`} class="brand-heading" tabindex="-1">{title}</h2>
     <div id={listId} class="project-showcase-grid">
       {projects.map((project, index) => (
@@ -35,7 +36,7 @@ const listId = `${id}-list`;
       </nav>
     )}
     <p class="sr-only" role="status" data-showcase-status></p>
-  </section>
+  </ContentSection>
 )}
 
 <script>

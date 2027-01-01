@@ -1,4 +1,5 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 import { serviceOfferings } from '../data/site-offerings';
 
 interface Props {
@@ -14,7 +15,7 @@ const {
 } = Astro.props;
 ---
 
-<section class="container quote-request">
+<ContentSection class="container quote-request">
   <div class="quote-panel" style={{ '--quote-background-image': `url(${JSON.stringify(backgroundImage)})` }}>
     <div class="quote-copy">
       <h2 class="brand-heading">{title}</h2>
@@ -58,7 +59,7 @@ const {
       <noscript><a data-link-tone="light" href="https://zalo.me/0866077040">Nhắn Zalo iDecal</a></noscript>
     </div>
   </div>
-</section>
+</ContentSection>
 
 <script>
   for (const form of document.querySelectorAll<HTMLFormElement>('[data-quote-form]')) {

@@ -1,4 +1,5 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 import { catalogueInstallationPrices } from '../data/catalogue-installation-prices';
 import ProductImage from './ProductImage.astro';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
@@ -56,7 +57,7 @@ const installations = interiorPhotos.images.filter(item => intro.installationIds
     </div>
   </header>
 
-  <section id="ung-dung-film" class="container interior-product-section" aria-labelledby="interior-product-use-title">
+  <ContentSection id="ung-dung-film" class="container interior-product-section" aria-labelledby="interior-product-use-title">
     <h2 id="interior-product-use-title">Ứng dụng trong nội thất</h2>
     <p class="interior-product-use-intro">Tham khảo vị trí phù hợp với {intro.name}. iDecal sẽ đối chiếu mẫu và cách dán theo bề mặt thực tế.</p>
     <div class="interior-product-uses">
@@ -68,9 +69,9 @@ const installations = interiorPhotos.images.filter(item => intro.installationIds
         </div>
       ))}
     </div>
-  </section>
+  </ContentSection>
 
-  <section class="container interior-product-section interior-product-product-photos" aria-labelledby="interior-product-photos-title">
+  <ContentSection class="container interior-product-section interior-product-product-photos" aria-labelledby="interior-product-photos-title">
     <h2 id="interior-product-photos-title">Sản phẩm {intro.name} có tại iDecal</h2>
     <p class="interior-product-use-intro">{isMarble
       ? 'Năm mẫu film TODA trải từ đen, xám đến trắng và kem. So sánh màu nền và độ nổi của đường vân để chọn mẫu hợp với tủ, mặt bàn hoặc vách nội thất.'
@@ -90,7 +91,7 @@ const installations = interiorPhotos.images.filter(item => intro.installationIds
         );
       })}
     </div>
-  </section>
+  </ContentSection>
 
   <div class="container interior-product-installation">
     {installations.length > 0 ? (
@@ -101,15 +102,15 @@ const installations = interiorPhotos.images.filter(item => intro.installationIds
         photos={installations}
       />
     ) : (
-      <section id="anh-thi-cong-film-noi-that" class="interior-product-section">
+      <ContentSection id="anh-thi-cong-film-noi-that" class="interior-product-section">
         <h2>Tham khảo ứng dụng {intro.name}</h2>
         <p>Ảnh đầu trang minh họa bề mặt. Xem thêm cách phối vật liệu theo từng vị trí trên trang dịch vụ.</p>
         <a href="/dich-vu-film-dan-noi-that/#ung-dung-film-noi-that">Xem ứng dụng film nội thất →</a>
-      </section>
+      </ContentSection>
     )}
   </div>
 
-  <section class="interior-product-sample" aria-labelledby="interior-product-sample-title">
+  <ContentSection class="interior-product-sample" aria-labelledby="interior-product-sample-title">
     <div class="container interior-product-section interior-product-sample-grid">
       <div>
         <h2 id="interior-product-sample-title">Trước khi chọn mẫu</h2>
@@ -124,15 +125,15 @@ const installations = interiorPhotos.images.filter(item => intro.installationIds
         <a href="/dich-vu-film-dan-noi-that/">Xem dịch vụ thi công film nội thất →</a>
       </div>
     </div>
-  </section>
+  </ContentSection>
   {related.length > 0 && (
-    <section class="container interior-product-section interior-product-related" aria-labelledby="interior-product-related-title">
+    <ContentSection class="container interior-product-section interior-product-related" aria-labelledby="interior-product-related-title">
       <h2 id="interior-product-related-title">Sản phẩm liên quan</h2>
       <ul>
         {related.map(item => (
           <li><a href={'/san-pham/' + item.slug + '/'}>{item.name}<span aria-hidden="true">→</span></a></li>
         ))}
       </ul>
-    </section>
+    </ContentSection>
   )}
 </div>

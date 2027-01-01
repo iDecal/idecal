@@ -1,4 +1,5 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 import ProductImage from './ProductImage.astro';
 interface Props {
   title: string;
@@ -9,14 +10,14 @@ interface Props {
 }
 const { title, eyebrow, image, imageAlt, serviceHero=false } = Astro.props;
 ---
-<section class="compact-page-banner" data-feature-hero data-product-hero data-service-hero={serviceHero||undefined}>
+<ContentSection class="compact-page-banner" data-feature-hero data-product-hero data-service-hero={serviceHero||undefined}>
   <div class="container">
     <div class="compact-banner-grid" data-hero-layout>
       <div class="compact-banner-copy" data-hero-copy><p class="compact-banner-eyebrow">{eyebrow}</p><h1 class="brand-heading">{title}</h1><div class="compact-banner-description"><slot name="description" /></div><div class="compact-banner-actions" data-hero-actions={serviceHero||undefined}><slot name="actions" /></div>{Astro.slots.has('meta') && <div class="compact-banner-meta" data-hero-benefits={serviceHero||undefined}><slot name="meta" /></div>}</div>
       <figure class="compact-banner-image" data-hero-media><ProductImage src={image} alt={imageAlt} eager />{Astro.slots.has('image-badge') ? <slot name="image-badge" /> : <figcaption>{imageAlt}</figcaption>}</figure>
     </div>
   </div>
-</section>
+</ContentSection>
 <style>
 .compact-page-banner { padding: 36px 0; border-bottom: 1px solid #dce6f3; background: radial-gradient(ellipse at 100% 0%,#eae7ff,transparent 65%),linear-gradient(120deg,#edf7ff,#fafbff); }
 .compact-banner-grid { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 48px; align-items: center; }

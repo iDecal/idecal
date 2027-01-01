@@ -1,4 +1,6 @@
 ---
+import RichContent from "./blocks/RichContent.astro";
+import ContentSection from "./blocks/ContentSection.astro";
 import Layout from '../layouts/Layout.astro';
 import ContactHero from './blocks/ContactHero.astro';
 import Process from './blocks/Process.astro';
@@ -26,12 +28,12 @@ const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,provider:{
     </Fragment>
     <figcaption slot="photo-note">Thi công phim cách nhiệt cho kính</figcaption>
   </ContactHero>
-<section class="container q4-reasons"><div set:html={data.reasonsHeaderHtml}></div><div class="q4-reason-columns">{data.reasonsItems.map(item=><div set:html={item}></div>)}</div></section>
-<section class="q4-applications"><div class="container" set:html={data.applicationsHtml}></div></section>
-<section class="container q4-design" set:html={data.designHtml}></section>
+<ContentSection class="container q4-reasons"><RichContent html={data.reasonsHeaderHtml} /><div class="q4-reason-columns">{data.reasonsItems.map(item=><RichContent html={item} />)}</div></ContentSection>
+<ContentSection class="q4-applications"><RichContent class="container" html={data.applicationsHtml} /></ContentSection>
+<ContentSection class="container q4-design"><RichContent html={data.designHtml} /></ContentSection>
 <Fragment set:html={process.anchors} />
 <Process title={process.title} headingId={process.id} steps={process.steps} variant="v2" />
-<div class="container q4-finish"><section class="q4-tips" set:html={data.tipsHtml}></section><section class="q4-conclusion" set:html={data.conclusionHtml}></section></div>
+<div class="container q4-finish"><ContentSection class="q4-tips"><RichContent html={data.tipsHtml} /></ContentSection><ContentSection class="q4-conclusion"><RichContent html={data.conclusionHtml} /></ContentSection></div>
 <p class="container local-context-note">{district.localContext}</p>
   <LocalInstallationPhotos areaKey="quan-4" areaName="Quận 4" />
 <p class="container q4-note">Ảnh trong phần giới thiệu minh họa ứng dụng vật liệu từ bài gốc, không dùng để xác nhận công trình tại Quận 4. Khi trao đổi nhu cầu, gửi địa chỉ phường/xã hiện tại và hiện trạng kính để xác nhận phạm vi thực hiện.</p>

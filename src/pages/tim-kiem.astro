@@ -1,4 +1,5 @@
 ---
+import ContentSection from "../components/blocks/ContentSection.astro";
 import Layout from '../layouts/Layout.astro';
 import SiteSearchForm from '../components/SiteSearchForm.astro';
 import '../styles/site-search.css';
@@ -10,7 +11,7 @@ const shortcuts = [
 ];
 ---
 <Layout title="Tìm kiếm sản phẩm, dịch vụ & bài viết | iDecal" description="Tìm sản phẩm, mã mẫu, dịch vụ và bài viết trên website iDecal." canonicalURL="https://idecal.vn/tim-kiem/" noindex>
-  <section class="container search-page" data-site-search>
+  <ContentSection class="container search-page" data-site-search>
     <div class="search-panel">
       <div class="search-panel-content">
         <header class="search-page-heading">
@@ -38,7 +39,7 @@ const shortcuts = [
         </a>
       ))}
     </nav>
-  </section>
+  </ContentSection>
 </Layout>
 <script>
   import '../scripts/site-search';

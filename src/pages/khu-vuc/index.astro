@@ -1,4 +1,5 @@
 ---
+import ContentSection from "../../components/blocks/ContentSection.astro";
 import { regionPath } from '../../data/navigation-paths';
 import {getServicePath} from '../../data/service-routes';
 import { updatedRegionalContent } from '../../data/regional-content';
@@ -7,7 +8,7 @@ import { regions, regionalServices } from '../../data/regions';
 ---
 
 <Layout title="Khu vực tư vấn & thi công decal | iDecal" description="Khám phá giải pháp decal và phim cách nhiệt tại TP.HCM, Vũng Tàu, Đồng Nai, Nha Trang, Quy Nhơn, Bình Dương, Đà Nẵng và Hà Nội. Trao đổi công trình cùng iDecal.">
-  <section class="border-b border-border bg-surface py-14 md:py-20" data-feature-hero>
+  <ContentSection class="border-b border-border bg-surface py-14 md:py-20" data-feature-hero>
     <div class="container" data-hero-layout>
       <div>
 
@@ -21,9 +22,9 @@ import { regions, regionalServices } from '../../data/regions';
       </div>
       <figure data-hero-media><img src="/images/van-phong/office-glass-01.webp" alt="Vách kính văn phòng dán Decal mờ" width="960" height="640" fetchpriority="high" /><figcaption>Tư vấn và thi công theo khu vực</figcaption></figure>
     </div>
-  </section>
+  </ContentSection>
 
-  <section id="danh-sach-khu-vuc" class="container scroll-mt-24 py-14 md:py-20">
+  <ContentSection id="danh-sach-khu-vuc" class="container scroll-mt-24 py-14 md:py-20">
     <div class="mb-10 max-w-3xl">
       <h2 class="brand-heading">Tìm giải pháp tại khu vực của bạn</h2>
       <p>Thông tin dịch vụ, lưu ý triển khai và câu hỏi thường gặp cho 8 địa phương. Gửi địa chỉ cụ thể để trao đổi lịch khảo sát, phương án thi công và các chi phí liên quan.</p>
@@ -45,9 +46,9 @@ import { regions, regionalServices } from '../../data/regions';
         </article>
       ))}
     </div>
-  </section>
+  </ContentSection>
 
-  <section class="bg-surface py-14 md:py-20">
+  <ContentSection class="bg-surface py-14 md:py-20">
     <div class="container">
       <h2 class="brand-heading">Một nhu cầu, nhiều cách ứng dụng</h2>
       <p class="mb-8 max-w-3xl">Tìm hạng mục phù hợp theo mục đích sử dụng, sau đó trao đổi điều kiện thực tế tại địa phương của bạn.</p>
@@ -60,9 +61,9 @@ import { regions, regionalServices } from '../../data/regions';
         ))}
       </div>
     </div>
-  </section>
+  </ContentSection>
 
-  <section class="container grid gap-10 py-14 md:py-20 lg:grid-cols-2">
+  <ContentSection class="container grid gap-10 py-14 md:py-20 lg:grid-cols-2">
     <div>
       <h2 class="brand-heading">Chuẩn bị đúng thông tin để tư vấn sát nhu cầu</h2>
       <p>Vị trí và diện tích chỉ là điểm bắt đầu. Ảnh hiện trạng, hướng nắng, tình trạng nền và cách không gian đang hoạt động đều có thể ảnh hưởng lựa chọn vật liệu và kế hoạch thi công.</p>
@@ -83,5 +84,5 @@ import { regions, regionalServices } from '../../data/regions';
       <h3 class="text-base font-semibold">Chưa thấy địa điểm của mình trong danh sách?</h3>
       <p class="!mb-0 text-sm">Gọi <a href="tel:0866077040" class="font-semibold text-primary">0866.077.040</a> hoặc gửi thông tin qua Zalo để trao đổi nhu cầu và địa chỉ cụ thể.</p>
     </div>
-  </section>
+  </ContentSection>
 </Layout>

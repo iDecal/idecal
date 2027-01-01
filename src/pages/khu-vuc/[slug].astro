@@ -1,4 +1,5 @@
 ---
+import ContentSection from "../../components/blocks/ContentSection.astro";
 import {getServicePath} from '../../data/service-routes';
 import QuyNhonMap from '../../components/QuyNhonMap.astro';
 import regionContext from '../../data/region-context.json';
@@ -33,7 +34,7 @@ const steps = [
 ---
 
 {region.slug==='tp-hcm'?<HcmLanding /> : importedArticle ? <ImportedRegionalLanding region={region} article={importedArticle} /> : updatedContent ? <RegionalLanding region={region} content={updatedContent} /> : <Layout title={`Dán decal & phim cách nhiệt tại ${region.name} | iDecal`} description={region.description} structuredData={[areaFaqSchema(localFaq.items)]}>
-  <section data-page-hero class="relative overflow-hidden border-b border-border bg-surface py-14 md:py-20">
+  <ContentSection data-page-hero class="relative overflow-hidden border-b border-border bg-surface py-14 md:py-20">
     <div class="container">
 
       <div class="grid items-start gap-10 lg:grid-cols-[1.6fr_1fr]">
@@ -54,10 +55,10 @@ const steps = [
         </aside>
       </div>
     </div>
-  </section>
+  </ContentSection>
 
   {region.slug==='tp-hcm'&&<DistrictDirectory />}
-  <section class="container py-14 md:py-20" aria-labelledby="local-needs-title">
+  <ContentSection class="container py-14 md:py-20" aria-labelledby="local-needs-title">
     <div class="mb-10 max-w-4xl">
       <h2 id="local-needs-title" class="brand-heading">Giải pháp phù hợp với không gian tại {region.name}</h2>
       {region.introduction.map(paragraph => <p class="leading-relaxed">{paragraph}</p>)}<p class="leading-relaxed">{regionContext[region.slug as keyof typeof regionContext]}</p>
@@ -71,9 +72,9 @@ const steps = [
         </article>
       ))}
     </div>
-  </section>
+  </ContentSection>
 
-  <section id="dich-vu" class="scroll-mt-24 bg-surface py-14 md:py-20">
+  <ContentSection id="dich-vu" class="scroll-mt-24 bg-surface py-14 md:py-20">
     <div class="container">
       <h2 class="brand-heading">Dịch vụ gợi ý cho công trình tại {region.name}</h2>
       <p class="mb-8 max-w-3xl">Lựa chọn theo nhu cầu thực tế của mặt bằng. Mỗi hạng mục có thông tin riêng để bạn tham khảo vật liệu và cách ứng dụng trước khi trao đổi.</p>
@@ -87,9 +88,9 @@ const steps = [
         ))}
       </div>
     </div>
-  </section>
+  </ContentSection>
 
-  <section class="container grid gap-10 py-14 md:py-20 lg:grid-cols-2" aria-labelledby="planning-title">
+  <ContentSection class="container grid gap-10 py-14 md:py-20 lg:grid-cols-2" aria-labelledby="planning-title">
     <div>
       <h2 id="planning-title" class="brand-heading">Trao đổi địa điểm và kế hoạch thi công</h2>
       <p>Cung cấp vị trí cụ thể tại {region.name} để iDecal kiểm tra điều kiện triển khai và thống nhất lịch. Các khu vực dưới đây giúp bạn mô tả địa điểm khi gửi yêu cầu:</p>
@@ -106,11 +107,11 @@ const steps = [
         </article>
       ))}
     </div>
-  </section>
+  </ContentSection>
 
   {region.slug === 'quy-nhon' && <QuyNhonMap />}
 
-  <section id="bao-gia" class="scroll-mt-24 border-y border-border bg-surface py-14 md:py-20">
+  <ContentSection id="bao-gia" class="scroll-mt-24 border-y border-border bg-surface py-14 md:py-20">
     <div class="container">
       <div class="mb-10 max-w-3xl">
         <h2 class="brand-heading">Báo giá tại {region.name} cần những thông tin nào?</h2>
@@ -140,9 +141,9 @@ const steps = [
       </div>
       <a href="https://zalo.me/0866077040" class="btn-primary-solid mt-8">Gửi thông tin qua Zalo</a>
     </div>
-  </section>
+  </ContentSection>
 
-  <section class="container py-14 md:py-20" aria-labelledby="process-title">
+  <ContentSection class="container py-14 md:py-20" aria-labelledby="process-title">
     <h2 id="process-title" class="brand-heading">Từ yêu cầu đến phương án thực hiện</h2>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((step, index) => (
@@ -153,12 +154,12 @@ const steps = [
         </div>
       ))}
     </div>
-  </section>
+  </ContentSection>
 
   <LocalInstallationPhotos areaKey={region.slug} areaName={region.name} />
   <LocalAreaFaq title={localFaq.title} items={localFaq.items} />
 
-  <section class="container pb-16 md:pb-20">
+  <ContentSection class="container pb-16 md:pb-20">
     <div class="rounded-3xl brand-dark bg-brand-navy px-6 py-12 text-center md:px-12">
       <h2 class="text-white">Trao đổi công trình của bạn tại {region.name}</h2>
       <p class="mx-auto mb-8 max-w-2xl text-brand-inverse">Gửi ảnh, địa chỉ và nhu cầu. iDecal sẽ cùng bạn làm rõ giải pháp, khối lượng và kế hoạch phù hợp.</p>
@@ -168,5 +169,5 @@ const steps = [
       </div>
     </div>
     <LocalNearbyAreas areaKey={region.slug} />
-  </section>
+  </ContentSection>
 </Layout>}

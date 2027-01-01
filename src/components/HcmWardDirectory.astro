@@ -1,7 +1,8 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 import { districts, districtUrl } from '../data/districts';
 ---
-<section id="phuong-xa" class="hcm-district-map" aria-labelledby="hcm-district-map-title">
+<ContentSection id="phuong-xa" class="hcm-district-map" aria-labelledby="hcm-district-map-title">
   <span id="quan-huyen" class="hcm-anchor-alias" aria-hidden="true"></span>
   <h2 id="hcm-district-map-title">Bản đồ khu vực TP.HCM</h2>
   <iframe
@@ -19,4 +20,4 @@ import { districts, districtUrl } from '../data/districts';
       </a>
     ))}
   </nav>
-</section>
+</ContentSection>

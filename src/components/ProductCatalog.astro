@@ -1,4 +1,5 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 import ProductCard from './ProductCard.astro';
 import { productCategories, type Product, type ProductCategory } from '../data/catalogue';
 import '../styles/catalogue-shop.css';
@@ -8,7 +9,7 @@ const { items, category, heading, shop = false } = Astro.props;
 const categories = shop ? productCategories.filter(option => items.some(product => product.category === option.slug)) : [];
 const brands = shop ? [...new Set(items.map(product => product.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi')) : [];
 ---
-<section id={shop ? 'danh-muc' : 'mau-san-pham'} class="shop-catalogue scroll-mt-24" data-catalog>
+<ContentSection id={shop ? 'danh-muc' : 'mau-san-pham'} class="shop-catalogue scroll-mt-24" data-catalog>
   <div class="container min-w-0">
     <header class="shop-catalogue-heading">
       <h2 class="brand-heading">{heading ?? (category ? `Mẫu ${category.name.toLocaleLowerCase('vi-VN')}` : 'Khám phá catalogue sản phẩm')}</h2>
@@ -30,5 +31,5 @@ const brands = shop ? [...new Set(items.map(product => product.brand).filter(Boo
     {shop && <p class="shop-empty" data-catalog-empty hidden>Không tìm thấy sản phẩm phù hợp.</p>}
     <div class="shop-more"><button type="button" data-catalog-more hidden>Xem thêm sản phẩm</button></div>
   </div>
-</section>
+</ContentSection>
 <script>import '../scripts/catalogue';</script>

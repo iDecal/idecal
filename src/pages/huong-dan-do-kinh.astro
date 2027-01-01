@@ -1,4 +1,5 @@
 ---
+import ContentSection from "../components/blocks/ContentSection.astro";
 import Layout from '../layouts/Layout.astro';
 import GlassMeasurementDiagram from '../components/GlassMeasurementDiagram.astro';
 import '../styles/glass-measurement.css';
@@ -31,7 +32,7 @@ const quoteTemplate = [
       <figure data-hero-media><GlassMeasurementDiagram /><figcaption>Đo ngang × cao phần kính bên trong khung</figcaption></figure>
     </header>
     <div class="container glass-guide-content">
-      <section id="cach-do" aria-labelledby="measure-steps-title">
+      <ContentSection id="cach-do" aria-labelledby="measure-steps-title">
         <p class="glass-guide-eyebrow">01 · Lấy kích thước</p>
         <h2 id="measure-steps-title">Đo từng ô, ghi từng dòng</h2>
         <ol class="glass-guide-steps">
@@ -41,8 +42,8 @@ const quoteTemplate = [
           <li><h3>Đối chiếu số lượng trước khi gửi</h3><p>Gộp các ô cùng kích thước và cùng cách dán vào một dòng, ghi số lượng. Với kính cong, vát, tam giác hoặc có lỗ khoét, gửi ảnh và kích thước bao ngoài để trao đổi cách lấy mẫu cụ thể.</p></li>
         </ol>
         <aside class="glass-guide-note"><strong>Ghi kích thước thực tế, chưa cộng bù.</strong><p>iDecal sẽ trao đổi phần chừa mép, khổ cuộn, chiều hoa văn và cách chia tấm khi chốt phương án. Chỉ đo ở vị trí tiếp cận an toàn; kính cao hoặc khó với nên gửi ảnh trước để sắp xếp khảo sát.</p></aside>
-      </section>
-      <section id="tinh-dien-tich" aria-labelledby="measure-area-title">
+      </ContentSection>
+      <ContentSection id="tinh-dien-tich" aria-labelledby="measure-area-title">
         <p class="glass-guide-eyebrow">02 · Ước tính khối lượng</p>
         <h2 id="measure-area-title">Tính diện tích kính cần dán</h2>
         <p>Với các ô chữ nhật cùng kích thước: <strong>diện tích = ngang (m) × cao (m) × số lượng</strong>. Đổi cm sang m bằng cách chia cho 100; đổi mm sang m bằng cách chia cho 1.000.</p>
@@ -51,8 +52,8 @@ const quoteTemplate = [
         </div>
         <p>Nếu chỉ dán dải mờ cao 90 cm trên hai ô rộng 120 cm, diện tích phần dán là <strong>1,20 × 0,90 × 2 = 2,16 m²</strong>. Dùng chiều cao phần dán thay cho chiều cao toàn ô.</p>
         <p class="glass-guide-muted">Diện tích giúp ước tính ban đầu. Giá hoàn thiện còn phụ thuộc mã vật liệu, khổ cuộn, phần in/cắt logo, tháo lớp cũ, công dán và điều kiện tiếp cận kính. Hãy làm rõ các hạng mục này khi nhận báo giá.</p>
-      </section>
-      <section id="anh-can-gui" aria-labelledby="measure-photos-title">
+      </ContentSection>
+      <ContentSection id="anh-can-gui" aria-labelledby="measure-photos-title">
         <p class="glass-guide-eyebrow">03 · Cho biết hiện trạng</p>
         <h2 id="measure-photos-title">Gửi ảnh để tư vấn sát với công trình</h2>
         <ul class="glass-guide-list">
@@ -62,15 +63,15 @@ const quoteTemplate = [
           <li><strong>Mã mẫu hoặc hình mong muốn:</strong> kèm file logo nếu cần in/cắt, địa chỉ, tầng và thời gian dự kiến làm.</li>
         </ul>
         <p>Với kính ở tòa nhà, gửi thêm giờ được thi công và quy định vận chuyển vật tư. Nếu chưa đo đủ, cứ gửi phần đã có và ghi rõ số nào là ước lượng để cùng kiểm tra lại.</p>
-      </section>
-      <section id="mau-gui-bao-gia" aria-labelledby="measure-template-title">
+      </ContentSection>
+      <ContentSection id="mau-gui-bao-gia" aria-labelledby="measure-template-title">
         <p class="glass-guide-eyebrow">04 · Gửi yêu cầu</p>
         <h2 id="measure-template-title">Sao chép mẫu và điền số đo của bạn</h2>
         <pre class="glass-guide-template" data-quote-template>{quoteTemplate}</pre>
         <div class="glass-guide-actions"><button type="button" data-copy-measurements class="glass-guide-copy">Sao chép mẫu thông tin</button><a href="/lien-he-idecal#yeu-cau" data-measurement-contact class="btn-primary-solid">Gửi kích thước báo giá →</a><a href="https://zalo.me/0866077040" class="btn-idecal-bold">Nhắn Zalo iDecal</a></div>
         <p data-copy-status class="glass-guide-copy-status" role="status" aria-live="polite"></p>
         <p class="glass-guide-muted">Kích thước bạn gửi dùng để trao đổi báo giá ban đầu. Trước khi sản xuất hoặc cắt theo yêu cầu, hai bên cần xác nhận lại kích thước và phương án thực hiện.</p>
-      </section>
+      </ContentSection>
     </div>
   </div>
 </Layout>

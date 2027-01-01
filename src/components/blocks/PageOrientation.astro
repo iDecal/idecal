@@ -1,0 +1,67 @@
+---
+import { productMenu } from "../../data/product-navigation";
+interface Props { title: string; regional?: boolean; preview?: boolean; }
+const { title, regional = false, preview = false } = Astro.props;
+const path = Astro.url.pathname;
+const parent = regional || path.startsWith('/khu-vuc') || path.startsWith('/vi-tri/')
+  ? { name:'Khu vực', href:'/khu-vuc/' }
+  : path.startsWith('/san-pham') || path.startsWith('/danh-muc-san-pham/') || productMenu.some(group => path.replace(/^\/|\/$/g, '') === group.slug)
+    ? { name:'Sản phẩm', href:'/san-pham/' }
+    : path.startsWith('/thuong-hieu/') ? {name:'Thương hiệu',href:'/thuong-hieu/'}
+    : path.startsWith('/cong-trinh-hoan-thanh') ? {name:'Công trình hoàn thành',href:'/cong-trinh-hoan-thanh/'}
+    : path.startsWith('/dich-vu') || path === '/bang-gia/' ? { name:'Dịch vụ', href:'/dich-vu/' } : undefined;
+const current = title.replace(/\s*\|\s*iDecal.*$/i,'').trim();
+---
+<div class="page-orientation container">
+  <nav class="page-location" aria-label="Đường dẫn trang">
+    <ol>
+      <li><a href="/">Trang chủ</a></li>
+      {parent && path.replace(/\/$/,'') !== parent.href.replace(/\/$/,'') && <li><a href={parent.href}>{parent.name}</a></li>}
+      <li aria-current="page">{current}</li>
+    </ol>
+  </nav>
+</div>
+{!preview && <details class="page-outline container" data-page-outline hidden>
+  <summary>Nội dung trên trang</summary>
+  <nav aria-label="Mục lục trang"><ol></ol></nav>
+</details>}
+<script>
+ function initializePageOutline() {
+  const outline=document.querySelector<HTMLDetailsElement>('[data-page-outline]');
+  const main=outline?.closest('main');
+  if(!outline || !main || outline.dataset.ready)return;
+  const headings=[...main.querySelectorAll<HTMLHeadingElement>('h2')].filter(h=>h.textContent?.trim() && !h.closest('[data-page-outline],dialog,[hidden]'));
+  if(headings.length<3)return;
+  const list=outline.querySelector('ol')!;
+  headings.forEach((heading,index)=>{
+   if(!heading.id){let id=`page-section-${index+1}`;while(document.getElementById(id))id+='-section';heading.id=id;}
+   const item=document.createElement('li');const link=document.createElement('a');
+   link.href='#'+encodeURIComponent(heading.id);link.textContent=heading.textContent?.trim()??'';
+   link.addEventListener('click',()=>{
+    heading.tabIndex=-1;heading.focus({preventScroll:true});
+   });
+   item.append(link);list.append(item);
+  });
+  const hero=main.querySelector('h1')?.closest('section');
+  if(hero && main.contains(hero))hero.insertAdjacentElement('afterend',outline);
+  outline.hidden=false;outline.dataset.ready='true';
+ }
+ initializePageOutline();
+ document.addEventListener('astro:page-load',initializePageOutline);
+</script>
+<style>
+ .page-orientation {padding-block:14px;}
+ :global(main:has(nav[aria-label="Đường dẫn trang"]:not(.page-location))) .page-orientation {display:none;}
+ .page-location ol {display:flex;flex-wrap:wrap;gap:6px 10px;margin:0;padding:0;list-style:none;font-size:13px;line-height:1.7;color:#52677b;}
+ .page-location li {min-width:0;overflow-wrap:anywhere;}
+ .page-location li+li::before {content:'›';padding-right:10px;color:#63778a;}
+ .page-location a {display:inline-flex;align-items:center;min-height:44px;color:#155a8a;text-decoration:underline;text-underline-offset:3px;}
+ .page-outline {margin-block:20px 28px;border:1px solid #d6e4ed;border-radius:12px;background:#f6faff;padding:0;}
+ .page-outline[hidden] {display:none;}
+ summary {padding:16px 20px;cursor:pointer;font-size:16px;font-weight:600;color:#12365b;min-height:48px;}
+ .page-outline nav {padding:0 20px 16px;}
+ .page-outline ol {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;list-style:none;margin:0;padding:0;}
+ .page-outline a {display:flex;align-items:center;min-height:44px;padding-block:8px;color:#155a8a;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}
+ a:focus-visible,summary:focus-visible {outline:3px solid #006edc;outline-offset:3px;border-radius:4px;}
+ @media(max-width:767px) {.page-outline {width:calc(100% - 40px);}.page-outline ol {grid-template-columns:1fr;}}
+</style>

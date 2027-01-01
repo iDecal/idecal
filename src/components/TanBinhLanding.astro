@@ -1,4 +1,5 @@
 ---
+import RichContent from "./blocks/RichContent.astro";
 import Layout from '../layouts/Layout.astro';
 import ContactHero from './blocks/ContactHero.astro';
 import NavigationLinks from './blocks/NavigationLinks.astro';
@@ -34,12 +35,12 @@ const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,provider:{
   <Fragment slot="copy">
     <p class="tb-eyebrow">iDecal · In ấn & thi công</p>
     <h1 id="tan-binh-title">{data.heading}</h1>
-    <div class="tb-lead" set:html={introHtml}></div>
+    <RichContent class="tb-lead" html={introHtml} />
     <a class="btn-primary-solid" href={districtBookingUrl(district.slug)}>Gửi ảnh và nhu cầu →</a>
   </Fragment>
   <figcaption slot="photo-note">Thi công Decal tại khu vực Tân Bình</figcaption>
 </ContactHero>
-<div class="container tb-layout"><aside class="tb-outline"><details><summary>Mục lục bài viết<span aria-hidden="true">+</span></summary><NavigationLinks label="Mục lục bài viết" links={articleLinks} /></details><a href="tel:0866077040" class="tb-phone">Tư vấn: 0866.077.040</a></aside><div class="tb-copy" set:html={articleHtml} /></div>
+<div class="container tb-layout"><aside class="tb-outline"><details><summary>Mục lục bài viết<span aria-hidden="true">+</span></summary><NavigationLinks label="Mục lục bài viết" links={articleLinks} /></details><a href="tel:0866077040" class="tb-phone">Tư vấn: 0866.077.040</a></aside><RichContent class="tb-copy" html={articleHtml} /></div>
 <p class="container local-context-note">{district.localContext}</p>
   <LocalInstallationPhotos areaKey="quan-tan-binh" areaName="Tân Bình" heading={data.galleryTitle} headingId={data.galleryHeadingId} />
 <div class="container tb-current"><p>Thông tin trong bài gốc được giữ nguyên. Số liên hệ hiện tại: <a href="tel:0866077040">0866.077.040</a>. Khi đặt dịch vụ, vui lòng xác nhận mã vật liệu, thời hạn bảo hành và địa chỉ phường/xã hiện tại.</p><a href={districtBookingUrl(district.slug)} class="btn-primary-solid">Trao đổi dịch vụ tại Tân Bình →</a></div>

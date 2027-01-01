@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContentSection from '../../components/blocks/ContentSection.astro';
+import ProductBrandLogo from '../../components/ProductBrandLogo.astro';
+import brands from '../../data/product-brands.json';
+import { productLandings } from '../../data/site-offerings';
+---
+<Layout title="Thương hiệu vật liệu | iDecal" description="Tra cứu các thương hiệu phim cách nhiệt và film nội thất trong catalogue iDecal. Xem từng thương hiệu để chọn mẫu và trao đổi vật liệu.">
+  <ContentSection class="container brand-directory">
+    <p data-heading-label>Tra cứu vật liệu</p>
+    <h1>Thương hiệu vật liệu</h1>
+    <p>Chọn thương hiệu để xem sản phẩm trong catalogue. Khi chọn vật liệu, hãy đối chiếu mã mẫu và bề mặt thi công với iDecal.</p>
+    <ul>
+      {brands.map(brand=><li><a href={`/thuong-hieu/${brand.slug}/`}>
+        <ProductBrandLogo {...brand} />
+        <h2>{brand.name}</h2>
+        <p>{brand.groups.map(slug=>productLandings.find(group=>group.slug===slug)?.name).filter(Boolean).join(' · ')}</p>
+        <span>Xem sản phẩm →</span>
+      </a></li>)}
+    </ul>
+  </ContentSection>
+</Layout>
+<style>
+ .brand-directory {padding-block:36px 64px;}
+ .brand-directory>p {max-width:65ch;}
+ ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin-top:30px;}
+ li {min-width:0;}
+ a {display:flex;flex-direction:column;height:100%;padding:24px;border:1px solid #d7e4ed;border-radius:16px;background:#fff;}
+ h2 {font-size:20px;margin-block:22px 10px;}
+ span {margin-top:auto;padding-top:16px;color:#006edc;}
+ a:focus-visible {outline:3px solid #006edc;outline-offset:4px;}
+ a:hover {border-color:#006edc;background:#f6faff;}
+ @media(max-width:767px){ul {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}a {padding:16px;}}
+ @media(max-width:359px){ul {grid-template-columns:1fr;}}
+</style>

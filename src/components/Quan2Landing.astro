@@ -1,4 +1,8 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
+import RichContent from "./blocks/RichContent.astro";
+import ContactHero from './blocks/ContactHero.astro';
+import {archivedHeroCopy} from '../lib/district-article';
 import SplitFaq from './blocks/SplitFaq.astro';
 import Layout from '../layouts/Layout.astro';
 import LocalInstallationPhotos from './LocalInstallationPhotos.astro';
@@ -9,18 +13,16 @@ import {districts,districtBookingUrl} from '../data/districts';
 import '../styles/quan-2.css';
 import '../styles/district-clean.css';
 import '../styles/local-context.css';
+const hero=archivedHeroCopy(data.heroHtml);
 const district=districts.find(item=>item.slug==='quan-2')!;
 const questions=data.faqGroups.flatMap(group=>group.items);
 const schema=[{'@type':'Service',name:data.title,url:data.originalUrl,serviceType:'Decal dán kính, phim cách nhiệt và film nội thất',provider:{'@id':'https://idecal.vn/#organization'},areaServed:{'@type':'Place',name:'Khu vực Quận 2'}},areaFaqSchema(questions)];
 ---
 <Layout regionalPage title={data.title} description={data.description} image={data.images[0].src} canonicalURL={data.originalUrl} structuredData={schema}>
 <article class="q2-page">
-  <header class="q2-intro" data-feature-hero><div class="container feature-imported-hero" set:html={data.heroHtml
-    .replace('id="gspb_row-id-gsbp-6554728"','id="gspb_row-id-gsbp-6554728" data-hero-layout')
-    .replace('id="gspb_col-id-gsbp-b82c3e6"','id="gspb_col-id-gsbp-b82c3e6" data-hero-media')
-    .replace(/(<img\b[^>]*>)(<\/figure>)?/, '$1$2<span data-hero-caption>Thi công Decal tại khu vực Quận 2</span>')}></div></header>
-  <section class="container q2-needs" set:html={data.needsHtml}></section>
-  <section class="q2-benefits"><div class="container" set:html={data.benefitsHtml}></div></section>
+  <ContactHero headingId={hero.headingId} image={data.images[0]} phone=""><Fragment slot="copy"><Fragment set:html={hero.html} /></Fragment></ContactHero>
+  <ContentSection class="container q2-needs"><RichContent html={data.needsHtml} /></ContentSection>
+  <ContentSection class="q2-benefits"><RichContent class="container" html={data.benefitsHtml} /></ContentSection>
   <p class="container local-context-note">{district.localContext}</p>
   <LocalInstallationPhotos areaKey="quan-2" areaName="Quận 2" heading={data.galleryTitle} headingId={data.galleryHeadingId} />
   <SplitFaq id="cau-hoi" headingId={data.faqHeadingId} title={data.faqTitle} groups={data.faqGroups} />

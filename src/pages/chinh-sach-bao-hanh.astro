@@ -1,4 +1,5 @@
 ---
+import ContentSection from "../components/blocks/ContentSection.astro";
 import Layout from '../layouts/Layout.astro';
 
 const title = 'Chính sách bảo hành';
@@ -33,7 +34,7 @@ const warrantyPeriods = [
       </div>
     </header>
 
-    <section class="container warranty-terms" aria-labelledby="warranty-period">
+    <ContentSection class="container warranty-terms" aria-labelledby="warranty-period">
       <h2 id="warranty-period">Thời hạn bảo hành</h2>
       <ul class="period-grid">
         {warrantyPeriods.map(({ duration, unit, description }) => (
@@ -47,9 +48,9 @@ const warrantyPeriods = [
         <h3 id="warranty-coverage">Phạm vi áp dụng</h3>
         <p>Chính sách áp dụng cho decal dán kính sử dụng trong nội thất. iDecal đối chiếu mã vật liệu, hạng mục và tình trạng thực tế với nội dung bảo hành đã xác nhận cho từng công trình.</p>
       </div>
-    </section>
+    </ContentSection>
 
-    <section class="container warranty-support" id="yeu-cau-bao-hanh" aria-labelledby="warranty-request">
+    <ContentSection class="container warranty-support" id="yeu-cau-bao-hanh" aria-labelledby="warranty-request">
       <div class="support-grid">
         <img class="support-photo" src={`${photoDirectory}/vach-kinh-decal-mo-van-phong-fam-interior.webp`} alt="Vách kính văn phòng FAM INTERIOR sau khi dán decal mờ" width="1280" height="961" loading="lazy" decoding="async" />
         <div class="support-content">
@@ -67,7 +68,7 @@ const warrantyPeriods = [
           </div>
         </div>
       </div>
-    </section>
+    </ContentSection>
   </article>
 </Layout>
 

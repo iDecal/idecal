@@ -1,4 +1,5 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 import ProductGroupIcon from './ProductGroupIcon.astro';
 
 type Solution = {
@@ -26,7 +27,7 @@ const {
 } = Astro.props;
 ---
 {items.length > 0 && (
-  <section id={id} class="solution-overview" aria-labelledby={`${id}-title`}>
+  <ContentSection id={id} class="solution-overview" aria-labelledby={`${id}-title`}>
     <header>
       {eyebrow && <p>{eyebrow}</p>}
       <h2 id={`${id}-title`} class="brand-heading">{title}</h2>
@@ -41,7 +42,7 @@ const {
         </li>
       ))}
     </ul>
-  </section>
+  </ContentSection>
 )}
 <style>
   .solution-overview { padding-block:clamp(32px, 6vw, 84px); background:var(--ui-accent-surface); color:var(--ui-accent-ink); text-align:center; }

@@ -1,4 +1,6 @@
 ---
+import RichContent from "./blocks/RichContent.astro";
+import ContentSection from "./blocks/ContentSection.astro";
 import ContactHero from "./blocks/ContactHero.astro";
 import Process from "./blocks/Process.astro";
 import PriceTable from "./blocks/PriceTable.astro";
@@ -63,7 +65,7 @@ const sections = article.sections.map(({ html = '', ...section }) => ({
   ) : <ContactHero headingId={headingId} heading={Title} image={article.image}>
     <Fragment slot="copy">
       <Title id={headingId}>{article.title}</Title>
-      <div class="area-article-prose" set:html={article.introHtml} />
+      <RichContent class="area-article-prose" html={article.introHtml} />
       <a class="btn-primary-solid area-article-action" href={booking}>Gửi yêu cầu tư vấn</a>
     </Fragment>
   </ContactHero>}
@@ -72,33 +74,33 @@ const sections = article.sections.map(({ html = '', ...section }) => ({
 
   <div class="container area-article-body">
     {sections.map((section) => (
-      <section class="area-article-section">
+      <ContentSection class="area-article-section">
         {section.benefits ? (
           <ImageBenefits title={section.title} headingId={section.id} {...section.benefits} variant="split" />
         ) : section.cards.items.length > 1 ? (
           <ServicePhotoGrid title={section.title} headingId={section.id} heading={SectionTitle} items={section.cards.items}>
-            <div slot="description" set:html={section.cards.introHtml} />
+            <RichContent slot="description" html={section.cards.introHtml} />
           </ServicePhotoGrid>
         ) : section.process ? (
           <>
             <Process title={section.title} headingId={section.id} steps={section.process.steps} variant="v2">
-              <div slot="description" class="area-article-prose" set:html={section.process.before} />
+              <RichContent slot="description" class="area-article-prose" html={section.process.before} />
             </Process>
-            <div class="area-article-prose" set:html={section.process.after} />
+            <RichContent class="area-article-prose" html={section.process.after} />
           </>
         ) : (
           <>
             <SectionTitle id={section.id}>{section.title}</SectionTitle>
             {section.pricing ? (
               <>
-                <div class="area-article-prose" set:html={section.pricing.before} />
+                <RichContent class="area-article-prose" html={section.pricing.before} />
                 <PriceTable table={{ label: section.title, ...section.pricing }} />
-                <div class="area-article-prose price-followup" set:html={section.pricing.after} />
+                <RichContent class="area-article-prose price-followup" html={section.pricing.after} />
               </>
-            ) : <div class="area-article-prose" set:html={embedded ? section.html.replaceAll('<h3 ', '<h4 ').replaceAll('</h3>', '</h4>') : section.html} />}
+            ) : <RichContent class="area-article-prose" html={embedded ? section.html.replaceAll('<h3 ', '<h4 ').replaceAll('</h3>', '</h4>') : section.html} />}
           </>
         )}
-      </section>
+      </ContentSection>
     ))}
   </div>
 </article>

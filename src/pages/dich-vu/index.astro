@@ -1,4 +1,5 @@
 ---
+import ContentSection from "../../components/blocks/ContentSection.astro";
 import CompanyCollage from '../../components/blocks/CompanyCollage.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import QuoteRequest from '../../components/QuoteRequest.astro';
@@ -71,7 +72,7 @@ const serviceStrengths = [
 ---
 <Layout title="Dịch vụ thiết kế, in ấn & thi công Decal | iDecal" description="Khám phá dịch vụ thiết kế, in Decal, cắt Decal và thi công Decal tại iDecal.">
   <div class="services-directory">
-    <section class="directory-service-hero" data-service-hero aria-labelledby="services-title">
+    <ContentSection class="directory-service-hero" data-service-hero aria-labelledby="services-title">
       <div data-hero-layout>
         <div class="directory-hero-copy" data-hero-copy>
           <h1 id="services-title">Dịch vụ Decal</h1>
@@ -83,9 +84,9 @@ const serviceStrengths = [
         </div>
         <figure data-hero-media><img src="/images/phim-cach-nhiet/Thi-cong-dan-phim-cach-nhiet-van-phong-cong-ty.webp" alt="Thi công phim cách nhiệt trên kính văn phòng" width="1702" height="1135" fetchpriority="high" /></figure>
       </div>
-    </section>
+    </ContentSection>
 
-    <section id="cac-dich-vu" class="container directory-section" aria-labelledby="directory-offerings-title">
+    <ContentSection id="cac-dich-vu" class="container directory-section" aria-labelledby="directory-offerings-title">
       <header class="directory-section-header">
         <h2 id="directory-offerings-title">Dịch vụ theo nhu cầu</h2>
         <p>Giá trong từng thẻ là mức tham khảo. iDecal xác nhận báo giá sau khi kiểm tra vật liệu và hiện trạng.</p>
@@ -108,7 +109,7 @@ const serviceStrengths = [
           </article>
         ))}
       </div>
-    </section>
+    </ContentSection>
 
     <div class="directory-soft">
       <CompanyCollage title="Từ ý tưởng đến phương án thi công"
@@ -122,7 +123,7 @@ const serviceStrengths = [
       </CompanyCollage>
     </div>
 
-    <section class="container directory-section" aria-labelledby="directory-team-title">
+    <ContentSection class="container directory-section" aria-labelledby="directory-team-title">
       <header class="directory-section-header">
         <h2 id="directory-team-title">Đội ngũ iDecal</h2>
         <p>Đội ngũ hỗ trợ từ khâu tư vấn đến lúc hoàn thiện tại công trình.</p>
@@ -136,9 +137,9 @@ const serviceStrengths = [
           </article>
         ))}
       </div>
-    </section>
+    </ContentSection>
 
-    <section class="directory-soft" aria-labelledby="services-areas-title">
+    <ContentSection class="directory-soft" aria-labelledby="services-areas-title">
       <div class="container directory-section directory-split">
         <figure class="directory-map">
           <img src="/images/ban-do-khu-vuc-thi-cong.svg" width="640" height="520" alt="Bản đồ khu vực thi công của iDecal" loading="lazy" />
@@ -152,10 +153,10 @@ const serviceStrengths = [
           </ul>
         </div>
       </div>
-    </section>
+    </ContentSection>
 
     {featuredProjects.length > 0 && (
-      <section class="container directory-section" aria-labelledby="directory-project-title">
+      <ContentSection class="container directory-section" aria-labelledby="directory-project-title">
         <header class="directory-section-header">
           <h2 id="directory-project-title">Công trình đã thực hiện</h2>
           <a class="directory-outline" href="/cong-trinh-hoan-thanh/">Xem công trình hoàn thành <span aria-hidden="true">→</span></a>
@@ -163,12 +164,12 @@ const serviceStrengths = [
         <div class="directory-grid directory-projects">
           {featuredProjects.map(project => <ProjectCard project={project} />)}
         </div>
-      </section>
+      </ContentSection>
     )}
 
     <LocalAreaFaq title="Câu hỏi thường gặp về dịch vụ Decal" items={serviceFaqs} />
 
-    <section id="yeu-cau-dich-vu" class="directory-soft contact-page" aria-labelledby="directory-contact-title">
+    <ContentSection id="yeu-cau-dich-vu" class="directory-soft contact-page" aria-labelledby="directory-contact-title">
       <div class="container directory-section directory-split directory-contact">
         <div class="directory-copy">
           <h2 id="directory-contact-title">Liên hệ iDecal</h2>
@@ -180,6 +181,6 @@ const serviceStrengths = [
         </div>
         <QuoteRequest />
       </div>
-    </section>
+    </ContentSection>
   </div>
 </Layout>

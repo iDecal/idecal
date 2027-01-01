@@ -1,4 +1,5 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 import PriceTable from './blocks/PriceTable.astro';
 import {getServicePath} from '../data/service-routes';
 import pricing from '../data/service-pricing.json';
@@ -15,7 +16,7 @@ const factorIcons: Record<string, string> = {
   'Tháo lớp cũ & vệ sinh': 'm3 17 8-8 4 4-8 8H3v-4ZM13 7l4-4 4 4-4 4M16 21h5',
 };
 ---
-<section id="bang-gia-dich-vu" class:list={['service-pricing-section', 'scroll-mt-28', { 'pricing-illustrated': standalone }]} aria-label={pricing.title}>
+<ContentSection id="bang-gia-dich-vu" class:list={['service-pricing-section', 'scroll-mt-28', { 'pricing-illustrated': standalone }]} aria-label={pricing.title}>
   <div class="container">
     {!standalone && <div class="service-pricing-heading">
       <span class="service-pricing-eyebrow">Bảng giá tham khảo · 2026</span>
@@ -48,7 +49,7 @@ const factorIcons: Record<string, string> = {
     </div>
 
     {standalone ? (
-      <section class="pricing-factors" aria-labelledby="pricing-factors-title">
+      <ContentSection class="pricing-factors" aria-labelledby="pricing-factors-title">
         <h2 id="pricing-factors-title">Những yếu tố làm thay đổi giá thi công</h2>
         <ul class="pricing-factor-list">
           {pricing.factors.map(factor => (
@@ -65,12 +66,12 @@ const factorIcons: Record<string, string> = {
             </li>
           ))}
         </ul>
-      </section>
+      </ContentSection>
     ) : (
     <details class="service-price-factors"><summary>Những yếu tố làm thay đổi giá thi công<span aria-hidden="true">+</span></summary><ul>{pricing.factors.map(factor=><li><strong>{factor.title}</strong><p>{factor.text}</p></li>)}</ul></details>
     )}
   </div>
-</section>
+</ContentSection>
 <style>
 .service-pricing-section { padding: 56px 0; background: #eef4fc; border-top: 1px solid #d6e1ef; }
 .service-pricing-heading { max-width: 800px; margin-bottom: 28px; }

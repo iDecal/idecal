@@ -24,7 +24,8 @@ for(const image of [service.heroImage,...service.gallery]){
 }
 assert.ok(all(main).some(node=>node.tagName==='a'&&attr(node,'href')===service.quoteHref));
 assert.equal(new URL(service.quoteHref,'https://idecal.vn').searchParams.get('dich-vu'),'thi-cong-decal');
-assert.equal(all(main).filter(node=>node.tagName==='summary').length,4);
+// Keep the FAQ count independent of the page outline disclosure.
+assert.equal(all(main).filter(node=>node.tagName==='summary'&&attr(node.parentNode,'data-page-outline')===undefined).length,4);
 assert.ok(!all(main).some(node=>node.tagName==='details'&&attr(node,'open')!==undefined));
 const schemas=nodes.filter(node=>node.tagName==='script'&&attr(node,'type')==='application/ld+json').flatMap(node=>{const data=JSON.parse((node.childNodes??[]).map(child=>child.value??'').join(''));return data['@graph']??[data];});
 const breadcrumb=schemas.find(item=>item['@type']==='BreadcrumbList');

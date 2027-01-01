@@ -1,15 +1,16 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 import brands from '../data/product-brands.json';
 import ProductBrandLogo from './ProductBrandLogo.astro';
 interface Props { group: string; }
 const items = brands.filter(brand => brand.groups.includes(Astro.props.group));
 ---
-{items.length > 0 && <section class="container product-brands" aria-label="Thương hiệu theo nhóm sản phẩm">
+{items.length > 0 && <ContentSection class="container product-brands" aria-label="Thương hiệu theo nhóm sản phẩm">
   <h2 class="mb-4 text-lg">Thương hiệu</h2>
   <ul class="product-brand-list">
     {items.map(brand => <li><a href={`/thuong-hieu/${brand.slug}`} aria-label={`Xem sản phẩm thương hiệu ${brand.name}`}><ProductBrandLogo name={brand.name} logo={brand.logo} /></a></li>)}
   </ul>
-</section>}
+</ContentSection>}
 <style>
   .product-brands{padding-bottom:32px}
   .product-brand-list{display:flex;flex-wrap:wrap;gap:14px;margin:0;padding:0;list-style:none}

@@ -1,4 +1,5 @@
 ---
+import ContentSection from "../../components/blocks/ContentSection.astro";
 import InstallationPhotoGallery from '../../components/InstallationPhotoGallery.astro';
 import thermalPhotoGalleries from '../../data/thermal-photo-galleries.json';
 import DirectoryHero from '../../components/DirectoryHero.astro';
@@ -21,7 +22,7 @@ const categories = [{ slug: 'all', name: 'Tất cả' }, ...projectMenuCategorie
       description="Khám phá các công trình decal iDecal đã thực hiện cho văn phòng, showroom và các không gian khác."
       image={featured && { src: featured.data.image, alt: featured.data.title, href: `/cong-trinh-hoan-thanh/${featured.id}/`, linkLabel: `Xem công trình ${featured.data.title}` }}
     />
-    <section id="cong-trinh" class="container projects-list" aria-labelledby="projects-list-title">
+    <ContentSection id="cong-trinh" class="container projects-list" aria-labelledby="projects-list-title">
       <h2 id="projects-list-title" class="sr-only">Danh sách công trình hoàn thành</h2>
       {categories.length > 1 && (
         <div class="project-category-filters" role="group" aria-label="Lọc theo loại công trình" hidden>
@@ -37,13 +38,13 @@ const categories = [{ slug: 'all', name: 'Tất cả' }, ...projectMenuCategorie
         ))}
       </div>
       <div id="project-empty" class="projects-empty" hidden><h3>Chưa có công trình được cập nhật cho nhóm này</h3><p>Bạn có thể xem các công trình khác hoặc liên hệ iDecal để trao đổi về không gian của mình.</p><button id="project-reset" type="button" class="btn-idecal-bold">Xem tất cả công trình hoàn thành <span aria-hidden="true">→</span></button></div>
-    </section>
+    </ContentSection>
     <div class="container">
       <InstallationPhotoGallery photos={thermalPhotoGalleries.projects} id="cong-trinh-phim-cach-nhiet"
         heading="Ảnh công trình dán phim cách nhiệt"
         introduction="Tham khảo diện mạo của vách kính, mặt tiền và cửa kính nhà xưởng. Bấm vào ảnh để xem lớn." />
     </div>
-    <section class="projects-consult" data-heading-theme="dark" aria-labelledby="projects-contact-title">
+    <ContentSection class="projects-consult" data-heading-theme="dark" aria-labelledby="projects-contact-title">
       <div class="projects-contact-copy">
         <h2 id="projects-contact-title">Bắt đầu từ một mẫu bạn thích</h2>
         <p>Gửi hình ảnh không gian hoặc công trình tham khảo. iDecal sẽ trao đổi về mẫu, vật liệu và phương án thực hiện phù hợp.</p>
@@ -53,7 +54,7 @@ const categories = [{ slug: 'all', name: 'Tất cả' }, ...projectMenuCategorie
         </div>
       </div>
       <img class="projects-contact-image" src="/images/Banner/dich-vu-thiet-ke-decal.webp" alt="Bảng mẫu màu và bản phác thảo thiết kế Decal" loading="lazy" decoding="async" />
-    </section>
+    </ContentSection>
   </div>
 </Layout>
 <script>

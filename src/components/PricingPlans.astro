@@ -1,4 +1,5 @@
 ---
+import ContentSection from "./blocks/ContentSection.astro";
 interface Plan {
   title: string;
   price: string;
@@ -18,7 +19,7 @@ interface Props {
 const { title = 'Giá tham khảo theo dịch vụ', description, plans } = Astro.props;
 ---
 {plans.length > 0 && (
-  <section class="container pricing-plans" aria-label={title}>
+  <ContentSection class="container pricing-plans" aria-label={title}>
     <header>
       <h2>{title}</h2>
       {description && <p>{description}</p>}
@@ -38,7 +39,7 @@ const { title = 'Giá tham khảo theo dịch vụ', description, plans } = Astr
         </li>
       ))}
     </ul>
-  </section>
+  </ContentSection>
 )}
 <style>
   .pricing-plans { padding-block: clamp(36px, 6vw, 80px); }

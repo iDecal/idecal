@@ -1,4 +1,7 @@
 ---
+import PageOrientation from "../components/blocks/PageOrientation.astro";
+import ContentSection from "../components/blocks/ContentSection.astro";
+import RichContent from "../components/blocks/RichContent.astro";
 import ThermalProductCard from '../components/blocks/ThermalProductCard.astro';
 import { catalogueFilms, thermalComparison } from '../data/thermal-catalogue';
 import '../styles/thermal-service.css';
@@ -104,6 +107,7 @@ const installationFaq = [
       <ul>
           <li><a href="#dieu-huong">Header, Navigation và Footer</a></li>
           <li><a href="#hero">Hero</a></li>
+          <li><a href="#noi-dung">Nội dung theo trang</a></li>
           <li><a href="#loi-ich">Lợi ích</a></li>
           <li><a href="#dich-vu">Dịch vụ</a></li>
           <li><a href="#san-pham">Lưới sản phẩm</a></li>
@@ -123,6 +127,18 @@ const installationFaq = [
     </nav>
   </header>
   <div class="container library">
+    <section class="library-group" id="noi-dung" aria-labelledby="noi-dung-title">
+      <h2 id="noi-dung-title">Nội dung theo trang</h2>
+      <BlockExample id="noi-dung-v1" title="V1 · Section nội dung" source="blocks/ContentSection">
+        <ContentSection title="Giải pháp theo không gian" eyebrow="Nội dung riêng từng trang">
+          <p>Section dùng chung giữ ID, nội dung và các component sản phẩm, bảng giá, quy trình hoặc FAQ của trang.</p>
+        </ContentSection>
+      </BlockExample>
+      <BlockExample id="noi-dung-v3" title="V3 · Định hướng và mục lục trang" source="blocks/PageOrientation"><PageOrientation title="Dịch vụ decal theo khu vực" regional preview /></BlockExample>
+      <BlockExample id="noi-dung-v2" title="V2 · Nội dung chi tiết" source="blocks/RichContent">
+        <RichContent html="<h3>Thông tin trước khi thi công</h3><p>Gửi ảnh hiện trạng, kích thước và địa chỉ để trao đổi vật liệu phù hợp.</p>" />
+      </BlockExample>
+    </section>
     <section class="library-group" id="dieu-huong" aria-labelledby="dieu-huong-title">
       <h2 id="dieu-huong-title">Header, Navigation và Footer</h2>
       <BlockExample id="header-v1" title="V1 · Header iDecal" source="Header">

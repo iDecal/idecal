@@ -1,4 +1,6 @@
 ---
+import RichContent from "./blocks/RichContent.astro";
+import ContentSection from "./blocks/ContentSection.astro";
 import SplitFaq from './blocks/SplitFaq.astro';
 import BannerBenefits from './BannerBenefits.astro';
 import source from '../data/wave-glass-original.json';
@@ -18,27 +20,27 @@ const samplePhotos = [
 ].map(([id, name]) => ({ src: '/images/van-song-3d/mau-thuc-te/mau-van-song-' + id + '.webp', name }));
 ---
 <div class="wave-glass-page">
-  <section class="wave-hero" data-feature-hero data-service-hero><div class="container" data-hero-layout>
+  <ContentSection class="wave-hero" data-feature-hero data-service-hero><div class="container" data-hero-layout>
     <div class="wave-hero-copy" data-hero-copy>
       <p class="wave-eyebrow">Dịch vụ iDecal</p>
       <h1 id={source.hero.heading.id}>{source.title}</h1>
-      <div class="wave-original wave-lead" set:html={source.hero.paragraphs[0].html} />
+      <RichContent class="wave-original wave-lead" html={source.hero.paragraphs[0].html} />
       <div class="wave-actions" data-hero-actions>
         {source.hero.cta.map(link=><a href={link.href} class="btn-primary-solid">{link.label}<span aria-hidden="true">→</span></a>)}
         <a href="#mau-decal-van-song" class="btn-idecal-bold">Khám phá mẫu decal ↓</a>
       </div>
       <div class="wave-hero-points" data-hero-benefits>
-        <div set:html={source.hero.paragraphs.slice(1).map(block=>block.html).join('')} />
+        <RichContent html={source.hero.paragraphs.slice(1).map(block=>block.html).join('')} />
         <BannerBenefits benefits={source.hero.points.map(title=>({title}))} />
       </div>
     </div>
     <figure class="wave-hero-photo" data-hero-media><InteriorFilmImage image={source.hero.image} eager /><figcaption>Decal vân sóng cho vách kính</figcaption></figure>
-  </div></section>
-  <section id="mau-decal-van-song" class="container wave-section">
+  </div></ContentSection>
+  <ContentSection id="mau-decal-van-song" class="container wave-section">
     <header class="wave-section-heading">
       <p class="wave-eyebrow">Chọn mẫu cho không gian của bạn</p>
       <h2 id={source.modelsHeading.id}>{source.modelsHeading.title}</h2>
-      <div class="wave-original" set:html={source.modelsIntro} />
+      <RichContent class="wave-original" html={source.modelsIntro} />
       <ul class="wave-model-specs">
         <li><strong>Khổ cuộn:</strong> 1,52 m × 50 m</li>
         <li><strong>Độ dày:</strong> 0,03 mm</li>
@@ -50,9 +52,9 @@ const samplePhotos = [
         <figure><a href={card.links[0].href} aria-label={card.heading.title}><InteriorFilmImage image={card.image} /></a></figure>
         <div class="wave-model-copy">
           <h3 id={card.heading.id}><a href={card.links[0].href}>{card.heading.title}</a></h3>
-          <div class="wave-original wave-model-description" set:html={card.paragraphs[0].html} />
+          <RichContent class="wave-original wave-model-description" html={card.paragraphs[0].html} />
           <div class="wave-model-features">
-            <div set:html={card.paragraphs.slice(1).map(block=>block.html).join('')} />
+            <RichContent html={card.paragraphs.slice(1).map(block=>block.html).join('')} />
             <ul>{card.points.map(point=><li>{point}</li>)}</ul>
           </div>
           <div class="wave-model-bottom"><p class="wave-price"><span class="wave-price-prefix">Chỉ từ</span>{' '}{card.price.replace(/^Giá từ /, '')}</p>{card.links.map(link=><a class="wave-model-link" href={link.href}>{link.label}<span aria-hidden="true">→</span></a>)}</div>
@@ -60,22 +62,22 @@ const samplePhotos = [
       </article>)}
     </div>
     <a class="wave-measure-link" href="/huong-dan-do-kinh/">Hướng dẫn đo kính để nhận báo giá<span aria-hidden="true">→</span></a>
-  </section>
-  <section id="uu-diem-van-song" class="wave-soft">
+  </ContentSection>
+  <ContentSection id="uu-diem-van-song" class="wave-soft">
     <div class="container wave-section wave-benefits">
       <figure class="wave-catalogue-photo"><InteriorFilmImage image={source.benefits.image} /></figure>
       <div>
-        <header class="wave-section-heading"><h2 id={source.benefits.heading.id}>{source.benefits.heading.title}<span class="wave-heading-subtitle">{source.benefits.heading.subtitle}</span></h2><div class="wave-original" set:html={source.benefits.paragraphs.map(block=>block.html).join('')} /></header>
-        <ul class="wave-benefit-list">{source.benefits.points.map(point=><li><span aria-hidden="true" class="wave-check">✓</span><div class="wave-original" set:html={point.html} /></li>)}</ul>
+        <header class="wave-section-heading"><h2 id={source.benefits.heading.id}>{source.benefits.heading.title}<span class="wave-heading-subtitle">{source.benefits.heading.subtitle}</span></h2><RichContent class="wave-original" html={source.benefits.paragraphs.map(block=>block.html).join('')} /></header>
+        <ul class="wave-benefit-list">{source.benefits.points.map(point=><li><span aria-hidden="true" class="wave-check">✓</span><RichContent class="wave-original" html={point.html} /></li>)}</ul>
       </div>
     </div>
-  </section>
+  </ContentSection>
   <SplitFaq id="hoi-dap-van-song" headingId={source.faq.heading.id} title={source.faq.heading.title}
     eyebrow="Trước khi chọn & thi công" listClass="wave-questions"
     items={source.faq.items.map(item => ({ question: item.question, answerHtml: item.answer.html }))}>
     <a slot="description" data-cta-text href="/decal-dan-kinh-van-phong/" class="btn-idecal-bold">Xem giải pháp Decal kính văn phòng →</a>
   </SplitFaq>
-  <section id="anh-mau-van-song" class="container wave-section" aria-labelledby="wave-sample-photos-title">
+  <ContentSection id="anh-mau-van-song" class="container wave-section" aria-labelledby="wave-sample-photos-title">
     <div class="wave-sample-heading">
       <h2 id="wave-sample-photos-title">Ảnh mẫu Decal vân sóng 3D chụp thực tế</h2>
       <div class="wave-sample-controls" hidden>
@@ -95,7 +97,7 @@ const samplePhotos = [
         </a>
       ))}
     </div>
-  </section>
+  </ContentSection>
   <div class="container wave-section wave-gallery">
     <InstallationPhotoGallery
       id="thi-cong-van-song"
