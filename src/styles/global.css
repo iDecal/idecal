@@ -31,7 +31,6 @@
 @import './airify-colors.css';
 @import './service-heroes.css';
 @import './ux-policy.css';
-@import './heading-font.css';
 @import './content-links.css';
 @import './heading-labels.css';
 @import './hero-surfaces.css';
@@ -147,10 +146,10 @@
   .btn-primary-solid:hover, .service-card-brand:hover { transform: none; }
 }
 
-/* Public navigation and footer use Google Sans Flex. */
+/* Public navigation and footer use Lexend. */
 body :is(.site-header, #mobile-menu, #site-footer),
 body :is(.site-header, #mobile-menu, #site-footer) :not(svg, svg *) {
-  font-family: 'Google Sans Flex', sans-serif !important;
+  font-family: 'Lexend Variable', sans-serif !important;
 }
 
 /* Content uses Inter. */
