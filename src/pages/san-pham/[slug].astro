@@ -107,6 +107,10 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
             </fieldset>
           </>}
           {product.inStock && <p class="product-stock">Còn hàng</p>}
+          <section class="product-applications" aria-label="Ứng dụng sản phẩm" data-product-applications>
+            <p class="product-applications-title"><strong>Ứng dụng</strong></p>
+            {product.uses.length > 0 ? <ul>{product.uses.map(use => <li>{use}</li>)}</ul> : <p>Ứng dụng được tư vấn theo nhu cầu thực tế.</p>}
+          </section>
           <div class="product-order-actions">
             <button type="submit" name="dich-vu" value="tu-van-san-pham" class="product-order-action product-consult-button">Tư vấn</button>
             <button type="submit" name="dich-vu" value="thi-cong-decal" class="product-order-action product-install-action">Đặt thi công</button>
@@ -122,10 +126,6 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
       <details class="product-information-item">
         <summary><h2>Mô tả sản phẩm</h2><span aria-hidden="true">+</span></summary>
         <div class="product-information-content">{descriptionParagraphs.map(paragraph => <p>{paragraph}</p>)}</div>
-      </details>
-      <details class="product-information-item">
-        <summary><h2>Ứng dụng</h2><span aria-hidden="true">+</span></summary>
-        <div class="product-information-content">{product.uses.length > 0 ? <ul class="list-disc space-y-2 pl-5">{product.uses.map(use => <li>{use}</li>)}</ul> : <p>Ứng dụng được tư vấn theo nhu cầu thực tế.</p>}</div>
       </details>
       <details class="product-information-item">
         <summary><h2>Quy cách &amp; thông tin</h2><span aria-hidden="true">+</span></summary>

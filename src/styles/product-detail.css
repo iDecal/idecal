@@ -133,3 +133,8 @@
   .product-meta .product-detail-brand strong { margin-inline-start: 0; }
   .product-meta .measurement-guide-link svg { display: none; }
 }
+
+.product-applications { margin-bottom: 22px; }
+.product-applications-title { margin: 0 0 10px; color: #102e57; }
+.product-applications ul { list-style: disc; padding-left: 20px; margin: 0; display: grid; gap: 6px; }
+.product-applications p:last-child { margin-bottom: 0; }
