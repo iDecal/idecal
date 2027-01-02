@@ -14,7 +14,18 @@ const validImage=(src:string)=>/^\/images\/[\w\s./%()\-À-ỹ]+$/u.test(src)&&!s
 const bytesBase64=(bytes:Uint8Array)=>{let value='';for(let i=0;i<bytes.length;i+=32768)value+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(value);};
 async function api(path:string,method='GET',body?:unknown):Promise<any>{
  const response=await fetch(apiRoot+path,{method,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'});
- if(!response.ok){if(response.status===401||response.status===403)throw Error('Không có quyền truy cập. Kiểm tra token, quyền Contents và quyền ghi kho iDecal/idecal.');if(response.status===409||response.status===422)throw Error('Kho đã thay đổi hoặc GitHub chưa chấp nhận lần lưu. Kết nối lại để tải bản mới trước khi sửa tiếp.');throw Error(`GitHub chưa hoàn tất yêu cầu (${response.status}). Vui lòng thử lại.`);}return response.json();
+ if(!response.ok){
+  const detail=await response.json().catch(()=>({}));const reason=typeof detail.message==='string'?detail.message.slice(0,400):'';
+  const step=path.startsWith('/git/refs/')?'cập nhật nhánh main':path.startsWith('/git/blobs')?'lưu ảnh hoặc dữ liệu':path.startsWith('/git/trees')?'chuẩn bị nội dung':path.startsWith('/git/commits')&&method==='POST'?'tạo lần lưu':'đọc dữ liệu GitHub';
+  let advice='Vui lòng thử lại.';
+  if(response.status===401)advice='GitHub token không hợp lệ hoặc đã hết hạn. Dùng token tạo tại GitHub, không dùng Cloudflare API Token.';
+  else if(/protected|rules|signed|pull request/i.test(reason))advice='Quy tắc bảo vệ nhánh đang chặn việc lưu trực tiếp. Nhờ quản trị kho kiểm tra quy trình duyệt thay đổi của nhánh main.';
+  else if(/rate limit/i.test(reason))advice='GitHub đang giới hạn số yêu cầu. Chờ một lúc rồi thử lại.';
+  else if(response.status===403)advice='Token cần chọn Resource owner iDecal, kho idecal và Contents — Read and write. Nếu token Pending, cần được chủ sở hữu phê duyệt; tài khoản cũng phải có quyền ghi kho.';
+  else if(response.status===409||response.status===422)advice='Kiểm tra thay đổi đồng thời hoặc quy tắc của kho trước khi thử lại.';
+  else if(response.status===404)advice='Token chưa truy cập được kho hoặc nội dung được yêu cầu. Kiểm tra đúng chủ sở hữu và kho đã chọn.';
+  throw Error(`Không thể ${step} (GitHub ${response.status}). ${advice}${reason?' GitHub trả về: '+reason:''}`);
+ }return response.json();
 }
 function refresh(){
  const query=get<HTMLInputElement>('search-products').value.toLocaleLowerCase('vi');const category=get<HTMLSelectElement>('filter-category').value;
@@ -40,11 +51,12 @@ function openProduct(product:Product,newProduct=false){if(!canLeave())return;sel
  images=[...product.images];get('editor-title').textContent=newProduct?'Sản phẩm mới':product.name;get<HTMLButtonElement>('delete-product').hidden=newProduct;renderImages();editorSnapshot=snapshot();refresh();
 }
 function renderImages(){const list=get('image-list');list.replaceChildren();images.forEach((src,index)=>{const row=node('div');row.className='image-row';const image=node('img');image.src=uploads.get(src)?.preview??src;image.alt=`Ảnh ${index+1}`;image.addEventListener('error',()=>{image.hidden=true;image.after(node('small','Chưa tải được ảnh'));});const detail=node('div');detail.append(node('p',index===0?'Ảnh đại diện':`Ảnh ${index+1}`),node('small',src));row.append(image,detail);for(const [label,action,disabled] of [['↑',()=>{[images[index-1],images[index]]=[images[index],images[index-1]];renderImages();},index===0],['↓',()=>{[images[index+1],images[index]]=[images[index],images[index+1]];renderImages();},index===images.length-1],['Bỏ ảnh',()=>{images.splice(index,1);renderImages();},false]] as const){const button=node('button',label);button.type='button';button.disabled=disabled||!token;button.setAttribute('aria-label',`${label==='↑'?'Đưa ảnh lên':label==='↓'?'Đưa ảnh xuống':'Bỏ ảnh'} ${index+1}`);button.onclick=action;row.append(button);}list.append(row);});}
-get<HTMLFormElement>('connect-form').addEventListener('submit',async event=>{event.preventDefault();if(busy)return;if(changed()||editorDirty()){status('Hãy xuất bản hoặc hủy bản nháp trước khi kết nối lại.');return;}busy=true;token=get<HTMLInputElement>('github-token').value.trim();get<HTMLInputElement>('github-token').value='';refresh();try{
+get<HTMLFormElement>('connect-form').addEventListener('submit',async event=>{event.preventDefault();if(busy)return;const keepDraft=changed()||editorDirty();const previousToken=token;busy=true;token=get<HTMLInputElement>('github-token').value.trim();get<HTMLInputElement>('github-token').value='';refresh();try{
  const [repo,data]=await Promise.all([api(''),api('/contents/src/data/products.json?ref=main')]);if(!repo.permissions?.push)throw Error('Tài khoản này chưa có quyền ghi kho iDecal/idecal.');
+ if(keepDraft){if(data.sha!==sourceSha)throw Error('Sản phẩm trên GitHub đã thay đổi. Bản nháp được giữ lại; cần đối chiếu trước khi xuất bản.');get('connection-status').textContent='Đã thay token. Các bản nháp và ảnh đang chọn được giữ nguyên.';status('Có thể thử xuất bản lại bằng token mới.');return;}
  const decoded=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(data.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));if(!Array.isArray(decoded))throw Error('Dữ liệu sản phẩm không hợp lệ.');
  products=decoded.map(p=>({...p,price:p.price??null,paragraphs:p.paragraphs??[],uses:p.uses??[],images:p.images??[],attributes:p.attributes??{}}));original=structuredClone(products);sourceSha=data.sha;form.hidden=true;editorSnapshot='';selected=null;get('editor-empty').hidden=false;get('connection-status').textContent='Đã kết nối GitHub. Danh sách đã được tải mới từ nhánh main.';get<HTMLButtonElement>('disconnect').hidden=false;status('Bạn có thể chỉnh sửa và lưu bản nháp.');
- }catch(error){token='';get('connection-status').textContent=(error as Error).message;}finally{busy=false;refresh();}});
+ }catch(error){token=previousToken;get('connection-status').textContent=(error as Error).message;}finally{busy=false;refresh();}});
 get('disconnect').onclick=()=>{if(busy||!canLeave()||changed()&&!confirm('Ngắt kết nối và hủy các bản nháp?'))return;token='';products=structuredClone(original);form.hidden=true;selected=null;editorSnapshot='';get('editor-empty').hidden=false;get('connection-status').textContent='Đã ngắt kết nối.';get('disconnect').hidden=true;clearUploads();refresh();};
 for(const id of ['search-products','filter-category'])get(id).addEventListener('input',refresh);
 get('new-product').onclick=()=>{openProduct({slug:'',name:'',category:initial.categories[0].slug,subcategory:'',brand:'iDecal',code:'',description:'',price:null,paragraphs:[],images:[],attributes:{},uses:[]},true);input('name').focus();};

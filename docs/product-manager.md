@@ -11,3 +11,7 @@ Mở `/quan-ly-san-pham/`. Trang không được đưa vào sitemap hay kết qu
 Trước khi ghi, trình quản lý so sánh blob sản phẩm với phiên bản tải khi kết nối. Nếu có thay đổi khác, yêu cầu tải lại để tránh ghi đè. Tree mới dùng commit hiện tại làm gốc và cập nhật ref không ép ghi, nên thay đổi đồng thời sau đó cũng bị GitHub từ chối.
 
 Dữ liệu hiện có ngoài các trường trong biểu mẫu được giữ khi sửa. Không có token hay tài khoản quản trị được nhúng trong bản build.
+
+## Khi lỗi quyền truy cập
+
+Không tải lại tab đang có bản nháp. Có thể nhập token mới vào mục kết nối và bấm “Kết nối / thay token”; trang giữ bản nháp nếu dữ liệu gốc chưa thay đổi. Lỗi hiển thị bước bị chặn, mã HTTP và thông báo GitHub để phân biệt token hết hạn, thiếu quyền, chờ phê duyệt, giới hạn yêu cầu hoặc quy tắc nhánh. Token Cloudflare không dùng để quản lý sản phẩm.
