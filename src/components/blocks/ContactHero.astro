@@ -72,6 +72,7 @@ const paragraphs = Array.isArray(description) ? description : [description];
           </nav>
         )}
       </slot>
+      <slot name="benefits" />
     </header>
     <figure class="split-intro-media">
       <img {...image} fetchpriority={Heading === 'h1' ? 'high' : undefined} loading={Heading === 'h2' ? 'lazy' : undefined} decoding="async" />

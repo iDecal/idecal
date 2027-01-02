@@ -1,51 +1,112 @@
 ---
-import ContentSection from "./blocks/ContentSection.astro";
+import ContactHero from './blocks/ContactHero.astro';
+import ServiceCardGrid from './blocks/ServiceCardGrid.astro';
+import ImageBenefits from './blocks/ImageBenefits.astro';
+import ServiceStandards from './blocks/ServiceStandards.astro';
+import Process from './blocks/Process.astro';
 import SplitFaq from './blocks/SplitFaq.astro';
-import AdvertisingIcon from './AdvertisingIcon.astro';
+import ContentSection from './blocks/ContentSection.astro';
+import SplitServiceCta from './SplitServiceCta.astro';
 import BannerBenefits from './BannerBenefits.astro';
-import SignageServiceCard from './SignageServiceCard.astro';
-import ElevatorServiceCard from './ElevatorServiceCard.astro';
 import ProductCatalog from './ProductCatalog.astro';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import {getEntry} from 'astro:content';
 import signageGallery from '../data/signage-gallery.json';
+import signageSource from '../data/signage-original.json';
+import elevatorService from '../data/elevator-service.json';
+import {serviceCardImage} from '../lib/service-card-images';
 import {advertisingLanding as landing,advertisingProducts,advertisingServices,advertisingPhotos,advertisingSteps,advertisingFaqs,advertisingQuote as quote} from '../data/advertising-landing';
-import '../styles/advertising-landing.css';
+
 const checklist=['Ảnh và kích thước từng vị trí','Nội dung, logo hoặc file thiết kế','Số lượng và thời gian cần sử dụng','Địa điểm, điều kiện và khung giờ thi công'];
 const signageProject=await getEntry('projects',signageGallery.featuredProject.slug);
-const signageImage=signageProject?{src:signageProject.data.image,alt:signageProject.data.title,title:signageProject.data.title,width:signageGallery.featuredProject.width,height:signageGallery.featuredProject.height}:undefined;
+const signageImage=signageProject
+  ? {src:signageProject.data.image,alt:signageProject.data.title,width:signageGallery.featuredProject.width,height:signageGallery.featuredProject.height}
+  : signageSource.hero.image;
+const heroImage=await serviceCardImage(landing.image,'Decal quảng cáo trên mặt tiền showroom Toyota');
+const photoProps=(image:typeof heroImage)=>({src:image.src,alt:image.alt,width:image.width,height:image.height});
+const applicationImage=photoProps(advertisingPhotos[0]??heroImage);
+const closingImage=photoProps(advertisingPhotos[1]??heroImage);
+const serviceCards=[
+  ...advertisingServices.map(item=>({
+    title:item.title,description:item.description,href:item.href,meta:item.action,
+    image:{src:item.image,alt:item.alt,width:item.width,height:item.height},
+  })),
+  {id:'signage-child-service-title',title:'Dịch vụ dán decal bảng hiệu',description:signageSource.hero.intro.text,
+    href:'/dan-decal-bang-hieu/',meta:'Xem vật liệu, quy trình & bảng giá',image:signageImage},
+  {id:'elevator-child-service-title',title:elevatorService.title,
+    description:'Hai giải pháp cho thang máy: dán film nội thất để làm mới bề mặt và decal in ấn để quảng bá thương hiệu.',
+    href:`/${elevatorService.slug}/`,meta:'Xem giải pháp & quy trình thi công',image:elevatorService.heroImage},
+];
+const escapeText=(value:string)=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 ---
 <div class="advertising-page" data-advertising-page>
-  <ContentSection class="advertising-hero" data-feature-hero data-service-hero>
-    <div class="container advertising-hero-grid" data-hero-layout>
-      <div class="advertising-hero-copy" data-hero-copy><p data-heading-label>{landing.name}</p><h1>{landing.headline}</h1><p class="advertising-lead">{landing.description}</p><div class="advertising-hero-actions" data-hero-actions><a href="#giai-phap-quang-cao" class="btn-primary-solid">Chọn giải pháp quảng cáo <AdvertisingIcon name="arrow" /></a><a href={quote} class="advertising-secondary">Nhận tư vấn & báo giá</a></div><BannerBenefits benefits={landing.benefits.map(title=>({title}))}/></div>
-      <figure class="advertising-hero-photo" data-hero-media><img src={landing.image} alt="Decal quảng cáo trên mặt tiền showroom Toyota" width="1080" height="543" loading="eager" fetchpriority="high" decoding="async"/><figcaption>Quảng cáo trên hệ kính mặt tiền</figcaption></figure>
+  <ContactHero headingId="advertising-hero-title" title={landing.headline} eyebrow={landing.name}
+    description={landing.description} image={heroImage} phone="" variant="compact"
+    primary={{href:quote,label:'Nhận tư vấn & báo giá'}}
+    secondary={{href:'#giai-phap-quang-cao',label:'Chọn giải pháp quảng cáo'}}>
+    <BannerBenefits slot="benefits" benefits={landing.benefits.map(title=>({title}))} />
+    <figcaption slot="photo-note">Quảng cáo trên hệ kính mặt tiền</figcaption>
+  </ContactHero>
+
+  <ServiceCardGrid id="giai-phap-quang-cao" eyebrow="Từ ý tưởng đến vị trí trưng bày"
+    title="Chọn đúng phần việc bạn cần"
+    description="In theo thiết kế, cắt chữ hay làm mới bảng hiệu? Khám phá từng dịch vụ để chọn vật liệu và cách thực hiện phù hợp."
+    items={serviceCards} />
+
+  <div class="advertising-applications">
+  <ImageBenefits id="ung-dung-quang-cao" title="Decal quảng cáo phù hợp ở đâu?" image={applicationImage}
+    items={landing.uses.map(item=>({title:item.title,descriptionHtml:escapeText(item.text)}))} variant="split">
+    <p slot="description" data-heading-label>Ứng dụng theo không gian</p>
+  </ImageBenefits>
+  </div>
+
+  <div class="advertising-product-section">
+    <ProductCatalog items={advertisingProducts} heading="Mẫu Decal quảng cáo & sản phẩm trưng bày" />
+  </div>
+
+  <ServiceStandards id="bao-gia-quang-cao" title="Báo giá theo vị trí và khối lượng thực tế"
+    eyebrow="Chuẩn bị nhanh, tư vấn đúng nhu cầu" description={landing.guidance} points={checklist}
+    image={applicationImage} action={{href:quote,label:'Nhận tư vấn & báo giá'}}>
+    <div slot="image-details" class="advertising-support-links">
+      <a href="/huong-dan-do-kinh/" data-cta-text>Xem hướng dẫn đo kính</a>
+      <a href="https://zalo.me/0866077040" data-cta-text>Nhắn Zalo</a>
     </div>
+  </ServiceStandards>
+
+  <ContentSection id="quy-trinh-quang-cao">
+    <Process title="Từ nhu cầu đến sản phẩm hoàn thiện" eyebrow="Thống nhất trước khi sản xuất"
+      steps={advertisingSteps} variant="v2">
+      <Fragment slot="description">
+        <p>Có thể mua vật liệu hoặc trao đổi thêm về thiết kế, in, cắt và thi công. Phạm vi công việc được xác nhận trước khi thực hiện.</p>
+        <a href="/dich-vu/thiet-ke/" data-cta-text>Cần hỗ trợ thiết kế? →</a>
+      </Fragment>
+    </Process>
   </ContentSection>
 
-  <ContentSection id="giai-phap-quang-cao" class="container advertising-section">
-    <header class="advertising-heading advertising-heading-row"><div><p data-heading-label>Từ ý tưởng đến vị trí trưng bày</p><h2>Chọn đúng phần việc bạn cần</h2></div><p>In theo thiết kế, cắt chữ hay làm mới bảng hiệu? Khám phá từng dịch vụ để chọn vật liệu và cách thực hiện phù hợp.</p></header>
-    <div class="advertising-service-grid">
-      {advertisingServices.map(item=><article class="advertising-service-card"><figure><a href={item.href} aria-label={item.title}><img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async"/></a></figure><div><p class="advertising-service-label" data-heading-label>Dịch vụ Decal quảng cáo</p><h2><a href={item.href}>{item.title}</a></h2><p>{item.description}</p><a href={item.href} class="advertising-card-link">{item.action}<AdvertisingIcon name="arrow"/></a></div></article>)}
-      <SignageServiceCard image={signageImage}/>
-      <ElevatorServiceCard/>
-    </div>
-  </ContentSection>
-
-  <div class="advertising-catalogue"><ProductCatalog items={advertisingProducts} heading="Mẫu Decal quảng cáo & sản phẩm trưng bày"/></div>
-
-  <ContentSection id="ung-dung-quang-cao" class="advertising-soft" data-light-blue-surface><div class="container advertising-section"><header class="advertising-heading"><p data-heading-label>Ứng dụng theo không gian</p><h2>Decal quảng cáo phù hợp ở đâu?</h2></header><div class="advertising-uses">{landing.uses.map(item=><article><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></ContentSection>
-  <ContentSection id="bao-gia-quang-cao" class="container advertising-section advertising-quote"><div><header class="advertising-heading"><p data-heading-label>Chuẩn bị nhanh, tư vấn đúng nhu cầu</p><h2>Báo giá theo vị trí và khối lượng thực tế</h2><p>{landing.guidance}</p></header><ul class="advertising-checklist">{checklist.map(item=><li>{item}</li>)}</ul><a href="/huong-dan-do-kinh/" class="advertising-text-link">Xem hướng dẫn đo kính</a></div><aside class="advertising-quote-card"><h3>Gửi ý tưởng của bạn cho iDecal</h3><p>Chọn phần việc cần hỗ trợ và gửi thông tin công trình để trao đổi vật liệu, cách in và phương án thi công.</p><a href={quote} class="btn-primary-solid">Nhận tư vấn & báo giá<AdvertisingIcon name="arrow"/></a><div class="advertising-contact-links"><a href="https://zalo.me/0866077040">Nhắn Zalo</a><a href="tel:0866077040">0866.077.040</a></div></aside></ContentSection>
-
-  <ContentSection id="quy-trinh-quang-cao" class="advertising-soft"><div class="container advertising-section advertising-process"><header class="advertising-heading"><p data-heading-label>Thống nhất trước khi sản xuất</p><h2>Từ nhu cầu đến sản phẩm hoàn thiện</h2><p>Có thể mua vật liệu hoặc trao đổi thêm về thiết kế, in, cắt và thi công. Phạm vi công việc được xác nhận trước khi thực hiện.</p><a href="/dich-vu/thiet-ke/" class="advertising-text-link">Cần hỗ trợ thiết kế?<AdvertisingIcon name="arrow"/></a></header><ol>{advertisingSteps.map((item,index)=><li><span class="advertising-step-number" aria-hidden="true">{'0'+(index+1)}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></li>)}</ol></div></ContentSection>
-
-  <div class="container advertising-gallery"><InstallationPhotoGallery photos={advertisingPhotos} id="cong-trinh-quang-cao" heading="Hình ảnh Decal quảng cáo tại công trình" introduction="Tham khảo cách thể hiện nội dung trên kính cửa hàng và tại không gian quảng cáo. Bấm vào ảnh để xem lớn."/></div>
+  <div class="container">
+    <InstallationPhotoGallery photos={advertisingPhotos} id="cong-trinh-quang-cao"
+      heading="Hình ảnh Decal quảng cáo tại công trình"
+      introduction="Tham khảo cách thể hiện nội dung trên kính cửa hàng và tại không gian quảng cáo. Bấm vào ảnh để xem lớn." />
+  </div>
 
   <SplitFaq id="cau-hoi-quang-cao" title="Câu hỏi thường gặp về Decal quảng cáo"
     eyebrow="Giải đáp trước khi đặt dịch vụ" items={advertisingFaqs}>
     <Fragment slot="description">
       <p>Tìm hiểu cách chọn vật liệu, chuẩn bị thiết kế và lên phương án thi công.</p>
-      <a data-cta-text href="/blog/so-sanh-decal-sua-trong-va-luoi/" class="advertising-text-link">Tìm hiểu vật liệu Decal quảng cáo<AdvertisingIcon name="arrow"/></a>
+      <a data-cta-text href="/blog/so-sanh-decal-sua-trong-va-luoi/">Tìm hiểu vật liệu Decal quảng cáo →</a>
     </Fragment>
   </SplitFaq>
+
+  <SplitServiceCta headingId="advertising-contact-title" title="Gửi ý tưởng của bạn cho iDecal"
+    description="Chọn phần việc cần hỗ trợ và gửi thông tin công trình để trao đổi vật liệu, cách in và phương án thi công."
+    image={closingImage} primary={{href:quote,label:'Nhận tư vấn & báo giá'}}
+    secondary={{href:'tel:0866077040',label:'0866.077.040'}} />
 </div>
+<style>
+  .advertising-applications {width:min(1280px,calc(100% - 48px));margin-inline:auto;padding-block:clamp(32px,5vw,64px);}
+  .advertising-page :global(.banner-benefit-list) {margin-top:20px;}
+  .advertising-page [id] {scroll-margin-top:100px;}
+  .advertising-product-section {background:#fff;border-block:1px solid #dce7f0;}
+  .advertising-support-links {display:flex;flex-wrap:wrap;gap:12px 20px;padding-top:16px;}
+  .advertising-support-links a {color:var(--ui-primary,#006edc);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;}
+</style>

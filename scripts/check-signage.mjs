@@ -88,7 +88,7 @@ assert.ok(schemas.some(item=>item['@type']==='Service'&&item.url===proof.sourceC
 assert.ok(all(main).some(node=>node.tagName==='a'&&attr(node,'href')===source.parent.href));
 for(const route of ['decal-quang-cao','dich-vu/decal-quang-cao']){
  const parent=await readFile('dist/'+route+'/index.html','utf8');
- assert.ok(parent.includes('class="container signage-service-card"'),'Parent service card missing: '+route);
+ assert.ok(parent.includes('id="signage-child-service-title"')&&parent.includes(route==='decal-quang-cao'?'service-card-grid':'signage-service-card'),'Parent service card missing from the shared grid: '+route);
  assert.ok(parent.includes('href="/dan-decal-bang-hieu/"'));
 }
 const rules=new Map((await readFile('public/_redirects','utf8')).split('\n').filter(line=>line&&!line.startsWith('#')).map(line=>line.trim().split(/\s+/)).map(([from,to])=>[from,to]));
