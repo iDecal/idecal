@@ -1,4 +1,6 @@
 ---
+import ServiceCardGrid from "../../components/blocks/ServiceCardGrid.astro";
+import {serviceCardImage} from "../../lib/service-card-images";
 import ContentSection from "../../components/blocks/ContentSection.astro";
 import CompanyCollage from '../../components/blocks/CompanyCollage.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
@@ -53,6 +55,13 @@ const services = [
     return { ...item, image: offering.image, description: offering.description };
   }),
 ].map(service => ({ ...service, price: priceSummaries[service.slug] }));
+const serviceCards = await Promise.all(services.map(async service=>({
+  title:service.name, description:service.description, href:service.href,
+  image:await serviceCardImage(service.image,service.name),
+  meta:service.price.unit?'Tham khảo':undefined,
+  price:[service.price.amount,service.price.unit].filter(Boolean).join(' '),
+  priceNote:service.price.scope,
+})));
 const projectSlugs = [
   'decal-mo-logo-fam-interior',
   'toyota-showroom',
@@ -86,30 +95,12 @@ const serviceStrengths = [
       </div>
     </ContentSection>
 
-    <ContentSection id="cac-dich-vu" class="container directory-section" aria-labelledby="directory-offerings-title">
-      <header class="directory-section-header">
-        <h2 id="directory-offerings-title">Dịch vụ theo nhu cầu</h2>
-        <p>Giá trong từng thẻ là mức tham khảo. iDecal xác nhận báo giá sau khi kiểm tra vật liệu và hiện trạng.</p>
-      </header>
-      <div id="bang-gia-dich-vu" class="directory-grid">
-        {services.map(service => (
-          <article class="directory-service-card">
-            <a class="directory-service-photo" href={service.href} aria-label={`Xem dịch vụ ${service.name}`}>
-              <img src={service.image} alt="" width="800" height="520" loading="lazy" />
-            </a>
-            <div class="directory-service-copy">
-              <h3>{service.name}</h3>
-              <p>{service.description}</p>
-              <div class="directory-inline-price">
-                <p>{service.price.unit && <span>Tham khảo · </span>}<strong>{service.price.amount}</strong>{service.price.unit && <span> {service.price.unit}</span>}</p>
-                <p>{service.price.scope}</p>
-              </div>
-              <a class="directory-service-link" href={service.href} aria-label={`Chi tiết: ${service.name}`}>Xem dịch vụ <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </ContentSection>
+    <div id="bang-gia-dich-vu">
+      <ServiceCardGrid id="cac-dich-vu" headingId="directory-offerings-title" columns={3}
+        title="Dịch vụ theo nhu cầu"
+        description="Giá trong từng thẻ là mức tham khảo. iDecal xác nhận báo giá sau khi kiểm tra vật liệu và hiện trạng."
+        items={serviceCards} />
+    </div>
 
     <div class="directory-soft">
       <CompanyCollage title="Từ ý tưởng đến phương án thi công"
