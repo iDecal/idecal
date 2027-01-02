@@ -26,8 +26,6 @@ const service=serviceOfferings.find(item=>item.slug==='in-decal')!;
 
   <ContentSection id="cong-nghe-in" class="container printing-section"><header class="printing-section-heading"><div><p data-heading-label>Từ thiết kế đến bản in</p><h2>Chọn công nghệ in theo nhu cầu</h2></div><RichContent id="pham-vi" class="printing-introduction" html={source.hero.blocks[1].html} /></header><div class="printing-technologies">{source.technologies.map((technology,index)=><article><span class="printing-order" aria-hidden="true">0{index+1}</span><div><h3>{technology.title}</h3><RichContent html={technology.blocks.map(block=>block.html).join('')} /></div></article>)}</div></ContentSection>
 
-  <ContentSection id="vat-lieu-in" class="printing-materials printing-section"><div class="container"><header class="printing-section-heading"><div><p data-heading-label>Vật liệu Decal</p><h2>Chọn chất liệu cho vị trí sử dụng</h2></div><p>Mỗi vật liệu có độ che phủ, bề mặt và ứng dụng khác nhau. Tìm hiểu trước khi chọn mẫu in.</p></header><div class="printing-material-grid">{materialContent.materials.map(material=><article><a href={`/blog/${material.articleSlug}`} class="printing-material-image" aria-label={`Tìm hiểu ${material.name}`}><img src={material.image} alt={material.imageAlt} width="600" height="450" loading="lazy" /></a><div class="printing-material-copy"><span>{material.tag}</span><h3><a href={`/blog/${material.articleSlug}`}>{material.name}</a></h3><p>{material.summary}</p><a class="printing-text-link" href={`/blog/${material.articleSlug}`}>Tìm hiểu vật liệu <span aria-hidden="true">→</span></a></div></article>)}</div></div></ContentSection>
-
   <ServiceStandards
     id="vi-sao-chon-idecal"
     eyebrow="Chất lượng & dịch vụ"
@@ -47,6 +45,8 @@ const service=serviceOfferings.find(item=>item.slug==='in-decal')!;
       <dl>{source.benefits.indicators.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     </details>
   </ServiceStandards>
+
+  <ContentSection id="vat-lieu-in" class="printing-materials printing-section"><div class="container"><header class="printing-section-heading"><div><p data-heading-label>Vật liệu Decal</p><h2>Chọn chất liệu cho vị trí sử dụng</h2></div><p>Mỗi vật liệu có độ che phủ, bề mặt và ứng dụng khác nhau. Tìm hiểu trước khi chọn mẫu in.</p></header><div class="printing-material-grid">{materialContent.materials.map(material=><article><a href={`/blog/${material.articleSlug}`} class="printing-material-image" aria-label={`Tìm hiểu ${material.name}`}><img src={material.image} alt={material.imageAlt} width="600" height="450" loading="lazy" /></a><div class="printing-material-copy"><span>{material.tag}</span><h3><a href={`/blog/${material.articleSlug}`}>{material.name}</a></h3><p>{material.summary}</p><a class="printing-text-link" href={`/blog/${material.articleSlug}`}>Tìm hiểu vật liệu <span aria-hidden="true">→</span></a></div></article>)}</div></div></ContentSection>
 
   <div id="quy-trinh-in" class="printing-order-section">
     <Process title="Từ file thiết kế đến bản in" eyebrow="Dễ dàng đặt in"

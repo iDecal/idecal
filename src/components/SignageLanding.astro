@@ -39,6 +39,12 @@ import '../styles/signage.css';
     <header class="sign-heading"><h2 id={source.benefits.heading.id}>{source.benefits.heading.title}</h2></header>
     <div class="sign-benefit-grid">{source.benefits.items.map(item=><article><h3>{item.title}</h3><RichContent class="sign-original" html={item.body.html} /></article>)}</div>
   </ContentSection>
+  <ContentSection class="sign-soft" aria-labelledby={source.commitments.heading.id}>
+    <div class="container sign-section sign-commitments">
+      <div><header class="sign-heading"><h2 id={source.commitments.heading.id}>{source.commitments.heading.title}</h2></header><RichContent class="sign-original" html={source.commitments.intro.html} /><ul class="sign-original sign-commitment-list" set:html={source.commitments.items.map(item=>item.html).join('')} /></div>
+      <figure><InteriorFilmImage image={source.commitments.image} /></figure>
+    </div>
+  </ContentSection>
   <ContentSection class="sign-soft" aria-labelledby={source.materials.heading.id}>
     <div class="container sign-section">
       <header class="sign-heading"><p class="sign-eyebrow">Lựa chọn vật liệu</p><h2 id={source.materials.heading.id}>{source.materials.heading.title}</h2></header>
@@ -49,6 +55,10 @@ import '../styles/signage.css';
         <RichContent class="sign-original sign-material-copy" html={item.blocks.map(block=>block.html).join('')} />
       </article>)}</div>
     </div>
+  </ContentSection>
+  <ContentSection class="container sign-section sign-applications" aria-labelledby={source.applications.heading.id}>
+    <header class="sign-heading"><h2 id={source.applications.heading.id}>{source.applications.heading.title}</h2></header>
+    <ul class="sign-original sign-application-list" set:html={source.applications.items.map(item=>item.html).join('')} />
   </ContentSection>
   <ContentSection class="container sign-section sign-pricing" aria-labelledby={source.pricing.heading.id}>
     <header class="sign-heading"><p class="sign-eyebrow">Chi phí theo vật liệu & hạng mục</p><h2 id={source.pricing.heading.id}>{source.pricing.heading.title}</h2></header>
@@ -68,16 +78,6 @@ import '../styles/signage.css';
   <div class="container sign-work-gallery">
     <InstallationPhotoGallery id={gallery.id} heading={gallery.heading} introduction={gallery.introduction} photos={workPhotos} />
   </div>
-  <ContentSection class="container sign-section sign-applications" aria-labelledby={source.applications.heading.id}>
-    <header class="sign-heading"><h2 id={source.applications.heading.id}>{source.applications.heading.title}</h2></header>
-    <ul class="sign-original sign-application-list" set:html={source.applications.items.map(item=>item.html).join('')} />
-  </ContentSection>
-  <ContentSection class="sign-soft" aria-labelledby={source.commitments.heading.id}>
-    <div class="container sign-section sign-commitments">
-      <div><header class="sign-heading"><h2 id={source.commitments.heading.id}>{source.commitments.heading.title}</h2></header><RichContent class="sign-original" html={source.commitments.intro.html} /><ul class="sign-original sign-commitment-list" set:html={source.commitments.items.map(item=>item.html).join('')} /></div>
-      <figure><InteriorFilmImage image={source.commitments.image} /></figure>
-    </div>
-  </ContentSection>
   <ContentSection class="container sign-section sign-contact" aria-labelledby={source.contact.heading.id}>
     <div><h2 id={source.contact.heading.id}>{source.contact.heading.title}</h2><RichContent class="sign-original" html={source.contact.blocks.map(block=>block.html).join('')} /></div>
     <div class="sign-contact-actions"><p>Gửi ảnh bảng hiệu, kích thước dự kiến và nội dung cần in để được tư vấn. <a href={source.hero.actions[1].href}>{source.hero.actions[0].label} {source.hero.actions[1].label}</a>.</p><a href={signageCopy.quoteHref} class="btn-primary-solid">Nhận tư vấn & báo giá →</a><a href={source.parent.href} class="btn-idecal-bold">Về {source.parent.name} →</a></div>

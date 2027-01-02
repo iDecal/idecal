@@ -11,6 +11,7 @@ interface Props {
     description?: string;
     bodyHtml?: string;
     href?: string;
+    actionLabel?: string;
     image?: { src: string; alt: string; width: number; height: number };
     imageHref?: string;
     caption?: string;
@@ -33,7 +34,7 @@ const ItemHeading = Heading === 'h3' ? 'h4' : 'h3';
           {item.category && <p class="category">{item.category}</p>}
           <ItemHeading id={item.id}>{item.title}</ItemHeading>
           {item.bodyHtml ? <div class="card-body" set:html={item.bodyHtml} /> : item.description && <p>{item.description}</p>}
-          {item.href && <a href={item.href} aria-label={`Xem chi tiết: ${item.title}`}>Xem chi tiết <span aria-hidden="true">→</span></a>}
+          {item.href && <a href={item.href} aria-label={`${item.actionLabel ?? 'Xem chi tiết'}: ${item.title}`}>{item.actionLabel ?? 'Xem chi tiết'} <span aria-hidden="true">→</span></a>}
         </div>
         {item.image && (
           <figure>

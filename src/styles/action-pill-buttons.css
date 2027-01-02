@@ -50,3 +50,29 @@
     color: inherit !important;
   }
 }
+
+/* A quote action owns its ink, including on a white button within a dark section. */
+@layer component-link-tone {
+  body a[data-site-quote] {
+    background: var(--quote-fill, #006edc) !important;
+    border-color: transparent !important;
+  }
+  body [data-hero-actions] > a[data-site-quote]:not(:first-child) {
+    --quote-fill: #fff !important;
+    --quote-ink: #006edc !important;
+    border-color: #006edc !important;
+  }
+  body a[data-site-quote]:focus-visible {
+    outline: 3px solid #006edc !important;
+    outline-offset: 3px !important;
+  }
+  body a[data-site-quote],
+  body a[data-site-quote] > .site-quote-label {
+    color: var(--quote-ink, #fff) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  body a[data-site-quote] > .site-quote-icon {
+    color: var(--quote-fill, #006edc) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+}

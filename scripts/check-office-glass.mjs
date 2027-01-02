@@ -38,7 +38,13 @@ assert.ok(benefitGrid && attr(benefitGrid, 'class')?.split(' ').includes('soluti
 const benefitList = benefitGrid.childNodes.find(node => node.tagName === 'ul');
 assert.equal(benefitList?.childNodes.filter(node => node.tagName === 'li').length, 6);
 for(const name of ['consultation','design','print-cut','installation'])assert.ok(nodes.some(n=>attr(n,'data-service-icon')===name&&n.childNodes.some(c=>c.tagName==='svg')),`Missing service icon: ${name}`);
-const cardDetails=nodes.filter(n=>n.tagName==='details'&&(attr(n,'class')??'').split(' ').includes('office-card-details'));assert.equal(cardDetails.length,5);for(const item of cardDetails)assert.equal(attr(item,'open'),undefined);
+const solutionsSection=nodes.find(node=>attr(node,'id')==='giai-phap-van-phong');
+const solutionNodes=[];const collectSolution=node=>{if(!node)return;solutionNodes.push(node);for(const child of node.childNodes??[])collectSolution(child);};collectSolution(solutionsSection);
+const solutionGrid=solutionNodes.find(node=>(attr(node,'class')??'').split(' ').includes('service-photo-grid'));
+assert.ok(solutionGrid,'Office solutions use the shared ServicePhotoGrid component');
+const solutionCards=solutionGrid.childNodes.find(node=>node.tagName==='ul').childNodes.filter(node=>node.tagName==='li');
+assert.equal(solutionCards.length,5);
+for(const [index,card] of solutionCards.entries())assert.ok(text(card).includes(presentation[index].title),'Each component card retains its solution title');
 assert.ok(!nodes.some(n=>n.tagName==='img'&&(attr(n,'class')??'').includes('office-service-photo')),'Service cards use vectors instead of photos');
 const faqs=source.tokens.filter(t=>t.type==='faq');assert.equal(faqs.length,7);
 for(const faq of faqs)assert.ok(nodes.some(n=>n.tagName==='summary'&&text(n).includes(faq.question)),`Missing question: ${faq.question}`);

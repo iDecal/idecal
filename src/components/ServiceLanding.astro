@@ -31,8 +31,8 @@ const faqs = [...content.faqs, ...extraFaqs];
   <ContentSection id="pham-vi" class="container lp-summary"><h2>Phạm vi dịch vụ</h2><ul>{service.deliverables.map(title=><li><span aria-hidden="true">✓</span>{title}</li>)}</ul></ContentSection>
   {service.slug === 'in-decal' && <PrintingServiceContent />}
   {service.slug === 'thiet-ke' && <DesignServiceContent />}
-  {service.slug === 'thi-cong-decal' && <><InstallationServiceContent /><InstallationEvidence /></>}
   {hasDetails && <div class="lp-details"><slot name="details" /></div>}
+  {service.slug === 'thi-cong-decal' && <><InstallationServiceContent /><InstallationEvidence /></>}
   {uploadedServicePhotos[service.slug] && <div class="container"><InstallationPhotoGallery numbers={uploadedServicePhotos[service.slug]} heading={service.slug==='cat-decal'?'Decal chữ và logo tại công trình':service.slug==='thiet-ke'?'Ứng dụng thiết kế tại công trình':'Hình ảnh hoàn thiện Decal tại công trình'} /></div>}
   {hasDetails ? <slot name="faq" /> : (
     <SplitFaq id="lp-cau-hoi" title="Một vài điều cần biết" eyebrow="Giải đáp trước khi bắt đầu" items={faqs.slice(0, 3)}>

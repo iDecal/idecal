@@ -126,17 +126,6 @@ const quote = getServiceCta('phim-cach-nhiet').href;
       description="Đối chiếu thông số tham khảo của từng mẫu theo danh mục phim iDecal."
       {...thermalComparison} />
   </div>
-  <span id="bao-gia-phim-cach-nhiet" class="legacy-anchor" aria-hidden="true"></span>
-  <ContentSection class="section film-pricing-section" id="bao-gia">
-    <div class="container px-4">
-      <div class="section-head">
-        <h2 id="thermal-pricing-title">{copy.pricing.heading}</h2>
-        <p>{copy.pricing.intro}</p>
-      </div>
-      <PriceTable table={{ label: copy.pricing.heading, columns: copy.pricing.columns, rows: copy.pricing.rows, class: 'film-price-table' }} />
-      <ul class="film-price-notes">{copy.pricing.notes.map(note => <li>{note}</li>)}</ul>
-    </div>
-  </ContentSection>
   <span id="ung-dung-phim" class="legacy-anchor" aria-hidden="true"></span>
   <ContentSection class="section" id="ung-dung">
     <div class="container px-4">
@@ -156,6 +145,17 @@ const quote = getServiceCta('phim-cach-nhiet').href;
           </article>
         ))}
       </div>
+    </div>
+  </ContentSection>
+  <span id="bao-gia-phim-cach-nhiet" class="legacy-anchor" aria-hidden="true"></span>
+  <ContentSection class="section film-pricing-section" id="bao-gia">
+    <div class="container px-4">
+      <div class="section-head">
+        <h2 id="thermal-pricing-title">{copy.pricing.heading}</h2>
+        <p>{copy.pricing.intro}</p>
+      </div>
+      <PriceTable table={{ label: copy.pricing.heading, columns: copy.pricing.columns, rows: copy.pricing.rows, class: 'film-price-table' }} />
+      <ul class="film-price-notes">{copy.pricing.notes.map(note => <li>{note}</li>)}</ul>
     </div>
   </ContentSection>
   <span id="thi-cong-phim" class="legacy-anchor" aria-hidden="true"></span>

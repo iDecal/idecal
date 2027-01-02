@@ -36,6 +36,15 @@ const samplePhotos = [
     </div>
     <figure class="wave-hero-photo" data-hero-media><InteriorFilmImage image={source.hero.image} eager /><figcaption>Decal vân sóng cho vách kính</figcaption></figure>
   </div></ContentSection>
+  <ContentSection id="uu-diem-van-song" class="wave-soft">
+    <div class="container wave-section wave-benefits">
+      <figure class="wave-catalogue-photo"><InteriorFilmImage image={source.benefits.image} /></figure>
+      <div>
+        <header class="wave-section-heading"><h2 id={source.benefits.heading.id}>{source.benefits.heading.title}<span class="wave-heading-subtitle">{source.benefits.heading.subtitle}</span></h2><RichContent class="wave-original" html={source.benefits.paragraphs.map(block=>block.html).join('')} /></header>
+        <ul class="wave-benefit-list">{source.benefits.points.map(point=><li><span aria-hidden="true" class="wave-check">✓</span><RichContent class="wave-original" html={point.html} /></li>)}</ul>
+      </div>
+    </div>
+  </ContentSection>
   <ContentSection id="mau-decal-van-song" class="container wave-section">
     <header class="wave-section-heading">
       <p class="wave-eyebrow">Chọn mẫu cho không gian của bạn</p>
@@ -63,20 +72,6 @@ const samplePhotos = [
     </div>
     <a class="wave-measure-link" href="/huong-dan-do-kinh/">Hướng dẫn đo kính để nhận báo giá<span aria-hidden="true">→</span></a>
   </ContentSection>
-  <ContentSection id="uu-diem-van-song" class="wave-soft">
-    <div class="container wave-section wave-benefits">
-      <figure class="wave-catalogue-photo"><InteriorFilmImage image={source.benefits.image} /></figure>
-      <div>
-        <header class="wave-section-heading"><h2 id={source.benefits.heading.id}>{source.benefits.heading.title}<span class="wave-heading-subtitle">{source.benefits.heading.subtitle}</span></h2><RichContent class="wave-original" html={source.benefits.paragraphs.map(block=>block.html).join('')} /></header>
-        <ul class="wave-benefit-list">{source.benefits.points.map(point=><li><span aria-hidden="true" class="wave-check">✓</span><RichContent class="wave-original" html={point.html} /></li>)}</ul>
-      </div>
-    </div>
-  </ContentSection>
-  <SplitFaq id="hoi-dap-van-song" headingId={source.faq.heading.id} title={source.faq.heading.title}
-    eyebrow="Trước khi chọn & thi công" listClass="wave-questions"
-    items={source.faq.items.map(item => ({ question: item.question, answerHtml: item.answer.html }))}>
-    <a slot="description" data-cta-text href="/decal-dan-kinh-van-phong/" class="btn-idecal-bold">Xem giải pháp Decal kính văn phòng →</a>
-  </SplitFaq>
   <ContentSection id="anh-mau-van-song" class="container wave-section" aria-labelledby="wave-sample-photos-title">
     <div class="wave-sample-heading">
       <h2 id="wave-sample-photos-title">Ảnh mẫu Decal vân sóng 3D chụp thực tế</h2>
@@ -107,6 +102,11 @@ const samplePhotos = [
       introduction="Xem decal vân sóng sau khi dán trên cửa và vách kính văn phòng. Các góc chụp cho thấy cách vân nổi làm dịu tầm nhìn qua kính khi ánh sáng thay đổi."
     />
   </div>
+  <SplitFaq id="hoi-dap-van-song" headingId={source.faq.heading.id} title={source.faq.heading.title}
+    eyebrow="Trước khi chọn & thi công" listClass="wave-questions"
+    items={source.faq.items.map(item => ({ question: item.question, answerHtml: item.answer.html }))}>
+    <a slot="description" data-cta-text href="/decal-dan-kinh-van-phong/" class="btn-idecal-bold">Xem giải pháp Decal kính văn phòng →</a>
+  </SplitFaq>
 </div>
 
 <script>
