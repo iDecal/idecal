@@ -9,7 +9,7 @@ import '../styles/blog-listing.css';
 interface Props { posts:CollectionEntry<'blog'>[]; title:string; description:string; categorySlug?:string; }
 const {posts,title,description,categorySlug}=Astro.props;
 const entries=sortBlogPosts(posts);
-const featured = entries.filter((post, index) =>
+const featured = categorySlug ? [] : entries.filter((post, index) =>
   post.data.image && entries.findIndex(entry => entry.data.image === post.data.image) === index
 ).slice(0, 3);
 const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone:'Asia/Ho_Chi_Minh'});
