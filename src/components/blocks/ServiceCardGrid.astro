@@ -1,0 +1,71 @@
+---
+interface ServiceCard {
+  title: string;
+  description: string;
+  href: string;
+  image: { src: string; alt: string; width: number; height: number };
+  meta?: string;
+  price?: string;
+}
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  items: ServiceCard[];
+  action?: { href: string; label: string };
+}
+const { id, eyebrow, title, description, items, action } = Astro.props;
+const headingId = id ? `${id}-title` : undefined;
+---
+{items.length > 0 && <section id={id} class="service-card-grid" data-heading-theme="light" aria-labelledby={headingId} aria-label={headingId ? undefined : title}>
+  <div class="service-card-grid-inner">
+    <header>
+      {eyebrow && <p data-heading-label>{eyebrow}</p>}
+      <h2 id={headingId}>{title}</h2>
+      {description && <p class="service-card-grid-description">{description}</p>}
+    </header>
+    <ul class="service-card-grid-list">
+      {items.map(item => <li>
+        <a class="service-card-grid-card" href={item.href} aria-label={`Tìm hiểu ${item.title}`} data-cta-custom>
+          <div class="service-card-grid-photo"><img {...item.image} loading="lazy" decoding="async" /></div>
+          <div class="service-card-grid-copy">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            {(item.meta || item.price) && <div class="service-card-grid-details">
+              {item.meta && <span data-text-role="caption">{item.meta}</span>}
+              {item.price && <strong>{item.price}</strong>}
+            </div>}
+          </div>
+        </a>
+      </li>)}
+    </ul>
+    {action && <footer><a href={action.href} class="service-card-grid-action" data-cta-custom data-link-tone="light">{action.label}</a></footer>}
+  </div>
+</section>}
+<style>
+  .service-card-grid {--airify-ink:#102e57;--airify-muted:#52677c;--contrast-text:#52677c;--heading-surface-ink:var(--ui-accent-ink,#102e57);--heading-surface-gradient:none;--component-link-ink:var(--ui-primary,#006edc);--contrast-label-ink:var(--ui-primary,#006edc);container-type:inline-size;background:var(--ui-accent-surface,#edf5ff);padding-block:clamp(32px,5vw,64px);color:#52677c;}
+  .service-card-grid-inner {width:min(1280px,calc(100% - 40px));margin-inline:auto;}
+  header {display:flex;flex-direction:column;align-items:center;text-align:center;max-width:760px;margin:0 auto clamp(28px,4vw,52px);}
+  header [data-heading-label] {margin:0 0 12px;color:var(--ui-primary,#006edc);}
+  h2 {margin:0;text-wrap:balance;}
+  .service-card-grid-description {margin:16px 0 0;}
+  .service-card-grid-list {display:grid;grid-template-columns:minmax(0,1fr);gap:24px;list-style:none;margin:0;padding:0;}
+  li {min-width:0;}
+  .service-card-grid-card {display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid #dbe7f0;border-radius:22px;background:#fff;color:inherit;box-shadow:0 8px 28px -16px #102e5733;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+  .service-card-grid-photo {aspect-ratio:4/3;overflow:hidden;background:#dfeaf3;}
+  img {display:block;width:100%;height:100%;object-fit:cover;}
+  .service-card-grid-copy {display:flex;flex:1;flex-direction:column;padding:22px 20px;}
+  h3 {margin:0 0 12px;}
+  .service-card-grid-copy>p {margin:0 0 24px;line-height:1.7;color:#52677c;}
+  .service-card-grid-details {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 12px;margin-top:auto;}
+  .service-card-grid-details strong {color:var(--ui-primary,#006edc);font-weight:650;}
+  footer {display:flex;justify-content:center;margin-top:clamp(28px,4vw,48px);}
+  .service-card-grid-action {display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 30px;border:2px solid var(--ui-primary,#006edc);border-radius:999px;background:#fff;color:var(--ui-primary,#006edc);font-weight:600;text-align:center;}
+  .service-card-grid-card:hover {transform:translateY(-4px);border-color:var(--ui-primary,#006edc);box-shadow:0 16px 30px -18px #102e5766;}
+  .service-card-grid-action:hover {background:var(--ui-accent-surface,#edf5ff);}
+  a:focus-visible {outline:3px solid var(--ui-primary,#006edc);outline-offset:4px;}
+  @container(min-width:34rem) {.service-card-grid-list {grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @container(min-width:56rem) {.service-card-grid-list {grid-template-columns:repeat(4,minmax(0,1fr));}}
+  @media(prefers-reduced-motion:reduce) {.service-card-grid-card {transition:none;}.service-card-grid-card:hover {transform:none;}}
+</style>

@@ -39,6 +39,9 @@ import HomeRecentProjects from '../components/homepage/HomeRecentProjects.astro'
 import Process from '../components/blocks/Process.astro';
 import HomeConsultation from '../components/homepage/HomeConsultation.astro';
 import QuoteRequest from '../components/QuoteRequest.astro';
+import ServiceCardGrid from "../components/blocks/ServiceCardGrid.astro";
+import {serviceOfferings} from "../data/site-offerings";
+import {getServicePath} from "../data/service-routes";
 import ServicePhotoGrid from '../components/blocks/ServicePhotoGrid.astro';
 import ContactFormPanel from '../components/blocks/ContactFormPanel.astro';
 import AccordionFaq from '../components/blocks/AccordionFaq.astro';
@@ -49,6 +52,20 @@ import { districtBookingUrl } from '../data/districts';
 import ServicePhotoHero from '../components/blocks/ServicePhotoHero.astro';
 import { sampleServices } from './sample-service-grid';
 
+const cardDescriptions: Record<string,string> = {
+  'thiet-ke':'Thiết kế logo, họa tiết và bố cục decal theo kích thước thực tế.',
+  'in-decal':'In hình ảnh, nội dung quảng cáo và hoàn thiện trên vật liệu phù hợp.',
+  'cat-decal':'Cắt chữ, logo và hoa văn theo file thiết kế đã duyệt.',
+  'thi-cong-decal':'Khảo sát và thi công decal, phim cho kính và bề mặt nội thất.',
+};
+const serviceCardImageSizes: Record<string,[number,number]> = {
+  'thiet-ke':[1600,1066], 'in-decal':[1176,540], 'cat-decal':[600,450], 'thi-cong-decal':[1024,768],
+};
+const serviceCardItems=serviceOfferings.map(service=>({
+  title:service.name, description:cardDescriptions[service.slug] ?? service.description, href:getServicePath(service.slug),
+  image:{src:service.image,alt:service.headline,width:serviceCardImageSizes[service.slug]?.[0] ?? 900,height:serviceCardImageSizes[service.slug]?.[1] ?? 675},
+  meta:service.slug==='thi-cong-decal'?'Khảo sát':'Theo yêu cầu', price:'Theo báo giá',
+}));
 const projects = (await getCollection('projects'))
   .sort((a, b) => +b.data.pubDate - +a.data.pubDate)
   .slice(0, 8);
@@ -231,6 +248,9 @@ const installationFaq = [
       <h2 id="dich-vu-title">Dịch vụ</h2>
       <BlockExample id="dich-vu-v1" title="V1 · Lưới dịch vụ có ảnh bên cạnh" source="blocks/ServicePhotoGrid">
         <ServicePhotoGrid title="Dịch vụ decal của iDecal" description="Chọn giải pháp theo bề mặt và nhu cầu sử dụng của bạn." items={sampleServices} />
+      </BlockExample>
+      <BlockExample id="dich-vu-v2" title="V2 · Bốn thẻ dịch vụ ảnh phía trên" source="blocks/ServiceCardGrid">
+        <ServiceCardGrid id="service-card-grid-preview" eyebrow="Dịch vụ iDecal" title="Giải pháp cho từng không gian" items={serviceCardItems} action={{href:'/dich-vu/',label:'Xem tất cả dịch vụ'}} />
       </BlockExample>
     </section>
 
