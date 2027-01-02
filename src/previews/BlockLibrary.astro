@@ -1,6 +1,5 @@
 ---
 import ContentSection from "../components/blocks/ContentSection.astro";
-import RichContent from "../components/blocks/RichContent.astro";
 import ThermalProductCard from '../components/blocks/ThermalProductCard.astro';
 import { catalogueFilms, thermalComparison } from '../data/thermal-catalogue';
 import '../styles/thermal-service.css';
@@ -149,10 +148,6 @@ const installationFaq = [
         <ContentSection title="Giải pháp theo không gian" eyebrow="Nội dung riêng từng trang">
           <p>Section dùng chung giữ ID, nội dung và các component sản phẩm, bảng giá, quy trình hoặc FAQ của trang.</p>
         </ContentSection>
-      </BlockExample>
-      <BlockExample id="noi-dung-v3" title="V3 · Định hướng và mục lục trang" source="blocks/PageOrientation"><p>Mẫu đã ngừng sử dụng trên website.</p></BlockExample>
-      <BlockExample id="noi-dung-v2" title="V2 · Nội dung chi tiết" source="blocks/RichContent">
-        <RichContent html="<h3>Thông tin trước khi thi công</h3><p>Gửi ảnh hiện trạng, kích thước và địa chỉ để trao đổi vật liệu phù hợp.</p>" />
       </BlockExample>
     </section>
     <section class="library-group" id="dieu-huong" aria-labelledby="dieu-huong-title">
