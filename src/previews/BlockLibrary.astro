@@ -1,9 +1,8 @@
 ---
 import ContentSection from "../components/blocks/ContentSection.astro";
 import ThermalProductCard from '../components/blocks/ThermalProductCard.astro';
-import { catalogueFilms, thermalComparison } from '../data/thermal-catalogue';
+import { catalogueFilms } from '../data/thermal-catalogue';
 import '../styles/thermal-service.css';
-import FeatureMatrix from '../components/blocks/FeatureMatrix.astro';
 import NavigationLinks from '../components/blocks/NavigationLinks.astro';
 import ContactHero from '../components/blocks/ContactHero.astro';
 import MaterialCardGrid from '../components/blocks/MaterialCardGrid.astro';
@@ -25,7 +24,6 @@ import HomeFAQ from '../components/homepage/HomeFAQ.astro';
 import HomeSections from '../components/homepage/HomeSections.astro';
 import HomeBenefits from '../components/homepage/HomeBenefits.astro';
 import HomeHero from '../components/homepage/HomeHero.astro';
-import FeaturedPageHeader from '../components/FeaturedPageHeader.astro';
 import WhyChooseIDecal from '../components/WhyChooseIDecal.astro';
 import SolutionOverview from '../components/SolutionOverview.astro';
 import ProductGrid from '../components/blocks/ProductGrid.astro';
@@ -47,8 +45,6 @@ import AccordionFaq from '../components/blocks/AccordionFaq.astro';
 import FeaturedCapabilities from '../components/blocks/FeaturedCapabilities.astro';
 import ImageBenefits from '../components/blocks/ImageBenefits.astro';
 import districtArticles from '../data/district-zip-articles.json';
-import { districtBookingUrl } from '../data/districts';
-import ServicePhotoHero from '../components/blocks/ServicePhotoHero.astro';
 import { sampleServices } from './sample-service-grid';
 
 const cardDescriptions: Record<string,string> = {
@@ -128,7 +124,6 @@ const installationFaq = [
           <li><a href="#san-pham">Lưới sản phẩm</a></li>
           <li><a href="#bang-gia">Bảng giá</a></li>
           <li><a href="#truoc-sau">Trước và sau</a></li>
-          <li><a href="#so-sanh">So sánh tính năng</a></li>
           <li><a href="#thong-so">Thông số kỹ thuật</a></li>
           <li><a href="#cong-trinh">Công trình</a></li>
           <li><a href="#bai-viet">Bài viết</a></li>
@@ -168,35 +163,8 @@ const installationFaq = [
       <BlockExample id="hero-v2" title="V2 · Hero trang chủ" source="homepage/HomeHero">
         <HomeSections><HomeHero heading="h2" servicesHref="/#dich-vu" /></HomeSections>
       </BlockExample>
-      <BlockExample id="hero-v3" title="V3 · Ảnh đại diện toàn chiều rộng" source="FeaturedPageHeader">
-        <FeaturedPageHeader heading="h2" title="Dịch vụ decal dán kính" description="Tư vấn, thiết kế và thi công decal theo nhu cầu." featuredImage={cover.src} />
-      </BlockExample>
       <BlockExample id="hero-v4" title="V4 · Hero liên hệ có hotline" source="blocks/ContactHero">
         <ContactHero heading="h2" headingId="mau-hero-lien-he" />
-      </BlockExample>
-      <BlockExample id="hero-v5" title="V5 · Hero dịch vụ phủ ảnh" source="blocks/ServicePhotoHero">
-        <ServicePhotoHero
-          title="Giải pháp decal cho từng không gian"
-          description="iDecal tư vấn, thiết kế và thi công decal dán kính, phim cách nhiệt và film nội thất theo yêu cầu."
-          audience="Nhà ở, văn phòng và cửa hàng"
-          photo={{ src: '/images/Banner/Dich-vu-dan-Decal-kinh-mo-van-phong-TP-HCM.webp', alt: 'Vách kính dán decal mờ trong văn phòng', width: 1408, height: 768 }}
-          project={{
-            title: 'Dán decal mờ cắt logo FAM INTERIOR',
-            href: '/cong-trinh-hoan-thanh/decal-mo-logo-fam-interior/',
-            photo: { src: '/images/cong-trinh/fam-interior/dan-decal-mo-vach-kinh-van-phong-fam-interior.webp', alt: '', width: 1280, height: 961 },
-          }}
-        />
-      </BlockExample>
-      <BlockExample id="hero-v6" title="V6 · Hero dịch vụ và liên kết nhanh" source="blocks/ContactHero">
-        <ContactHero
-          {...districtArticles['quan-2'].hero}
-          title={districtArticles['quan-2'].title}
-          heading="h2"
-          headingId="mau-hero-dich-vu-quan-2"
-          image={districtArticles['quan-2'].image}
-          primary={{ href: districtBookingUrl('quan-2'), label: 'Gửi yêu cầu tư vấn' }}
-          variant="compact"
-        />
       </BlockExample>
     </section>
 
@@ -291,15 +259,6 @@ const installationFaq = [
           after={after}
           variant="v1"
         />
-      </BlockExample>
-    </section>
-
-    <section class="library-group" id="so-sanh" aria-labelledby="so-sanh-title">
-      <h2 id="so-sanh-title">So sánh tính năng</h2>
-      <BlockExample id="so-sanh-v1" title="V1 · Bảng đối chiếu các mẫu phim" source="blocks/FeatureMatrix">
-        <FeatureMatrix id="so-sanh-phim" title="So sánh phim cách nhiệt"
-          description="Đối chiếu thông số tham khảo của từng mẫu theo danh mục phim iDecal."
-          {...thermalComparison} />
       </BlockExample>
     </section>
 
