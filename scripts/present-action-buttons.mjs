@@ -14,7 +14,7 @@ export function presentActionButtons(nodes) {
     const href = get(node, 'href');
     const classes = get(node, 'class');
     const isAction = node.tagName === 'button' || actionClass.test(classes);
-    if (node.parentNode && /\bzalo\b/i.test(label) && (isAction || /^https?:\/\/zalo\.me\//i.test(href) && /^(nhắn|mở|tư vấn|nhận tư vấn)\s+(?:qua\s+)?zalo/i.test(label))) {
+    if (!node.attrs.some(attr => attr.name === 'data-consultation-zalo') && node.parentNode && /\bzalo\b/i.test(label) && (isAction || /^https?:\/\/zalo\.me\//i.test(href) && /^(nhắn|mở|tư vấn|nhận tư vấn)\s+(?:qua\s+)?zalo/i.test(label))) {
       node.parentNode.childNodes = node.parentNode.childNodes.filter(child => child !== node);
       changed = true;
       continue;

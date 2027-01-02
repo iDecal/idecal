@@ -62,7 +62,7 @@ const within=(node,ancestor)=>{for(let parent=node;parent;parent=parent.parentNo
 const contactActions=mainNodes.find(node=>attr(node,'id')==='tu-van-film-noi-that');
 assert.ok(contactActions,'Missing interior film consultation actions');
 assert.deepEqual(mainNodes.filter(node=>node.tagName==='a'&&within(node,contactActions)).map(node=>attr(node,'href')),[
- '/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau',
+ 'https://zalo.me/0866077040',
  '/film-dan-noi-that/',
 ]);
 const summaries=mainNodes.filter(node=>node.tagName==='summary'&&within(node,questions));

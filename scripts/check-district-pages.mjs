@@ -11,7 +11,7 @@ for(const district of districts){
  assert.doesNotMatch(html,/DecalPro|0862208108|0909000000|30 phút|giá thành không đổi/i);if(district.slug!=='quan-1')assert.doesNotMatch(html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] ?? html,/24\/7/);
  const data=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match=>{const value=JSON.parse(match[1]);return value['@graph']??[value];});
  const service=data.find(item=>item['@type']==='Service');assert.ok(service);assert.equal(service.areaServed['@type'],'Place');assert.ok(service.areaServed.name.includes(district.name));assert.ok(!service.address);assert.ok(data.some(item=>item['@type']==='FAQPage'));
- assert.ok(html.includes('dia-ban='+district.slug));assert.ok(html.includes('phường/xã hiện tại'));
+ assert.ok(html.includes('data-consultation-zalo')&&html.includes('https://zalo.me/0866077040'),'District consultation opens Zalo');assert.ok(html.includes('phường/xã hiện tại'));
 }
 const aliases=JSON.parse(await readFile('docs/local-district-aliases.json','utf8'));const redirects=await readFile('public/_redirects','utf8');
 for(const [source,target] of Object.entries(aliases)){assert.ok(redirects.includes(`${source} ${target} 301`));assert.ok((await stat(path.join('dist',target,'index.html'))).isFile());}

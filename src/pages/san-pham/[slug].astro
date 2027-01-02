@@ -1,7 +1,7 @@
 ---
 import ContentSection from "../../components/blocks/ContentSection.astro";
-import { catalogueInstallationPrices } from '../../data/catalogue-installation-prices';
 import TechnicalSpecs from '../../components/blocks/TechnicalSpecs.astro';
+import CategoryMenuIcon from '../../components/CategoryMenuIcon.astro';
 import rainierTerms from '../../data/rainier-product-terms.json';
 import {getServicePath,getMaterialPath} from '../../data/service-routes';
 import '../../styles/catalogue.css';
@@ -78,11 +78,10 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
         </div>}
       </div>
       <div class="product-summary min-w-0">
-        <p class="product-category"><a class="product-category-link" href={relatedCategoryUrl}>{category.name}</a></p>
+        <p class="product-category"><a class="product-category-link" href={relatedCategoryUrl}><CategoryMenuIcon />{category.name}</a></p>
         <h1 class="product-detail-title brand-heading">{product.name}</h1>
         <div class="product-price-block">
           <p class="product-detail-price">{formatPrice(product.price)}</p>
-          <p class="product-spec-note">Giá thi công: {catalogueInstallationPrices[product.category] ?? 'Liên hệ báo giá'}</p>
           <div class="product-meta">
             {product.brand && <span class="product-detail-brand">Thương hiệu: <strong>{product.brand}</strong></span>}
             <div class="product-meta-guide">
@@ -109,10 +108,10 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
           {product.inStock && <p class="product-stock">Còn hàng</p>}
           <section class="product-applications" aria-label="Ứng dụng sản phẩm" data-product-applications>
             <p class="product-applications-title"><strong>Ứng dụng</strong></p>
-            {product.uses.length > 0 ? <ul>{product.uses.map(use => <li>{use}</li>)}</ul> : <p>Ứng dụng được tư vấn theo nhu cầu thực tế.</p>}
+            {product.uses.length > 0 ? <ul>{product.uses.map(use => <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg><span>{use}</span></li>)}</ul> : <p>Ứng dụng được tư vấn theo nhu cầu thực tế.</p>}
           </section>
           <div class="product-order-actions">
-            <button type="submit" name="dich-vu" value="tu-van-san-pham" class="product-order-action product-consult-button">Tư vấn</button>
+            <a href="https://zalo.me/0866077040" target="_blank" rel="noopener noreferrer" class="product-order-action product-consult-button" data-consultation-zalo>Tư vấn qua ZALO</a>
             <button type="submit" name="dich-vu" value="thi-cong-decal" class="product-order-action product-install-action">Đặt thi công</button>
           </div>
         </form>

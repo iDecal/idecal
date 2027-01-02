@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {parse} from 'parse5';
-import {getServiceCta} from '../src/data/service-cta.ts';
 
 const products=JSON.parse(await readFile('src/data/products.json','utf8'));
 const expectedProducts=products.filter(product=>product.category==='decal-quang-cao-standee').map(product=>product.slug);
@@ -30,7 +29,7 @@ for(const route of ['/decal-quang-cao/']) {
   assert.equal(all(faqBlock).filter(node=>node.tagName==='summary').length,8);
   assert.ok(!all(faqBlock).some(node=>node.tagName==='details'&&attr(node,'open')!==undefined));
   for(const question of faq.mainEntity){assert.ok(normalize(text(faqBlock)).includes(normalize(question.name)));assert.ok(normalize(text(faqBlock)).includes(normalize(question.acceptedAnswer.text)));}
-  assert.ok(content.some(node=>node.tagName==='a'&&attr(node,'href')===getServiceCta('decal-quang-cao').href));
+  assert.ok(content.some(node=>node.tagName==='a'&&attr(node,'href')==='https://zalo.me/0866077040'));
   assert.ok(content.some(node=>node.tagName==='a'&&attr(node,'href')==='tel:0866077040'));
   assert.ok(!content.some(node=>attr(node,'data-page-outline')!==undefined));
 }

@@ -19,8 +19,8 @@ for(const number of [1,3,4,'tan-binh']){
  }) : body;
  const visible=normalizeSource(numberedBody.replace(/<[^>]*>/g,' '));let cursor=0;
  for (const node of proof.textNodes) {
-  if (number === 4 && node === 'Tư vấn Zalo') continue;
-  const expected = normalizeSource(node);
+  const consultationLabels = {'Tư vấn ngay':'Tư vấn qua ZALO','Tư vấn Zalo':'Tư vấn qua ZALO'};
+  const expected = normalizeSource(consultationLabels[node] ?? node);
   // The merged Quận 1 hero groups its quote button with the other actions.
   if (number === 1 && node === 'Xem báo giá ngay!') {
    assert.ok(visible.includes(expected));
@@ -54,7 +54,7 @@ for (const [area, article] of Object.entries(districtArticles)) {
  assert.ok(visible.includes(article.title), `Missing title ${area}`);
  if (article.hero) {
   for (const line of article.introHtml.matchAll(/<p>(.*?)<\/p>/g)) {
-   const original = normalize(line[1].replace(/<[^>]*>/g, ' '));
+   const original = normalize(line[1].replace(/<[^>]*>/g, ' ')).replace(/^Tư vấn:\s*0866[-.\s]*077[-.\s]*040$/, 'Tư vấn qua ZALO');
    assert.ok(visible.includes(original), `Missing original hero copy ${area}: ${original}`);
   }
  }

@@ -20,7 +20,7 @@ assert.equal(text(nodes.find(node=>node.tagName==='h1')),proof.title);
 const priceLabels=proof.prices.map(price=>price.replace(/^Giá từ /,'Chỉ từ '));
 for(const leaf of proof.sourceTextNodes){
  const index=proof.prices.indexOf(leaf);
- const expected=index===-1?leaf:priceLabels[index];
+ const expected=leaf==='Tư vấn sản phẩm & dịch vụ'?'Tư vấn qua ZALO':index===-1?leaf:priceLabels[index];
  assert.ok(rendered.includes(normalize(expected)),'Missing source text: '+expected);
 }
 assert.equal(source.cards.length,3);

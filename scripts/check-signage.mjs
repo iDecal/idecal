@@ -52,7 +52,7 @@ for(const replacement of signageCopy.replacements){
  assert.ok(!rendered.includes(normalize(replacement.from)),'Remove English wording: '+replacement.from);
 }
 const links=all(main).filter(node=>node.tagName==='a');
-assert.ok(links.some(node=>attr(node,'href')===signageCopy.quoteHref));
+assert.ok(links.some(node=>attr(node,'href')==='https://zalo.me/0866077040'));
 assert.ok(links.some(node=>attr(node,'href')==='tel:0866077040'));
 for(const cell of all(main).filter(node=>node.tagName==='td'))assert.ok(attr(cell,'data-label'),'Responsive table cells need column labels');
 for(const image of proof.images){
