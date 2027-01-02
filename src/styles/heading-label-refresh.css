@@ -65,11 +65,11 @@
   }
 }
 
-/* Shared decorative marker, replacing the underline and older hero glyphs. */
+/* Short dashed rule before heading labels, with no underline. */
 @layer heading-label-markers {
   body :is([data-heading-label], [class*='eyebrow'], [class*='kicker'], .consult-label, .case-category) {
     position: relative !important;
-    padding-inline-start: 20px !important;
+    padding-inline-start: 52px !important;
   }
   body :is([data-heading-label], [class*='eyebrow'], [class*='kicker'], .consult-label, .case-category)::before {
     content: "" !important;
@@ -79,15 +79,14 @@
     inset-inline-end: auto !important;
     top: .725em !important;
     bottom: auto !important;
-    width: 12px !important;
-    height: 12px !important;
+    width: 40px !important;
+    height: 2px !important;
     box-sizing: border-box !important;
     margin: 0 !important;
     padding: 0 !important;
-    border: 2px solid #102e57 !important;
-    border-radius: 50% !important;
-    background: #17abeb !important;
-    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 8px) !important;
     box-shadow: none !important;
     mask: none !important;
     -webkit-mask: none !important;

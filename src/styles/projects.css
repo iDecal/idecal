@@ -1,5 +1,7 @@
 .projects-page { background: theme('colors.white'); }
 
+.projects-page > .projects-list:first-child { padding-block-start: clamp(24px, 4vw, 48px); }
+
 .projects-list { padding-block: clamp(40px, 7vw, 110px); scroll-margin-top: 110px; }
 
 .project-category-filters {
