@@ -188,15 +188,8 @@ const headingId = id === 'cong-trinh-gan-day' ? 'recent-projects-title' : `${id}
     .recent-project-media { min-height:0; aspect-ratio:4 / 3; }
   }
 
-  [data-recent-variant="cards"] .recent-projects-eyebrow::after {
-    content:"";
-    display:block;
-    width:36px;
-    margin-top:6px;
-    border-bottom:1px solid currentColor;
-  }
   [data-recent-variant="cards"] .recent-projects-grid {
-    grid-template-columns:repeat(2, minmax(0, 1fr));
+    grid-template-columns:repeat(3, minmax(0, 1fr));
     gap:clamp(16px, 2.5vw, 32px);
   }
   [data-recent-variant="cards"] .recent-project {
@@ -205,8 +198,12 @@ const headingId = id === 'cong-trinh-gan-day' ? 'recent-projects-title' : `${id}
     border:0;
     background:none;
   }
-  [data-recent-variant="cards"][data-recent-enhanced] .recent-project:not([data-offset="0"], [data-offset="1"]) {
+  [data-recent-variant="cards"][data-recent-enhanced] .recent-project:not([data-offset="0"], [data-offset="1"], [data-offset="2"]) {
     display:none;
+  }
+  @media (640px <= width <= 1023px) {
+    [data-recent-variant="cards"] .recent-projects-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    [data-recent-variant="cards"][data-recent-enhanced] .recent-project:not([data-offset="0"], [data-offset="1"]) { display:none; }
   }
   @media (max-width:639px) {
     [data-recent-variant="cards"] .recent-projects-grid { grid-template-columns:minmax(0, 1fr); }
