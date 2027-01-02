@@ -12,7 +12,10 @@ const categories = [{ slug: 'all', name: 'Tất cả' }, ...projectMenuCategorie
 <Layout title="Công trình hoàn thành | Thi công decal iDecal" description="Xem hình ảnh thực tế các công trình Decal văn phòng, showroom và quảng cáo do iDecal thực hiện. Tham khảo hạng mục, vật liệu và chất lượng hoàn thiện.">
   <div class="projects-page">
     <ContentSection id="cong-trinh" class="container projects-list" aria-labelledby="projects-list-title">
-      <h1 id="projects-list-title" class="sr-only">Công trình hoàn thành</h1>
+      <header class="projects-intro">
+        <h1 id="projects-list-title">Công trình hoàn thành</h1>
+        <p>Khám phá các công trình decal dán kính, phim cách nhiệt và film nội thất do iDecal thực hiện cho văn phòng, nhà ở, cửa hàng và showroom. Chọn danh mục để xem hình ảnh thi công phù hợp với không gian của bạn.</p>
+      </header>
       <span id="projects-title" aria-hidden="true"></span>
       {categories.length > 1 && (
         <div class="project-category-filters" role="group" aria-label="Lọc theo loại công trình" hidden>
