@@ -2283,7 +2283,8 @@
       "Độ truyền sáng 7% phù hợp để cân nhắc cho vị trí cần giảm chói và chấp nhận ánh sáng tự nhiên vào phòng ít hơn."
     ],
     "images": [
-      "/images/image-placeholder.svg"
+      "/images/uploads/product-a6af19eb-9a13-49e8-a59b-f0b2c2649100.jpg",
+      "/images/uploads/product-97a53c73-7f20-42cd-ad1e-828d21ce2d08.jpg"
     ],
     "attributes": {
       "thuong-hieu": [
@@ -2292,7 +2293,8 @@
     },
     "uses": [
       "Cửa sổ và vách kính cần giảm chói"
-    ]
+    ],
+    "inStock": true
   },
   {
     "slug": "phim-cach-nhiet-rsbd",
