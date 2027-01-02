@@ -16,9 +16,9 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone
 ---
 <div class="blog-listing blog-magazine" data-blog-listing>
   <header class="blog-magazine-intro container">
-    <h1>{title}</h1>
+    <h1 id="blog-page-title">{title}</h1>
     <p>{description}</p>
-    <a class="blog-browse" href="#blog-listing-title">Khám phá bài viết <span aria-hidden="true">↓</span></a>
+    <a class="blog-browse" href={categorySlug ? '#blog-grid' : '#blog-listing-title'}>Khám phá bài viết <span aria-hidden="true">↓</span></a>
   </header>
   {featured.length > 0 && (
     <section class="blog-spotlight" aria-label="Bài viết nổi bật" data-heading-theme="dark">
@@ -43,7 +43,8 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone
       </div>}
     </section>
   )}
-  <section class="container blog-list-section" aria-labelledby="blog-listing-title">
+  <section class="container blog-list-section" aria-labelledby={categorySlug ? 'blog-page-title' : 'blog-listing-title'}>
+    {!categorySlug && <>
     <div class="blog-listing-header">
       <h2 id="blog-listing-title">{categorySlug ? 'Bài viết trong chuyên mục' : 'Tất cả bài viết'}</h2>
       <form class="blog-search" role="search" action="/tim-kiem/" data-blog-search>
@@ -56,6 +57,7 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone
       <a class="blog-category-chip" href="/blog" aria-current={!categorySlug?'page':undefined}>Tất cả bài viết</a>
       {blogCategories.map(category=><a class="blog-category-chip" href={blogCategoryPath(category.slug)} aria-current={categorySlug===category.slug?'page':undefined}>{category.name}</a>)}
     </nav>
+    </>}
     {categorySlug === 'bao-gia' && (
       <section class="my-8" aria-labelledby="blog-pricing-heading">
         <h2 id="blog-pricing-heading">Bảng giá tham khảo theo m²</h2>
@@ -94,8 +96,8 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone
       });
     }
 
-    const search = listing.querySelector<HTMLFormElement>('[data-blog-search]')!;
-    const query = search.querySelector<HTMLInputElement>('input')!;
+    const search = listing.querySelector<HTMLFormElement>('[data-blog-search]');
+    const query = search?.querySelector<HTMLInputElement>('input');
     const cards = [...listing.querySelectorAll<HTMLElement>('[data-blog-card]')];
     const status = listing.querySelector<HTMLElement>('[data-blog-search-status]')!;
     const empty = listing.querySelector<HTMLElement>('[data-blog-empty]')!;
@@ -106,7 +108,7 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone
     let batches = 1;
 
     const renderPosts = () => {
-      const terms = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
+      const terms = normalize(query?.value.trim() ?? '').split(/\s+/).filter(Boolean);
       const limit = batches * (mobile.matches ? 6 : 12);
       const matches = cards.filter((_, index) => terms.every(term => termsByCard[index].includes(term)));
       const shown = new Set(matches.slice(0, limit));
@@ -117,8 +119,8 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium',timeZone
       return matches;
     };
     const filterPosts = () => { batches = 1; renderPosts(); };
-    search.addEventListener('submit', event => { event.preventDefault(); filterPosts(); });
-    query.addEventListener('input', filterPosts);
+    search?.addEventListener('submit', event => { event.preventDefault(); filterPosts(); });
+    query?.addEventListener('input', filterPosts);
     mobile.addEventListener('change', renderPosts);
     loadMore.addEventListener('click', () => {
       const firstNewIndex = batches * (mobile.matches ? 6 : 12);
