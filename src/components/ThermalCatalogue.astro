@@ -9,22 +9,16 @@ const values=(key:'color'|'brand'|'kind')=>[...new Set(thermalProducts.map(item=
  <header class="section-head"><div><p data-heading-label>Danh mục phim nhà kính</p><h2>Toàn bộ sản phẩm phim cách nhiệt</h2><p>Tìm theo mã phim, thương hiệu, màu sắc và thông số phù hợp với mặt kính.</p></div></header>
  <form class="thermal-filters" data-thermal-filters hidden role="search" aria-label="Lọc sản phẩm phim cách nhiệt">
   <label>Tìm sản phẩm<input type="search" data-thermal-search placeholder="Tên hoặc mã phim" /></label>
-  <label>Loại sản phẩm<select data-thermal-filter="kind"><option value="">Tất cả</option>{values('kind').map(v=><option>{v}</option>)}</select></label>
   <label>Thương hiệu<select data-thermal-filter="brand"><option value="">Tất cả thương hiệu</option>{values('brand').map(v=><option>{v}</option>)}</select></label>
   <label>Màu sắc<select data-thermal-filter="color"><option value="">Tất cả màu sắc</option>{values('color').map(v=><option>{v}</option>)}</select></label>
   <label>Độ truyền sáng (VLT)<select data-thermal-filter="vlt"><option value="">Tất cả</option><option value="low">Đến 20%</option><option value="medium">Trên 20% đến 50%</option><option value="high">Trên 50%</option></select></label>
-  <label>Cản hồng ngoại (IR)<select data-thermal-filter="irr"><option value="">Tất cả</option><option value="50">Từ 50%</option><option value="70">Từ 70%</option><option value="90">Từ 90%</option></select></label>
-  <label>Cản tia UV<select data-thermal-filter="uvr"><option value="">Tất cả</option><option value="99">Từ 99%</option><option value="99.9">Từ 99,9%</option></select></label>
-  <label>Tổng cản nhiệt (TSER)<select data-thermal-filter="tser"><option value="">Tất cả</option><option value="50">Từ 50%</option><option value="60">Từ 60%</option><option value="70">Từ 70%</option></select></label>
-  <label>Độ dày<select data-thermal-filter="thickness"><option value="">Tất cả</option><option value="2">2 mil</option><option value="unknown">Chưa cập nhật</option></select></label>
   <label>Sắp xếp<select data-thermal-sort><option value="">Mặc định</option><option value="asc">Giá thấp đến cao</option><option value="desc">Giá cao đến thấp</option></select></label>
   <button type="reset">Xóa bộ lọc</button>
  </form>
- <p class="thermal-filter-note">Thông số và màu chưa có dữ liệu được ghi “Chưa cập nhật”. Khi lọc theo thông số, sản phẩm chưa có chỉ số đó sẽ được ẩn.</p>
  <p data-thermal-status role="status" aria-live="polite">{thermalProducts.length} sản phẩm</p>
  <div class="products thermal-full-grid" id="products" data-film-products>
  {thermalProducts.map(item=><div data-thermal-item data-search={`${item.product.name} ${item.product.code} ${item.brand}`} data-kind={item.kind} data-brand={item.brand} data-color={item.color} data-vlt={item.vlt} data-irr={item.irr} data-uvr={item.uvr} data-tser={item.tser} data-thickness={item.thickness} data-price={item.product.price}>
-  <ThermalProductCard film={item.film} details={[{label:'Màu sắc',value:item.color},{label:'Độ dày',value:item.thickness===null?'Chưa cập nhật':`${item.thickness} mil`},{label:'Tổng cản nhiệt',value:item.tser===null?'Chưa cập nhật':`${item.tser}%`}]} />
+  <ThermalProductCard film={item.film} />
  </div>)}
  </div>
  <p data-thermal-empty hidden>Không tìm thấy sản phẩm phù hợp. Hãy thử thay đổi hoặc xóa bộ lọc.</p>
@@ -32,5 +26,5 @@ const values=(key:'color'|'brand'|'kind')=>[...new Set(thermalProducts.map(item=
 </ContentSection>
 <script>import '../scripts/thermal-catalogue-filters';</script>
 <style>
-.thermal-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:24px;margin-block:24px;border:1px solid #d6e3e9;border-radius:16px;background:#edf5ff}.thermal-filters label{display:grid;gap:8px;min-width:0}.thermal-filters input,.thermal-filters select{width:100%;min-width:0;min-height:46px;border:1px solid #a6bcd0;border-radius:8px;padding:10px;background:white;color:#102e57}.thermal-filters button{align-self:end;min-height:46px;border:1px solid #006edc;border-radius:8px;color:#006edc;background:white;font-weight:600;padding:10px;cursor:pointer}.thermal-filters :is(input,select,button):focus-visible{outline:3px solid #17abeb;outline-offset:3px}.thermal-filter-note{color:#52677c}.thermal-full-grid>[data-thermal-item]{min-width:0}.thermal-full-grid :global(.product){height:100%}[hidden]{display:none!important}@media(max-width:900px){.thermal-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px}}@media(max-width:480px){.thermal-filters{grid-template-columns:minmax(0,1fr)}}
+.thermal-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px;margin-block:20px;border:1px solid #d6e3e9;border-radius:16px;background:#edf5ff}.thermal-filters label{display:grid;gap:8px;min-width:0}.thermal-filters input,.thermal-filters select{width:100%;min-width:0;min-height:46px;border:1px solid #a6bcd0;border-radius:8px;padding:10px;background:white;color:#102e57}.thermal-filters button{align-self:end;min-height:46px;border:1px solid #006edc;border-radius:8px;color:#006edc;background:white;font-weight:600;padding:10px;cursor:pointer}.thermal-filters :is(input,select,button):focus-visible{outline:3px solid #17abeb;outline-offset:3px}.thermal-filter-note{color:#52677c}.thermal-full-grid>[data-thermal-item]{min-width:0}.thermal-full-grid :global(.product){height:100%}[hidden]{display:none!important}@media(max-width:900px){.thermal-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px}}@media(max-width:767px){.thermal-filters{display:none!important}}
 </style>

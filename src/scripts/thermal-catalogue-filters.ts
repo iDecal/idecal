@@ -24,5 +24,8 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-thermal-catalogu
   root.querySelector('[data-thermal-status]')!.textContent=`${count} / ${items.length} sản phẩm`;
   (root.querySelector('[data-thermal-empty]') as HTMLElement).hidden=count>0;
  }
- form.hidden=false;form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('input',update);form.addEventListener('reset',event=>{event.preventDefault();search.value='';sort.value='';for(const filter of filters)filter.value='';update();});update();
+ const mobile=matchMedia('(max-width:767px)');
+ function resetFilters(){search.value='';sort.value='';for(const filter of filters)filter.value='';update();}
+ mobile.addEventListener('change',event=>{if(event.matches)resetFilters();});
+ form.hidden=false;form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('input',update);form.addEventListener('reset',event=>{event.preventDefault();resetFilters();});update();
 }
