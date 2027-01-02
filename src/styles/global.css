@@ -294,3 +294,7 @@ body :is(.site-header, #mobile-menu, #site-footer) :not(svg, svg *) {
     -webkit-text-fill-color: currentColor !important;
   }
 }
+
+/* Decorative arrows share one stroke and size independently of text fonts. */
+body svg.site-direction-icon { display:inline-block; width:20px; height:20px; flex:none; vertical-align:middle; overflow:visible; }
+body svg.site-cta-arrow { stroke-linecap:round; stroke-linejoin:round; }

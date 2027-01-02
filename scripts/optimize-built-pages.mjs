@@ -13,6 +13,7 @@ import {presentActionButtons} from './present-action-buttons.mjs';
 import {presentConsultationActions} from './present-consultation-actions.mjs';
 import {presentThermalLinks} from './present-thermal-links.mjs';
 import {presentBlogFaq} from './present-blog-faq.mjs';
+import {presentDirectionIcons} from './present-direction-icons.mjs';
 import {presentScrollableTables} from './present-scrollable-tables.mjs';
 const root=resolve('dist');
 const files=async dir=>(await Promise.all((await readdir(dir,{withFileTypes:true})).map(e=>e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)]))).flat();
@@ -55,6 +56,7 @@ for(const file of (await files(root)).filter(f=>f.endsWith('.html'))){
  if(presentScrollableTables(nodes))changed=true;
  if(presentBlogFaq(nodes,'/'+file.slice(root.length+1).replace(/index\.html$/,'')))changed=true;
  if(await presentServiceHeroes(nodes,'/'+file.slice(root.length+1)))changed=true;
+ if(presentDirectionIcons(doc))changed=true;
  for(const img of nodes.filter(n=>n.tagName==='img')){
   const src=get(img,'src');if(!src?.startsWith('/')||src.startsWith('//'))continue;
   const info=await imageInfo(src);if(!info)continue;
