@@ -1,5 +1,4 @@
 ---
-import PageOrientation from "../components/blocks/PageOrientation.astro";
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -27,10 +26,6 @@ interface Props {
 }
 
 const { regionalPage = false, title, canonicalURL, image, type, noindex, publishedTime, modifiedTime, structuredData, description = "Dịch vụ decal dán kính cách nhiệt & trang trí chuyên nghiệp" } = Astro.props;
-const pagePath = Astro.url.pathname;
-const showOrientation = !noindex && !['/', '/gioi-thieu-idecal', '/lien-he-idecal'].includes(pagePath.replace(/\/$/, '') || '/')
-  && !pagePath.startsWith('/blog') && !pagePath.startsWith('/cong-trinh-hoan-thanh/')
-  && !pagePath.startsWith('/component') && !pagePath.startsWith('/mau-component');
 ---
 
 <!doctype html>
@@ -49,9 +44,8 @@ const showOrientation = !noindex && !['/', '/gioi-thieu-idecal', '/lien-he-ideca
 	</head>
 	<body data-regional-page={(regionalPage || Astro.url.pathname.startsWith("/khu-vuc")) ? "true" : undefined} class:list={["bg-background font-body text-secondary", {"is-blog": Astro.url.pathname.startsWith("/blog")} ]}>
 		<Header />
-		
+
 		<main data-interior-page={Astro.url.pathname !== "/" || undefined} class:list={['page-content', { 'site-section-headings': !Astro.url.pathname.startsWith('/blog') && !noindex }]}>
-			{showOrientation && <PageOrientation title={title} regional={regionalPage} />}
       <slot />
 		</main>
 

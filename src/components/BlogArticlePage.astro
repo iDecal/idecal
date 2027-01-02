@@ -45,13 +45,7 @@ const articleSchema={'@type':'BlogPosting','@id':canonical+'#article',headline:e
     <div class="blog-article-layout">
       <article class="blog-article">
         <header class="blog-article-header">
-          <nav class="blog-breadcrumb" aria-label="Đường dẫn bài viết">
-            <ol>
-              <li><a href="/blog/">Blog</a></li>
-              <li><span aria-hidden="true">/</span><a href={blogCategoryPath(category.slug)}>{category.name}</a></li>
-              <li><span aria-hidden="true">/</span><span aria-current="page">{entry.data.title}</span></li>
-            </ol>
-          </nav>
+
           <h1>{entry.data.title}</h1>
           <div class="blog-card-meta">
             <time datetime={entry.data.pubDate.toISOString()}>{dateLabel(entry.data.pubDate)}</time>

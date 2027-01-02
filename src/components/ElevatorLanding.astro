@@ -7,7 +7,7 @@ import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import '../styles/elevator-service.css';
 ---
 <div class="elevator-page">
-  <nav class="container elevator-breadcrumb" aria-label="Đường dẫn trang"><ol><li><a href="/">Trang chủ</a></li><li><a href={service.parent.href}>{service.parent.name}</a></li><li aria-current="page">Dán decal thang máy</li></ol></nav>
+
   <ContentSection class="elevator-hero" data-feature-hero data-service-hero><div class="container" data-hero-layout>
     <div data-hero-copy><p class="elevator-eyebrow">Film nội thất & decal in quảng cáo</p><h1>{service.title}</h1><p class="elevator-lead">{service.intro}</p><div class="elevator-actions" data-hero-actions><a href={service.quoteHref} class="btn-primary-solid">Nhận tư vấn & báo giá →</a><a href="#giai-phap-thang-may" class="btn-idecal-bold">Chọn giải pháp cho thang máy ↓</a></div></div>
     <figure data-hero-media><img src={service.heroImage.src} alt={service.heroImage.alt} title={service.heroImage.title} width={service.heroImage.width} height={service.heroImage.height} fetchpriority="high" decoding="async" /><figcaption>{service.heroCaption}</figcaption></figure>

@@ -14,7 +14,6 @@ const {
   description,
   featuredImage,
   imagePosition = 'center',
-  breadcrumbs = [],
 } = Astro.props;
 ---
 
@@ -27,15 +26,6 @@ const {
       <Heading class="brand-heading">{title}</Heading>
       {description && <p>{description}</p>}
     </div>
-  </div>
-  <div class="container featured-page-navigation">
-    <nav data-link-tone="dark" aria-label="Đường dẫn trang">
-      <ol>
-        <li><a href="/">Trang chủ</a></li>
-        {breadcrumbs.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
-        <li aria-current="page">{title}</li>
-      </ol>
-    </nav>
   </div>
 </header>
 

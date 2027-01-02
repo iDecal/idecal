@@ -75,8 +75,8 @@ Việc chuyển đổi giữ nguyên nội dung văn bản, ảnh, ID và liên 
 
 Ảnh đánh giá ghi nhận Information Architecture 66/100 và các mức confidence 50–60%. Không dùng ảnh đó để tuyên bố điểm mới hoặc chứng nhận WCAG.
 
-Các trang trong phạm vi có thêm PageOrientation. Breadcrumb giúp xác định nhóm trang và vị trí hiện tại. Trang đã có breadcrumb tiếp tục dùng breadcrumb sẵn có. Trang có ít nhất ba tiêu đề H2 có thêm mục lục đóng/mở, tạo liên kết tới đúng tiêu đề và hỗ trợ focus bàn phím. Không tạo mục lục rỗng hoặc thêm vào các trang được loại trừ.
+Theo yêu cầu cập nhật, tất cả các trang đã bỏ thanh breadcrumb hiển thị và mục lục tự động “Nội dung trên trang”. Layout không còn gắn PageOrientation. Các liên kết điều hướng chính, nội dung bài viết và dữ liệu SEO vẫn được giữ.
 
-Mẫu mới có tại /component/#noi-dung-v3. Chi tiết công trình và blog giữ nội dung và template cũ. Trang chủ, giới thiệu và liên hệ cũng nằm ngoài phạm vi thay đổi.
+Mã /component/#noi-dung-v3 được giữ để bảo toàn liên kết cũ, với thông báo mẫu đã ngừng sử dụng. Chi tiết công trình và blog giữ nội dung và template cũ. Trang chủ, giới thiệu và liên hệ cũng nằm ngoài phạm vi thay đổi.
 
 Kiểm tra trước khi xuất bản gồm Astro check, toàn bộ npm test, so sánh văn bản của 351 trang build, bố cục desktop/mobile và thao tác mục lục trên các trang đại diện.
