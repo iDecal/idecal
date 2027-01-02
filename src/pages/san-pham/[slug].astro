@@ -2,6 +2,7 @@
 import ContentSection from "../../components/blocks/ContentSection.astro";
 import { catalogueInstallationPrices } from '../../data/catalogue-installation-prices';
 import TechnicalSpecs from '../../components/blocks/TechnicalSpecs.astro';
+import rainierTerms from '../../data/rainier-product-terms.json';
 import {getServicePath,getMaterialPath} from '../../data/service-routes';
 import '../../styles/catalogue.css';
 import GlassMeasurementGuide from '../../components/GlassMeasurementGuide.astro';
@@ -136,6 +137,10 @@ const schema = { '@context': 'https://schema.org', '@type': 'Product', name: pro
           label,
           value: filmSpecs[key] != null && filmSpecs[key] !== '' ? `${filmSpecs[key]} ${unit}` : 'Chưa cập nhật',
         }))} /></div>
+      </details>}
+      {product.brand.trim().toLowerCase() === 'rainier' && <details class="product-information-item" data-rainier-terms>
+        <summary><h2>Điều khoản &amp; điều kiện bảo hành</h2><span aria-hidden="true">+</span></summary>
+        <div class="product-information-content"><ul class="list-disc space-y-3 pl-5">{rainierTerms.map(term => <li>{term}</li>)}</ul></div>
       </details>}
     </div>
     <nav class="product-help-links" aria-label="Hỗ trợ chọn và đặt sản phẩm"><a href={getServicePath(category.service)} class="product-service-link">Xem dịch vụ thi công liên quan →</a></nav>
