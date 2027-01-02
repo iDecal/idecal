@@ -2,6 +2,8 @@
 import ServiceIcon from '../ServiceIcon.astro';
 
 interface Feature {
+  id?: string;
+  symbol?: string;
   title: string;
   description: string;
   icon: 'consultation' | 'design' | 'print-cut' | 'installation';
@@ -9,21 +11,24 @@ interface Feature {
 
 interface Props {
   title: string;
-  image: { src: string; alt: string; width: number; height: number };
-  features: [Feature, Feature, Feature, Feature];
+  headingId?: string;
+  eyebrow?: string;
+  description?: string;
+  image: { src: string; alt: string; width: number; height: number; title?: string };
+  features: Feature[];
 }
 
-const { title, image, features } = Astro.props;
+const { title, image, features, headingId, eyebrow, description } = Astro.props;
 ---
 <section class="featured-capabilities" aria-label={title}>
-  <h2>{title}</h2>
+  <header>{eyebrow&&<p class="feature-eyebrow" data-heading-label>{eyebrow}</p>}<h2 id={headingId}>{title}</h2>{description&&<p class="feature-description">{description}</p>}</header>
   <div class="feature-layout">
     <img class="feature-photo" {...image} loading="lazy" decoding="async" />
     <ul class="feature-cards" role="list">
-      {features.map(({ title, description, icon }) => (
+      {features.map(({ id, title, description, icon, symbol }) => (
         <li>
-          <span class="feature-icon"><ServiceIcon name={icon} size={22} /></span>
-          <h3>{title}</h3>
+          <span class="feature-icon">{symbol?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={symbol}/></svg>:<ServiceIcon name={icon} size={22} />}</span>
+          <h3 id={id}>{title}</h3>
           <p>{description}</p>
         </li>
       ))}
@@ -31,13 +36,17 @@ const { title, image, features } = Astro.props;
   </div>
 </section>
 <style>
+  header{display:flex;flex-direction:column;align-items:center;max-width:780px;margin:0 auto clamp(24px,4vw,40px);text-align:center;}
+  .feature-eyebrow{width:fit-content;margin:0 auto 12px;}
+  header h2{margin-bottom:12px;}
+  .feature-description{margin:0;}
   .featured-capabilities {
     container-type: inline-size;
     padding: clamp(24px, 5vw, 56px) clamp(14px, 3vw, 32px) 10px;
   }
   h2 { max-width: 24ch; margin: 0 auto clamp(20px, 4vw, 40px); text-align: center; text-wrap: balance; }
   .feature-layout, .feature-cards { display: grid; gap: clamp(12px, 2vw, 20px); }
-  .feature-cards { margin: 0; padding: 0; list-style: none; }
+  .feature-cards { margin: 0; padding: 0; list-style: none; background: transparent !important; }
   .feature-photo {
     display: block;
     width: 100%;

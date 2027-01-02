@@ -1,7 +1,7 @@
 ---
 import RichContent from "./blocks/RichContent.astro";
 import ContentSection from "./blocks/ContentSection.astro";
-import SplitFaq from './blocks/SplitFaq.astro';
+import SplitFaq from './blocks/AdaptiveFaq.astro';
 import SplitServiceCta from './SplitServiceCta.astro';
 import BannerBenefits from './BannerBenefits.astro';
 import source from '../data/interior-film-original.json';
@@ -10,8 +10,12 @@ import MaterialCardGrid from './blocks/MaterialCardGrid.astro';
 import {interiorFilmFaqs} from '../data/interior-film-presentation';
 import {interiorFilmGallery} from '../data/interior-film-visuals';
 import InteriorFilmImage from './InteriorFilmImage.astro';
+import FeaturedCapabilities from './blocks/FeaturedCapabilities.astro';
+import {resolveInteriorFilmImage} from '../data/interior-film-visuals';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import '../styles/interior-film.css';
+const benefitImage=resolveInteriorFilmImage(source.benefits.image);
+const benefitSymbols=['M12 8v4l3 2M22 12a10 10 0 1 1-10-10 10 10 0 0 1 10 10Z','m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5','m12 3 8 4v5c0 5-8 9-8 9s-8-4-8-9V7l8-4Zm-4 9 3 3 5-6','M8 3h8v4l-2 2v3l6 7a1 1 0 0 1-1 2H5a1 1 0 0 1-1-2l6-7V9L8 7V3Zm-1 13h10'];
 const quote='/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
 ---
 <div class="interior-film-page" data-interior-film>
@@ -30,9 +34,11 @@ const quote='/lien-he-idecal?dich-vu=thi-cong-decal#yeu-cau';
   </ContentSection>
 
   <ContentSection id="loi-ich-film-noi-that" class="interior-film-soft" aria-labelledby={source.benefits.heading.id}>
-    <div class="container interior-film-section">
-      <header class="interior-film-section-heading"><div><p class="interior-film-eyebrow" data-heading-label>Cải tạo theo cách linh hoạt</p><h2 id={source.benefits.heading.id}>{source.benefits.heading.title}</h2></div>{source.benefits.heading.subtitle&&<p>{source.benefits.heading.subtitle}</p>}</header>
-      <div class="interior-film-benefits-layout"><figure><InteriorFilmImage image={source.benefits.image} /></figure><div class="interior-film-benefits">{source.benefits.items.map((item,index)=><article><span class="interior-film-index" aria-hidden="true">{'0'+(index+1)}</span><div><h3 id={item.id}>{item.title}</h3><p>{item.subtitle}</p></div></article>)}</div></div>
+    <div class="container">
+      <FeaturedCapabilities title={source.benefits.heading.title} headingId={source.benefits.heading.id}
+        eyebrow="Cải tạo theo cách linh hoạt" description={source.benefits.heading.subtitle}
+        image={{src:benefitImage.src,alt:benefitImage.alt,title:benefitImage.title,width:benefitImage.width,height:benefitImage.height}}
+        features={source.benefits.items.map((item,index)=>({id:item.id,title:item.title,description:item.subtitle,icon:'design' as const,symbol:benefitSymbols[index]}))} />
     </div>
   </ContentSection>
 

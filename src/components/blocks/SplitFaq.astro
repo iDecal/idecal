@@ -17,7 +17,7 @@ const { id, title, eyebrow, class: classes, listClass, headingId = `${id}-title`
 const groups: Group[] = Astro.props.groups ?? [{ items: Astro.props.items ?? [] }];
 ---
 {groups.some(group => group.items.length > 0) && (
-  <section id={id} class:list={['container split-faq', classes]} data-service-faq aria-labelledby={headingId}>
+  <section id={id} class:list={['container split-faq', classes]} data-service-faq data-faq-layout="split" aria-labelledby={headingId}>
     <header data-service-faq-heading>
       {eyebrow && <p data-heading-label>{eyebrow}</p>}
       <h2 id={headingId}>{title}</h2>

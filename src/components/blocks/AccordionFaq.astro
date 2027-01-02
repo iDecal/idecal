@@ -1,26 +1,30 @@
 ---
+type Item={id?:string;question:string}&({answer:string}|{answerHtml:string});
 interface Props {
-  title: string;
-  items: { question: string; answer: string }[];
-  variant?: 'v1' | 'v2' | 'v3';
-  description?: string;
-  initiallyOpen?: boolean;
+ title:string;items?:Item[];groups?:{title?:string;items:Item[]}[];variant?:'v1'|'v2'|'v3';description?:string;initiallyOpen?:boolean;
+ id?:string;headingId?:string;eyebrow?:string;class?:string;listClass?:string;
 }
-const { title, items, variant = 'v1', description, initiallyOpen = false } = Astro.props;
+const {title,variant='v1',description,initiallyOpen=false,id,headingId=id?`${id}-title`:undefined,eyebrow,class:classes,listClass}=Astro.props;
+const groups=Astro.props.groups??[{items:Astro.props.items??[]}];
 ---
-{items.length > 0 && (
-  <section class:list={['container', 'faq-block', { 'faq-cards': variant === 'v3' }]} aria-label={title}>
-    <h2>{title}</h2>
-    {description && <p class="intro">{description}</p>}
-    <div class:list={['questions', variant]}>
-      {items.map(({ question, answer }, index) => (
-        <details open={initiallyOpen && index === 0}>
-          <summary>{question}<span aria-hidden="true"></span></summary>
-          <p>{answer}</p>
-        </details>
-      ))}
-    </div>
-  </section>
+{groups.some(group=>group.items.length>0)&&(
+ <section id={id} class:list={['container','faq-block',classes,{'faq-cards':variant==='v3'}]} data-service-faq data-faq-layout={variant==='v3'?'cards':'accordion'} aria-labelledby={headingId} aria-label={headingId?undefined:title}>
+  <header data-service-faq-heading>
+   {eyebrow&&<p data-heading-label>{eyebrow}</p>}
+   <h2 id={headingId}>{title}</h2>
+   {description&&<p class="intro">{description}</p>}
+   {Astro.slots.has('description')&&<div class="accordion-faq-description"><slot name="description" /></div>}
+  </header>
+  <div class:list={['questions',variant,listClass]} data-service-faq-list>
+   {groups.map(group=><Fragment>
+    {group.title&&<h3 class="accordion-faq-group-title">{group.title}</h3>}
+    {group.items.map((item,index)=><details id={item.id} open={initiallyOpen&&index===0}>
+     <summary>{item.question}<span aria-hidden="true"></span></summary>
+     {'answerHtml' in item?<div class="split-faq-answer" set:html={item.answerHtml}/>:<div class="split-faq-answer"><p>{item.answer}</p></div>}
+    </details>)}
+   </Fragment>)}
+  </div>
+ </section>
 )}
 <style>
   .faq-block { padding-block: 32px; }

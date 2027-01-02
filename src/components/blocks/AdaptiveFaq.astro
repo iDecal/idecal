@@ -1,0 +1,13 @@
+---
+import SplitFaq from './SplitFaq.astro';
+import AccordionFaq from './AccordionFaq.astro';
+import {faqLayoutForPath} from '../../data/faq-layout';
+type Item={id?:string;question:string}&({answer:string}|{answerHtml:string});
+type Props={id:string;title:string;eyebrow?:string;class?:string;listClass?:string;headingId?:string}&({items:Item[];groups?:never}|{items?:never;groups:{title?:string;items:Item[]}[]});
+const layout=faqLayoutForPath(Astro.url.pathname);
+---
+{layout==='cards' ? <AccordionFaq {...Astro.props} variant="v3">
+ {Astro.slots.has('description')&&<Fragment slot="description"><slot name="description" /></Fragment>}
+</AccordionFaq> : <SplitFaq {...Astro.props}>
+ {Astro.slots.has('description')&&<Fragment slot="description"><slot name="description" /></Fragment>}
+</SplitFaq>}

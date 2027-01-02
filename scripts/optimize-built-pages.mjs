@@ -53,7 +53,7 @@ for(const file of (await files(root)).filter(f=>f.endsWith('.html'))){
  if(presentCallButtons(nodes))changed=true;
  if(presentHeroMedia(nodes))changed=true;
  if(presentScrollableTables(nodes))changed=true;
- if(presentBlogFaq(nodes))changed=true;
+ if(presentBlogFaq(nodes,'/'+file.slice(root.length+1).replace(/index\.html$/,'')))changed=true;
  if(await presentServiceHeroes(nodes,'/'+file.slice(root.length+1)))changed=true;
  for(const img of nodes.filter(n=>n.tagName==='img')){
   const src=get(img,'src');if(!src?.startsWith('/')||src.startsWith('//'))continue;

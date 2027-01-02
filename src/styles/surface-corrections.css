@@ -4,3 +4,11 @@
  body .blog-related {background:#fff!important;background-image:none!important;}
  body .blog-related .blog-post-grid {background:transparent!important;}
 }
+
+/* A grid spanning the photo must stay transparent; only its individual cards are white. */
+@layer section-contrast {
+  body:not(.is-blog) .interior-film-page .featured-capabilities .feature-cards {
+    background: transparent !important;
+    background-image: none !important;
+  }
+}

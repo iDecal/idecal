@@ -1,0 +1,13 @@
+/* The existing rounded FAQ card variant, shared by page and editorial FAQs. */
+main [data-service-faq][data-service-faq][data-faq-layout="cards"] {display:block;background:#fff;border:0;padding-block:clamp(24px,5vw,56px);}
+main [data-faq-layout="cards"][data-service-faq] > [data-service-faq-heading] {display:block;position:static;max-width:58rem;margin:0 auto 24px;padding:0;background:transparent;text-align:center;}
+main [data-faq-layout="cards"][data-service-faq] > [data-service-faq-heading] h2 {max-width:none;margin:0 0 12px;}
+main [data-faq-layout="cards"][data-service-faq] > [data-service-faq-heading] [data-heading-label] {width:fit-content;margin-inline:auto;}
+main [data-faq-layout="cards"][data-service-faq] > [data-service-faq-list] {display:grid;grid-template-columns:minmax(0,1fr);max-width:58rem;margin:0 auto;gap:12px;}
+main [data-faq-layout="cards"][data-service-faq] [data-service-faq-list] > details {border:0!important;border-radius:14px;background:var(--ui-accent-surface,#edf5ff);overflow:hidden;}
+main [data-faq-layout="cards"][data-service-faq] [data-service-faq-list] > details > summary {min-height:56px;padding:14px clamp(14px,3vw,24px);}
+main [data-faq-layout="cards"][data-service-faq] [data-service-faq-list] > details > .split-faq-answer {padding:0 clamp(14px,3vw,24px) 18px;}
+main [data-faq-layout="cards"][data-service-faq] .split-faq-answer p {padding:0;margin:0 0 12px;}
+main [data-faq-layout="cards"][data-service-faq] .split-faq-answer p:last-child {margin-bottom:0;}
+main [data-faq-layout="cards"][data-service-faq] summary:focus-visible {outline-offset:-3px;border-radius:inherit;}
+main [data-faq-layout="cards"][data-service-faq] .accordion-faq-group-title {margin:18px 0 0;}
