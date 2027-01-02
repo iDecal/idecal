@@ -1,4 +1,4 @@
-@layer text-size-policy, regional-hero-design, component-link-tone, heading-presentation, product-order-controls, contact-hero-actions, pricing-plan-type;
+@layer heading-label-markers, text-size-policy, regional-hero-design, component-link-tone, heading-presentation, product-order-controls, contact-hero-actions, pricing-plan-type;
 @import "./text-size-policy.css";
 @import "./regional-hero-design.css";
 @import "./editorial-service-heroes.css";
