@@ -1,0 +1,35 @@
+/* The same two text sizes apply to native, component and imported content.
+   Heading declarations and branding remain in their existing policies. */
+:root {
+  --text-body-size: 16px;
+  --text-caption-size: 14px;
+}
+@layer text-size-policy {
+  body {
+    font-size: var(--text-body-size) !important;
+  }
+  body :where(p, li, td, th, dt, dd, label, button, input, select, textarea,
+    summary, a, span, strong, em, b, i, div, article, section, aside,
+    blockquote, pre, code, legend, address, time):not(:where(h1 *, h2 *, h3 *, h4 *, h5 *, h6 *, svg *,
+      .header-brand, .header-brand *, .footer-logo, .footer-logo *,
+      .product-brand-logo, .product-brand-logo *, .home-stat-value, .home-stat-value *,
+      [aria-hidden='true'], [aria-hidden='true'] *)) {
+    font-size: var(--text-body-size) !important;
+  }
+  body :is(figcaption, small, caption, [data-text-role='caption'], [data-heading-label],
+    [class*='kicker'], [class*='eyebrow'], [class*='breadcrumb'],
+    [class*='-caption'], [class*='-meta'], [class*='-byline'], [class*='-note'],
+    .page-location, .category, .blog-category-label, .blog-category-chip,
+    .form-help, .field-help, .help-text, .helper-text, .photo-credit):not(:where(h1,h2,h3,h4,h5,h6,h1 *,h2 *,h3 *,h4 *,h5 *,h6 *,svg,svg *,.header-brand,.header-brand *,.footer-logo,.footer-logo *,.product-brand-logo,.product-brand-logo *,.home-stat-value,.home-stat-value *,[aria-hidden='true'],[aria-hidden='true'] *)),
+  body :is(figcaption, small, caption, [data-text-role='caption'], [data-heading-label],
+    [class*='kicker'], [class*='eyebrow'], [class*='breadcrumb'],
+    [class*='-caption'], [class*='-meta'], [class*='-byline'], [class*='-note'],
+    .page-location, .category, .blog-category-label, .blog-category-chip,
+    .form-help, .field-help, .help-text, .helper-text, .photo-credit) *:not(:where(h1,h2,h3,h4,h5,h6,h1 *,h2 *,h3 *,h4 *,h5 *,h6 *,svg,svg *,.header-brand,.header-brand *,.footer-logo,.footer-logo *,.product-brand-logo,.product-brand-logo *,.home-stat-value,.home-stat-value *,[aria-hidden='true'],[aria-hidden='true'] *)) {
+    font-size: var(--text-caption-size) !important;
+  }
+  /* Inline emphasis and links follow the paragraph or caption around them. */
+  body :is(p, li, td, th, dt, dd, label, summary) :where(a, span, strong, em, b, i, code, time):not(:where(h1 *, h2 *, h3 *, h4 *, h5 *, h6 *, svg *, [aria-hidden='true'], [aria-hidden='true'] *)) {
+    font-size: inherit !important;
+  }
+}

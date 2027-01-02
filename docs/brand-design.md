@@ -19,3 +19,11 @@ Vàng cát `#E4CFAA` và `#D1B581` là màu phụ được bổ sung theo yêu c
 Màu tập trung trong `tailwind.config.mjs`; kiểu nút, tiêu đề gradient và ngữ cảnh chữ trên nền đậm nằm ở `src/styles/global.css`. Dùng `brand-dark` cùng nền navy để đoạn văn kế thừa đúng màu sáng. Thẻ nền trắng trong phần đậm có ngữ cảnh chữ riêng. Mẫu họa tiết ở `public/images/brand-pattern.svg` được trích nguyên từ nền SVG của bản thiết kế.
 
 Website giữ cấu trúc nội dung, đường dẫn, menu gọn, trang công trình và 8 trang khu vực đã triển khai. Các file `.dc.html`, thư viện React và `support.js` của bản xuất không phải dependencies của website Astro.
+
+## Cỡ chữ nội dung và chú thích
+
+`src/styles/text-size-policy.css` quy định cỡ chữ nội dung 16px và chú thích 14px trên desktop và mobile. Cỡ này áp dụng cho cả nội dung component và HTML nhập từ website cũ. Nội dung trong đoạn văn, danh sách, bảng, nút và trường nhập dùng cùng cỡ nội dung. Chú thích ảnh/bảng, metadata, breadcrumb, ghi chú và nhãn giới thiệu dùng cỡ chú thích.
+
+Không đổi thang chữ H1–H6 hoặc chữ bên trong heading. Logo, biểu tượng và số liệu hiển thị nổi bật của trang chủ giữ cách trình bày riêng. Giữ nguyên font-family, màu, font-weight và nội dung văn bản hiện có.
+
+Thay đổi hai biến `--text-body-size` và `--text-caption-size` để điều chỉnh đồng bộ. Không thêm cỡ chữ riêng vào các template để ghi đè chính sách này.
