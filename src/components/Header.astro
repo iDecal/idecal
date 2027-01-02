@@ -1,5 +1,6 @@
 ---
 import ProductGroupIcon from './ProductGroupIcon.astro';
+import ServiceAreaIcon from './ServiceAreaIcon.astro';
 import { contactHref, navLinks } from '../data/header-navigation';
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const isCurrent = (href: string) => !/[?#]/.test(href) && currentPath === href.replace(/\/$/, '');
@@ -52,8 +53,8 @@ const mobileServiceIcons = [
                 <details class="desktop-dropdown-group">
                   <summary>{group.title}</summary>
                   <ul class="mega-items desktop-flyout">
-                    {group.href && <li><a href={group.href} aria-current={current(group.href)}>Xem tất cả {group.title.toLocaleLowerCase('vi')}</a></li>}
-                    {group.items.map(item => <li><a href={item.href} aria-current={current(item.href)}>{item.name}</a></li>)}
+                    {group.href && <li><a href={group.href} aria-current={current(group.href)} class:list={{'service-area-menu-link':group.href==='/khu-vuc/'}}>{group.href==='/khu-vuc/' && <ServiceAreaIcon overview />}Xem tất cả {group.title.toLocaleLowerCase('vi')}</a></li>}
+                    {group.items.map(item => <li><a href={item.href} aria-current={current(item.href)} class:list={{'service-area-menu-link':group.href==='/khu-vuc/'}}>{group.href==='/khu-vuc/' && <ServiceAreaIcon />}{item.name}</a></li>)}
                   </ul>
                 </details>
               ) : (
@@ -131,7 +132,7 @@ const mobileServiceIcons = [
               </a>
             ))}
             {mobileServices.groups.filter(group => group.title && group.href).map(group => (
-              <a class="mobile-region-link" href={group.href!} aria-current={current(group.href!)}>{group.title}</a>
+              <a class="mobile-region-link" href={group.href!} aria-current={current(group.href!)}><ServiceAreaIcon overview />{group.title}</a>
             ))}
           </div>
           <a class="mobile-overview-link" href={mobileServices.href} aria-current={current(mobileServices.href)}>Xem tất cả dịch vụ →</a>
@@ -363,6 +364,7 @@ const mobileServiceIcons = [
   .desktop-mega .mega-items a { min-height:42px; padding:8px 16px; font-size:15px; }
   .desktop-dropdown-group summary:focus-visible { outline:2px solid #006edc; outline-offset:-3px; }
   .mega-heading { margin:0 0 10px; padding:0 0 12px; border-bottom:1px solid #e1eaf4; color:#102e57; font-size:16px; font-weight:700; }
+  .service-area-menu-link { gap:10px; }
   .mega-items { margin:0; padding:0; list-style:none; }
   .mega-items > li + li, .mobile-menu-links > li + li { border-top: 1px solid #e3ebf4; }
   .mega-items a { display:flex; align-items:center; min-height:42px; padding:6px 0; font-size:15px; line-height:1.45; }
@@ -423,7 +425,7 @@ const mobileServiceIcons = [
   [data-swatch="3"] { background:repeating-linear-gradient(90deg,#b8bec6 0 2px,#dde1e6 2px 4px,#a4abb4 4px 5px); }
   :is(.mobile-service-grid,.mobile-shortcuts) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
   .mobile-service-tile { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:12px; font-size:13px; font-weight:600; }
-  .mobile-region-link { grid-column:1/-1; display:grid; place-items:center; min-height:48px; border-radius:12px; background:#eef4fd; font-size:14px; font-weight:650; }
+  .mobile-region-link { grid-column:1/-1; display:flex; align-items:center; justify-content:center; gap:10px; min-height:48px; border-radius:12px; background:#eef4fd; font-size:14px; font-weight:650; }
   .mobile-shortcuts { padding-top:12px; }
   .mobile-direct-nav { display:grid; place-items:center; min-height:48px; font-size:17px; font-weight:650; }
   #mobile-menu :is(.mobile-direct-nav,.mobile-service-tile):not([aria-current="page"]) { color:var(--mobile-menu-ink); }

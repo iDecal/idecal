@@ -1,0 +1,8 @@
+---
+interface Props { overview?: boolean; }
+const {overview=false}=Astro.props;
+---
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-service-area-icon>
+ {overview ? <><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Z"/><path d="M9 3v16M15 5v16"/></> : <><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>}
+</svg>
+<style>svg{flex:0 0 20px;color:var(--ui-primary,#006edc);}</style>
