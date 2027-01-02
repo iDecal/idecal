@@ -20,6 +20,6 @@ const dateLabel = date.toLocaleDateString('vi-VN', {
     </p>
     <Heading><a href={`/blog/${post.id}`}>{post.data.title}</a></Heading>
     {excerpt && <p class="blog-card-excerpt">{excerpt}</p>}
-    <a class="blog-continue-link" href={`/blog/${post.id}`} aria-label={`Đọc tiếp: ${post.data.title}`}><span class="blog-continue-label">Đọc tiếp</span><span aria-hidden="true">+</span></a>
+    <a class="blog-continue-link" href={`/blog/${post.id}`} aria-label={`Đọc tiếp: ${post.data.title}`}><span class="blog-continue-label">Đọc tiếp</span></a>
   </div>
 </article>

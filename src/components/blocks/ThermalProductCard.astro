@@ -5,8 +5,9 @@ import type { catalogueFilms } from '../../data/thermal-catalogue';
 interface Props {
   film: (typeof catalogueFilms)[number];
   illustrative?: boolean;
+  details?: {label:string;value:string}[];
 }
-const { film, illustrative = false } = Astro.props;
+const { film, illustrative = false, details = [] } = Astro.props;
 ---
 <article class="product" data-film-product>
   <a class="film-product-photo group" href={film.href} aria-label={`Xem ${film.name}`}>
@@ -20,6 +21,7 @@ const { film, illustrative = false } = Astro.props;
       <div><small>UV</small><b>{film.uv}</b></div>
       <div><small>IR</small><b>{film.ir}</b></div>
     </div>
+    {details.length > 0 && <dl class="film-extra-specs">{details.map(detail=><div><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl>}
     <p>{film.description}</p>
     <div class="product-foot">
       <div class="price"><small>Đơn giá tham khảo</small>{film.price}</div>
@@ -28,6 +30,7 @@ const { film, illustrative = false } = Astro.props;
   </div>
 </article>
 <style>
+.film-extra-specs{display:grid;gap:6px;margin:14px 0}.film-extra-specs>div{display:flex;justify-content:space-between;gap:12px}.film-extra-specs dt{color:#52677c}.film-extra-specs dd{margin:0;text-align:right;}
 .product {
   border: 1px solid var(--line, #d6e3e9);
   background: #fff;

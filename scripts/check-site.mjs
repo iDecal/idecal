@@ -142,7 +142,7 @@ for (const slug of new Set([...catalogueCategories.filter(category => !category.
     assert.ok(legacyRedirects.split('\n').includes(`/danh-muc-san-pham/${slug}${suffix} /${destination}/ 301`), `Missing material URL redirect: ${slug}${suffix}`);
   }
   const html = await readFile(path.join(root, slug, 'index.html'), 'utf8');
-  const canonicalSlug=slug;
+  const canonicalSlug=slug==='phim-cach-nhiet'?'phim-cach-nhiet-nha-kinh':slug;
   assert.ok(html.includes(`rel="canonical" href="https://idecal.vn/${canonicalSlug}/"`), `Wrong material canonical: ${slug}`);
 }
 assert.ok(!(await readFile(path.join(root, 'sitemap.xml'), 'utf8')).includes('/danh-muc-san-pham/'), 'Sitemap must use flat material URLs');

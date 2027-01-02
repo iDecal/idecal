@@ -1,4 +1,4 @@
-import { catalogueCategoryPath } from './navigation-paths';
+import { catalogueCategoryPath, thermalPath } from './navigation-paths';
 
 export const productMenu = [
   { slug: 'phim-cach-nhiet', title: 'Phim cách nhiệt nhà kính', description: 'Chọn phim theo không gian, hướng nắng và yêu cầu bảo vệ kính. Xem các dòng phim 3M, LLumar và các mẫu phù hợp với từng bề mặt.', items: [
@@ -24,5 +24,5 @@ export const productMenu = [
   ] },
 ];
 
-export const productGroupPath = (slug: string) => `/${slug}/`;
+export const productGroupPath = (slug: string) => slug==='phim-cach-nhiet'?thermalPath:`/${slug}/`;
 export const productTopicPath = (group: string, slug: string) => `/${group}/${slug}/`;

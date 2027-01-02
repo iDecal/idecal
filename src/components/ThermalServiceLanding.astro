@@ -8,8 +8,8 @@ import Process from './blocks/Process.astro';
 import SplitServiceCta from './SplitServiceCta.astro';
 import { getEntry } from 'astro:content';
 import ThermalIcon from './ThermalIcon.astro';
-import ThermalProductCard from './blocks/ThermalProductCard.astro';
-import { catalogueFilms, thermalComparison } from '../data/thermal-catalogue';
+import ThermalCatalogue from './ThermalCatalogue.astro';
+import { thermalComparison } from '../data/thermal-catalogue';
 import thermalPhotoGalleries from '../data/thermal-photo-galleries.json';
 import InstallationPhotoGallery from './InstallationPhotoGallery.astro';
 import { getServiceCta } from '../data/service-cta';
@@ -108,19 +108,7 @@ const quote = getServiceCta('phim-cach-nhiet').href;
     </div>
   </ContentSection>
   <span id="mau-san-pham" class="legacy-anchor" aria-hidden="true"></span>
-  <ContentSection class="section products-section" id="san-pham">
-    <div class="container px-4">
-      <div class="section-head">
-        <div>
-          <div class="kicker" data-heading-label="">Danh mục 2026</div>
-          <h2>Mẫu phim cách nhiệt cho từng mặt kính</h2>
-        </div>
-      </div>
-      <div class="products" id="products" data-film-products="">
-        {catalogueFilms.map(film => <ThermalProductCard film={film} />)}
-      </div>
-    </div>
-  </ContentSection>
+  <ThermalCatalogue />
   <div class="container">
     <FeatureMatrix id="so-sanh-phim" title="So sánh phim cách nhiệt"
       description="Đối chiếu thông số tham khảo của từng mẫu theo danh mục phim iDecal."

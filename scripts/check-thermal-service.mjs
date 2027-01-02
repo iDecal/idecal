@@ -4,6 +4,8 @@ import {parse} from 'parse5';
 import copy from '../src/data/thermal-landing-copy.json' with {type:'json'};
 import photoGalleries from '../src/data/thermal-photo-galleries.json' with {type:'json'};
 import faqs from '../src/data/thermal-landing-faq.json' with {type:'json'};
+import products from '../src/data/products.json' with {type:'json'};
+import films from '../src/data/thermal-landing-films.json' with {type:'json'};
 
 const primary='/phim-cach-nhiet-nha-kinh/';
 const canonical='https://idecal.vn'+primary;
@@ -12,11 +14,7 @@ const attr=(node,key)=>node.attrs?.find(item=>item.name===key)?.value;
 const all=node=>[node,...(node.childNodes??[]).flatMap(all)];
 const text=node=>['script','style','svg'].includes(node.tagName)?'':node.nodeName==='#text'?node.value:(node.childNodes??[]).map(text).join(' ');
 const clean=node=>text(node).replace(/\s+/g,' ').trim();
-const expectedFilms = [
- 'Medium Black 18', 'Xanh dương phản gương', 'Khói sáng P.K18', 'Smoke Black',
- 'IceTouch Nano Ceramic', 'Bạc phản gương', 'Xanh nhạt tự nhiên', 'R20S – Rainier', 'R10S – Rainier',
- 'RSBD – Rainier',
-];
+const expectedFilms = [...films.map(f=>f.name),...products.filter(p=>(p.category==='phim-cach-nhiet'||p.slug.startsWith('phim-cach-nhiet-'))&&!films.some(f=>f.productSlug===p.slug)).map(p=>p.name)];
 // Applications precede pricing in the revised service reading order.
 const sectionIds = ['loi-ich','san-pham','ung-dung','bao-gia','quy-trinh','faq'];
 for(const route of [primary,...aliases]){
@@ -80,4 +78,4 @@ assert.equal(sitemap.filter(url=>url===canonical).length,1);
 for(const alias of aliases)assert.ok(!sitemap.includes('https://idecal.vn'+alias));
 const index=JSON.parse(await readFile('dist/search-index.json','utf8'));
 assert.equal(index.filter(entry=>[primary,...aliases].includes(entry.url)).length,1);
-console.log('Thermal landing passed: service section order, ten film models, pricing, local gallery, FAQ schema, anchors and canonical redirects.');
+console.log('Thermal landing passed: service section order, full film catalogue, pricing, local gallery, FAQ schema, anchors and canonical redirects.');

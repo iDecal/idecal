@@ -11,6 +11,7 @@ import {presentCtaArrows} from './present-cta-arrows.mjs';
 import {presentCallButtons} from './present-call-buttons.mjs';
 import {presentActionButtons} from './present-action-buttons.mjs';
 import {presentConsultationActions} from './present-consultation-actions.mjs';
+import {presentThermalLinks} from './present-thermal-links.mjs';
 import {presentBlogFaq} from './present-blog-faq.mjs';
 import {presentScrollableTables} from './present-scrollable-tables.mjs';
 const root=resolve('dist');
@@ -45,7 +46,8 @@ async function imageInfo(src){
  cache.set(src,result);return result;
 }
 for(const file of (await files(root)).filter(f=>f.endsWith('.html'))){
- const doc=parse(await readFile(file,'utf8')),nodes=walk(doc);let changed=presentConsultationActions(nodes);
+ const doc=parse(await readFile(file,'utf8')),nodes=walk(doc);let changed=presentThermalLinks(nodes);
+ if(presentConsultationActions(nodes))changed=true;
  if(presentActionButtons(nodes))changed=true;
  if(presentCtaArrows(doc,'/'+file.slice(root.length+1)))changed=true;
  if(presentCallButtons(nodes))changed=true;

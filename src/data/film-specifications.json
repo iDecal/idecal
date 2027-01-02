@@ -5,7 +5,7 @@
     "uvr": null,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   },
   "phim-cach-nhiet-xanh-duong-phan-guong": {
@@ -14,7 +14,7 @@
     "uvr": null,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   },
   "phim-cach-nhiet-mau-khoi-sang-p-k18": {
@@ -23,7 +23,7 @@
     "uvr": null,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   },
   "phim-cach-nhiet-mau-khoi-den-smoke-black": {
@@ -32,7 +32,7 @@
     "uvr": null,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   },
   "phim-cach-nhiet-icetouch": {
@@ -41,7 +41,7 @@
     "uvr": null,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   },
   "phim-bao-ve-kinh-safety-4ml": {
@@ -68,7 +68,7 @@
     "uvr": null,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   },
   "bo-dung-cu-dan-phim-cach-nhiet-chuyen-dung": {
@@ -86,7 +86,7 @@
     "uvr": null,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   },
   "phim-cach-nhiet-rs20": {
@@ -104,7 +104,7 @@
     "uvr": 99.9,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   },
   "phim-cach-nhiet-rsbd": {
@@ -113,7 +113,7 @@
     "uvr": 78,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   },
   "phim-cach-nhiet-icetouch-hd30": {
@@ -122,7 +122,7 @@
     "uvr": 99,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   },
   "phim-cach-nhiet-icetouch-hd20": {
@@ -131,7 +131,7 @@
     "uvr": 99,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   },
   "phim-cach-nhiet-icetouch-hd50": {
@@ -140,7 +140,7 @@
     "uvr": 99,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   },
   "phim-cach-nhiet-icetouch-hds15": {
@@ -149,7 +149,7 @@
     "uvr": 99,
     "tser": null,
     "vlr": null,
-    "thicknessMil": null,
+    "thicknessMil": 2,
     "warrantyYears": null
   }
 }
