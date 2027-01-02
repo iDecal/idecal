@@ -1,6 +1,4 @@
 ---
-import PricingPlans from '../components/PricingPlans.astro';
-import { servicePricePlans, servicePricingDescription } from '../data/service-price-plans';
 import ContactBanner from '../components/ContactBanner.astro';
 import NavigationLinks from '../components/blocks/NavigationLinks.astro';
 import DirectoryHero from '../components/DirectoryHero.astro';
@@ -43,7 +41,6 @@ const breadcrumbs = [{
       </Fragment>
     </DirectoryHero>
 
-    <PricingPlans plans={servicePricePlans} description={servicePricingDescription} />
     <div class="container">
       <NavigationLinks label="Nhóm bảng giá" links={pricing.groups.map(group => ({ name: group.title, href: `#gia-${group.id}` }))} />
     </div>
