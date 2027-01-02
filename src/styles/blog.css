@@ -146,7 +146,7 @@
 .blog-latest img { display:block; width:64px; height:64px; object-fit:cover; border-radius:9px; background:var(--ui-accent-surface); }
 .blog-latest-title { display:block; font-weight:500; line-height:1.35; overflow-wrap:anywhere; }
 .blog-sidebar-categories ul { display:flex; flex-wrap:wrap; gap:7px; }
-.blog-sidebar-categories a { display:inline-flex; align-items:center; min-height:32px; padding:4px 10px; border-radius:999px; background:var(--ui-accent-surface); font-weight:400; }
+.blog-sidebar-categories a { --content-link-weight:400; display:inline-flex; align-items:center; min-height:32px; padding:4px 10px; border-radius:999px; background:var(--ui-accent-surface); font-weight:400; }
 .blog-sidebar-categories a[data-active], .blog-sidebar-categories a:hover { background:var(--ui-accent-surface-hover); }
 .blog-toc{border:1px solid #cfe0f4;border-radius:16px;padding:16px 20px;background:var(--ui-accent-surface);color:var(--ui-accent-ink);color-scheme:light}
 .blog-toc summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;cursor:pointer;list-style:none;color:var(--ui-accent-ink);font-size:16px;font-weight:700;line-height:1.5}
