@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { projects, id = 'project-showcase', title = 'Công trình hoàn thành' } = Astro.props;
-const pageSize = 7;
+const pageSize = 6;
 const pageCount = Math.ceil(projects.length / pageSize);
 const listId = `${id}-list`;
 ---
@@ -19,7 +19,7 @@ const listId = `${id}-list`;
     <h2 id={`${id}-title`} class="brand-heading" tabindex="-1">{title}</h2>
     <div id={listId} class="project-showcase-grid">
       {projects.map((project, index) => (
-        <article class:list={['showcase-card', { 'showcase-card-wide': index % pageSize === 4 }]} data-showcase-page={Math.floor(index / pageSize) + 1}>
+        <article class="showcase-card" data-showcase-page={Math.floor(index / pageSize) + 1}>
           <ProjectPhotoCard project={project} />
         </article>
       ))}
@@ -87,18 +87,16 @@ const listId = `${id}-list`;
   }
   .project-showcase h2 { margin:0 0 20px; scroll-margin-block-start:100px; }
   .project-showcase [hidden] { display:none !important; }
-  .project-showcase-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px clamp(16px, 2vw, 28px); }
+  .project-showcase-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px clamp(16px, 2vw, 28px); }
   .showcase-card { min-width:0; }
-  .showcase-card-wide { grid-column:1/-1; }
-  .showcase-card :global(.project-photo-card-link) { display:block; color:var(--ui-accent-ink); border-radius:16px; }
-  .showcase-card :global(img) { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; border-radius:16px; background:var(--ui-accent-surface); }
-  .showcase-card-wide :global(img) { aspect-ratio:12 / 5; }
   .showcase-pagination { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:28px; }
   .showcase-pagination button { width:48px; height:48px; border:1px solid var(--ui-accent-surface-hover); border-radius:50%; background:var(--ui-accent-surface); color:var(--ui-accent-ink); cursor:pointer; }
   .showcase-pagination button[aria-current="page"] { background:var(--ui-primary); color:var(--ui-action-ink); }
   .showcase-pagination button:disabled { opacity:.5; cursor:default; }
+  @media (640px <= width <= 1023px) {
+    .project-showcase-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width:639px) {
     .project-showcase-grid { grid-template-columns:minmax(0, 1fr); }
-    .showcase-card-wide :global(img) { aspect-ratio:16 / 9; }
   }
 </style>
