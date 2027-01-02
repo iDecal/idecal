@@ -4614,14 +4614,14 @@
     "category": "phim-cach-nhiet",
     "subcategory": "Phim cách nhiệt",
     "brand": "IceTouch",
-    "price": null,
+    "price": 285000,
     "code": "HD30",
     "description": "IceTouch HD 30 có độ truyền sáng 38%, nằm giữa HD 20 và HD 50 trong nhóm mẫu này.",
     "paragraphs": [
       "Tài liệu IceTouch ghi mẫu HD 30 có độ truyền sáng 38%, cản 71% tia hồng ngoại và cản 99% tia UV."
     ],
     "images": [
-      "/images/image-placeholder.svg"
+      "/images/uploads/product-1fcdedc4-dc50-43f5-8bda-9e9cf23bee3c.webp"
     ],
     "attributes": {
       "thuong-hieu": [
@@ -4630,7 +4630,8 @@
     },
     "uses": [
       "Cửa sổ và vách kính cần cân bằng giữa độ sáng và giảm chói"
-    ]
+    ],
+    "inStock": true
   },
   {
     "slug": "phim-cach-nhiet-icetouch-hd20",
